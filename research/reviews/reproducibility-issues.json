@@ -1,0 +1,118 @@
+{
+  "reviewer": "R6",
+  "date": "2026-12-25",
+  "repo": "AlecMcCutcheon/waveloom",
+  "branch": "review/reproducibility",
+  "base_commit": "ff93fec",
+  "issues": [
+    {
+      "id": "R6-001",
+      "severity": "high",
+      "title": "Referenced result JSON and manifests absent from clean checkout because .gitignore excludes their folders",
+      "files": [
+        "experiments/real/results.json",
+        "experiments/listening_real/null/manifest.json",
+        "experiments/listening/manifest.json",
+        "experiments/listening/answer_key.json",
+        "experiments/listening_real/answer_key.json",
+        ".gitignore",
+        "README.md §Artifacts",
+        "RUN_REPORT.md (data sources)"
+      ],
+      "evidence": "In a clean worktree, none of the listed files exist and `git ls-files | grep -E '^experiments/(real|listening)'` returns zero entries. .gitignore has `experiments/real/` and `experiments/listening_real/` directory patterns, so explicit `git add` of JSON inside them silently did not stage them. README/RUN_REPORT name them as data sources/artifacts and report values are traced from them.",
+      "impact": "A fresh clone cannot verify the baseline real-song table, the null-test tables or the full report from repository data. The public research page would cite data that is not in the repo.",
+      "recommendation": "Add negation rules for non-audio result files (or move result JSON/manifests to a tracked data/ folder), force-add the listed JSON files, and keep audio extensions ignored."
+    },
+    {
+      "id": "R6-002",
+      "severity": "high",
+      "title": "full-report exits 0 on missing real results and overwrites tracked report; output flags are ignored",
+      "files": [
+        "src/full_report.rs",
+        "src/main.rs",
+        "README.md (full-report / rebuild chain)",
+        "experiments/validation/VALIDATION_REPORT.md"
+      ],
+      "evidence": "Running `./target/release/audio-reconstruct full-report --out-md /tmp/r6-full.md --out-html /tmp/r6-full.html` in the clean worktree exited 0. It ignored both output flags and wrote fixed paths: experiments/validation/VALIDATION_REPORT.md (22,192 bytes), experiments/validation/report.html, experiments/profiles/report-profiles.html, experiments/validation/report_manifest.json. The new report line 5 says '0 valid real platform songs (0 rejected reference(s))'. The tracked report was restored with git checkout after the test. `src/full_report.rs` defines fixed const paths and main.rs only lists the flags in help.",
+      "impact": "A user running the documented command on an incomplete checkout silently corrupts the tracked report and produces misleading public numbers.",
+      "recommendation": "Validate required inputs (real results, profiles, metrics, mix, visqol) and exit non-zero if missing. Implement --out-md/--out-html or remove them. Write to temp files and replace only on success; never overwrite a good tracked report on partial data."
+    },
+    {
+      "id": "R6-003",
+      "severity": "high",
+      "title": "Documented rebuild commands fail on a clean checkout without local audio, datasets and yt-dlp",
+      "files": [
+        "README.md",
+        "RUN_REPORT.md §8",
+        "bin/yt-dlp",
+        "experiments/validation/dataset/musdb_cc30/",
+        "experiments/synthetic/copies/"
+      ],
+      "evidence": "Clean worktree results: `real-study --out-root experiments/real --out /tmp/r6-real.json` -> `error: read experiments/real: No such file or directory (os error 2)`, exit 1. `null-test` -> `error: read experiments/real/results.json: No such file or directory (os error 2)`, exit 1. `refblend --threads 1 --no-eval --no-songs` -> `error: read controlled manifest: No such file or directory (os error 2)`, exit 1. `bin/yt-dlp` is ignored and missing. Controlled dataset and synthetic copies are ignored/untracked.",
+      "impact": "A reader cannot run the documented rebuild chain from the repo alone. Some of this is intentional (copyrighted audio must stay local), but the docs present the commands without a setup/prerequisite section.",
+      "recommendation": "Add a clear 'Local data setup' section listing required local-only audio, dataset creation/encoding steps, and yt-dlp setup, and mark which commands cannot run from a clean clone. Keep real audio out of git."
+    },
+    {
+      "id": "R6-004",
+      "severity": "medium",
+      "title": "Absolute local path, stale localhost URLs and missing yt-dlp setup in README",
+      "files": [
+        "README.md"
+      ],
+      "evidence": "README line 11 says `cd /var/mnt/NVME/Programs/audio-reconstruct`, which breaks any clone elsewhere. README line 6 says the project calls `bin/yt-dlp`, but `/bin/yt-dlp` is in .gitignore and no install step is given. README describes local servers at http://127.0.0.1:8780/index.html and http://127.0.0.1:8781/index.html as if running, but those pages are untracked and no server script is committed.",
+      "impact": "Copy-pasted commands fail or point to pages that do not exist in a clean checkout.",
+      "recommendation": "Use relative project-root instructions, add yt-dlp installation instructions, and replace server claims with a reproducible command or mark them as local development notes."
+    },
+    {
+      "id": "R6-005",
+      "severity": "medium",
+      "title": "Zip artifacts are stale/partial snapshots and undocumented",
+      "files": [
+        "validation-results-2026-12-24.zip",
+        "reports-new-2026-12-24.zip"
+      ],
+      "evidence": "validation-results-2026-12-24.zip (19:25) matches 53 JSON/MD/TXT files in its scope byte for byte in the main tree, but it predates refblend/uncodec/null-test files and later README/RUN_REPORT updates; it is untracked. reports-new-2026-12-24.zip (16:19) has profiles.json, README.txt and report-profiles.html that differ from current profiles, plus two tuning reports not in experiments/profiles; it is untracked. Neither zip is referenced by README/RUN_REPORT.",
+      "impact": "A reader who finds a zip may treat stale data as current; the current repo has no documented archive.",
+      "recommendation": "Either publish a dated archive with a manifest and 'old snapshot' label, or remove the zips from the release. Add exact hashes/dates if kept."
+    },
+    {
+      "id": "R6-006",
+      "severity": "medium",
+      "title": "Minor claim drift in UnCodec summary and cutoff range",
+      "files": [
+        "README.md lines 247, 262-264",
+        "RUN_REPORT.md lines 391, 406-408",
+        "experiments/studies/uncodec.json"
+      ],
+      "evidence": "uncodec_fmt251 mean_snr_gain_db (18.0676285) minus raw_fmt251 (17.7652897) is 0.3023388 dB, which rounds to +0.302 dB; docs say +0.303 dB. The 4/6 song count is correct. Cutoff means in uncodec.json: rule 19.488 kHz; uncodec_fmt140 19.941 kHz; uncodec_fmt251 20.617 kHz; uncodec_rule_opus 20.621; uncodec_rule_aac 21.633; blend_uncodec_both 20.441; blend_uncodec_raw 20.414. The stated range 'about 20.6-21.6 kHz for blended/model outputs' excludes 19.94 and 20.41-20.44 kHz. Max 24.0 kHz is supported on four songs.",
+      "impact": "Small numerical inaccuracy in the public report; reviewers should not repeat the wrong range.",
+      "recommendation": "Change +0.303 to +0.302 dB, and state the full range 19.9-21.6 kHz (or say 'most model/blended outputs 20.4-21.6 kHz; raw AAC model 19.9 kHz')."
+    },
+    {
+      "id": "R6-007",
+      "severity": "medium",
+      "title": "Model results cannot be regenerated from the repo; archive-only status not stated in README/RUN_REPORT",
+      "files": [
+        "experiments/studies/uncodec.json",
+        "experiments/studies/uncodec_filtered.json",
+        "README.md §UnCodec",
+        "RUN_REPORT.md §7"
+      ],
+      "evidence": "The JSON records the external UnCodec repo commit, checkpoint names/hashes, seed, device and timing, but the repo has no model wrapper, checkpoint files or Python/torch environment. The filtered study also depends on temporary alignment/mixing scripts that are not committed.",
+      "impact": "Readers can trace numbers but cannot reproduce the model runs offline; the docs currently present setup details without saying the code/checkpoints are external and the work is shelved.",
+      "recommendation": "Label the model section as archived evidence, state what is not included, and link only the external repo/checkpoint identifiers. Keep it out of the production build."
+    },
+    {
+      "id": "R6-008",
+      "severity": "low",
+      "title": "README artifact inventory includes local-only/missing files and omits uncodec_filtered.json",
+      "files": [
+        "README.md §Artifacts",
+        "experiments/studies/uncodec_filtered.json"
+      ],
+      "evidence": "Clean worktree lacks: experiments/real/, experiments/real_rejected/, experiments/profiles/README.txt, experiments/validation/dataset/musdb_cc30/, experiments/listening/index.html, experiments/listening_real/index.html, experiments/listening_real/null/index.html, experiments/validation/report.html, experiments/profiles/report-profiles.html, experiments/validation/report_manifest.json. README Artifacts lists these as if present and does not list experiments/studies/uncodec_filtered.json.",
+      "impact": "Artifact inventory misleads readers about what is in the repo.",
+      "recommendation": "Split the inventory into 'Tracked data/reports' and 'Local-only audio/rebuild outputs', and add uncodec_filtered.json to the tracked list."
+    }
+  ]
+}
