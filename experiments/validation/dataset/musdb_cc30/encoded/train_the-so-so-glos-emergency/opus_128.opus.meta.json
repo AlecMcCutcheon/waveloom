@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_128",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "128k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 126.91,
+  "file_bitrate_kbps": 126.91,
+  "duration_s": 167.006,
+  "size_bytes": 2649316,
+  "encode_seconds": 1.54,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-so-so-glos-emergency/opus_128.opus",
+  "sha256": "7cf18c53354eb2e225d590b2fe115a640dc1e1aa0b68288942d346ae24595861",
+  "file_mtime": 1798150105.8681333,
+  "cached": false
+}

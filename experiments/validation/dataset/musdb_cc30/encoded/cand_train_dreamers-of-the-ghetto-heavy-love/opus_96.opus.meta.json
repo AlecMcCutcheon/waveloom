@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 102.17,
+  "file_bitrate_kbps": 102.17,
+  "duration_s": 294.993,
+  "size_bytes": 3767526,
+  "encode_seconds": 2.39,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_dreamers-of-the-ghetto-heavy-love/opus_96.opus",
+  "sha256": "7a9d36366a00259a95139bf4c32f3c13d899f0fbb0ed2d4a0d6287ada372aa84",
+  "file_mtime": 1798150182.4895465,
+  "cached": false
+}

@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_48",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 48,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "48k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 47.56,
+  "file_bitrate_kbps": 47.56,
+  "duration_s": 228.16,
+  "size_bytes": 1356497,
+  "encode_seconds": 1.63,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-districts-vermont/opus_48.opus",
+  "sha256": "03a765c8e09354aee719b89ace93709bd6027db6804216698b91dd21378f7e23",
+  "file_mtime": 1798150105.7901337,
+  "cached": false
+}

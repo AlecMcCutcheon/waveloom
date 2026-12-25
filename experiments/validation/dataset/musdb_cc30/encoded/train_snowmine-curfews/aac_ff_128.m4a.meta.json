@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_128",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 129.62,
+  "format_bitrate_kbps": 131.04,
+  "file_bitrate_kbps": 131.04,
+  "duration_s": 275.195,
+  "size_bytes": 4507692,
+  "encode_seconds": 3.61,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_snowmine-curfews/aac_ff_128.m4a",
+  "sha256": "92dadada83971a742cd76c23301f1a3355cdc2e3532b80d883678eb08ae2351d",
+  "file_mtime": 1798150142.340854,
+  "cached": false
+}

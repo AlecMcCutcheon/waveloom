@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 92.91,
+  "file_bitrate_kbps": 92.91,
+  "duration_s": 181.857,
+  "size_bytes": 2111975,
+  "encode_seconds": 1.71,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_helado-negro-mitad-del-mundo/opus_96.opus",
+  "sha256": "1c6292efab5d913c619b34ea56f799ace75bf7ae3331a8c62fb2c745c205df0b",
+  "file_mtime": 1798150130.7949424,
+  "cached": false
+}

@@ -1,0 +1,103 @@
+{
+  "tool": "profile_fuse.py (reference-free signal path)",
+  "target_song": "9f0iRfOBb6A",
+  "out": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
+  "fused": {
+    "path": "<repo>/experiments/9f0iRfOBb6A/reconstructed.flac",
+    "cutoff_hz": 19968.8,
+    "peak_dbfs": -0.18,
+    "rms_dbfs": -13.87
+  },
+  "low_source": {
+    "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
+    "family": "aac",
+    "family_label": "AAC LC",
+    "codec": "aac",
+    "codec_profile": "LC",
+    "bitrate_kbps": 128.0,
+    "profile_low_snr_db": 23.649,
+    "profile_train_n": 7,
+    "align_shift_samples": 0
+  },
+  "selection": {
+    "mode": "profile_auto",
+    "target_song_excluded": true,
+    "training_family_ranking": [
+      {
+        "family": "mp3",
+        "label": "MP3",
+        "low_mean_snr_db": 33.283,
+        "n": 6
+      },
+      {
+        "family": "vorbis",
+        "label": "Vorbis",
+        "low_mean_snr_db": 25.947,
+        "n": 4
+      },
+      {
+        "family": "aac",
+        "label": "AAC LC",
+        "low_mean_snr_db": 23.649,
+        "n": 7
+      },
+      {
+        "family": "opus",
+        "label": "Opus",
+        "low_mean_snr_db": 18.936,
+        "n": 10
+      }
+    ],
+    "family_scores": {
+      "mp3": {
+        "low_mean_snr_db": 33.283,
+        "n": 6
+      },
+      "aac": {
+        "low_mean_snr_db": 23.649,
+        "n": 7
+      },
+      "opus": {
+        "low_mean_snr_db": 18.936,
+        "n": 10
+      },
+      "vorbis": {
+        "low_mean_snr_db": 25.947,
+        "n": 4
+      }
+    },
+    "chosen_family": "aac",
+    "reason": "highest held-out low-band family profile among available copies: AAC LC (23.649 dB, n=7); highest bitrate in that family"
+  },
+  "gain_match": {
+    "band_hz": [
+      2000,
+      10000
+    ],
+    "gain_db": -0.779,
+    "gain_linear": 0.91417
+  },
+  "crossover": {
+    "mode": "smooth",
+    "fir_taps": 4097,
+    "low_hz": 500,
+    "high_hz": 1200
+  },
+  "sr": {
+    "provided": true,
+    "applied": false,
+    "forced": false,
+    "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+    "cfg": "0.5",
+    "cutoff_hz": 19921.9,
+    "gate_passed": false,
+    "cutoff_hz_target": 20468.8,
+    "gate_max_fused_cutoff_hz": 18500.0,
+    "gate_margin_hz": 500.0,
+    "reason": "gate FAILED: fused cutoff 19969 Hz is not < 18500 Hz; SR skipped"
+  },
+  "peak_scale_db": 0.0,
+  "out_peak_dbfs": -0.12,
+  "out_rms_dbfs": -13.75,
+  "duration_s": 266.307
+}

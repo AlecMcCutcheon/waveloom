@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_96",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 86.04,
+  "file_bitrate_kbps": 86.04,
+  "duration_s": 294.986,
+  "size_bytes": 3172604,
+  "encode_seconds": 4.61,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_dreamers-of-the-ghetto-heavy-love/vorbis_96.ogg",
+  "sha256": "da809a92cb3656872c574c11b657fe6d780eaf84430931b47cbecc0369dbdbff",
+  "file_mtime": 1798150213.920306,
+  "cached": false
+}

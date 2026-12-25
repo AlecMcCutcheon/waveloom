@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 721.22,
+  "file_bitrate_kbps": 721.22,
+  "duration_s": 259.305,
+  "size_bytes": 23377127,
+  "encode_seconds": 0.84,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/flac_44100.flac",
+  "sha256": "16fbf2e43ec35fe74b0852bbcd908803136d57b6985566b614c47028cfd8dc7a",
+  "file_mtime": 1798150146.2738237,
+  "cached": false
+}

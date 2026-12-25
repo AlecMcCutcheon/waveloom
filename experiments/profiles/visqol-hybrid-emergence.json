@@ -1,0 +1,47 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "experiments/Y9CSY2Yu94Q/reference.flac",
+  "windows": [
+    {
+      "start": 60.0,
+      "duration": 30.0
+    },
+    {
+      "start": 150.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "Emergence profile hybrid rule (SR off)",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/tuning/fused-profile-hybrid.flac",
+      "visqol_mos": 4.5661,
+      "windows": [
+        {
+          "label": "Emergence profile hybrid rule (SR off)",
+          "path": "<repo>/experiments/Y9CSY2Yu94Q/tuning/fused-profile-hybrid.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5205,
+          "gain_db": 1.38,
+          "lag_ms": -10.479,
+          "seconds": 19.5,
+          "error": null
+        },
+        {
+          "label": "Emergence profile hybrid rule (SR off)",
+          "path": "<repo>/experiments/Y9CSY2Yu94Q/tuning/fused-profile-hybrid.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6117,
+          "gain_db": 1.373,
+          "lag_ms": -10.479,
+          "seconds": 19.7,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

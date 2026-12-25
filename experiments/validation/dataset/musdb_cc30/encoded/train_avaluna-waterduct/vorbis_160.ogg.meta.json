@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_160",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 141.01,
+  "file_bitrate_kbps": 141.01,
+  "duration_s": 259.305,
+  "size_bytes": 4570541,
+  "encode_seconds": 3.43,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/vorbis_160.ogg",
+  "sha256": "679150db57538905ca9ef55bd0fad69c58cd22b2fc205ea62aebd1963284a69e",
+  "file_mtime": 1798150145.4258304,
+  "cached": false
+}

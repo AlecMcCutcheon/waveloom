@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 65.76,
+  "file_bitrate_kbps": 65.76,
+  "duration_s": 75.744,
+  "size_bytes": 622647,
+  "encode_seconds": 0.96,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-gospel/opus_64.opus",
+  "sha256": "3b9e5910ac504af38bb2356f5d36c08df8d11b9737b8be0c25be266df626244d",
+  "file_mtime": 1798150096.8582022,
+  "cached": false
+}

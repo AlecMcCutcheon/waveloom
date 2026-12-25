@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 799.95,
+  "file_bitrate_kbps": 799.95,
+  "duration_s": 418.817,
+  "size_bytes": 41879230,
+  "encode_seconds": 1.03,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_alexander-ross-goodbye-bolero/flac_44100.flac",
+  "sha256": "c0efd3354703862acce9ca9f08213f5081c9ba7ed4168b1a1ea01aab587b1623",
+  "file_mtime": 1798150279.7538054,
+  "cached": false
+}

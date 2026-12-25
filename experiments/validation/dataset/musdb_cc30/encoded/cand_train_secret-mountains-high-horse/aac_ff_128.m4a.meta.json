@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_128",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 129.09,
+  "format_bitrate_kbps": 130.5,
+  "file_bitrate_kbps": 130.5,
+  "duration_s": 355.5,
+  "size_bytes": 5799210,
+  "encode_seconds": 4.71,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_secret-mountains-high-horse/aac_ff_128.m4a",
+  "sha256": "8af6f7bd5b09061ad754a68d9c807e3d20e39627ca73e0e210f0a990827e75e2",
+  "file_mtime": 1798150172.0596263,
+  "cached": false
+}

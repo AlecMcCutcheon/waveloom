@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_96",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 96.98,
+  "format_bitrate_kbps": 98.41,
+  "file_bitrate_kbps": 98.41,
+  "duration_s": 181.85,
+  "size_bytes": 2236958,
+  "encode_seconds": 2.32,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_helado-negro-mitad-del-mundo/aac_ff_96.m4a",
+  "sha256": "fac7d1d2e018e1061ed4fd0108a7569c9fa9d07f1b8ef7d3fe7e5696eb56ccff",
+  "file_mtime": 1798150117.0210478,
+  "cached": false
+}

@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 98.11,
+  "file_bitrate_kbps": 98.11,
+  "duration_s": 391.988,
+  "size_bytes": 4807017,
+  "encode_seconds": 3.0,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_sweet-lights-you-let-me-down/opus_96.opus",
+  "sha256": "1cb8f0ddaff9cc2e74f6b3165ec270d7cfb0a36bb08691374416553cd7d24247",
+  "file_mtime": 1798150183.3725398,
+  "cached": false
+}

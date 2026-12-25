@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_128",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 128.01,
+  "format_bitrate_kbps": 129.43,
+  "file_bitrate_kbps": 129.43,
+  "duration_s": 391.982,
+  "size_bytes": 6341539,
+  "encode_seconds": 3.84,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_sweet-lights-you-let-me-down/aac_fdk_128.m4a",
+  "sha256": "c7214ee4c177ef6b79c7c7d23f9953da47880e03fa04c459ee1b3ceb2344d2a4",
+  "file_mtime": 1798150170.1446412,
+  "cached": false
+}

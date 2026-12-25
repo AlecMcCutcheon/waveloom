@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_96",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 96.01,
+  "file_bitrate_kbps": 96.01,
+  "duration_s": 628.558,
+  "size_bytes": 7543371,
+  "encode_seconds": 6.36,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_lushlife-toynbee-suite/mp3_96.mp3",
+  "sha256": "ecfa1801030f1640f8b331a9f7d9af428693932eb629325c41541b361da4fb36",
+  "file_mtime": 1798150303.1846278,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_128",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 120.9,
+  "file_bitrate_kbps": 120.9,
+  "duration_s": 412.714,
+  "size_bytes": 6237250,
+  "encode_seconds": 5.69,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-you-listen/vorbis_128.ogg",
+  "sha256": "eb433b9ad3a7610c57ab0c6202a49978de8a7e55259df8e6c5bffc1678432ac8",
+  "file_mtime": 1798150171.8276281,
+  "cached": false
+}

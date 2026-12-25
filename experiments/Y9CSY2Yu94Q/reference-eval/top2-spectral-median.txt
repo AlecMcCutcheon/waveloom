@@ -1,0 +1,21 @@
+  Y9CSY2Yu94Q.fmt251.webm: alignment lag +0.00 ms (0 samples), 18540160 frames
+  Y9CSY2Yu94Q.fmt140.m4a: alignment lag +0.00 ms (0 samples), 18540160 frames
+Aligned overlap: 386.25 s (18540160 frames). Fusion method: spectral-median.
+Output peak was +1.23 dBFS; scaled by -1.40 dB to avoid clipping.
+Wrote WAV: /tmp/eval.wav
+
+Blind metrics on the aligned overlap:
+Signal                   RMS dB  Peak dB  Crest dB  Clip %  L/R corr  Quiet dB  BW95 Hz  BW99.9 Hz  Cutoff Hz  >16k %  Centroid Hz
+-----------------------  ------  -------  --------  ------  --------  --------  -------  ---------  ---------  ------  -----------
+Y9CSY2Yu94Q.fmt251.webm  -12.3   1.7      14.0      0.07    0.59      -25.9     3328     10570      16523      0.00    739
+Y9CSY2Yu94Q.fmt140.m4a   -12.3   2.5      14.9      0.05    0.59      -25.9     3258     10500      15656      0.00    725
+FUSED (output)           -13.7   -0.2     13.6      0.00    0.59      -27.3     3258     10500      15656      0.00    727
+
+These are indicators only; they do not prove the output is closer to the lost original.
+
+Comparison against reference /var<local-downloads>/Sleep Token - Emergence.flac (lower LSD is better, higher SNR is better):
+Signal                   Lag ms  SNR dB  Gain-matched SNR dB  LSD dB
+-----------------------  ------  ------  -------------------  ------
+Y9CSY2Yu94Q.fmt251.webm  10.48   17.15   17.17                23.37
+Y9CSY2Yu94Q.fmt140.m4a   10.48   17.92   17.93                31.30
+FUSED (output)           10.48   15.04   20.18                22.43

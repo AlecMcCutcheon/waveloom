@@ -8,7 +8,7 @@ uses Rust only. It calls `ffmpeg`/`ffprobe` for audio decode/encode and
 Run commands from the project root:
 
 ```bash
-cd /var/mnt/NVME/Programs/audio-reconstruct
+cd <repo>
 cargo test --offline
 cargo build --release --offline
 ```

@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_160",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 143.24,
+  "file_bitrate_kbps": 143.24,
+  "duration_s": 246.991,
+  "size_bytes": 4422220,
+  "encode_seconds": 3.58,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-falcon-69/vorbis_160.ogg",
+  "sha256": "e67c98f8f8d5c19ab5a3307bd65bb967346253a5d5acdbc7413f075059f829dc",
+  "file_mtime": 1798150218.743269,
+  "cached": false
+}

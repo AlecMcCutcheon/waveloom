@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_128",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 128.01,
+  "format_bitrate_kbps": 129.46,
+  "file_bitrate_kbps": 129.46,
+  "duration_s": 212.996,
+  "size_bytes": 3446679,
+  "encode_seconds": 1.91,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_night-panther-fire/aac_fdk_128.m4a",
+  "sha256": "a046d2b4f0fb4de01911f3137c7c63f85d740d896e4fbc41f63e67257351bd4e",
+  "file_mtime": 1798150142.6358516,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_96",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 96.02,
+  "file_bitrate_kbps": 96.02,
+  "duration_s": 294.986,
+  "size_bytes": 3540680,
+  "encode_seconds": 3.77,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_dreamers-of-the-ghetto-heavy-love/mp3_96.mp3",
+  "sha256": "a45c160067347af8f29bc295c771c4019c025eabd4bf9e226154ad33e50ceee7",
+  "file_mtime": 1798150196.2164414,
+  "cached": false
+}

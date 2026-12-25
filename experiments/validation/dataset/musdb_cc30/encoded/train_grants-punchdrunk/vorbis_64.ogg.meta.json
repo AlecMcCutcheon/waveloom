@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 63.25,
+  "file_bitrate_kbps": 63.25,
+  "duration_s": 204.602,
+  "size_bytes": 1617563,
+  "encode_seconds": 2.79,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_grants-punchdrunk/vorbis_64.ogg",
+  "sha256": "ea3a1616b2c3eeef710cb85dc42e2d2be089367b6b577e1ff7eef5d0f348e48c",
+  "file_mtime": 1798150269.7138815,
+  "cached": false
+}

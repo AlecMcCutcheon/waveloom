@@ -1,0 +1,9 @@
+895b2c4c4bd5de630709c1dce03109c8e4c06f9896d5b48469230f2c5a9a4702  report-tuning.html
+8c4570b8e644a6e36d33d15c1bfa109bea9bcd7ec05607216e14b473fe185a67  tuning/README.txt
+c109511fa024e077ba1cb0fac4890feac6af913a68802a55df5ee6d36885abaf  tuning/audiosr-cfg0.5-fused.flac
+94f4d6e451f033647e17e131020c987878b089b293da369da054dc47dab2e800  tuning/fused-hard800-aac-low.flac
+790a985a0aad2d220d76bef2f7f8031be8c428094475f760a76de61e0bd5b271  tuning/fused-profile-hybrid.flac
+c0d81483cbdc4d491b7d9001cf9859f4175aba36885dbf45550355c5af332125  tuning/fused-profile-hybrid.json
+e7a86c707e7dd8e322993a844a1d0295d97d7a4122d8a202402ab12bb1bc6247  tuning/fused-smooth-aac-low-asr-cfg0.5-top-g0.10.flac
+0b70de5b8308808824794c96e73592c9115d98ce30a6e963e6c0369b4bf4115c  tuning/fused-smooth-aac-low-asr-cfg0.5-top-g0.15.flac
+b097c110c557305304193be106aa135dc6bcdc4f15b6ce38335b402ad64e407f  tuning/fused-smooth-aac-low.flac

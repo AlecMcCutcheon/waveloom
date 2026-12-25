@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_160",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 137.1,
+  "file_bitrate_kbps": 137.1,
+  "duration_s": 228.153,
+  "size_bytes": 3909899,
+  "encode_seconds": 2.81,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-districts-vermont/vorbis_160.ogg",
+  "sha256": "b2713c4421fe65fb4d8e088217e83e957697dbf3d4cc21ba620c40368778d00b",
+  "file_mtime": 1798150138.5908828,
+  "cached": false
+}

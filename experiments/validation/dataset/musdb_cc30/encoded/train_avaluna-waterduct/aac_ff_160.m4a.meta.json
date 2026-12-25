@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 162.56,
+  "format_bitrate_kbps": 163.98,
+  "file_bitrate_kbps": 163.98,
+  "duration_s": 259.305,
+  "size_bytes": 5315221,
+  "encode_seconds": 4.55,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/aac_ff_160.m4a",
+  "sha256": "928b8429601324d623e8aaa3a953b1a345b5e02091f8940cca697096d64bbd13",
+  "file_mtime": 1798150102.650158,
+  "cached": false
+}

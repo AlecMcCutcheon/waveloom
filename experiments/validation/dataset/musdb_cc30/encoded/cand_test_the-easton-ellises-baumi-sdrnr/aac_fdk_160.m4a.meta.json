@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_160",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 161.44,
+  "file_bitrate_kbps": 161.44,
+  "duration_s": 234.684,
+  "size_bytes": 4735930,
+  "encode_seconds": 3.05,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-baumi-sdrnr/aac_fdk_160.m4a",
+  "sha256": "e07d71682b58fa8271084c414f3be05843170f4e696038d6c4503b6389fae251",
+  "file_mtime": 1798150181.1465569,
+  "cached": false
+}

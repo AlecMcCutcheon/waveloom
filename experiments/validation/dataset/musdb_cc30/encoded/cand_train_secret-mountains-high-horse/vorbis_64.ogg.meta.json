@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 60.28,
+  "file_bitrate_kbps": 60.28,
+  "duration_s": 355.5,
+  "size_bytes": 2678777,
+  "encode_seconds": 6.04,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_secret-mountains-high-horse/vorbis_64.ogg",
+  "sha256": "eba81509c04fd142abf870d8f12441a1fc750341ef4b0353ed56c56ed8982036",
+  "file_mtime": 1798150223.593232,
+  "cached": false
+}

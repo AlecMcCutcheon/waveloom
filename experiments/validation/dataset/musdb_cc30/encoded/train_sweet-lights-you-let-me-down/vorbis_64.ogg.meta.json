@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 59.84,
+  "file_bitrate_kbps": 59.84,
+  "duration_s": 391.982,
+  "size_bytes": 2932136,
+  "encode_seconds": 6.43,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_sweet-lights-you-let-me-down/vorbis_64.ogg",
+  "sha256": "83d0ae0cbe5062c41e2f3b0533efcecb04775f17dc83d3e6f64b1409e1937881",
+  "file_mtime": 1798150216.0512896,
+  "cached": false
+}

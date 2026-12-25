@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_64",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 64.01,
+  "file_bitrate_kbps": 64.01,
+  "duration_s": 303.637,
+  "size_bytes": 2429639,
+  "encode_seconds": 2.76,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-scarlet-brand-les-fleurs-du-mal/mp3_64.mp3",
+  "sha256": "94156364e7a7f7ab3f9a796cd3e69007d1f40bcebead910ecd7a8f9b559c661a",
+  "file_mtime": 1798150125.7329812,
+  "cached": false
+}

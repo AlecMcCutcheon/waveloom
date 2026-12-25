@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_96",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 96.03,
+  "file_bitrate_kbps": 96.04,
+  "duration_s": 189.269,
+  "size_bytes": 2272070,
+  "encode_seconds": 2.53,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_aimee-norwich-child/mp3_96.mp3",
+  "sha256": "ce881918ce56e092ea0dd0bd07b72a09b3f76a01769db79d87e455cf6cb85e91",
+  "file_mtime": 1798150189.8354905,
+  "cached": false
+}

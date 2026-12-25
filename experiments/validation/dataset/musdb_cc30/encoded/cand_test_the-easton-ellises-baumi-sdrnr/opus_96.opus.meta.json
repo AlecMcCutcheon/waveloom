@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 101.78,
+  "file_bitrate_kbps": 101.78,
+  "duration_s": 234.691,
+  "size_bytes": 2985811,
+  "encode_seconds": 1.87,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-baumi-sdrnr/opus_96.opus",
+  "sha256": "3989144ee3aed1847f94c6696b726addc8b76f552060d248d1b07c25cf447505",
+  "file_mtime": 1798150186.5485156,
+  "cached": false
+}

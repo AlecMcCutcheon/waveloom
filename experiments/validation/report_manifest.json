@@ -1,0 +1,17 @@
+{
+  "generated_at": "2026-12-25T00:25:50Z",
+  "html_bytes": 41458,
+  "inputs": {
+    "metrics_sha256": "6be2e27bfb078ffaf8ae714e70f3d5098228867278ef295d2ab2cc81d3e283e6",
+    "mix_study_sha256": "3faaa1e9f2c2ef8e8dbe0fff0aef4acf69dc3dcb7371f43461f8c5749592e593",
+    "profiles_sha256": "e05a21448ade89409861f93423cfa7afe3f31b0c1c655edef0db9dd9280c70aa",
+    "real_results_sha256": "2ab4f5a8279f1e25c29fd36b92a0d75766b28e82003776baa9612dd065700f1c"
+  },
+  "markdown_bytes": 28126,
+  "reports": {
+    "html": "experiments/validation/report.html",
+    "markdown": "experiments/validation/VALIDATION_REPORT.md",
+    "profiles_html": "experiments/profiles/report-profiles.html"
+  },
+  "tool": "audio-reconstruct full-report (Rust)"
+}

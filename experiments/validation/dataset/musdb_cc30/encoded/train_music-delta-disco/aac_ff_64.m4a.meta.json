@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_64",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 65.08,
+  "format_bitrate_kbps": 66.53,
+  "file_bitrate_kbps": 66.53,
+  "duration_s": 124.78,
+  "size_bytes": 1037691,
+  "encode_seconds": 2.32,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-disco/aac_ff_64.m4a",
+  "sha256": "f5bf52bff5f2f5c2c628119c7a33dbd1374448c8ffff62e432d0b73d0cee15e9",
+  "file_mtime": 1798150089.956255,
+  "cached": false
+}

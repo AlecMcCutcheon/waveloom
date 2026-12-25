@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 793.87,
+  "file_bitrate_kbps": 793.87,
+  "duration_s": 355.5,
+  "size_bytes": 35277672,
+  "encode_seconds": 1.33,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_secret-mountains-high-horse/flac_44100.flac",
+  "sha256": "06420c4a657f7cc293d9485d2ad35c856b864c812b5aa2f1481d8a21049b3e46",
+  "file_mtime": 1798150240.3251042,
+  "cached": false
+}

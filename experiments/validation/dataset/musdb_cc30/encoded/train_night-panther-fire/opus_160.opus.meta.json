@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_160",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "160k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 155.84,
+  "file_bitrate_kbps": 155.85,
+  "duration_s": 213.003,
+  "size_bytes": 4149434,
+  "encode_seconds": 2.31,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_night-panther-fire/opus_160.opus",
+  "sha256": "dba6457ee5cd4e94ffaf6a731f3f7ae9304c2bc5af660ce577ab6583730cdbde",
+  "file_mtime": 1798150153.5097685,
+  "cached": false
+}

@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 851.13,
+  "file_bitrate_kbps": 851.13,
+  "duration_s": 257.632,
+  "size_bytes": 27409806,
+  "encode_seconds": 0.73,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_faces-on-film-waiting-for-ga/flac_44100.flac",
+  "sha256": "be7f660f012a5413ee3731ca4f0434c027906da937bb4a38786b77a326f7d625",
+  "file_mtime": 1798150280.9237967,
+  "cached": false
+}

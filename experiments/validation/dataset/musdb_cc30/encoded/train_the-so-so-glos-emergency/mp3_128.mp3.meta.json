@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_128",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 128.04,
+  "file_bitrate_kbps": 128.04,
+  "duration_s": 167.0,
+  "size_bytes": 2672892,
+  "encode_seconds": 2.16,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-so-so-glos-emergency/mp3_128.mp3",
+  "sha256": "01d758a39d9dd9308a51d08dd1e89b481d404a24afebfda7c49d2bc4b455bbd4",
+  "file_mtime": 1798150113.6930733,
+  "cached": false
+}

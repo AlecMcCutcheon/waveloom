@@ -1,0 +1,42 @@
+{
+  "seed": 20261224,
+  "method": "stratified by tracklist_genre, deterministic shuffle, adjusted to 15/15; locked before evaluation",
+  "dev": [
+    "cand_test_the-easton-ellises-falcon-69",
+    "cand_train_faces-on-film-waiting-for-ga",
+    "train_aimee-norwich-child",
+    "train_alexander-ross-goodbye-bolero",
+    "train_helado-negro-mitad-del-mundo",
+    "train_hop-along-sister-cities",
+    "train_lushlife-toynbee-suite",
+    "train_matthew-entwistle-dont-you-ever",
+    "train_meaxic-take-a-step",
+    "train_music-delta-country1",
+    "train_music-delta-disco",
+    "train_music-delta-gospel",
+    "train_night-panther-fire",
+    "train_the-scarlet-brand-les-fleurs-du-mal",
+    "train_the-so-so-glos-emergency"
+  ],
+  "test": [
+    "cand_test_the-easton-ellises-baumi-sdrnr",
+    "cand_train_clara-berry-and-wooldog-stella",
+    "cand_train_clara-berry-and-wooldog-waltz-for-my-victims",
+    "cand_train_dreamers-of-the-ghetto-heavy-love",
+    "cand_train_secret-mountains-high-horse",
+    "cand_train_strand-of-oaks-spacestation",
+    "train_avaluna-waterduct",
+    "train_celestial-shore-die-for-us",
+    "train_creepoid-oldtree",
+    "train_grants-punchdrunk",
+    "train_meaxic-you-listen",
+    "train_port-st-willow-stay-even",
+    "train_snowmine-curfews",
+    "train_sweet-lights-you-let-me-down",
+    "train_the-districts-vermont"
+  ],
+  "n_dev": 15,
+  "n_test": 15,
+  "locked": true,
+  "sha256_of_ids": "9e0a2ed753e3af287e8a1e0b660d8eef4eac2891c9db02ba6e2830a3dbc3cd2e"
+}

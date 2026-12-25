@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_128",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "128k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 128.28,
+  "file_bitrate_kbps": 128.28,
+  "duration_s": 204.608,
+  "size_bytes": 3280907,
+  "encode_seconds": 1.89,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_grants-punchdrunk/opus_128.opus",
+  "sha256": "c27e32bc2b0976847db4a01ee233f3ec533aba921f1d2113473557abdc45425c",
+  "file_mtime": 1798150254.7819948,
+  "cached": false
+}

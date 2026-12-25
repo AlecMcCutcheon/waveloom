@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_64",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 64.49,
+  "format_bitrate_kbps": 65.9,
+  "file_bitrate_kbps": 65.9,
+  "duration_s": 294.986,
+  "size_bytes": 2429969,
+  "encode_seconds": 4.64,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_dreamers-of-the-ghetto-heavy-love/aac_ff_64.m4a",
+  "sha256": "cb49da36cd0614d62cb69a62c056a1714f99c5481c3894f01833308b70982cfe",
+  "file_mtime": 1798150155.394754,
+  "cached": false
+}

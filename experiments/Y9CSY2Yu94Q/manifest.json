@@ -1,0 +1,65 @@
+{
+  "url": "https://music.youtube.com/watch?v=Y9CSY2Yu94Q&si=UseX1AQE_GPZquUs&drli=1",
+  "id": "Y9CSY2Yu94Q",
+  "title": "Emergence",
+  "formats": [
+    {
+      "id": "251",
+      "acodec": "opus",
+      "family": "opus",
+      "ext": "webm",
+      "abr": 135.789,
+      "audio_only": true,
+      "format_note": "medium",
+      "files": [
+        "<repo>/downloads/Y9CSY2Yu94Q/Y9CSY2Yu94Q.fmt251.webm"
+      ],
+      "reused_existing": true
+    },
+    {
+      "id": "140",
+      "acodec": "mp4a.40.2",
+      "family": "mp4a",
+      "ext": "m4a",
+      "abr": 129.532,
+      "audio_only": true,
+      "format_note": "medium",
+      "files": [
+        "<repo>/downloads/Y9CSY2Yu94Q/Y9CSY2Yu94Q.fmt140.m4a"
+      ],
+      "reused_existing": true
+    },
+    {
+      "id": "250",
+      "acodec": "opus",
+      "family": "opus",
+      "ext": "webm",
+      "abr": 68.622,
+      "audio_only": true,
+      "format_note": "low",
+      "files": [
+        "<repo>/downloads/Y9CSY2Yu94Q/Y9CSY2Yu94Q.fmt250.webm"
+      ],
+      "reused_existing": true
+    },
+    {
+      "id": "249",
+      "acodec": "opus",
+      "family": "opus",
+      "ext": "webm",
+      "abr": 51.859,
+      "audio_only": true,
+      "format_note": "low",
+      "files": [
+        "<repo>/downloads/Y9CSY2Yu94Q/Y9CSY2Yu94Q.fmt249.webm"
+      ],
+      "reused_existing": true
+    }
+  ],
+  "failed_formats": [
+    {
+      "id": "139",
+      "error": "exit 1"
+    }
+  ]
+}

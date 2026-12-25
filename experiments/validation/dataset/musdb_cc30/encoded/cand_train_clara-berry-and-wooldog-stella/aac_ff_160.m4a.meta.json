@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 161.59,
+  "format_bitrate_kbps": 163.02,
+  "file_bitrate_kbps": 163.02,
+  "duration_s": 195.742,
+  "size_bytes": 3988819,
+  "encode_seconds": 3.55,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-stella/aac_ff_160.m4a",
+  "sha256": "e422715390f2ebb060c6dce786d8c4a20062d35d9057df774da1dab7dd91636c",
+  "file_mtime": 1798150236.0961363,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_64",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 64.01,
+  "file_bitrate_kbps": 64.01,
+  "duration_s": 412.714,
+  "size_bytes": 3302338,
+  "encode_seconds": 4.79,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-you-listen/mp3_64.mp3",
+  "sha256": "26e48ab5b128cfcc7bc7845b1b8b92aab8004c9b6dced912dc91da298bf76bd7",
+  "file_mtime": 1798150137.2298932,
+  "cached": false
+}

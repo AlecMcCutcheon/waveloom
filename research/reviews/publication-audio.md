@@ -13,7 +13,7 @@ zero files.
 Two publication risks need action before the Pages site is built:
 
 1. **Path leaks:** 46 tracked files contain local filesystem paths, including
-   `/home/Jebes_Cust/Downloads/...` and `/var/mnt/...`.
+   `<local-downloads>/...` and `/var/mnt/...`.
 2. **Audio controls in tracked reports:** four tracked HTML reports contain
    `<audio>` elements whose paths point to local, untracked real-song audio.
    They do not embed audio bytes, but they must not be copied to the site.
@@ -36,9 +36,9 @@ Machine-readable details: `research/reviews/audio-inventory.json`.
 - Two tracked profile metric files contain local absolute paths and a song
   title:
   - `experiments/profiles/reports/9f0iRfOBb6A.metrics.json`
-    (`/home/Jebes_Cust/Downloads/Kid%20Cudi%20-%20Solo%20Dolo%20%28Nightmare%29.flac`)
+    (`<local-downloads>/Kid%20Cudi%20-%20Solo%20Dolo%20%28Nightmare%29.flac`)
   - `experiments/profiles/reports/Y9CSY2Yu94Q.metrics.json`
-    (`/home/Jebes_Cust/Downloads/Sleep%20Token%20-%20Emergence.flac`)
+    (`<local-downloads>/Sleep%20Token%20-%20Emergence.flac`)
 - Other tracked files with local path strings include `README.md`, `PLAN.md`,
   `RUN_REPORT.md`, VISQOL manifests, study JSON, and 24 AudioSR/neural output
   JSON files. Most are harmless local build commands, but all should be

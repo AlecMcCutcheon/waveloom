@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_160",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 161.44,
+  "file_bitrate_kbps": 161.44,
+  "duration_s": 246.991,
+  "size_bytes": 4984181,
+  "encode_seconds": 3.16,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-falcon-69/aac_fdk_160.m4a",
+  "sha256": "a46b59f5176f13f40daccac9a066b3a87e9c4ff8710eca98341b04994ed5a9a7",
+  "file_mtime": 1798150180.1955643,
+  "cached": false
+}

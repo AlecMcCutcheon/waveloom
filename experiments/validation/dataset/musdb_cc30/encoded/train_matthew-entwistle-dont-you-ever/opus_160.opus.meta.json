@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_160",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "160k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 178.54,
+  "file_bitrate_kbps": 178.54,
+  "duration_s": 114.023,
+  "size_bytes": 2544726,
+  "encode_seconds": 1.0,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_matthew-entwistle-dont-you-ever/opus_160.opus",
+  "sha256": "6d9de39b649c2b332f7315fdf53103e363ac572f05645848aa11ea84025fd01d",
+  "file_mtime": 1798150262.0839393,
+  "cached": false
+}

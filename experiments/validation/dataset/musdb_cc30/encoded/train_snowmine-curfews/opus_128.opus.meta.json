@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_128",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "128k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 131.41,
+  "file_bitrate_kbps": 131.41,
+  "duration_s": 275.201,
+  "size_bytes": 4520535,
+  "encode_seconds": 2.36,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_snowmine-curfews/opus_128.opus",
+  "sha256": "5b82695f21d999bba4fcb7c8d9b03d01a93842c02e6acca4ebff301c2c90b2d2",
+  "file_mtime": 1798150161.030711,
+  "cached": false
+}

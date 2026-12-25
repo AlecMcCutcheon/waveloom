@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_160",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 160.02,
+  "file_bitrate_kbps": 160.02,
+  "duration_s": 355.5,
+  "size_bytes": 7111097,
+  "encode_seconds": 4.65,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_secret-mountains-high-horse/mp3_160.mp3",
+  "sha256": "efa20c2128029dbd418cba2aba3700eb97582788c8c90c085ab17968dfab4ca0",
+  "file_mtime": 1798150217.4912786,
+  "cached": false
+}

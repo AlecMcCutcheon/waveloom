@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 893.54,
+  "file_bitrate_kbps": 893.54,
+  "duration_s": 302.208,
+  "size_bytes": 33754188,
+  "encode_seconds": 0.98,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_creepoid-oldtree/flac_44100.flac",
+  "sha256": "785e174fcff304e5dafb5d84e6f3f9fda93de42f2f4333fccb054df4b087e33c",
+  "file_mtime": 1798150153.828766,
+  "cached": false
+}

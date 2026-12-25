@@ -247,10 +247,28 @@ pub fn blend_sources(sources: &[Audio], config: &BlendConfig) -> Result<Audio, S
         return Ok(sources[0].clone());
     }
     if spec.method == "band-weighted" {
-        return band_fuse(sources, &spec);
+        let matched = gain_match_sources(sources);
+        return band_fuse(&matched, &spec);
     }
     let method = Method::parse(&spec.method).ok_or_else(|| "unknown method".to_string())?;
     fuse_sources_weighted(sources, method, &spec.weights)
+}
+
+/// Match every source to source 0 with one least-squares gain. This prevents a
+/// louder raw copy from dominating a band merely because of level differences.
+fn gain_match_sources(sources: &[Audio]) -> Vec<Audio> {
+    let reference = &sources[0];
+    let mut matched = Vec::with_capacity(sources.len());
+    matched.push(reference.clone());
+    for src in &sources[1..] {
+        let gain = crate::dsp::optimal_gain(reference, src);
+        let mut scaled = src.clone();
+        for sample in &mut scaled.samples {
+            *sample = (*sample as f64 * gain) as f32;
+        }
+        matched.push(scaled);
+    }
+    matched
 }
 
 fn band_fuse(sources: &[Audio], spec: &ValidatedBlend) -> Result<Audio, String> {
@@ -404,6 +422,22 @@ mod tests {
         assert!((mid[0] - 0.5).abs() < 1e-4 && (mid[1] - 0.5).abs() < 1e-4);
         let high = spec.weights_at_hz(5000.0);
         assert!(high[0].abs() < 1e-6 && (high[1] - 1.0).abs() < 1e-6);
+    }
+
+    #[test]
+    fn band_fusion_gain_matches_inputs_to_first_source() {
+        let quiet = tone(200.0, 0.3, 0.2);
+        let mut loud = quiet.clone();
+        for sample in &mut loud.samples {
+            *sample *= 3.0;
+        }
+        let cfg = sample_band_config();
+        let out = blend_sources(&[quiet.clone(), loud], &cfg).unwrap();
+        assert!(
+            max_diff(&out, &quiet) < 5e-3,
+            "gain match failed: max_err={}",
+            max_diff(&out, &quiet)
+        );
     }
 
     #[test]

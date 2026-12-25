@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_48",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 48,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "48k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 47.77,
+  "file_bitrate_kbps": 47.77,
+  "duration_s": 259.312,
+  "size_bytes": 1548495,
+  "encode_seconds": 1.78,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/opus_48.opus",
+  "sha256": "3dc1283fee44ff141fb20fd36134695771b0177554766d5e73b5cc1a9fcc7a08",
+  "file_mtime": 1798150109.4711056,
+  "cached": false
+}

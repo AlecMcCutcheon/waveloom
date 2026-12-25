@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_128",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 131.91,
+  "format_bitrate_kbps": 133.42,
+  "file_bitrate_kbps": 133.42,
+  "duration_s": 75.737,
+  "size_bytes": 1263134,
+  "encode_seconds": 1.55,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-gospel/aac_ff_128.m4a",
+  "sha256": "97a1aa027b48fefb9158af866e55ca671e75c1141fb16446789b9b86adf2b5d5",
+  "file_mtime": 1798150091.8462405,
+  "cached": false
+}

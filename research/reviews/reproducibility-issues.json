@@ -59,7 +59,7 @@
       "files": [
         "README.md"
       ],
-      "evidence": "README line 11 says `cd /var/mnt/NVME/Programs/audio-reconstruct`, which breaks any clone elsewhere. README line 6 says the project calls `bin/yt-dlp`, but `/bin/yt-dlp` is in .gitignore and no install step is given. README describes local servers at http://127.0.0.1:8780/index.html and http://127.0.0.1:8781/index.html as if running, but those pages are untracked and no server script is committed.",
+      "evidence": "README line 11 says `cd <repo>`, which breaks any clone elsewhere. README line 6 says the project calls `bin/yt-dlp`, but `/bin/yt-dlp` is in .gitignore and no install step is given. README describes local servers at http://127.0.0.1:8780/index.html and http://127.0.0.1:8781/index.html as if running, but those pages are untracked and no server script is committed.",
       "impact": "Copy-pasted commands fail or point to pages that do not exist in a clean checkout.",
       "recommendation": "Use relative project-root instructions, add yt-dlp installation instructions, and replace server claims with a reproducible command or mark them as local development notes."
     },

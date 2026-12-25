@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 162.56,
+  "format_bitrate_kbps": 163.97,
+  "file_bitrate_kbps": 163.97,
+  "duration_s": 418.817,
+  "size_bytes": 8583949,
+  "encode_seconds": 7.02,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_alexander-ross-goodbye-bolero/aac_ff_160.m4a",
+  "sha256": "447a5cf3972b39a9df4033d93dd383a7190716a79b034b4883ef80a5c4a36a29",
+  "file_mtime": 1798150211.3353257,
+  "cached": false
+}

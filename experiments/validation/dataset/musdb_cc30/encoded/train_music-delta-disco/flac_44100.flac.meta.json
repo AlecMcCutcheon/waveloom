@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 841.62,
+  "file_bitrate_kbps": 841.62,
+  "duration_s": 124.78,
+  "size_bytes": 13127130,
+  "encode_seconds": 0.53,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-disco/flac_44100.flac",
+  "sha256": "c4206f2b01dcd4eda1de8d93495c31894f6aa12a77de27426c23aca5f79887fc",
+  "file_mtime": 1798150124.7199888,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_128",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 128.03,
+  "file_bitrate_kbps": 128.03,
+  "duration_s": 259.305,
+  "size_bytes": 4149959,
+  "encode_seconds": 3.69,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/mp3_128.mp3",
+  "sha256": "6fcb81c436c8a509213c6baefab6b7bfd1c5d614fa8842d73c3e61a9d3123651",
+  "file_mtime": 1798150127.5099676,
+  "cached": false
+}

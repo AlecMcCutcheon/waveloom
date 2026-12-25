@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 817.69,
+  "file_bitrate_kbps": 817.69,
+  "duration_s": 75.737,
+  "size_bytes": 7741216,
+  "encode_seconds": 0.65,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-gospel/flac_44100.flac",
+  "sha256": "fcaff27e46310b451b8094672b6c68d72624f2f39df75455b5691be6e2c73e84",
+  "file_mtime": 1798150108.8711102,
+  "cached": false
+}

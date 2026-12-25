@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 64.72,
+  "file_bitrate_kbps": 64.72,
+  "duration_s": 243.868,
+  "size_bytes": 1973033,
+  "encode_seconds": 1.8,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_strand-of-oaks-spacestation/opus_64.opus",
+  "sha256": "98220aecae03ebea413fd4734174c1fdc1eed8939eca539986624e82582a6344",
+  "file_mtime": 1798150183.33254,
+  "cached": false
+}

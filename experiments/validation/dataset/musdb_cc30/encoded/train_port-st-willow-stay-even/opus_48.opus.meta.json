@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_48",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 48,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "48k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 50.22,
+  "file_bitrate_kbps": 50.22,
+  "duration_s": 317.021,
+  "size_bytes": 1990232,
+  "encode_seconds": 1.87,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_port-st-willow-stay-even/opus_48.opus",
+  "sha256": "ef9964e3b474a4453d338b71f3f606bee6269a8f49895664b2eb85cc5af10747",
+  "file_mtime": 1798150230.0201826,
+  "cached": false
+}

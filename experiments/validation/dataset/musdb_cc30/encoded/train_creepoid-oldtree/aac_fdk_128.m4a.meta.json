@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_128",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 128.01,
+  "format_bitrate_kbps": 129.43,
+  "file_bitrate_kbps": 129.43,
+  "duration_s": 302.208,
+  "size_bytes": 4889406,
+  "encode_seconds": 2.87,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_creepoid-oldtree/aac_fdk_128.m4a",
+  "sha256": "fc64e8e4e29c0d700eece052ca3a0a76ffd516d80de42e2c092e235657879125",
+  "file_mtime": 1798150107.1351235,
+  "cached": false
+}

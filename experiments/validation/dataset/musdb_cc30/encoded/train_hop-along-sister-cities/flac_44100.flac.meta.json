@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 875.15,
+  "file_bitrate_kbps": 875.15,
+  "duration_s": 283.422,
+  "size_bytes": 31004579,
+  "encode_seconds": 0.99,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_hop-along-sister-cities/flac_44100.flac",
+  "sha256": "05416bfdf5bd0bfe7a096ceaf308495959d4f8cc6b87f742b5a017d31474ca21",
+  "file_mtime": 1798150150.5517912,
+  "cached": false
+}

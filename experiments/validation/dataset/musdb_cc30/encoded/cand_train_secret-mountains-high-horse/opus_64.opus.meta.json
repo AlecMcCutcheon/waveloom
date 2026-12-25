@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 63.43,
+  "file_bitrate_kbps": 63.43,
+  "duration_s": 355.507,
+  "size_bytes": 2818853,
+  "encode_seconds": 2.32,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_secret-mountains-high-horse/opus_64.opus",
+  "sha256": "9a3ab68e5e4705febe78d19b249907f3eb4ded25eff26855d6141003fb4d5c12",
+  "file_mtime": 1798150190.4914854,
+  "cached": false
+}

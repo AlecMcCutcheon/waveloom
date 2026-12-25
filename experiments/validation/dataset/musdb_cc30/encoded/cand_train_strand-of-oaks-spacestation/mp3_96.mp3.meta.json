@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_96",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 96.03,
+  "file_bitrate_kbps": 96.03,
+  "duration_s": 243.862,
+  "size_bytes": 2927221,
+  "encode_seconds": 2.93,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_strand-of-oaks-spacestation/mp3_96.mp3",
+  "sha256": "99ee8f7b28220e65e4b2e3f25ebe231bfffc284b264676bec29d8cd6228834e9",
+  "file_mtime": 1798150196.0674427,
+  "cached": false
+}

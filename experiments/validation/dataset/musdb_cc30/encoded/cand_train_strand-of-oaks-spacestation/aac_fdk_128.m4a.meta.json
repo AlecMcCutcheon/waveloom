@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_128",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 128.01,
+  "format_bitrate_kbps": 129.44,
+  "file_bitrate_kbps": 129.44,
+  "duration_s": 243.862,
+  "size_bytes": 3945736,
+  "encode_seconds": 2.59,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_strand-of-oaks-spacestation/aac_fdk_128.m4a",
+  "sha256": "1333bd4c1a33e638a47d8f8acffb4638766ca0a78f76cbd626c3e63f468011d9",
+  "file_mtime": 1798150176.7675903,
+  "cached": false
+}

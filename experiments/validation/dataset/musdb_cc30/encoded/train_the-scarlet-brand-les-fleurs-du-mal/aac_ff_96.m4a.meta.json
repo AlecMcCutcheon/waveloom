@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_96",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 96.52,
+  "format_bitrate_kbps": 97.93,
+  "file_bitrate_kbps": 97.93,
+  "duration_s": 303.637,
+  "size_bytes": 3716834,
+  "encode_seconds": 4.66,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-scarlet-brand-les-fleurs-du-mal/aac_ff_96.m4a",
+  "sha256": "872621bac8e182d0128945996506d62e59f7dfdc2642b9f55534fe14a9db2a2a",
+  "file_mtime": 1798150097.031201,
+  "cached": false
+}

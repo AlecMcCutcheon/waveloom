@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 852.5,
+  "file_bitrate_kbps": 852.5,
+  "duration_s": 234.684,
+  "size_bytes": 25008426,
+  "encode_seconds": 0.93,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-baumi-sdrnr/flac_44100.flac",
+  "sha256": "be0ce5a596de096a366953a7528d4f9a7cd231a021b4b55d237e45976044c8a7",
+  "file_mtime": 1798150217.8762758,
+  "cached": false
+}

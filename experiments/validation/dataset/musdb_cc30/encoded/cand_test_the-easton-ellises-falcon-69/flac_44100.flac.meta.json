@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 795.59,
+  "file_bitrate_kbps": 795.58,
+  "duration_s": 246.991,
+  "size_bytes": 24562787,
+  "encode_seconds": 0.95,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-falcon-69/flac_44100.flac",
+  "sha256": "546979f28f33288d3a70da70e359633c018682b259ec5980a337f4d36920653e",
+  "file_mtime": 1798150219.689262,
+  "cached": false
+}

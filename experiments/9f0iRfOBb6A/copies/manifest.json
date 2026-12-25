@@ -1,0 +1,68 @@
+{
+  "url": "https://music.youtube.com/watch?v=9f0iRfOBb6A&list=OLAK5uy_m7hP3M7qj_uCp44DIGHI2Kt5WHottxJ9k",
+  "id": "9f0iRfOBb6A",
+  "title": "Solo Dolo (Nightmare)",
+  "formats": [
+    {
+      "id": "251",
+      "acodec": "opus",
+      "family": "opus",
+      "ext": "webm",
+      "abr": 146.277,
+      "audio_only": true,
+      "format_note": "medium",
+      "files": [
+        "downloads/9f0iRfOBb6A/9f0iRfOBb6A.fmt251.webm"
+      ]
+    },
+    {
+      "id": "140",
+      "acodec": "mp4a.40.2",
+      "family": "mp4a",
+      "ext": "m4a",
+      "abr": 129.561,
+      "audio_only": true,
+      "format_note": "medium",
+      "files": [
+        "downloads/9f0iRfOBb6A/9f0iRfOBb6A.fmt140.m4a"
+      ]
+    },
+    {
+      "id": "250",
+      "acodec": "opus",
+      "family": "opus",
+      "ext": "webm",
+      "abr": 74.738,
+      "audio_only": true,
+      "format_note": "low",
+      "files": [
+        "downloads/9f0iRfOBb6A/9f0iRfOBb6A.fmt250.webm"
+      ]
+    },
+    {
+      "id": "249",
+      "acodec": "opus",
+      "family": "opus",
+      "ext": "webm",
+      "abr": 56.521,
+      "audio_only": true,
+      "format_note": "low",
+      "files": [
+        "downloads/9f0iRfOBb6A/9f0iRfOBb6A.fmt249.webm"
+      ]
+    },
+    {
+      "id": "139",
+      "acodec": "mp4a.40.5",
+      "family": "mp4a",
+      "ext": "m4a",
+      "abr": 48.854,
+      "audio_only": true,
+      "format_note": "low",
+      "files": [
+        "downloads/9f0iRfOBb6A/9f0iRfOBb6A.fmt139.m4a"
+      ]
+    }
+  ],
+  "failed_formats": []
+}

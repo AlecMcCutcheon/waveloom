@@ -76,8 +76,8 @@
       "experiments/validation/results/hybrid_selection.json"
     ],
     "home_path_examples": [
-      "experiments/profiles/reports/9f0iRfOBb6A.metrics.json: /home/Jebes_Cust/Downloads/Kid%20Cudi%20-%20Solo%20Dolo%20%28Nightmare%29.flac",
-      "experiments/profiles/reports/Y9CSY2Yu94Q.metrics.json: /home/Jebes_Cust/Downloads/Sleep%20Token%20-%20Emergence.flac"
+      "experiments/profiles/reports/9f0iRfOBb6A.metrics.json: <local-downloads>/Kid%20Cudi%20-%20Solo%20Dolo%20%28Nightmare%29.flac",
+      "experiments/profiles/reports/Y9CSY2Yu94Q.metrics.json: <local-downloads>/Sleep%20Token%20-%20Emergence.flac"
     ],
     "largest_tracked_files": [
       {
@@ -200,7 +200,7 @@
     {
       "id": "PA-01",
       "severity": "high",
-      "issue": "46 tracked files contain local filesystem paths (including /home/Jebes_Cust/Downloads/... and /var/mnt/...). Two profile metric files name local copyrighted reference paths.",
+      "issue": "46 tracked files contain local filesystem paths (including <local-downloads>/... and /var/mnt/...). Two profile metric files name local copyrighted reference paths.",
       "action": "Before publishing site or reports, strip/replace all filesystem paths and audio fields; do not render raw tracked profile HTML/metrics JSON as public pages."
     },
     {

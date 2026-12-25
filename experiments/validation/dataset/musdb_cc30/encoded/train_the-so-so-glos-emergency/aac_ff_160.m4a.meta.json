@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 162.39,
+  "format_bitrate_kbps": 163.84,
+  "file_bitrate_kbps": 163.84,
+  "duration_s": 167.0,
+  "size_bytes": 3420078,
+  "encode_seconds": 2.65,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-so-so-glos-emergency/aac_ff_160.m4a",
+  "sha256": "5c7bbd21b851a6fc15cede6e53ad8b84c2c8027b0143142a750356535dc98588",
+  "file_mtime": 1798150097.2871988,
+  "cached": false
+}

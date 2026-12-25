@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_96",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 91.61,
+  "file_bitrate_kbps": 91.61,
+  "duration_s": 317.015,
+  "size_bytes": 3630236,
+  "encode_seconds": 4.07,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_port-st-willow-stay-even/vorbis_96.ogg",
+  "sha256": "958ee58071c8b6518c68639c2e92eb235000e6322d4892ed89b34790bef6d562",
+  "file_mtime": 1798150266.7739038,
+  "cached": false
+}

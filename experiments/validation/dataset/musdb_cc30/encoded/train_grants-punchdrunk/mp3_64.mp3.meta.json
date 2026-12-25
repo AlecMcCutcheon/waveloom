@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_64",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 64.02,
+  "file_bitrate_kbps": 64.02,
+  "duration_s": 204.602,
+  "size_bytes": 1637398,
+  "encode_seconds": 2.24,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_grants-punchdrunk/mp3_64.mp3",
+  "sha256": "86c035a960fb6e2944f3527c330607a98bf98afdd4fe5934a4b995adad62325b",
+  "file_mtime": 1798150259.5599585,
+  "cached": false
+}

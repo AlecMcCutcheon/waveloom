@@ -1,7 +1,7 @@
 {
   "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
   "mode": "fixed_windows",
-  "reference": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/refs/train_music-delta-disco_30s.wav",
+  "reference": "<repo>/experiments/validation/neural/refs/train_music-delta-disco_30s.wav",
   "windows": [
     {
       "start": 0.0,
@@ -12,12 +12,12 @@
   "scores": [
     {
       "label": "aac_128__codec_input",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__aac_128.m4a",
+      "path": "<repo>/experiments/validation/neural/inputs/train_music-delta-disco__aac_128.m4a",
       "visqol_mos": 4.5006,
       "windows": [
         {
           "label": "aac_128__codec_input",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__aac_128.m4a",
+          "path": "<repo>/experiments/validation/neural/inputs/train_music-delta-disco__aac_128.m4a",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.5006,
@@ -30,12 +30,12 @@
     },
     {
       "label": "aac_128__overtone_base",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__aac_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__aac_128.flac",
       "visqol_mos": 4.6,
       "windows": [
         {
           "label": "aac_128__overtone_base",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__aac_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__aac_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.6,
@@ -48,12 +48,12 @@
     },
     {
       "label": "aac_128__audiosr",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.flac",
       "visqol_mos": 4.2628,
       "windows": [
         {
           "label": "aac_128__audiosr",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.2628,
@@ -66,12 +66,12 @@
     },
     {
       "label": "opus_128__codec_input",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__opus_128.opus",
+      "path": "<repo>/experiments/validation/neural/inputs/train_music-delta-disco__opus_128.opus",
       "visqol_mos": 4.6983,
       "windows": [
         {
           "label": "opus_128__codec_input",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__opus_128.opus",
+          "path": "<repo>/experiments/validation/neural/inputs/train_music-delta-disco__opus_128.opus",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.6983,
@@ -84,12 +84,12 @@
     },
     {
       "label": "opus_128__overtone_base",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__opus_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__opus_128.flac",
       "visqol_mos": 4.7011,
       "windows": [
         {
           "label": "opus_128__overtone_base",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__opus_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__opus_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.7011,
@@ -102,12 +102,12 @@
     },
     {
       "label": "opus_128__audiosr",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__opus_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__opus_128.flac",
       "visqol_mos": 4.4805,
       "windows": [
         {
           "label": "opus_128__audiosr",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__opus_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__opus_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.4805,
@@ -120,12 +120,12 @@
     },
     {
       "label": "mp3_128__codec_input",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__mp3_128.mp3",
+      "path": "<repo>/experiments/validation/neural/inputs/train_music-delta-disco__mp3_128.mp3",
       "visqol_mos": 4.4144,
       "windows": [
         {
           "label": "mp3_128__codec_input",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__mp3_128.mp3",
+          "path": "<repo>/experiments/validation/neural/inputs/train_music-delta-disco__mp3_128.mp3",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.4144,
@@ -138,12 +138,12 @@
     },
     {
       "label": "mp3_128__overtone_base",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__mp3_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__mp3_128.flac",
       "visqol_mos": 4.5814,
       "windows": [
         {
           "label": "mp3_128__overtone_base",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__mp3_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__mp3_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.5814,
@@ -156,12 +156,12 @@
     },
     {
       "label": "mp3_128__audiosr",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__mp3_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__mp3_128.flac",
       "visqol_mos": 4.3129,
       "windows": [
         {
           "label": "mp3_128__audiosr",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__mp3_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__mp3_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.3129,

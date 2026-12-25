@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 71.72,
+  "file_bitrate_kbps": 71.73,
+  "duration_s": 195.748,
+  "size_bytes": 1755017,
+  "encode_seconds": 1.39,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-stella/opus_64.opus",
+  "sha256": "2b31b238c0d1635382436637c68a3040f0998e393784526f521ae32ca7659a80",
+  "file_mtime": 1798150243.2230823,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_96",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 87.42,
+  "file_bitrate_kbps": 87.42,
+  "duration_s": 114.017,
+  "size_bytes": 1245972,
+  "encode_seconds": 1.6,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_matthew-entwistle-dont-you-ever/vorbis_96.ogg",
+  "sha256": "e6670f5d7e9fefcece3c2272963282f235b8941dcab1be9a52e18cb05d0f7a8e",
+  "file_mtime": 1798150270.834873,
+  "cached": false
+}

@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 939.68,
+  "file_bitrate_kbps": 939.68,
+  "duration_s": 282.714,
+  "size_bytes": 33207756,
+  "encode_seconds": 1.24,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-take-a-step/flac_44100.flac",
+  "sha256": "814f8f292146b715869325b77b2ac67ef73221c9106ada277d1910a3165d55d5",
+  "file_mtime": 1798150152.8647735,
+  "cached": false
+}

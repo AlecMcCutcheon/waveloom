@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 162.1,
+  "format_bitrate_kbps": 163.54,
+  "file_bitrate_kbps": 163.54,
+  "duration_s": 175.43,
+  "size_bytes": 3586266,
+  "encode_seconds": 3.07,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/aac_ff_160.m4a",
+  "sha256": "7edbc27630e7d79784ae7e2c96dbefe04307f8f08f33a31fe95eff1aef5f0b94",
+  "file_mtime": 1798150223.3022342,
+  "cached": false
+}

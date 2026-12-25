@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 819.72,
+  "file_bitrate_kbps": 819.72,
+  "duration_s": 294.986,
+  "size_bytes": 30225765,
+  "encode_seconds": 1.26,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_dreamers-of-the-ghetto-heavy-love/flac_44100.flac",
+  "sha256": "64dd1ec77f2e41ea16bd18fd788ce8b24fec7a1a54431e37a84fed056053abcb",
+  "file_mtime": 1798150223.0362363,
+  "cached": false
+}

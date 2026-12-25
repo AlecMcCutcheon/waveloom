@@ -1,0 +1,295 @@
+{
+  "generated_at": "2026-12-25T00:45:40Z",
+  "note": "Hidden per-track answer key for the four clips (raw AAC, raw Opus, spectral-weighted blend, simple average). The page loads this file only when you press a Show answer button.",
+  "tool": "audio-reconstruct listening-test-real (Rust)",
+  "tracks": [
+    {
+      "clips": [
+        {
+          "file": "track_01_A.flac",
+          "label": "Raw YouTube AAC fmt140",
+          "letter": "A",
+          "method": "raw-aac"
+        },
+        {
+          "file": "track_01_B.flac",
+          "label": "Raw YouTube Opus fmt251",
+          "letter": "B",
+          "method": "raw-opus"
+        },
+        {
+          "file": "track_01_C.flac",
+          "label": "Spectral-weighted blend",
+          "letter": "C",
+          "method": "spectral-weighted"
+        },
+        {
+          "file": "track_01_D.flac",
+          "label": "Simple waveform average",
+          "letter": "D",
+          "method": "waveform-avg"
+        }
+      ],
+      "id": "9f0iRfOBb6A",
+      "index": 0,
+      "metrics": {
+        "avg_lsd_db": 0.244903,
+        "avg_snr_db": 26.281603,
+        "delta_lsd_spectral_minus_avg": -0.020142,
+        "delta_snr_spectral_minus_avg": -0.24241,
+        "raw_aac_lsd_db": 0.748511,
+        "raw_aac_snr_db": 25.555502,
+        "raw_opus_lsd_db": 0.344765,
+        "raw_opus_snr_db": 22.093519,
+        "spectral_lsd_db": 0.224761,
+        "spectral_snr_db": 26.039193
+      },
+      "title": "Solo Dolo (Nightmare)",
+      "uploader": "Kid Cudi",
+      "yt_pair": [
+        "AAC fmt140",
+        "Opus fmt251"
+      ]
+    },
+    {
+      "clips": [
+        {
+          "file": "track_02_A.flac",
+          "label": "Spectral-weighted blend",
+          "letter": "A",
+          "method": "spectral-weighted"
+        },
+        {
+          "file": "track_02_B.flac",
+          "label": "Simple waveform average",
+          "letter": "B",
+          "method": "waveform-avg"
+        },
+        {
+          "file": "track_02_C.flac",
+          "label": "Raw YouTube AAC fmt140",
+          "letter": "C",
+          "method": "raw-aac"
+        },
+        {
+          "file": "track_02_D.flac",
+          "label": "Raw YouTube Opus fmt251",
+          "letter": "D",
+          "method": "raw-opus"
+        }
+      ],
+      "id": "OrhLn2XjMa8",
+      "index": 1,
+      "metrics": {
+        "avg_lsd_db": 0.588017,
+        "avg_snr_db": 19.726433,
+        "delta_lsd_spectral_minus_avg": -0.026654,
+        "delta_snr_spectral_minus_avg": -0.24432,
+        "raw_aac_lsd_db": 1.271599,
+        "raw_aac_snr_db": 17.46911,
+        "raw_opus_lsd_db": 0.808819,
+        "raw_opus_snr_db": 16.379078,
+        "spectral_lsd_db": 0.561363,
+        "spectral_snr_db": 19.482113
+      },
+      "title": "Bully",
+      "uploader": "Shinedown",
+      "yt_pair": [
+        "AAC fmt140",
+        "Opus fmt251"
+      ]
+    },
+    {
+      "clips": [
+        {
+          "file": "track_03_A.flac",
+          "label": "Raw YouTube Opus fmt251",
+          "letter": "A",
+          "method": "raw-opus"
+        },
+        {
+          "file": "track_03_B.flac",
+          "label": "Raw YouTube AAC fmt140",
+          "letter": "B",
+          "method": "raw-aac"
+        },
+        {
+          "file": "track_03_C.flac",
+          "label": "Simple waveform average",
+          "letter": "C",
+          "method": "waveform-avg"
+        },
+        {
+          "file": "track_03_D.flac",
+          "label": "Spectral-weighted blend",
+          "letter": "D",
+          "method": "spectral-weighted"
+        }
+      ],
+      "id": "RJzS9DuzalA",
+      "index": 2,
+      "metrics": {
+        "avg_lsd_db": 0.99459,
+        "avg_snr_db": 18.431777,
+        "delta_lsd_spectral_minus_avg": -0.041068,
+        "delta_snr_spectral_minus_avg": -0.046573,
+        "raw_aac_lsd_db": 1.982435,
+        "raw_aac_snr_db": 17.913756,
+        "raw_opus_lsd_db": 1.0111,
+        "raw_opus_snr_db": 17.638167,
+        "spectral_lsd_db": 0.953522,
+        "spectral_snr_db": 18.385204
+      },
+      "title": "Kaancepts 2",
+      "uploader": "K.A.A.N.",
+      "yt_pair": [
+        "AAC fmt140",
+        "Opus fmt251"
+      ]
+    },
+    {
+      "clips": [
+        {
+          "file": "track_04_A.flac",
+          "label": "Simple waveform average",
+          "letter": "A",
+          "method": "waveform-avg"
+        },
+        {
+          "file": "track_04_B.flac",
+          "label": "Spectral-weighted blend",
+          "letter": "B",
+          "method": "spectral-weighted"
+        },
+        {
+          "file": "track_04_C.flac",
+          "label": "Raw YouTube Opus fmt251",
+          "letter": "C",
+          "method": "raw-opus"
+        },
+        {
+          "file": "track_04_D.flac",
+          "label": "Raw YouTube AAC fmt140",
+          "letter": "D",
+          "method": "raw-aac"
+        }
+      ],
+      "id": "U0jcdVHbgcM",
+      "index": 3,
+      "metrics": {
+        "avg_lsd_db": 1.33866,
+        "avg_snr_db": 14.600573,
+        "delta_lsd_spectral_minus_avg": -0.439221,
+        "delta_snr_spectral_minus_avg": -0.729901,
+        "raw_aac_lsd_db": 11.900279,
+        "raw_aac_snr_db": 13.475268,
+        "raw_opus_lsd_db": 1.01643,
+        "raw_opus_snr_db": 13.050553,
+        "spectral_lsd_db": 0.899439,
+        "spectral_snr_db": 13.870672
+      },
+      "title": "American Kids",
+      "uploader": "Kenny Chesney",
+      "yt_pair": [
+        "AAC fmt140",
+        "Opus fmt251"
+      ]
+    },
+    {
+      "clips": [
+        {
+          "file": "track_05_A.flac",
+          "label": "Raw YouTube Opus fmt251",
+          "letter": "A",
+          "method": "raw-opus"
+        },
+        {
+          "file": "track_05_B.flac",
+          "label": "Spectral-weighted blend",
+          "letter": "B",
+          "method": "spectral-weighted"
+        },
+        {
+          "file": "track_05_C.flac",
+          "label": "Simple waveform average",
+          "letter": "C",
+          "method": "waveform-avg"
+        },
+        {
+          "file": "track_05_D.flac",
+          "label": "Raw YouTube AAC fmt140",
+          "letter": "D",
+          "method": "raw-aac"
+        }
+      ],
+      "id": "V2uscv1zIds",
+      "index": 4,
+      "metrics": {
+        "avg_lsd_db": 0.315855,
+        "avg_snr_db": 24.213022,
+        "delta_lsd_spectral_minus_avg": -0.034645,
+        "delta_snr_spectral_minus_avg": -0.275523,
+        "raw_aac_lsd_db": 1.166855,
+        "raw_aac_snr_db": 23.068768,
+        "raw_opus_lsd_db": 0.415757,
+        "raw_opus_snr_db": 20.259563,
+        "spectral_lsd_db": 0.28121,
+        "spectral_snr_db": 23.937499
+      },
+      "title": "Water (feat. ZOHARA)",
+      "uploader": "KREAM",
+      "yt_pair": [
+        "AAC fmt140",
+        "Opus fmt251"
+      ]
+    },
+    {
+      "clips": [
+        {
+          "file": "track_06_A.flac",
+          "label": "Raw YouTube AAC fmt140",
+          "letter": "A",
+          "method": "raw-aac"
+        },
+        {
+          "file": "track_06_B.flac",
+          "label": "Simple waveform average",
+          "letter": "B",
+          "method": "waveform-avg"
+        },
+        {
+          "file": "track_06_C.flac",
+          "label": "Spectral-weighted blend",
+          "letter": "C",
+          "method": "spectral-weighted"
+        },
+        {
+          "file": "track_06_D.flac",
+          "label": "Raw YouTube Opus fmt251",
+          "letter": "D",
+          "method": "raw-opus"
+        }
+      ],
+      "id": "Y9CSY2Yu94Q",
+      "index": 5,
+      "metrics": {
+        "avg_lsd_db": 0.482293,
+        "avg_snr_db": 20.211322,
+        "delta_lsd_spectral_minus_avg": -0.015529,
+        "delta_snr_spectral_minus_avg": -0.153995,
+        "raw_aac_lsd_db": 0.708091,
+        "raw_aac_snr_db": 17.928629,
+        "raw_opus_lsd_db": 0.673364,
+        "raw_opus_snr_db": 17.170858,
+        "spectral_lsd_db": 0.466764,
+        "spectral_snr_db": 20.057327
+      },
+      "title": "Emergence",
+      "uploader": "Sleep Token",
+      "yt_pair": [
+        "AAC fmt140",
+        "Opus fmt251"
+      ]
+    }
+  ]
+}

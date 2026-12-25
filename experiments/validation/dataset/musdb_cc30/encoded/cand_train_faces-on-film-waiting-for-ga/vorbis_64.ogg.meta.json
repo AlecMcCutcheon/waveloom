@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 63.72,
+  "file_bitrate_kbps": 63.72,
+  "duration_s": 257.632,
+  "size_bytes": 2051906,
+  "encode_seconds": 3.55,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_faces-on-film-waiting-for-ga/vorbis_64.ogg",
+  "sha256": "1682d9904f787a0e3f5b94bb6d853d5fda41b54d258d33abe829f8763dce89da",
+  "file_mtime": 1798150271.107871,
+  "cached": false
+}

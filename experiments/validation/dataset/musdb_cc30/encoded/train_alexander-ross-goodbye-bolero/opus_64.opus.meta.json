@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 68.79,
+  "file_bitrate_kbps": 68.79,
+  "duration_s": 418.823,
+  "size_bytes": 3601429,
+  "encode_seconds": 2.9,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_alexander-ross-goodbye-bolero/opus_64.opus",
+  "sha256": "115f44a2b3b0e207743c39ee6c3e0298e8af4f29854518d0f0acbc46d17f5a55",
+  "file_mtime": 1798150225.937214,
+  "cached": false
+}

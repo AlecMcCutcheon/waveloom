@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_128",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 112.39,
+  "file_bitrate_kbps": 112.39,
+  "duration_s": 181.85,
+  "size_bytes": 2554815,
+  "encode_seconds": 2.29,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_helado-negro-mitad-del-mundo/vorbis_128.ogg",
+  "sha256": "38174a582d6e05f8d26b5a27ed5b488f47fe9f6e236a1691bd472cc15a1440d8",
+  "file_mtime": 1798150151.6907823,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_96",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 96.52,
+  "format_bitrate_kbps": 97.93,
+  "file_bitrate_kbps": 97.93,
+  "duration_s": 278.674,
+  "size_bytes": 3411317,
+  "encode_seconds": 4.46,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_celestial-shore-die-for-us/aac_ff_96.m4a",
+  "sha256": "019ca32ac307929fa3a3280eb42a4973cfa711102db0db8892417ef280be2ad5",
+  "file_mtime": 1798150194.853452,
+  "cached": false
+}

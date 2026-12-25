@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_96",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 86.97,
+  "file_bitrate_kbps": 86.97,
+  "duration_s": 303.637,
+  "size_bytes": 3300969,
+  "encode_seconds": 4.39,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-scarlet-brand-les-fleurs-du-mal/vorbis_96.ogg",
+  "sha256": "e4a4f1118179a00b9d4bb9c5da8a874a77764cbc96777c522bf5b0fa8c46c1c4",
+  "file_mtime": 1798150145.9418263,
+  "cached": false
+}

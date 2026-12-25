@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 719.19,
+  "file_bitrate_kbps": 719.19,
+  "duration_s": 175.43,
+  "size_bytes": 15770903,
+  "encode_seconds": 0.74,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/flac_44100.flac",
+  "sha256": "07beca4847905440959cf6d7c6cca292a32b18b40b6e8b86ac173535ff218cb7",
+  "file_mtime": 1798150256.5419815,
+  "cached": false
+}

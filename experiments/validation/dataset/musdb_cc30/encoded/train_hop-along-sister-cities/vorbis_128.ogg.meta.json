@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_128",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 121.62,
+  "file_bitrate_kbps": 121.62,
+  "duration_s": 283.422,
+  "size_bytes": 4308824,
+  "encode_seconds": 3.56,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_hop-along-sister-cities/vorbis_128.ogg",
+  "sha256": "9f7d897fd2a5f21145d9549c56bf3ae00aff5be1a5ad6db08b593335f4993cb6",
+  "file_mtime": 1798150145.6958282,
+  "cached": false
+}

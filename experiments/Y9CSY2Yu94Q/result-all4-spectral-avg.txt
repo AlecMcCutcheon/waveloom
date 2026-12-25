@@ -1,0 +1,28 @@
+  Y9CSY2Yu94Q.fmt251.webm: alignment lag +0.00 ms (0 samples), 18540160 frames
+  Y9CSY2Yu94Q.fmt140.m4a: alignment lag +0.00 ms (0 samples), 18540160 frames
+  Y9CSY2Yu94Q.fmt250.webm: alignment lag +0.00 ms (0 samples), 18540160 frames
+  Y9CSY2Yu94Q.fmt249.webm: alignment lag +0.00 ms (0 samples), 18540160 frames
+Aligned overlap: 386.25 s (18540160 frames). Fusion method: spectral-avg.
+Output peak was +1.57 dBFS; scaled by -1.75 dB to avoid clipping.
+Wrote WAV: experiments/Y9CSY2Yu94Q/reconstructed.wav
+Wrote FLAC: experiments/Y9CSY2Yu94Q/reconstructed.flac
+
+Blind metrics on the aligned overlap:
+Signal                   RMS dB  Peak dB  Crest dB  Clip %  L/R corr  Quiet dB  BW95 Hz  BW99.9 Hz  Cutoff Hz  >16k %  Centroid Hz
+-----------------------  ------  -------  --------  ------  --------  --------  -------  ---------  ---------  ------  -----------
+Y9CSY2Yu94Q.fmt251.webm  -12.3   1.7      14.0      0.07    0.59      -25.9     3328     10570      16523      0.00    739
+Y9CSY2Yu94Q.fmt140.m4a   -12.3   2.5      14.9      0.05    0.59      -25.9     3258     10500      15656      0.00    725
+Y9CSY2Yu94Q.fmt250.webm  -12.3   3.4      15.7      0.17    0.59      -25.9     3609     10781      15609      0.00    775
+Y9CSY2Yu94Q.fmt249.webm  -12.3   3.6      15.9      0.19    0.60      -25.9     3867     11039      15633      0.00    802
+FUSED (output)           -14.1   -0.2     13.9      0.00    0.61      -27.7     3398     10500      15609      0.00    745
+
+These are indicators only; they do not prove the output is closer to the lost original.
+
+Hold-one-out test: fuse the other copies and compare to the held-out copy.
+Held-out copy            Other copies LSD mean  Fusion LSD  Other copies SNR mean  Fusion SNR  Fusion closer?
+-----------------------  ---------------------  ----------  ---------------------  ----------  --------------
+Y9CSY2Yu94Q.fmt251.webm  15.40                  8.80        11.73                  13.51       yes
+Y9CSY2Yu94Q.fmt140.m4a   26.10                  25.97       11.67                  13.38       yes
+Y9CSY2Yu94Q.fmt250.webm  15.13                  9.67        10.53                  12.03       yes
+Y9CSY2Yu94Q.fmt249.webm  15.57                  10.27       9.85                   10.79       yes
+Fusion was closer to the held-out copy on 4 of 4 copies. This checks consistency, not true fidelity.

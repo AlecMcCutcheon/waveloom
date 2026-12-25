@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_64",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 64.11,
+  "file_bitrate_kbps": 64.11,
+  "duration_s": 34.743,
+  "size_bytes": 278403,
+  "encode_seconds": 0.7,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-country1/mp3_64.mp3",
+  "sha256": "9ecd38d5de9cceffad180665e2c5985600c070c52469cf960360f3452d0d8008",
+  "file_mtime": 1798150248.1123543,
+  "cached": false
+}

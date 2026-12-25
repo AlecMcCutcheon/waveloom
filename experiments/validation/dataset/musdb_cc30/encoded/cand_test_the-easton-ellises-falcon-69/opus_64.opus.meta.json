@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 66.44,
+  "file_bitrate_kbps": 66.44,
+  "duration_s": 246.997,
+  "size_bytes": 2051419,
+  "encode_seconds": 2.05,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-falcon-69/opus_64.opus",
+  "sha256": "1be2992dca01a1b3446608c0bd758dd91c3ee5f360c7f9775bbdbc67d1bcad2a",
+  "file_mtime": 1798150183.9145358,
+  "cached": false
+}

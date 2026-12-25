@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 66.21,
+  "file_bitrate_kbps": 66.21,
+  "duration_s": 278.68,
+  "size_bytes": 2306342,
+  "encode_seconds": 1.87,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_celestial-shore-die-for-us/opus_64.opus",
+  "sha256": "7be527ff01cc16ce6b41893b4d1ea145c09fa1c9c061d933468bdb7b343d6117",
+  "file_mtime": 1798150213.2843108,
+  "cached": false
+}

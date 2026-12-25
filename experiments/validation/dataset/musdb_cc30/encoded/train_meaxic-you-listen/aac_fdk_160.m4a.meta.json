@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_160",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 160.01,
+  "format_bitrate_kbps": 161.42,
+  "file_bitrate_kbps": 161.42,
+  "duration_s": 412.714,
+  "size_bytes": 8327670,
+  "encode_seconds": 4.44,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-you-listen/aac_fdk_160.m4a",
+  "sha256": "f12e8e46e105f72baaec1aea74429b1722baef1e1467f9d4196a648271210e8c",
+  "file_mtime": 1798150117.8720412,
+  "cached": false
+}

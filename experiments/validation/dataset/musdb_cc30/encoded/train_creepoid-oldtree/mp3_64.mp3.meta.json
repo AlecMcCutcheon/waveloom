@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_64",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 64.01,
+  "file_bitrate_kbps": 64.01,
+  "duration_s": 302.208,
+  "size_bytes": 2418145,
+  "encode_seconds": 3.2,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_creepoid-oldtree/mp3_64.mp3",
+  "sha256": "d59d1fe758759420b4bc738ab9ab2ae34e3f7fafe16e01f8662fd6816f97fde4",
+  "file_mtime": 1798150124.5989897,
+  "cached": false
+}

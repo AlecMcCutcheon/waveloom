@@ -2,7 +2,7 @@
   "service": "AudioSR",
   "model": "basic",
   "device": "cuda:0",
-  "input": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_lushlife-toynbee-suite__opus_128.opus",
+  "input": "<repo>/experiments/validation/neural/inputs/train_lushlife-toynbee-suite__opus_128.opus",
   "input_info": {
     "codec": "opus",
     "sample_rate": 48000,
@@ -10,8 +10,8 @@
     "duration_s": 30.0065,
     "size_bytes": 536718
   },
-  "output_wav": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_lushlife-toynbee-suite__opus_128.wav",
-  "output_flac": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_lushlife-toynbee-suite__opus_128.flac",
+  "output_wav": "<repo>/experiments/validation/neural/outputs/audiosr/train_lushlife-toynbee-suite__opus_128.wav",
+  "output_flac": "<repo>/experiments/validation/neural/outputs/audiosr/train_lushlife-toynbee-suite__opus_128.flac",
   "sample_rate": 48000,
   "channels": 1,
   "duration_s": 30.0,

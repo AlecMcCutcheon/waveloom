@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 800.0,
+  "file_bitrate_kbps": 800.0,
+  "duration_s": 275.195,
+  "size_bytes": 27519605,
+  "encode_seconds": 1.27,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_snowmine-curfews/flac_44100.flac",
+  "sha256": "bdd83213f7e2acf7ec37c3b4de1a6b82ce48517c32047134d219cc208bf3b51e",
+  "file_mtime": 1798150196.8934364,
+  "cached": false
+}

@@ -1,0 +1,90 @@
+{
+  "clip_seconds": 15.0,
+  "clip_start_s": 50.0,
+  "generated_at": "2026-12-25T00:45:40Z",
+  "n_blind_clips": 4,
+  "n_tracks": 6,
+  "page": "experiments/listening_real/index.html",
+  "source": "valid real platform songs; reference + four hidden clips (raw AAC, raw Opus, spectral-weighted blend, simple average) from rule-selected YouTube copies; 15 s clips from 50 s",
+  "tool": "audio-reconstruct listening-test-real (Rust)",
+  "tracks": [
+    {
+      "clips": [
+        "track_01_A.flac",
+        "track_01_B.flac",
+        "track_01_C.flac",
+        "track_01_D.flac"
+      ],
+      "id": "9f0iRfOBb6A",
+      "index": 0,
+      "ref": "track_01_reference.flac",
+      "title": "Solo Dolo (Nightmare)",
+      "uploader": "Kid Cudi"
+    },
+    {
+      "clips": [
+        "track_02_A.flac",
+        "track_02_B.flac",
+        "track_02_C.flac",
+        "track_02_D.flac"
+      ],
+      "id": "OrhLn2XjMa8",
+      "index": 1,
+      "ref": "track_02_reference.flac",
+      "title": "Bully",
+      "uploader": "Shinedown"
+    },
+    {
+      "clips": [
+        "track_03_A.flac",
+        "track_03_B.flac",
+        "track_03_C.flac",
+        "track_03_D.flac"
+      ],
+      "id": "RJzS9DuzalA",
+      "index": 2,
+      "ref": "track_03_reference.flac",
+      "title": "Kaancepts 2",
+      "uploader": "K.A.A.N."
+    },
+    {
+      "clips": [
+        "track_04_A.flac",
+        "track_04_B.flac",
+        "track_04_C.flac",
+        "track_04_D.flac"
+      ],
+      "id": "U0jcdVHbgcM",
+      "index": 3,
+      "ref": "track_04_reference.flac",
+      "title": "American Kids",
+      "uploader": "Kenny Chesney"
+    },
+    {
+      "clips": [
+        "track_05_A.flac",
+        "track_05_B.flac",
+        "track_05_C.flac",
+        "track_05_D.flac"
+      ],
+      "id": "V2uscv1zIds",
+      "index": 4,
+      "ref": "track_05_reference.flac",
+      "title": "Water (feat. ZOHARA)",
+      "uploader": "KREAM"
+    },
+    {
+      "clips": [
+        "track_06_A.flac",
+        "track_06_B.flac",
+        "track_06_C.flac",
+        "track_06_D.flac"
+      ],
+      "id": "Y9CSY2Yu94Q",
+      "index": 5,
+      "ref": "track_06_reference.flac",
+      "title": "Emergence",
+      "uploader": "Sleep Token"
+    }
+  ]
+}

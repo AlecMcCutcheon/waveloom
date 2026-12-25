@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 57.01,
+  "file_bitrate_kbps": 57.01,
+  "duration_s": 175.43,
+  "size_bytes": 1250258,
+  "encode_seconds": 2.74,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/vorbis_64.ogg",
+  "sha256": "9950ff04892047e91aaf4f0a37825b5f626c7c4f3d1aea72674d840ab2e3ce79",
+  "file_mtime": 1798150247.5260499,
+  "cached": false
+}

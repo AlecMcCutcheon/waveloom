@@ -1,0 +1,107 @@
+{
+  "tool": "profile_fuse.py (reference-free signal path)",
+  "target_song": "train_avaluna-waterduct",
+  "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
+  "out": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/hybrid.flac",
+  "fused": {
+    "path": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/base-spectral-weighted.flac",
+    "cutoff_hz": 19992.2,
+    "source_fused_cutoff_hz": 19992.2,
+    "peak_dbfs": -0.16,
+    "rms_dbfs": -21.48
+  },
+  "base_hybrid": {
+    "enabled": true,
+    "path": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/base-waveform-avg.flac",
+    "split_hz": 6000.0,
+    "transition_hz": [
+      4200.0,
+      7800.0
+    ],
+    "align_shift_samples": 0,
+    "high_band_source": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/base-spectral-weighted.flac",
+    "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
+  },
+  "low_source": {
+    "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/aac_ff_128.m4a",
+    "family": "aac",
+    "family_label": "AAC LC",
+    "codec": "aac",
+    "codec_profile": "LC",
+    "bitrate_kbps": 130.0,
+    "profile_low_snr_db": 27.35,
+    "profile_train_n": 90,
+    "align_shift_samples": 0
+  },
+  "selection": {
+    "mode": "profile_auto",
+    "target_song_excluded": true,
+    "target_lineage": "train_avaluna-waterduct",
+    "lineage_exclusion": true,
+    "training_family_ranking": [
+      {
+        "family": "mp3",
+        "label": "MP3",
+        "low_mean_snr_db": 28.6,
+        "n": 60
+      },
+      {
+        "family": "aac",
+        "label": "AAC LC",
+        "low_mean_snr_db": 27.35,
+        "n": 90
+      },
+      {
+        "family": "vorbis",
+        "label": "Vorbis",
+        "low_mean_snr_db": 25.416,
+        "n": 60
+      },
+      {
+        "family": "opus",
+        "label": "Opus",
+        "low_mean_snr_db": 21.74,
+        "n": 75
+      }
+    ],
+    "family_scores": {
+      "aac": {
+        "low_mean_snr_db": 27.35,
+        "n": 90
+      },
+      "mp3": {
+        "low_mean_snr_db": 28.6,
+        "n": 60
+      },
+      "opus": {
+        "low_mean_snr_db": 21.74,
+        "n": 75
+      },
+      "vorbis": {
+        "low_mean_snr_db": 25.416,
+        "n": 60
+      }
+    },
+    "chosen_family": "aac",
+    "reason": "highest held-out low-band family profile among available copies: AAC LC (27.35 dB, n=90); highest bitrate in that family"
+  },
+  "gain_match": {
+    "band_hz": [
+      2000,
+      10000
+    ],
+    "gain_db": 0.069,
+    "gain_linear": 1.00792
+  },
+  "crossover": {
+    "mode": "smooth",
+    "fir_taps": 4097,
+    "low_hz": 500.0,
+    "high_hz": 1500.0
+  },
+  "audio_super_resolution": "removed",
+  "peak_scale_db": 0.0,
+  "out_peak_dbfs": -0.16,
+  "out_rms_dbfs": -21.43,
+  "duration_s": 259.305
+}

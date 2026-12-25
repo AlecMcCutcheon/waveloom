@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_128",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 128.04,
+  "file_bitrate_kbps": 128.04,
+  "duration_s": 246.991,
+  "size_bytes": 3953101,
+  "encode_seconds": 2.99,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-falcon-69/mp3_128.mp3",
+  "sha256": "f91f58aef35c58c5c5b5a31c22f58d92a6ccfef30ed3e7c1934d7a0728d37021",
+  "file_mtime": 1798150200.082412,
+  "cached": false
+}

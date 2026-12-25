@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_96",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 88.05,
+  "file_bitrate_kbps": 88.05,
+  "duration_s": 628.558,
+  "size_bytes": 6917838,
+  "encode_seconds": 6.8,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_lushlife-toynbee-suite/vorbis_96.ogg",
+  "sha256": "5d23976fc814e699220793ab420c7bf19b34469378d7c8fc4037d4641145e5b7",
+  "file_mtime": 1798150329.4794285,
+  "cached": false
+}

@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 105.95,
+  "file_bitrate_kbps": 105.95,
+  "duration_s": 628.565,
+  "size_bytes": 8324811,
+  "encode_seconds": 3.67,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_lushlife-toynbee-suite/opus_96.opus",
+  "sha256": "f91b9f53e1ffdc02865bf524992a51abc50eafcd2f46adc6749f333028345586",
+  "file_mtime": 1798150283.384778,
+  "cached": false
+}

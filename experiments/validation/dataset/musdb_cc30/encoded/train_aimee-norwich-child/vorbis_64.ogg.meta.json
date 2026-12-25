@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 56.59,
+  "file_bitrate_kbps": 56.59,
+  "duration_s": 189.269,
+  "size_bytes": 1338829,
+  "encode_seconds": 3.28,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_aimee-norwich-child/vorbis_64.ogg",
+  "sha256": "2148ab4e9a43cff81b9dded8f1b36039379edcc600a6e7379a32e9cc9f02e82d",
+  "file_mtime": 1798150198.1004272,
+  "cached": false
+}

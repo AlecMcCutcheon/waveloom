@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_96",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 96.02,
+  "file_bitrate_kbps": 96.02,
+  "duration_s": 275.195,
+  "size_bytes": 3303070,
+  "encode_seconds": 3.5,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_snowmine-curfews/mp3_96.mp3",
+  "sha256": "de54d47e07582789d0418e0c130429402672031066366e30d5229483d7b38a1d",
+  "file_mtime": 1798150170.8276358,
+  "cached": false
+}

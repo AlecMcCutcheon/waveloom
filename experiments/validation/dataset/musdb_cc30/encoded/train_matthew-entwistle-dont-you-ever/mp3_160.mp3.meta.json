@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_160",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 160.09,
+  "file_bitrate_kbps": 160.09,
+  "duration_s": 114.017,
+  "size_bytes": 2281578,
+  "encode_seconds": 1.37,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_matthew-entwistle-dont-you-ever/mp3_160.mp3",
+  "sha256": "401a6a2cf7971ef58f791227dfaf157f8af3deed0d1caedba4d4d6745edd36ac",
+  "file_mtime": 1798150267.5268981,
+  "cached": false
+}

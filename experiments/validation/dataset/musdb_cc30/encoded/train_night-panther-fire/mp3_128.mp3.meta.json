@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_128",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 128.04,
+  "file_bitrate_kbps": 128.04,
+  "duration_s": 212.996,
+  "size_bytes": 3408918,
+  "encode_seconds": 3.1,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_night-panther-fire/mp3_128.mp3",
+  "sha256": "ff632aa895b63543546b8b508638ad74d6dbe4f24ba3393b8190e0c907e6f188",
+  "file_mtime": 1798150162.1067026,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_128",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 128.99,
+  "format_bitrate_kbps": 130.45,
+  "file_bitrate_kbps": 130.45,
+  "duration_s": 114.017,
+  "size_bytes": 1859230,
+  "encode_seconds": 1.74,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_matthew-entwistle-dont-you-ever/aac_ff_128.m4a",
+  "sha256": "d5d3ccd626a9d89767dbf5fd9575405190aacd0129df07d2de0999dcd08e327f",
+  "file_mtime": 1798150252.0240157,
+  "cached": false
+}

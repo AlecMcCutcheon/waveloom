@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 162.1,
+  "format_bitrate_kbps": 163.5,
+  "file_bitrate_kbps": 163.5,
+  "duration_s": 628.558,
+  "size_bytes": 12845832,
+  "encode_seconds": 7.75,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_lushlife-toynbee-suite/aac_ff_160.m4a",
+  "sha256": "6dd97e7bf48c51046595b13503988f1e2525a17899a4fae7d1b4109c23cf08b9",
+  "file_mtime": 1798150263.1429315,
+  "cached": false
+}

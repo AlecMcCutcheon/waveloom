@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 91.23,
+  "file_bitrate_kbps": 91.23,
+  "duration_s": 189.276,
+  "size_bytes": 2158393,
+  "encode_seconds": 1.68,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_aimee-norwich-child/opus_96.opus",
+  "sha256": "3e5f8024186995973bfb7d5449ae2bc3af3ce2a785d61551789b8569bed09728",
+  "file_mtime": 1798150181.3385553,
+  "cached": false
+}

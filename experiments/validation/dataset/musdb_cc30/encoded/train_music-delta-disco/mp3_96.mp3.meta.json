@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_96",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 96.05,
+  "file_bitrate_kbps": 96.05,
+  "duration_s": 124.78,
+  "size_bytes": 1498114,
+  "encode_seconds": 2.1,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-disco/mp3_96.mp3",
+  "sha256": "57e1e952db402989614c74964fadea41b9e1e63d770fc0cc2b47a281c21210a3",
+  "file_mtime": 1798150112.5960817,
+  "cached": false
+}

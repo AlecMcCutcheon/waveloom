@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_160",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "160k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 165.34,
+  "file_bitrate_kbps": 165.34,
+  "duration_s": 412.72,
+  "size_bytes": 8529836,
+  "encode_seconds": 3.5,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-you-listen/opus_160.opus",
+  "sha256": "c0fb170e15cb669b6af083d160ea33f06940d746e1fa03cca8414ef450a351ee",
+  "file_mtime": 1798150132.4319298,
+  "cached": false
+}

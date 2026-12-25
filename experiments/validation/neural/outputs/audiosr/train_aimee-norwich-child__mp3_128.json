@@ -2,7 +2,7 @@
   "service": "AudioSR",
   "model": "basic",
   "device": "cuda:0",
-  "input": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__mp3_128.mp3",
+  "input": "<repo>/experiments/validation/neural/inputs/train_aimee-norwich-child__mp3_128.mp3",
   "input_info": {
     "codec": "mp3",
     "sample_rate": 44100,
@@ -10,8 +10,8 @@
     "duration_s": 30.0,
     "size_bytes": 481114
   },
-  "output_wav": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.wav",
-  "output_flac": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.flac",
+  "output_wav": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.wav",
+  "output_flac": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.flac",
   "sample_rate": 48000,
   "channels": 1,
   "duration_s": 30.0,

@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 61.67,
+  "file_bitrate_kbps": 61.67,
+  "duration_s": 212.996,
+  "size_bytes": 1642062,
+  "encode_seconds": 3.67,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_night-panther-fire/vorbis_64.ogg",
+  "sha256": "f7fc64629c2abafe75cca5a7db93bbedec0fd4bd8ebd716c34ebbd138cd5475c",
+  "file_mtime": 1798150168.5166535,
+  "cached": false
+}

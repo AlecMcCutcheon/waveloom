@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_96",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 96.02,
+  "file_bitrate_kbps": 96.02,
+  "duration_s": 234.684,
+  "size_bytes": 2816879,
+  "encode_seconds": 2.5,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-baumi-sdrnr/mp3_96.mp3",
+  "sha256": "1906ad5007c538a72997267f123ced73a6e8151114b9728f09371dc52ae02948",
+  "file_mtime": 1798150196.1094422,
+  "cached": false
+}

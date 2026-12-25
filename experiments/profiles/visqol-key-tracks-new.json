@@ -16,12 +16,12 @@
   "scores": [
     {
       "label": "Solo Dolo raw fmt251 Opus",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
       "visqol_mos": 4.5824,
       "windows": [
         {
           "label": "Solo Dolo raw fmt251 Opus",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.5019,
@@ -32,7 +32,7 @@
         },
         {
           "label": "Solo Dolo raw fmt251 Opus",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.663,
@@ -45,12 +45,12 @@
     },
     {
       "label": "Solo Dolo raw fmt140 AAC",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
       "visqol_mos": 4.2379,
       "windows": [
         {
           "label": "Solo Dolo raw fmt140 AAC",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.1285,
@@ -61,7 +61,7 @@
         },
         {
           "label": "Solo Dolo raw fmt140 AAC",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.3473,
@@ -74,12 +74,12 @@
     },
     {
       "label": "Solo Dolo raw fmt250 Opus",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
       "visqol_mos": 4.0789,
       "windows": [
         {
           "label": "Solo Dolo raw fmt250 Opus",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 3.7713,
@@ -90,7 +90,7 @@
         },
         {
           "label": "Solo Dolo raw fmt250 Opus",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.3865,
@@ -103,12 +103,12 @@
     },
     {
       "label": "Solo Dolo raw fmt249 Opus",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
       "visqol_mos": 4.0888,
       "windows": [
         {
           "label": "Solo Dolo raw fmt249 Opus",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 3.7986,
@@ -119,7 +119,7 @@
         },
         {
           "label": "Solo Dolo raw fmt249 Opus",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.379,
@@ -132,12 +132,12 @@
     },
     {
       "label": "Solo Dolo raw fmt139 HE-AAC",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
       "visqol_mos": 3.8715,
       "windows": [
         {
           "label": "Solo Dolo raw fmt139 HE-AAC",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 3.7982,
@@ -148,7 +148,7 @@
         },
         {
           "label": "Solo Dolo raw fmt139 HE-AAC",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
+          "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 3.9448,
@@ -161,12 +161,12 @@
     },
     {
       "label": "Solo Dolo fused main",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/reconstructed.flac",
+      "path": "<repo>/experiments/9f0iRfOBb6A/reconstructed.flac",
       "visqol_mos": 4.5809,
       "windows": [
         {
           "label": "Solo Dolo fused main",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/reconstructed.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/reconstructed.flac",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.4998,
@@ -177,7 +177,7 @@
         },
         {
           "label": "Solo Dolo fused main",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/reconstructed.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/reconstructed.flac",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.6621,
@@ -190,12 +190,12 @@
     },
     {
       "label": "Solo Dolo profile low",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
       "visqol_mos": 4.5826,
       "windows": [
         {
           "label": "Solo Dolo profile low",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.5013,
@@ -206,7 +206,7 @@
         },
         {
           "label": "Solo Dolo profile low",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.664,
@@ -219,12 +219,12 @@
     },
     {
       "label": "Solo Dolo forced SR0.5 top",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
       "visqol_mos": 4.5858,
       "windows": [
         {
           "label": "Solo Dolo forced SR0.5 top",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.507,
@@ -235,7 +235,7 @@
         },
         {
           "label": "Solo Dolo forced SR0.5 top",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.6646,
@@ -248,12 +248,12 @@
     },
     {
       "label": "Solo Dolo forced SR1.0 top",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
       "visqol_mos": 4.5841,
       "windows": [
         {
           "label": "Solo Dolo forced SR1.0 top",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.5038,
@@ -264,7 +264,7 @@
         },
         {
           "label": "Solo Dolo forced SR1.0 top",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.6644,
@@ -277,12 +277,12 @@
     },
     {
       "label": "Solo Dolo HE-AAC low alt",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
       "visqol_mos": 4.5844,
       "windows": [
         {
           "label": "Solo Dolo HE-AAC low alt",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.5022,
@@ -293,7 +293,7 @@
         },
         {
           "label": "Solo Dolo HE-AAC low alt",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.6665,
@@ -306,12 +306,12 @@
     },
     {
       "label": "Solo Dolo AAC hard800 alt",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
       "visqol_mos": 4.5826,
       "windows": [
         {
           "label": "Solo Dolo AAC hard800 alt",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.5013,
@@ -322,7 +322,7 @@
         },
         {
           "label": "Solo Dolo AAC hard800 alt",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.664,
@@ -335,12 +335,12 @@
     },
     {
       "label": "Solo Dolo AudioSR CFG0.5 full",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+      "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
       "visqol_mos": 4.1168,
       "windows": [
         {
           "label": "Solo Dolo AudioSR CFG0.5 full",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+          "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.1337,
@@ -351,7 +351,7 @@
         },
         {
           "label": "Solo Dolo AudioSR CFG0.5 full",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+          "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.1,
@@ -364,12 +364,12 @@
     },
     {
       "label": "Solo Dolo AudioSR CFG1.0 full",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
+      "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
       "visqol_mos": 4.3383,
       "windows": [
         {
           "label": "Solo Dolo AudioSR CFG1.0 full",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
+          "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
           "start": 60.0,
           "duration": 30.0,
           "visqol_mos": 4.3423,
@@ -380,7 +380,7 @@
         },
         {
           "label": "Solo Dolo AudioSR CFG1.0 full",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
+          "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
           "start": 150.0,
           "duration": 30.0,
           "visqol_mos": 4.3343,

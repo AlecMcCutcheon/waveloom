@@ -1,0 +1,42 @@
+{
+  "service": "AudioSR",
+  "model": "basic",
+  "device": "cuda:0",
+  "input": "<repo>/experiments/9f0iRfOBb6A/reconstructed.flac",
+  "input_info": {
+    "codec": "flac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 266.306667,
+    "size_bytes": 53690433
+  },
+  "output_wav": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+  "output_flac": null,
+  "sample_rate": 48000,
+  "channels": 1,
+  "duration_s": 266.306667,
+  "settings": {
+    "seed": 42,
+    "ddim_steps": 50,
+    "guidance_scale": 0.5,
+    "chunk_duration_s": 10.24,
+    "overlap_duration_s": 1.0,
+    "pre_lowpass_hz": null,
+    "mode": "super_resolution_long_audio"
+  },
+  "output": {
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -11.882,
+    "clipped_samples": 21
+  },
+  "timing": {
+    "decode_seconds": 0.14,
+    "inference_seconds": 107.174,
+    "total_seconds": 107.479
+  },
+  "versions": {
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "python": "3.10.20"
+  }
+}

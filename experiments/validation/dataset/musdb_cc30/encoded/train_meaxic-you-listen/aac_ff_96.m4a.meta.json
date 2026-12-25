@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_96",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 96.82,
+  "format_bitrate_kbps": 98.23,
+  "file_bitrate_kbps": 98.23,
+  "duration_s": 412.714,
+  "size_bytes": 5067411,
+  "encode_seconds": 5.4,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-you-listen/aac_ff_96.m4a",
+  "sha256": "ed99d177b0d0a8991b56088b0c33a98cd94123c6d28d2b805678a366f5fdd8f1",
+  "file_mtime": 1798150098.5651891,
+  "cached": false
+}

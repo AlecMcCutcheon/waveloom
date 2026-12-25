@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_64",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 65.05,
+  "format_bitrate_kbps": 66.47,
+  "file_bitrate_kbps": 66.47,
+  "duration_s": 204.602,
+  "size_bytes": 1699953,
+  "encode_seconds": 3.79,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_grants-punchdrunk/aac_ff_64.m4a",
+  "sha256": "4946237546c136f47fd84ff836f708f7fce896da6377a909c009030d58057e71",
+  "file_mtime": 1798150228.2771962,
+  "cached": false
+}

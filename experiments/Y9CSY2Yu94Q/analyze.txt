@@ -1,0 +1,15 @@
+File                     Codec  Rate/Ch  File kbps  Duration s
+-----------------------  -----  -------  ---------  ----------
+Y9CSY2Yu94Q.fmt249.webm  opus   48000/2  52         386.26
+Y9CSY2Yu94Q.fmt250.webm  opus   48000/2  69         386.26
+Y9CSY2Yu94Q.fmt251.webm  opus   48000/2  136        386.26
+Y9CSY2Yu94Q.fmt140.m4a   aac    44100/2  128        386.25
+
+Signal                   RMS dB  Peak dB  Crest dB  Clip %  L/R corr  Quiet dB  BW95 Hz  BW99.9 Hz  Cutoff Hz  >16k %  Centroid Hz
+-----------------------  ------  -------  --------  ------  --------  --------  -------  ---------  ---------  ------  -----------
+Y9CSY2Yu94Q.fmt249.webm  -12.3   3.6      15.9      0.19    0.60      -25.9     3867     11039      15633      0.00    802
+Y9CSY2Yu94Q.fmt250.webm  -12.3   3.4      15.7      0.17    0.59      -25.9     3609     10781      15609      0.00    775
+Y9CSY2Yu94Q.fmt251.webm  -12.3   1.7      14.0      0.07    0.59      -25.9     3328     10570      16523      0.00    739
+Y9CSY2Yu94Q.fmt140.m4a   -12.3   2.5      14.9      0.05    0.59      -25.9     3258     10500      15656      0.00    725
+
+Blind indicators only: higher bandwidth or lower noise does not prove closer sound.

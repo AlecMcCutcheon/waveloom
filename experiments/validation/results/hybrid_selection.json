@@ -3,9 +3,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_the-so-so-glos-emergency",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-so-so-glos-emergency/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_the-so-so-glos-emergency/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-so-so-glos-emergency/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_the-so-so-glos-emergency/base-spectral-weighted.flac",
       "cutoff_hz": 20015.6,
       "source_fused_cutoff_hz": 20015.6,
       "peak_dbfs": -0.28,
@@ -13,18 +13,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-so-so-glos-emergency/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_the-so-so-glos-emergency/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-so-so-glos-emergency/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_the-so-so-glos-emergency/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_the-so-so-glos-emergency/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_the-so-so-glos-emergency/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -110,9 +110,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_avaluna-waterduct",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_avaluna-waterduct/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_avaluna-waterduct/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.16,
@@ -120,18 +120,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_avaluna-waterduct/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_avaluna-waterduct/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_avaluna-waterduct/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_avaluna-waterduct/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -217,9 +217,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_meaxic-take-a-step",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-take-a-step/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_meaxic-take-a-step/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-take-a-step/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_meaxic-take-a-step/base-spectral-weighted.flac",
       "cutoff_hz": 20015.6,
       "source_fused_cutoff_hz": 20015.6,
       "peak_dbfs": -0.27,
@@ -227,18 +227,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-take-a-step/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_meaxic-take-a-step/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-take-a-step/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_meaxic-take-a-step/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-take-a-step/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-take-a-step/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -324,9 +324,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_creepoid-oldtree",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_creepoid-oldtree/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_creepoid-oldtree/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_creepoid-oldtree/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_creepoid-oldtree/base-spectral-weighted.flac",
       "cutoff_hz": 20039.1,
       "source_fused_cutoff_hz": 20039.1,
       "peak_dbfs": -0.15,
@@ -334,18 +334,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_creepoid-oldtree/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_creepoid-oldtree/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_creepoid-oldtree/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_creepoid-oldtree/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_creepoid-oldtree/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_creepoid-oldtree/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -431,9 +431,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_hop-along-sister-cities",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_hop-along-sister-cities/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_hop-along-sister-cities/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_hop-along-sister-cities/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_hop-along-sister-cities/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.18,
@@ -441,18 +441,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_hop-along-sister-cities/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_hop-along-sister-cities/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_hop-along-sister-cities/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_hop-along-sister-cities/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_hop-along-sister-cities/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_hop-along-sister-cities/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -538,9 +538,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_music-delta-gospel",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-gospel/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_music-delta-gospel/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-gospel/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_music-delta-gospel/base-spectral-weighted.flac",
       "cutoff_hz": 20132.8,
       "source_fused_cutoff_hz": 20132.8,
       "peak_dbfs": -0.29,
@@ -548,18 +548,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-gospel/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_music-delta-gospel/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-gospel/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_music-delta-gospel/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-gospel/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-gospel/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -645,9 +645,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_meaxic-you-listen",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-you-listen/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_meaxic-you-listen/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-you-listen/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_meaxic-you-listen/base-spectral-weighted.flac",
       "cutoff_hz": 20015.6,
       "source_fused_cutoff_hz": 20015.6,
       "peak_dbfs": -0.13,
@@ -655,18 +655,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-you-listen/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_meaxic-you-listen/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_meaxic-you-listen/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_meaxic-you-listen/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-you-listen/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_meaxic-you-listen/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -752,9 +752,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_music-delta-disco",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-disco/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_music-delta-disco/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-disco/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_music-delta-disco/base-spectral-weighted.flac",
       "cutoff_hz": 20132.8,
       "source_fused_cutoff_hz": 20132.8,
       "peak_dbfs": -0.15,
@@ -762,18 +762,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-disco/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_music-delta-disco/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-disco/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_music-delta-disco/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-disco/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-disco/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -859,9 +859,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_the-scarlet-brand-les-fleurs-du-mal",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.34,
@@ -869,18 +869,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_the-scarlet-brand-les-fleurs-du-mal/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_the-scarlet-brand-les-fleurs-du-mal/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_the-scarlet-brand-les-fleurs-du-mal/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -966,9 +966,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_the-districts-vermont",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-districts-vermont/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_the-districts-vermont/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-districts-vermont/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_the-districts-vermont/base-spectral-weighted.flac",
       "cutoff_hz": 19968.8,
       "source_fused_cutoff_hz": 19968.8,
       "peak_dbfs": -0.16,
@@ -976,18 +976,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-districts-vermont/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_the-districts-vermont/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_the-districts-vermont/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_the-districts-vermont/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_the-districts-vermont/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_the-districts-vermont/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1073,9 +1073,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_helado-negro-mitad-del-mundo",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.17,
@@ -1083,18 +1083,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_helado-negro-mitad-del-mundo/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_helado-negro-mitad-del-mundo/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_helado-negro-mitad-del-mundo/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1180,9 +1180,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_night-panther-fire",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_night-panther-fire/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_night-panther-fire/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_night-panther-fire/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_night-panther-fire/base-spectral-weighted.flac",
       "cutoff_hz": 20062.5,
       "source_fused_cutoff_hz": 20062.5,
       "peak_dbfs": -0.3,
@@ -1190,18 +1190,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_night-panther-fire/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_night-panther-fire/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_night-panther-fire/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_night-panther-fire/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_night-panther-fire/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_night-panther-fire/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1287,9 +1287,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_snowmine-curfews",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_snowmine-curfews/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_snowmine-curfews/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_snowmine-curfews/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_snowmine-curfews/base-spectral-weighted.flac",
       "cutoff_hz": 16710.9,
       "source_fused_cutoff_hz": 16710.9,
       "peak_dbfs": -0.14,
@@ -1297,18 +1297,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_snowmine-curfews/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_snowmine-curfews/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_snowmine-curfews/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_snowmine-curfews/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_snowmine-curfews/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_snowmine-curfews/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1394,9 +1394,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_train_dreamers-of-the-ghetto-heavy-love",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/base-spectral-weighted.flac",
       "cutoff_hz": 18023.4,
       "source_fused_cutoff_hz": 17695.3,
       "peak_dbfs": -0.3,
@@ -1404,18 +1404,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_train_dreamers-of-the-ghetto-heavy-love/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_train_dreamers-of-the-ghetto-heavy-love/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_train_dreamers-of-the-ghetto-heavy-love/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1501,9 +1501,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_train_strand-of-oaks-spacestation",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/base-spectral-weighted.flac",
       "cutoff_hz": 20062.5,
       "source_fused_cutoff_hz": 20062.5,
       "peak_dbfs": -0.19,
@@ -1511,18 +1511,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_train_strand-of-oaks-spacestation/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_train_strand-of-oaks-spacestation/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_train_strand-of-oaks-spacestation/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1608,9 +1608,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_sweet-lights-you-let-me-down",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/base-spectral-weighted.flac",
       "cutoff_hz": 20015.6,
       "source_fused_cutoff_hz": 20015.6,
       "peak_dbfs": -0.41,
@@ -1618,18 +1618,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_sweet-lights-you-let-me-down/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_sweet-lights-you-let-me-down/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_sweet-lights-you-let-me-down/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1715,9 +1715,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_train_secret-mountains-high-horse",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/base-spectral-weighted.flac",
       "cutoff_hz": 19968.8,
       "source_fused_cutoff_hz": 19968.8,
       "peak_dbfs": -0.16,
@@ -1725,18 +1725,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_train_secret-mountains-high-horse/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_train_secret-mountains-high-horse/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_train_secret-mountains-high-horse/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1822,9 +1822,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_test_the-easton-ellises-baumi-sdrnr",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.15,
@@ -1832,18 +1832,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-baumi-sdrnr/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-baumi-sdrnr/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-baumi-sdrnr/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -1929,9 +1929,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_test_the-easton-ellises-falcon-69",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/base-spectral-weighted.flac",
       "cutoff_hz": 19945.3,
       "source_fused_cutoff_hz": 19945.3,
       "peak_dbfs": -0.65,
@@ -1939,18 +1939,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_test_the-easton-ellises-falcon-69/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-falcon-69/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-falcon-69/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2036,9 +2036,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_aimee-norwich-child",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_aimee-norwich-child/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_aimee-norwich-child/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_aimee-norwich-child/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_aimee-norwich-child/base-spectral-weighted.flac",
       "cutoff_hz": 18468.8,
       "source_fused_cutoff_hz": 18468.8,
       "peak_dbfs": -0.29,
@@ -2046,18 +2046,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_aimee-norwich-child/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_aimee-norwich-child/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_aimee-norwich-child/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_aimee-norwich-child/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_aimee-norwich-child/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_aimee-norwich-child/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2143,9 +2143,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_train_clara-berry-and-wooldog-waltz-for-my-victims",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/base-spectral-weighted.flac",
       "cutoff_hz": 20015.6,
       "source_fused_cutoff_hz": 20015.6,
       "peak_dbfs": -0.24,
@@ -2153,18 +2153,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2250,9 +2250,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_celestial-shore-die-for-us",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_celestial-shore-die-for-us/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_celestial-shore-die-for-us/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_celestial-shore-die-for-us/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_celestial-shore-die-for-us/base-spectral-weighted.flac",
       "cutoff_hz": 17976.6,
       "source_fused_cutoff_hz": 17976.6,
       "peak_dbfs": -0.28,
@@ -2260,18 +2260,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_celestial-shore-die-for-us/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_celestial-shore-die-for-us/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_celestial-shore-die-for-us/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_celestial-shore-die-for-us/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_celestial-shore-die-for-us/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_celestial-shore-die-for-us/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2357,9 +2357,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_train_clara-berry-and-wooldog-stella",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.31,
@@ -2367,18 +2367,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_train_clara-berry-and-wooldog-stella/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-stella/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-stella/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2464,9 +2464,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_music-delta-country1",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-country1/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_music-delta-country1/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-country1/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_music-delta-country1/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.25,
@@ -2474,18 +2474,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-country1/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_music-delta-country1/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_music-delta-country1/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_music-delta-country1/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-country1/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-country1/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2571,9 +2571,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_alexander-ross-goodbye-bolero",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/base-spectral-weighted.flac",
       "cutoff_hz": 20085.9,
       "source_fused_cutoff_hz": 20085.9,
       "peak_dbfs": -0.7,
@@ -2581,18 +2581,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_alexander-ross-goodbye-bolero/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_alexander-ross-goodbye-bolero/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_alexander-ross-goodbye-bolero/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2678,9 +2678,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_port-st-willow-stay-even",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_port-st-willow-stay-even/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_port-st-willow-stay-even/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_port-st-willow-stay-even/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_port-st-willow-stay-even/base-spectral-weighted.flac",
       "cutoff_hz": 19101.6,
       "source_fused_cutoff_hz": 19101.6,
       "peak_dbfs": -0.25,
@@ -2688,18 +2688,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_port-st-willow-stay-even/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_port-st-willow-stay-even/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_port-st-willow-stay-even/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_port-st-willow-stay-even/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_port-st-willow-stay-even/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_port-st-willow-stay-even/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2785,9 +2785,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "cand_train_faces-on-film-waiting-for-ga",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/base-spectral-weighted.flac",
       "cutoff_hz": 19992.2,
       "source_fused_cutoff_hz": 19992.2,
       "peak_dbfs": -0.42,
@@ -2795,18 +2795,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/cand_train_faces-on-film-waiting-for-ga/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/cand_train_faces-on-film-waiting-for-ga/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/cand_train_faces-on-film-waiting-for-ga/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2892,9 +2892,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_grants-punchdrunk",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_grants-punchdrunk/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_grants-punchdrunk/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_grants-punchdrunk/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_grants-punchdrunk/base-spectral-weighted.flac",
       "cutoff_hz": 18375.0,
       "source_fused_cutoff_hz": 18375.0,
       "peak_dbfs": -0.2,
@@ -2902,18 +2902,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_grants-punchdrunk/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_grants-punchdrunk/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_grants-punchdrunk/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_grants-punchdrunk/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_grants-punchdrunk/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_grants-punchdrunk/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -2999,9 +2999,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_matthew-entwistle-dont-you-ever",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/base-spectral-weighted.flac",
       "cutoff_hz": 19546.9,
       "source_fused_cutoff_hz": 19546.9,
       "peak_dbfs": -0.4,
@@ -3009,18 +3009,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_matthew-entwistle-dont-you-ever/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_matthew-entwistle-dont-you-ever/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_matthew-entwistle-dont-you-ever/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",
@@ -3106,9 +3106,9 @@
     "tool": "profile_fuse.py (reference-free signal path)",
     "target_song": "train_lushlife-toynbee-suite",
     "profiles_entries_sha256": "a45d5c78fd793fa70a81098629ff0fc3644a5cad8055c780d3c7d7ea1c5058be",
-    "out": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_lushlife-toynbee-suite/hybrid.flac",
+    "out": "<repo>/experiments/validation/hybrid/train_lushlife-toynbee-suite/hybrid.flac",
     "fused": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_lushlife-toynbee-suite/base-spectral-weighted.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_lushlife-toynbee-suite/base-spectral-weighted.flac",
       "cutoff_hz": 14882.8,
       "source_fused_cutoff_hz": 14882.8,
       "peak_dbfs": -0.16,
@@ -3116,18 +3116,18 @@
     },
     "base_hybrid": {
       "enabled": true,
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_lushlife-toynbee-suite/base-waveform-avg.flac",
+      "path": "<repo>/experiments/validation/hybrid/train_lushlife-toynbee-suite/base-waveform-avg.flac",
       "split_hz": 6000.0,
       "transition_hz": [
         4200.0,
         7800.0
       ],
       "align_shift_samples": 0,
-      "high_band_source": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/hybrid/train_lushlife-toynbee-suite/base-spectral-weighted.flac",
+      "high_band_source": "<repo>/experiments/validation/hybrid/train_lushlife-toynbee-suite/base-spectral-weighted.flac",
       "rule": "waveform-avg (or provided low base) below split; spectral-weighted fused above split"
     },
     "low_source": {
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/dataset/musdb_cc30/encoded/train_lushlife-toynbee-suite/aac_ff_128.m4a",
+      "path": "<repo>/experiments/validation/dataset/musdb_cc30/encoded/train_lushlife-toynbee-suite/aac_ff_128.m4a",
       "family": "aac",
       "family_label": "AAC LC",
       "codec": "aac",

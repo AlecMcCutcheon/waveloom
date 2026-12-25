@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_96",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 94.31,
+  "format_bitrate_kbps": 95.74,
+  "file_bitrate_kbps": 95.74,
+  "duration_s": 189.269,
+  "size_bytes": 2265133,
+  "encode_seconds": 2.75,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_aimee-norwich-child/aac_ff_96.m4a",
+  "sha256": "bf3e2784de484d8f2ed87859efa84851541b644081762971808707d2607973c5",
+  "file_mtime": 1798150166.1356719,
+  "cached": false
+}

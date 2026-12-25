@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_128",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 128.03,
+  "file_bitrate_kbps": 128.03,
+  "duration_s": 283.422,
+  "size_bytes": 4535736,
+  "encode_seconds": 3.53,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_hop-along-sister-cities/mp3_128.mp3",
+  "sha256": "ec8cf7e236e439f0416d6a7faebcfd377a0cbcf21e07e2614826f5fb2063ac08",
+  "file_mtime": 1798150129.5699518,
+  "cached": false
+}

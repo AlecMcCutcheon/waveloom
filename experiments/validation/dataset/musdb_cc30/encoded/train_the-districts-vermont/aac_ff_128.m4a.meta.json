@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_128",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 128.69,
+  "format_bitrate_kbps": 130.12,
+  "file_bitrate_kbps": 130.12,
+  "duration_s": 228.153,
+  "size_bytes": 3710781,
+  "encode_seconds": 2.98,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-districts-vermont/aac_ff_128.m4a",
+  "sha256": "265c72ef55aeb399e56d10797b1f0a1a1fd22c52e118233c2fc4251fed77e8cf",
+  "file_mtime": 1798150096.871202,
+  "cached": false
+}

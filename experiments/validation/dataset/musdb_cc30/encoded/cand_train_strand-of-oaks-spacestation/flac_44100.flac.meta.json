@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 804.88,
+  "file_bitrate_kbps": 804.88,
+  "duration_s": 243.862,
+  "size_bytes": 24534832,
+  "encode_seconds": 0.94,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_strand-of-oaks-spacestation/flac_44100.flac",
+  "sha256": "5feb8052c4871b13a6d6b0b63f4bb43a32ed7cf7e9a31dc90ae2cb0aaa569c52",
+  "file_mtime": 1798150219.2392652,
+  "cached": false
+}

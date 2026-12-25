@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 733.12,
+  "file_bitrate_kbps": 733.12,
+  "duration_s": 181.85,
+  "size_bytes": 16664781,
+  "encode_seconds": 0.79,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_helado-negro-mitad-del-mundo/flac_44100.flac",
+  "sha256": "5ae684a6c09f4fd26229272b573e368e77636a5dcb17feff68315c3f3d448066",
+  "file_mtime": 1798150155.1977556,
+  "cached": false
+}

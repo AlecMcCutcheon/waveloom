@@ -1,7 +1,7 @@
 {
   "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
   "mode": "fixed_windows",
-  "reference": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/refs/train_aimee-norwich-child_30s.wav",
+  "reference": "<repo>/experiments/validation/neural/refs/train_aimee-norwich-child_30s.wav",
   "windows": [
     {
       "start": 0.0,
@@ -12,12 +12,12 @@
   "scores": [
     {
       "label": "aac_128__codec_input",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__aac_128.m4a",
+      "path": "<repo>/experiments/validation/neural/inputs/train_aimee-norwich-child__aac_128.m4a",
       "visqol_mos": 4.4487,
       "windows": [
         {
           "label": "aac_128__codec_input",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__aac_128.m4a",
+          "path": "<repo>/experiments/validation/neural/inputs/train_aimee-norwich-child__aac_128.m4a",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.4487,
@@ -30,12 +30,12 @@
     },
     {
       "label": "aac_128__overtone_base",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__aac_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__aac_128.flac",
       "visqol_mos": 4.4579,
       "windows": [
         {
           "label": "aac_128__overtone_base",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__aac_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__aac_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.4579,
@@ -48,12 +48,12 @@
     },
     {
       "label": "aac_128__audiosr",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__aac_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__aac_128.flac",
       "visqol_mos": 3.8883,
       "windows": [
         {
           "label": "aac_128__audiosr",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__aac_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__aac_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 3.8883,
@@ -66,12 +66,12 @@
     },
     {
       "label": "opus_128__codec_input",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__opus_128.opus",
+      "path": "<repo>/experiments/validation/neural/inputs/train_aimee-norwich-child__opus_128.opus",
       "visqol_mos": 4.6234,
       "windows": [
         {
           "label": "opus_128__codec_input",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__opus_128.opus",
+          "path": "<repo>/experiments/validation/neural/inputs/train_aimee-norwich-child__opus_128.opus",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.6234,
@@ -84,12 +84,12 @@
     },
     {
       "label": "opus_128__overtone_base",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__opus_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__opus_128.flac",
       "visqol_mos": 4.6487,
       "windows": [
         {
           "label": "opus_128__overtone_base",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__opus_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__opus_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.6487,
@@ -102,12 +102,12 @@
     },
     {
       "label": "opus_128__audiosr",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__opus_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__opus_128.flac",
       "visqol_mos": 3.8286,
       "windows": [
         {
           "label": "opus_128__audiosr",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__opus_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__opus_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 3.8286,
@@ -120,12 +120,12 @@
     },
     {
       "label": "mp3_128__codec_input",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__mp3_128.mp3",
+      "path": "<repo>/experiments/validation/neural/inputs/train_aimee-norwich-child__mp3_128.mp3",
       "visqol_mos": 4.2523,
       "windows": [
         {
           "label": "mp3_128__codec_input",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__mp3_128.mp3",
+          "path": "<repo>/experiments/validation/neural/inputs/train_aimee-norwich-child__mp3_128.mp3",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.2523,
@@ -138,12 +138,12 @@
     },
     {
       "label": "mp3_128__overtone_base",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__mp3_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__mp3_128.flac",
       "visqol_mos": 4.5169,
       "windows": [
         {
           "label": "mp3_128__overtone_base",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__mp3_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__mp3_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 4.5169,
@@ -156,12 +156,12 @@
     },
     {
       "label": "mp3_128__audiosr",
-      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.flac",
+      "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.flac",
       "visqol_mos": 3.9647,
       "windows": [
         {
           "label": "mp3_128__audiosr",
-          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.flac",
+          "path": "<repo>/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.flac",
           "start": 0.0,
           "duration": 30.0,
           "visqol_mos": 3.9647,

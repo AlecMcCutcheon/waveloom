@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 95.29,
+  "file_bitrate_kbps": 95.29,
+  "duration_s": 283.428,
+  "size_bytes": 3375843,
+  "encode_seconds": 2.23,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_hop-along-sister-cities/opus_96.opus",
+  "sha256": "62bf2c39b40963cedfdb83eed059e45494f409e5a79ffb1c0619486b485fd6cd",
+  "file_mtime": 1798150114.5470667,
+  "cached": false
+}

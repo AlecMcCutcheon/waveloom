@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 161.33,
+  "format_bitrate_kbps": 162.74,
+  "file_bitrate_kbps": 162.74,
+  "duration_s": 302.208,
+  "size_bytes": 6147713,
+  "encode_seconds": 4.44,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_creepoid-oldtree/aac_ff_160.m4a",
+  "sha256": "31a8aabdfcd0e252723b16adac6ed6904015587f5864fe5434bdc3b3805dd84a",
+  "file_mtime": 1798150104.2671454,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_64",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 64.02,
+  "file_bitrate_kbps": 64.02,
+  "duration_s": 228.153,
+  "size_bytes": 1825688,
+  "encode_seconds": 2.64,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-districts-vermont/mp3_64.mp3",
+  "sha256": "5d57670602bb3ce25e440c8786522e2acfc98ea3a18ca7f8bae522da9948b938",
+  "file_mtime": 1798150115.9310563,
+  "cached": false
+}

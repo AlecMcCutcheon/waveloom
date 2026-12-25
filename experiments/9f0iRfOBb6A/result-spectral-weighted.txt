@@ -1,0 +1,22 @@
+  9f0iRfOBb6A.fmt251.webm: alignment lag +0.00 ms (0 samples), 12782720 frames
+  9f0iRfOBb6A.fmt140.m4a: alignment lag +0.00 ms (0 samples), 12782720 frames
+Aligned overlap: 266.31 s (12782720 frames). Fusion method: spectral-weighted.
+Output peak was +0.76 dBFS; scaled by -0.93 dB to avoid clipping.
+Wrote WAV: reconstructed.wav
+Wrote FLAC: reconstructed.flac
+
+Blind metrics on the aligned overlap:
+Signal                   RMS dB  Peak dB  Crest dB  Clip %  L/R corr  Quiet dB  BW95 Hz  BW99.9 Hz  Cutoff Hz  >16k %  Centroid Hz
+-----------------------  ------  -------  --------  ------  --------  --------  -------  ---------  ---------  ------  -----------
+9f0iRfOBb6A.fmt251.webm  -12.9   1.4      14.3      0.05    0.80      -27.3     1289     11320      19969      0.01    509
+9f0iRfOBb6A.fmt140.m4a   -13.0   0.9      13.9      0.04    0.80      -27.3     1266     11086      15750      0.00    501
+FUSED (output)           -13.9   -0.2     13.7      0.00    0.80      -28.2     1289     11344      19969      0.01    509
+
+These are indicators only; they do not prove the output is closer to the lost original.
+
+Comparison against reference reference.flac (lower LSD is better, higher SNR is better):
+Signal                   Lag ms  SNR dB  Gain-matched SNR dB  LSD dB
+-----------------------  ------  ------  -------------------  ------
+9f0iRfOBb6A.fmt251.webm  -0.27   21.94   22.09                21.56
+9f0iRfOBb6A.fmt140.m4a   -0.27   25.38   25.56                34.07
+FUSED (output)           -0.27   19.72   26.04                20.10

@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_96",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "96k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 94.83,
+  "file_bitrate_kbps": 94.83,
+  "duration_s": 303.644,
+  "size_bytes": 3599405,
+  "encode_seconds": 2.16,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-scarlet-brand-les-fleurs-du-mal/opus_96.opus",
+  "sha256": "7fea0facf0e120f9591e654d31db07fbdcaeefb4740529bc46078ee0976af7a1",
+  "file_mtime": 1798150117.4790442,
+  "cached": false
+}

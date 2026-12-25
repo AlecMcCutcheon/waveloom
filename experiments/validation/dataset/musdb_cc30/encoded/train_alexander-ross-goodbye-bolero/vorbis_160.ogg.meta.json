@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_160",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 156.91,
+  "file_bitrate_kbps": 156.91,
+  "duration_s": 418.817,
+  "size_bytes": 8214715,
+  "encode_seconds": 4.37,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_alexander-ross-goodbye-bolero/vorbis_160.ogg",
+  "sha256": "1debe975b9e5196bdc0bb214a3ae1d17637855675e4f10028375e297c044b2c5",
+  "file_mtime": 1798150278.7068133,
+  "cached": false
+}

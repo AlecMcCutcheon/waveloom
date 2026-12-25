@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_64",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 64.6,
+  "format_bitrate_kbps": 66.0,
+  "file_bitrate_kbps": 66.0,
+  "duration_s": 317.015,
+  "size_bytes": 2615521,
+  "encode_seconds": 5.22,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_port-st-willow-stay-even/aac_ff_64.m4a",
+  "sha256": "2a940697575be529e3c31704eb79d7646aa64afaa99f7776b26297214d8e2303",
+  "file_mtime": 1798150206.9783592,
+  "cached": false
+}

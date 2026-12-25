@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_64",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 64.02,
+  "file_bitrate_kbps": 64.02,
+  "duration_s": 257.632,
+  "size_bytes": 2061626,
+  "encode_seconds": 2.68,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_faces-on-film-waiting-for-ga/mp3_64.mp3",
+  "sha256": "bc3e0c0359bf72aae4f91db03693cd78a47e0b4502e77fcc9c60249b5d623a66",
+  "file_mtime": 1798150259.1649616,
+  "cached": false
+}

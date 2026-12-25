@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_48",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 48,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "48k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 60.79,
+  "file_bitrate_kbps": 60.79,
+  "duration_s": 175.437,
+  "size_bytes": 1333068,
+  "encode_seconds": 1.42,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-waltz-for-my-victims/opus_48.opus",
+  "sha256": "0130d8d71aacec13e221109a3a58f7a87c7fd1ac103d11b58a078c814c4f3dfd",
+  "file_mtime": 1798150228.5111942,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 60.87,
+  "file_bitrate_kbps": 60.87,
+  "duration_s": 275.195,
+  "size_bytes": 2093927,
+  "encode_seconds": 5.22,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_snowmine-curfews/vorbis_64.ogg",
+  "sha256": "f33aab319e91493de2f6258c9304191da8a091b6a929a46c0f424855a6b0943c",
+  "file_mtime": 1798150183.3375401,
+  "cached": false
+}

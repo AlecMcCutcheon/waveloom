@@ -1,0 +1,46 @@
+{
+  "clip_seconds": 15.0,
+  "clip_start_s": 60.0,
+  "generated_at": "2026-12-25T00:05:19Z",
+  "n_tracks": 6,
+  "page": "experiments/listening/index.html",
+  "tool": "audio-reconstruct listening-test (Rust)",
+  "tracks": [
+    {
+      "a": "track_01_A.flac",
+      "b": "track_01_B.flac",
+      "id": "cand_test_the-easton-ellises-baumi-sdrnr",
+      "reference": "track_01_reference.flac"
+    },
+    {
+      "a": "track_02_A.flac",
+      "b": "track_02_B.flac",
+      "id": "cand_train_clara-berry-and-wooldog-stella",
+      "reference": "track_02_reference.flac"
+    },
+    {
+      "a": "track_03_A.flac",
+      "b": "track_03_B.flac",
+      "id": "cand_train_clara-berry-and-wooldog-waltz-for-my-victims",
+      "reference": "track_03_reference.flac"
+    },
+    {
+      "a": "track_04_A.flac",
+      "b": "track_04_B.flac",
+      "id": "cand_train_dreamers-of-the-ghetto-heavy-love",
+      "reference": "track_04_reference.flac"
+    },
+    {
+      "a": "track_05_A.flac",
+      "b": "track_05_B.flac",
+      "id": "cand_train_secret-mountains-high-horse",
+      "reference": "track_05_reference.flac"
+    },
+    {
+      "a": "track_06_A.flac",
+      "b": "track_06_B.flac",
+      "id": "cand_train_strand-of-oaks-spacestation",
+      "reference": "track_06_reference.flac"
+    }
+  ]
+}

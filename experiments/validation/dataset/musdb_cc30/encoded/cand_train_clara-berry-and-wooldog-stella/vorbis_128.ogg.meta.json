@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_128",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 113.04,
+  "file_bitrate_kbps": 113.04,
+  "duration_s": 195.742,
+  "size_bytes": 2765750,
+  "encode_seconds": 2.04,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-stella/vorbis_128.ogg",
+  "sha256": "2bdda1b3ca47eb176b4f6817409b4f48353c0323f261bc16e626736611072a98",
+  "file_mtime": 1798150267.5728977,
+  "cached": false
+}

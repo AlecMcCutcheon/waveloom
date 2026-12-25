@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_64",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "64k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 70.25,
+  "file_bitrate_kbps": 70.25,
+  "duration_s": 257.639,
+  "size_bytes": 2262352,
+  "encode_seconds": 2.22,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_faces-on-film-waiting-for-ga/opus_64.opus",
+  "sha256": "6452d7c7bd9432ce9ad6a5229ca0a57261fa0cc976d5665803cccb2bf69c4e07",
+  "file_mtime": 1798150249.068038,
+  "cached": false
+}

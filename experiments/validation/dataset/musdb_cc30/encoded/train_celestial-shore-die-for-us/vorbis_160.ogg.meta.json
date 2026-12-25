@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_160",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 150.86,
+  "file_bitrate_kbps": 150.86,
+  "duration_s": 278.674,
+  "size_bytes": 5255079,
+  "encode_seconds": 3.93,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_celestial-shore-die-for-us/vorbis_160.ogg",
+  "sha256": "feb4343fc8803f49909005ffb7990ca86ad37576ca3e7866ac2cd088e6c98a8f",
+  "file_mtime": 1798150252.4750123,
+  "cached": false
+}

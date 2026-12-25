@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 901.44,
+  "file_bitrate_kbps": 901.44,
+  "duration_s": 167.0,
+  "size_bytes": 18817579,
+  "encode_seconds": 0.84,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-so-so-glos-emergency/flac_44100.flac",
+  "sha256": "205ee1ca14d39ec992a26efa9d52433dafcd678ba528d6061e5d7286c0dd9c05",
+  "file_mtime": 1798150126.533975,
+  "cached": false
+}

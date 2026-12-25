@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_96",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 86.48,
+  "file_bitrate_kbps": 86.48,
+  "duration_s": 302.208,
+  "size_bytes": 3266983,
+  "encode_seconds": 4.44,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_creepoid-oldtree/vorbis_96.ogg",
+  "sha256": "56ac8a673059cf674174db4ad03c5cc8fe58128450eb35e301c17e22f16c00b3",
+  "file_mtime": 1798150145.1468325,
+  "cached": false
+}

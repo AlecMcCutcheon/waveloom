@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_ff_160",
+  "codec": "aac",
+  "encoder": "ffmpeg_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 161.57,
+  "format_bitrate_kbps": 162.99,
+  "file_bitrate_kbps": 162.99,
+  "duration_s": 257.632,
+  "size_bytes": 5249043,
+  "encode_seconds": 4.08,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_faces-on-film-waiting-for-ga/aac_ff_160.m4a",
+  "sha256": "fc9c5d11dceb1174b0c39bc911e3bd9b83b028528818b141baa32fdb8834ddd6",
+  "file_mtime": 1798150239.7581086,
+  "cached": false
+}

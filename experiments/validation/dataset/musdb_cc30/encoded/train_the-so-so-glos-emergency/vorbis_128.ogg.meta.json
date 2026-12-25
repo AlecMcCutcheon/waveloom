@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_128",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 115.51,
+  "file_bitrate_kbps": 115.51,
+  "duration_s": 167.0,
+  "size_bytes": 2411261,
+  "encode_seconds": 2.41,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-so-so-glos-emergency/vorbis_128.ogg",
+  "sha256": "a06e27cd107439023c5bdf6af52865dfe7a0952cb2a326eaea0dd1663b5ab5b3",
+  "file_mtime": 1798150123.4429986,
+  "cached": false
+}

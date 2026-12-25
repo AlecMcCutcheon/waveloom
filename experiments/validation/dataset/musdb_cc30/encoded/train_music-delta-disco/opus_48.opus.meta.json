@@ -1,0 +1,32 @@
+{
+  "encode_id": "opus_48",
+  "codec": "opus",
+  "encoder": "libopus",
+  "target_kbps": 48,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libopus",
+    "-b:a",
+    "48k",
+    "-vbr",
+    "on",
+    "-application",
+    "audio"
+  ],
+  "sample_rate_hz": 48000,
+  "channels": 2,
+  "codec_name": "opus",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 47.68,
+  "file_bitrate_kbps": 47.68,
+  "duration_s": 124.786,
+  "size_bytes": 743800,
+  "encode_seconds": 0.9,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-disco/opus_48.opus",
+  "sha256": "bfa07e81a4f14599f5446c14db7acca59bf113e0f45d6a577b9f22bbb28da3ef",
+  "file_mtime": 1798150104.1371465,
+  "cached": false
+}

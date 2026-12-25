@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_128",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 129.41,
+  "file_bitrate_kbps": 129.41,
+  "duration_s": 628.558,
+  "size_bytes": 10167344,
+  "encode_seconds": 4.88,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_lushlife-toynbee-suite/aac_fdk_128.m4a",
+  "sha256": "c0c0fe4b2009179882553989048219bf33b1df6acf5c7face4f0c880a4279dee",
+  "file_mtime": 1798150268.0188944,
+  "cached": false
+}

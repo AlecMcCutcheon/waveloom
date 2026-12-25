@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 660.0,
+  "file_bitrate_kbps": 660.0,
+  "duration_s": 195.742,
+  "size_bytes": 16148656,
+  "encode_seconds": 0.61,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_clara-berry-and-wooldog-stella/flac_44100.flac",
+  "sha256": "871acd9a8b6e109b4c5e90f91464201e59be8be839793de86ee902ed10f1bc5a",
+  "file_mtime": 1798150270.437876,
+  "cached": false
+}

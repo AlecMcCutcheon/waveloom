@@ -1,0 +1,30 @@
+{
+  "encode_id": "mp3_160",
+  "codec": "mp3",
+  "encoder": "libmp3lame",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libmp3lame",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "mp3",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 160.15,
+  "file_bitrate_kbps": 160.15,
+  "duration_s": 75.737,
+  "size_bytes": 1516191,
+  "encode_seconds": 0.93,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-gospel/mp3_160.mp3",
+  "sha256": "e7ed4f2cf25a9406a17676a6ce2424fbe054a83c78e8c504e81d36ee2a584ac4",
+  "file_mtime": 1798150103.267153,
+  "cached": false
+}

@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_96",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 96,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "96k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 96.0,
+  "format_bitrate_kbps": 90.99,
+  "file_bitrate_kbps": 90.99,
+  "duration_s": 124.78,
+  "size_bytes": 1419277,
+  "encode_seconds": 1.89,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-disco/vorbis_96.ogg",
+  "sha256": "5118bb747e2706e02b1690e391e0b15bf6d2e1b48f1825ee239bdc7eabb5e9c4",
+  "file_mtime": 1798150120.4470215,
+  "cached": false
+}

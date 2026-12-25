@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 640.31,
+  "file_bitrate_kbps": 640.31,
+  "duration_s": 114.017,
+  "size_bytes": 9125790,
+  "encode_seconds": 0.56,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_matthew-entwistle-dont-you-ever/flac_44100.flac",
+  "sha256": "006e48b8142e685a434cf2e0f4214c0b2ab6830d0c2f25df25595e22d94b7590",
+  "file_mtime": 1798150274.0758486,
+  "cached": false
+}

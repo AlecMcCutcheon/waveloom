@@ -1,0 +1,9 @@
+File            Codec  Rate/Ch  File kbps  Duration s
+--------------  -----  -------  ---------  ----------
+reference.flac  flac   44100/2  854        266.31
+
+Signal          RMS dB  Peak dB  Crest dB  Clip %  L/R corr  Quiet dB  BW95 Hz  BW99.9 Hz  Cutoff Hz  >16k %  Centroid Hz
+--------------  ------  -------  --------  ------  --------  --------  -------  ---------  ---------  ------  -----------
+reference.flac  -13.0   0.7      13.7      0.00    0.80      -27.4     1266     11297      19781      0.01    507
+
+Blind indicators only: higher bandwidth or lower noise does not prove closer sound.

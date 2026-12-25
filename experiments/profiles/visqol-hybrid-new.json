@@ -1,0 +1,47 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "experiments/9f0iRfOBb6A/reference.flac",
+  "windows": [
+    {
+      "start": 60.0,
+      "duration": 30.0
+    },
+    {
+      "start": 150.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "Solo Dolo profile hybrid rule (SR off)",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-hybrid.flac",
+      "visqol_mos": 4.5819,
+      "windows": [
+        {
+          "label": "Solo Dolo profile hybrid rule (SR off)",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-hybrid.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5007,
+          "gain_db": 0.757,
+          "lag_ms": 0.271,
+          "seconds": 19.5,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo profile hybrid rule (SR off)",
+          "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-hybrid.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6632,
+          "gain_db": 0.76,
+          "lag_ms": 0.271,
+          "seconds": 19.6,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

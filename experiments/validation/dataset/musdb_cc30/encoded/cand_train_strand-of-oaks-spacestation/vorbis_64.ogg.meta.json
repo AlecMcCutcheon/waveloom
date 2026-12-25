@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_64",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 64,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "64k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 64.0,
+  "format_bitrate_kbps": 63.02,
+  "file_bitrate_kbps": 63.02,
+  "duration_s": 243.862,
+  "size_bytes": 1921090,
+  "encode_seconds": 4.23,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_train_strand-of-oaks-spacestation/vorbis_64.ogg",
+  "sha256": "19288b543b825ef0be6fd6805c265a08f43eefc600b2a3a361546cbbd6ba2b37",
+  "file_mtime": 1798150207.0393586,
+  "cached": false
+}

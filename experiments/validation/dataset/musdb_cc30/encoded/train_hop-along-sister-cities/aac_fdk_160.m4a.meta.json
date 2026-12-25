@@ -1,0 +1,30 @@
+{
+  "encode_id": "aac_fdk_160",
+  "codec": "aac",
+  "encoder": "libfdk_aac",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libfdk_aac",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "aac",
+  "codec_profile": "LC",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 161.43,
+  "file_bitrate_kbps": 161.43,
+  "duration_s": 283.422,
+  "size_bytes": 5719150,
+  "encode_seconds": 2.6,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_hop-along-sister-cities/aac_fdk_160.m4a",
+  "sha256": "0364b6788edbe69d4b5fe9b4d941fbcd15183c2a52dc1fb216181b964daecf54",
+  "file_mtime": 1798150108.9351096,
+  "cached": false
+}

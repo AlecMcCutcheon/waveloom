@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_160",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 160,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "160k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 160.0,
+  "format_bitrate_kbps": 138.32,
+  "file_bitrate_kbps": 138.32,
+  "duration_s": 75.737,
+  "size_bytes": 1309502,
+  "encode_seconds": 1.15,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_music-delta-gospel/vorbis_160.ogg",
+  "sha256": "e1060b9c81486ab97544679e344c119fc99411e9b43839d3f4388fc2aa30f352",
+  "file_mtime": 1798150108.2191153,
+  "cached": false
+}

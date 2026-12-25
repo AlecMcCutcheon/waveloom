@@ -294,7 +294,7 @@ MB-01.
 - `RUN_REPORT.md:17-18` lists `experiments/real/results.json` and the null-test
   manifest as data sources; `README.md:508-549` lists real/synthetic artifacts.
 - I could verify Section 3 only by reading the original working copy at
-  `/var/mnt/NVME/Programs/audio-reconstruct/experiments/real/results.json`
+  `<repo>/experiments/real/results.json`
   read-only. A public clone cannot do that.
 
 **Why it matters**

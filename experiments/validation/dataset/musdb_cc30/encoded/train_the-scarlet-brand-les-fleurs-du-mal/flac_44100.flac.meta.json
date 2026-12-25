@@ -1,0 +1,32 @@
+{
+  "encode_id": "flac_44100",
+  "codec": "flac",
+  "encoder": "ffmpeg_flac",
+  "target_kbps": null,
+  "anchor": true,
+  "anchor_type": "lossless_downsample_flac",
+  "args": [
+    "-c:a",
+    "flac",
+    "-compression_level",
+    "8",
+    "-sample_fmt",
+    "s16",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "flac",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 0.0,
+  "format_bitrate_kbps": 743.54,
+  "file_bitrate_kbps": 743.54,
+  "duration_s": 303.637,
+  "size_bytes": 28220816,
+  "encode_seconds": 0.96,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/train_the-scarlet-brand-les-fleurs-du-mal/flac_44100.flac",
+  "sha256": "75fb6015647ce3599003953f9aae1e89e6ddbd798e28647a7ef280ecb6d7e69c",
+  "file_mtime": 1798150154.7277591,
+  "cached": false
+}

@@ -1,0 +1,42 @@
+{
+  "service": "AudioSR",
+  "model": "basic",
+  "device": "cuda:0",
+  "input": "<repo>/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt251.webm",
+  "input_info": {
+    "codec": "opus",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 386.261,
+    "size_bytes": 6556271
+  },
+  "output_wav": "<repo>/experiments/Y9CSY2Yu94Q/audiosr/audiosr-from-opus136.wav",
+  "output_flac": "<repo>/experiments/Y9CSY2Yu94Q/audiosr/audiosr-from-opus136.flac",
+  "sample_rate": 48000,
+  "channels": 1,
+  "duration_s": 386.253333,
+  "settings": {
+    "seed": 42,
+    "ddim_steps": 50,
+    "guidance_scale": 3.5,
+    "chunk_duration_s": 10.24,
+    "overlap_duration_s": 1.0,
+    "pre_lowpass_hz": null,
+    "mode": "super_resolution_long_audio"
+  },
+  "output": {
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -14.761,
+    "clipped_samples": 20
+  },
+  "timing": {
+    "decode_seconds": 0.636,
+    "inference_seconds": 157.833,
+    "total_seconds": 159.181
+  },
+  "versions": {
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "python": "3.10.20"
+  }
+}

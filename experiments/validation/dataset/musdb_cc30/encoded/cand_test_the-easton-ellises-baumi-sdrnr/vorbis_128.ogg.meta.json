@@ -1,0 +1,30 @@
+{
+  "encode_id": "vorbis_128",
+  "codec": "vorbis",
+  "encoder": "libvorbis",
+  "target_kbps": 128,
+  "anchor": false,
+  "anchor_type": "lossy_codec",
+  "args": [
+    "-c:a",
+    "libvorbis",
+    "-b:a",
+    "128k",
+    "-ar",
+    "44100"
+  ],
+  "sample_rate_hz": 44100,
+  "channels": 2,
+  "codec_name": "vorbis",
+  "codec_profile": "",
+  "stream_bitrate_kbps": 128.0,
+  "format_bitrate_kbps": 125.1,
+  "file_bitrate_kbps": 125.1,
+  "duration_s": 234.684,
+  "size_bytes": 3669848,
+  "encode_seconds": 3.05,
+  "path_rel": "experiments/validation/dataset/musdb_cc30/encoded/cand_test_the-easton-ellises-baumi-sdrnr/vorbis_128.ogg",
+  "sha256": "3e6b30724207dac290b69da9010dca7c24277966b9d0953ea0f14d5c526b4790",
+  "file_mtime": 1798150213.4513094,
+  "cached": false
+}

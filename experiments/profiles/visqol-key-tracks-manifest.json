@@ -1,0 +1,104 @@
+{
+  "entries": [
+    {
+      "label": "Solo Dolo raw fmt251 Opus",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm"
+    },
+    {
+      "label": "Solo Dolo raw fmt140 AAC",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a"
+    },
+    {
+      "label": "Solo Dolo raw fmt250 Opus",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm"
+    },
+    {
+      "label": "Solo Dolo raw fmt249 Opus",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm"
+    },
+    {
+      "label": "Solo Dolo raw fmt139 HE-AAC",
+      "path": "<repo>/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a"
+    },
+    {
+      "label": "Solo Dolo fused main",
+      "path": "<repo>/experiments/9f0iRfOBb6A/reconstructed.flac"
+    },
+    {
+      "label": "Solo Dolo profile low",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac"
+    },
+    {
+      "label": "Solo Dolo forced SR0.5 top",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac"
+    },
+    {
+      "label": "Solo Dolo forced SR1.0 top",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac"
+    },
+    {
+      "label": "Solo Dolo HE-AAC low alt",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac"
+    },
+    {
+      "label": "Solo Dolo AAC hard800 alt",
+      "path": "<repo>/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac"
+    },
+    {
+      "label": "Solo Dolo AudioSR CFG0.5 full",
+      "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav"
+    },
+    {
+      "label": "Solo Dolo AudioSR CFG1.0 full",
+      "path": "<repo>/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav"
+    },
+    {
+      "label": "Emergence raw fmt251 Opus",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt251.webm"
+    },
+    {
+      "label": "Emergence raw fmt140 AAC",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt140.m4a"
+    },
+    {
+      "label": "Emergence raw fmt250 Opus",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt250.webm"
+    },
+    {
+      "label": "Emergence raw fmt249 Opus",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt249.webm"
+    },
+    {
+      "label": "Emergence fused main",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/reconstructed.flac"
+    },
+    {
+      "label": "Emergence tuned low",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low.flac"
+    },
+    {
+      "label": "Emergence alt hard800",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/tuning/fused-hard800-aac-low.flac"
+    },
+    {
+      "label": "Emergence tuned + SR top g0.15",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low-asr-cfg0.5-top-g0.15.flac"
+    },
+    {
+      "label": "Emergence profile rule verify",
+      "path": "<repo>/experiments/profiles/verify/emergence-profile-rule.flac"
+    },
+    {
+      "label": "Emergence AudioSR CFG0.5 full",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/tuning/audiosr-cfg0.5-fused.flac"
+    },
+    {
+      "label": "Emergence AudioSR CFG1.0 full",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/candidates/audiosr-cfg1.0-fused.flac"
+    },
+    {
+      "label": "Emergence AudioSR CFG3.5 full",
+      "path": "<repo>/experiments/Y9CSY2Yu94Q/audiosr/audiosr-from-fused.flac"
+    }
+  ]
+}
