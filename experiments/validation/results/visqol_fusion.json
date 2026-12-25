@@ -1,0 +1,270 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono), external measurement",
+  "generated_at": "2026-12-25T00:08:03Z",
+  "windows": [
+    {
+      "start": 60,
+      "duration": 30
+    }
+  ],
+  "gain_matched": true,
+  "note": "ViSQOL is a perceptual estimate, not a listening test. Positive delta means the first-named method scored higher. Real ViSQOL subset updated after reference check: 4 valid songs, zbcwKVOpeKM excluded as bad reference; Y9CSY2Yu94Q and 9f0iRfOBb6A were restored after the external ViSQOL run and are not in this subset.",
+  "entries": [
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "label": "mp3_128",
+      "n": 15,
+      "mos_mean": 4.1047,
+      "notes": "Exact rule pair MP3 128k + Opus 128k; 30 s window from 60 s; 15 test tracks"
+    },
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "label": "opus_128",
+      "n": 15,
+      "mos_mean": 4.4773,
+      "notes": "Exact rule pair MP3 128k + Opus 128k; 30 s window from 60 s; 15 test tracks"
+    },
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "label": "spectral_weighted",
+      "n": 15,
+      "mos_mean": 4.4848,
+      "notes": "Exact rule pair MP3 128k + Opus 128k; 30 s window from 60 s; 15 test tracks"
+    },
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "label": "waveform_avg",
+      "n": 15,
+      "mos_mean": 4.4682,
+      "notes": "Exact rule pair MP3 128k + Opus 128k; 30 s window from 60 s; 15 test tracks"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "label": "aac_fmt140",
+      "n": 4,
+      "mos_mean": 4.1024,
+      "notes": "Rule-selected AAC (fmt140) + Opus (fmt251); 30 s window from 60 s; 4 valid songs (zbcwKVOpeKM rejected as leaked reference; ViSQOL subset predates restored Y9CSY2Yu94Q and 9f0iRfOBb6A)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "label": "opus_fmt251",
+      "n": 4,
+      "mos_mean": 4.5989,
+      "notes": "Rule-selected AAC (fmt140) + Opus (fmt251); 30 s window from 60 s; 4 valid songs (zbcwKVOpeKM rejected as leaked reference; ViSQOL subset predates restored Y9CSY2Yu94Q and 9f0iRfOBb6A)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "label": "spectral_weighted",
+      "n": 4,
+      "mos_mean": 4.6083,
+      "notes": "Rule-selected AAC (fmt140) + Opus (fmt251); 30 s window from 60 s; 4 valid songs (zbcwKVOpeKM rejected as leaked reference; ViSQOL subset predates restored Y9CSY2Yu94Q and 9f0iRfOBb6A)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "label": "waveform_avg",
+      "n": 4,
+      "mos_mean": 4.5546,
+      "notes": "Rule-selected AAC (fmt140) + Opus (fmt251); 30 s window from 60 s; 4 valid songs (zbcwKVOpeKM rejected as leaked reference; ViSQOL subset predates restored Y9CSY2Yu94Q and 9f0iRfOBb6A)"
+    }
+  ],
+  "comparisons": [
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "contrast": "spectral_weighted − waveform_avg",
+      "mean_delta": 0.0165,
+      "median_delta": -0.0036,
+      "wins": "7/15 (ties 0)"
+    },
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "contrast": "spectral_weighted − mp3_128",
+      "mean_delta": 0.3801,
+      "median_delta": 0.3741,
+      "wins": "15/15 (ties 0)"
+    },
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "contrast": "spectral_weighted − opus_128",
+      "mean_delta": 0.0075,
+      "median_delta": 0.0068,
+      "wins": "11/15 (ties 0)"
+    },
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "contrast": "waveform_avg − mp3_128",
+      "mean_delta": 0.3636,
+      "median_delta": 0.3599,
+      "wins": "15/15 (ties 0)"
+    },
+    {
+      "group": "controlled_test_rule_mp3_opus",
+      "contrast": "waveform_avg − opus_128",
+      "mean_delta": -0.0091,
+      "median_delta": 0.0043,
+      "wins": "8/15 (ties 0)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "contrast": "spectral_weighted − waveform_avg",
+      "mean_delta": 0.0537,
+      "median_delta": 0.0402,
+      "wins": "4/4 (ties 0)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "contrast": "spectral_weighted − aac_fmt140",
+      "mean_delta": 0.5059,
+      "median_delta": 0.4434,
+      "wins": "4/4 (ties 0)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "contrast": "spectral_weighted − opus_fmt251",
+      "mean_delta": 0.0094,
+      "median_delta": 0.0071,
+      "wins": "4/4 (ties 0)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "contrast": "waveform_avg − aac_fmt140",
+      "mean_delta": 0.4522,
+      "median_delta": 0.4103,
+      "wins": "4/4 (ties 0)"
+    },
+    {
+      "group": "real_songs_aac_opus",
+      "contrast": "waveform_avg − opus_fmt251",
+      "mean_delta": -0.0443,
+      "median_delta": -0.036,
+      "wins": "1/4 (ties 0)"
+    }
+  ],
+  "per_track": {
+    "controlled_test_rule_mp3_opus": {
+      "cand_test_the-easton-ellises-baumi-sdrnr": {
+        "mp3_128": 4.6095,
+        "opus_128": 4.6689,
+        "spectral_weighted": 4.6663,
+        "waveform_avg": 4.6829
+      },
+      "cand_train_clara-berry-and-wooldog-stella": {
+        "mp3_128": 4.0443,
+        "opus_128": 4.5146,
+        "spectral_weighted": 4.5175,
+        "waveform_avg": 4.4842
+      },
+      "cand_train_clara-berry-and-wooldog-waltz-for-my-victims": {
+        "mp3_128": 3.4661,
+        "opus_128": 4.0893,
+        "spectral_weighted": 4.106,
+        "waveform_avg": 3.9176
+      },
+      "cand_train_dreamers-of-the-ghetto-heavy-love": {
+        "mp3_128": 4.1079,
+        "opus_128": 4.4155,
+        "spectral_weighted": 4.4107,
+        "waveform_avg": 4.4433
+      },
+      "cand_train_secret-mountains-high-horse": {
+        "mp3_128": 4.0376,
+        "opus_128": 4.5347,
+        "spectral_weighted": 4.55,
+        "waveform_avg": 4.5613
+      },
+      "cand_train_strand-of-oaks-spacestation": {
+        "mp3_128": 4.2692,
+        "opus_128": 4.5841,
+        "spectral_weighted": 4.5931,
+        "waveform_avg": 4.5825
+      },
+      "train_avaluna-waterduct": {
+        "mp3_128": 3.9141,
+        "opus_128": 4.4198,
+        "spectral_weighted": 4.4458,
+        "waveform_avg": 4.1959
+      },
+      "train_celestial-shore-die-for-us": {
+        "mp3_128": 4.1769,
+        "opus_128": 4.3167,
+        "spectral_weighted": 4.3292,
+        "waveform_avg": 4.5368
+      },
+      "train_creepoid-oldtree": {
+        "mp3_128": 4.1143,
+        "opus_128": 4.5388,
+        "spectral_weighted": 4.5395,
+        "waveform_avg": 4.5431
+      },
+      "train_grants-punchdrunk": {
+        "mp3_128": 4.2556,
+        "opus_128": 4.5705,
+        "spectral_weighted": 4.5745,
+        "waveform_avg": 4.5558
+      },
+      "train_meaxic-you-listen": {
+        "mp3_128": 4.3455,
+        "opus_128": 4.6569,
+        "spectral_weighted": 4.6637,
+        "waveform_avg": 4.6281
+      },
+      "train_port-st-willow-stay-even": {
+        "mp3_128": 3.8278,
+        "opus_128": 4.4326,
+        "spectral_weighted": 4.4911,
+        "waveform_avg": 4.3767
+      },
+      "train_snowmine-curfews": {
+        "mp3_128": 4.3631,
+        "opus_128": 4.5549,
+        "spectral_weighted": 4.5332,
+        "waveform_avg": 4.6139
+      },
+      "train_sweet-lights-you-let-me-down": {
+        "mp3_128": 4.0796,
+        "opus_128": 4.5085,
+        "spectral_weighted": 4.5184,
+        "waveform_avg": 4.5366
+      },
+      "train_the-districts-vermont": {
+        "mp3_128": 3.9584,
+        "opus_128": 4.3538,
+        "spectral_weighted": 4.3325,
+        "waveform_avg": 4.3649
+      }
+    },
+    "real_songs_aac_opus": {
+      "OrhLn2XjMa8": {
+        "aac_fmt140": 4.1378,
+        "opus_fmt251": 4.5943,
+        "spectral_weighted": 4.6145,
+        "waveform_avg": 4.6123
+      },
+      "RJzS9DuzalA": {
+        "aac_fmt140": 4.2427,
+        "opus_fmt251": 4.6497,
+        "spectral_weighted": 4.6529,
+        "waveform_avg": 4.5887
+      },
+      "U0jcdVHbgcM": {
+        "aac_fmt140": 3.6801,
+        "opus_fmt251": 4.5077,
+        "spectral_weighted": 4.5167,
+        "waveform_avg": 4.3844
+      },
+      "V2uscv1zIds": {
+        "aac_fmt140": 4.3489,
+        "opus_fmt251": 4.6438,
+        "spectral_weighted": 4.6489,
+        "waveform_avg": 4.6328
+      }
+    },
+    "real_songs_aac_opus_excluded": {
+      "zbcwKVOpeKM": {
+        "aac_fmt140": 4.2689,
+        "opus_fmt251": 4.7321,
+        "spectral_weighted": 4.7249,
+        "waveform_avg": 4.6392
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+File           Codec   Rate/Ch  File kbps  Duration s
+-------------  ------  -------  ---------  ----------
+aac_128.m4a    aac     48000/2  137        12.00
+mp3_192.mp3    mp3     48000/2  192        12.00
+mp3_96.mp3     mp3     48000/2  96         12.00
+opus_96.ogg    opus    48000/2  146        12.01
+vorbis_q3.ogg  vorbis  48000/2  112        12.00
+
+Signal         RMS dB  Peak dB  Crest dB  Clip %  L/R corr  Quiet dB  BW95 Hz  BW99.9 Hz  Cutoff Hz  >16k %  Centroid Hz
+-------------  ------  -------  --------  ------  --------  --------  -------  ---------  ---------  ------  -----------
+aac_128.m4a    -25.3   -9.1     16.2      0.00    0.96      -34.9     445      16148      18141      0.11    291
+mp3_192.mp3    -25.5   -9.5     16.0      0.00    0.96      -35.1     445      17297      18914      0.19    309
+mp3_96.mp3     -25.7   -9.6     16.1      0.00    0.97      -35.3     445      12398      15117      0.00    255
+opus_96.ogg    -25.3   -9.3     15.9      0.00    0.97      -34.8     445      18727      20180      0.31    333
+vorbis_q3.ogg  -25.3   -9.3     16.0      0.00    0.97      -34.8     445      16500      18141      0.15    329
+
+Blind indicators only: higher bandwidth or lower noise does not prove closer sound.

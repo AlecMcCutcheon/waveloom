@@ -1,0 +1,42 @@
+{
+  "service": "AudioSR",
+  "model": "basic",
+  "device": "cuda:0",
+  "input": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-country1__opus_128.opus",
+  "input_info": {
+    "codec": "opus",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 30.0065,
+    "size_bytes": 491065
+  },
+  "output_wav": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__opus_128.wav",
+  "output_flac": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__opus_128.flac",
+  "sample_rate": 48000,
+  "channels": 1,
+  "duration_s": 30.0,
+  "settings": {
+    "seed": 42,
+    "ddim_steps": 50,
+    "guidance_scale": 3.5,
+    "chunk_duration_s": 10.24,
+    "overlap_duration_s": 1.0,
+    "pre_lowpass_hz": null,
+    "mode": "super_resolution_long_audio"
+  },
+  "output": {
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -15.344,
+    "clipped_samples": 2
+  },
+  "timing": {
+    "decode_seconds": 0.155,
+    "inference_seconds": 14.83,
+    "total_seconds": 15.137
+  },
+  "versions": {
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "python": "3.10.20"
+  }
+}

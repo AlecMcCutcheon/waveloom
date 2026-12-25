@@ -1,0 +1,40 @@
+# Build output and local tools
+/target/
+/bin/yt-dlp
+*.zip
+
+# Local downloads and copyrighted audio (never commit real-song audio)
+/downloads/
+*.wav
+*.flac
+*.m4a
+*.webm
+*.mp3
+*.ogg
+*.opus
+*.aac
+*.aiff
+*.m4a
+experiments/real/
+experiments/real_rejected/
+experiments/listening/
+experiments/listening_real/
+experiments/profiles/samples/
+experiments/profiles/verify/
+experiments/validation/dataset/
+experiments/validation/neural/*.flac
+experiments/9f0iRfOBb6A/
+experiments/Y9CSY2Yu94Q/
+experiments/synthetic/copies/
+experiments/synthetic/*.wav
+experiments/synthetic/*.flac
+
+# Public audio is limited to synthetic or cleared lossless test audio
+!docs/audio/
+!docs/audio/**
+!docs/audio/**/*.wav
+!docs/audio/**/*.flac
+
+# Local scratch
+*.log
+.DS_Store

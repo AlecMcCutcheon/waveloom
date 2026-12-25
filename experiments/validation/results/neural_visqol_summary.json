@@ -1,0 +1,104 @@
+{
+  "n_tracks": 6,
+  "rows": [
+    {
+      "label": "aac_128__audiosr",
+      "codec": "aac_128",
+      "method": "audiosr",
+      "n": 6,
+      "visqol_mos_mean": 3.8824833333333335,
+      "min": 3.3629,
+      "max": 4.2628,
+      "wins_vs_codec_input": 0,
+      "mean_delta_vs_codec_input": -0.5471499999999999
+    },
+    {
+      "label": "aac_128__codec_input",
+      "codec": "aac_128",
+      "method": "codec_input",
+      "n": 6,
+      "visqol_mos_mean": 4.429633333333332,
+      "min": 4.103,
+      "max": 4.5744,
+      "wins_vs_codec_input": 0,
+      "mean_delta_vs_codec_input": 0.0
+    },
+    {
+      "label": "aac_128__overtone_base",
+      "codec": "aac_128",
+      "method": "overtone_base",
+      "n": 6,
+      "visqol_mos_mean": 4.408233333333333,
+      "min": 4.1073,
+      "max": 4.6,
+      "wins_vs_codec_input": 4,
+      "mean_delta_vs_codec_input": -0.021400000000000013
+    },
+    {
+      "label": "mp3_128__audiosr",
+      "codec": "mp3_128",
+      "method": "audiosr",
+      "n": 6,
+      "visqol_mos_mean": 3.841633333333333,
+      "min": 3.1071,
+      "max": 4.3129,
+      "wins_vs_codec_input": 0,
+      "mean_delta_vs_codec_input": -0.4540833333333332
+    },
+    {
+      "label": "mp3_128__codec_input",
+      "codec": "mp3_128",
+      "method": "codec_input",
+      "n": 6,
+      "visqol_mos_mean": 4.295716666666666,
+      "min": 4.112,
+      "max": 4.4144,
+      "wins_vs_codec_input": 0,
+      "mean_delta_vs_codec_input": 0.0
+    },
+    {
+      "label": "mp3_128__overtone_base",
+      "codec": "mp3_128",
+      "method": "overtone_base",
+      "n": 6,
+      "visqol_mos_mean": 4.4440333333333335,
+      "min": 4.2247,
+      "max": 4.5814,
+      "wins_vs_codec_input": 6,
+      "mean_delta_vs_codec_input": 0.14831666666666696
+    },
+    {
+      "label": "opus_128__audiosr",
+      "codec": "opus_128",
+      "method": "audiosr",
+      "n": 6,
+      "visqol_mos_mean": 3.9264166666666664,
+      "min": 3.2601,
+      "max": 4.4805,
+      "wins_vs_codec_input": 0,
+      "mean_delta_vs_codec_input": -0.6323666666666666
+    },
+    {
+      "label": "opus_128__codec_input",
+      "codec": "opus_128",
+      "method": "codec_input",
+      "n": 6,
+      "visqol_mos_mean": 4.558783333333333,
+      "min": 4.1345,
+      "max": 4.6983,
+      "wins_vs_codec_input": 0,
+      "mean_delta_vs_codec_input": 0.0
+    },
+    {
+      "label": "opus_128__overtone_base",
+      "codec": "opus_128",
+      "method": "overtone_base",
+      "n": 6,
+      "visqol_mos_mean": 4.566633333333333,
+      "min": 4.2017,
+      "max": 4.7011,
+      "wins_vs_codec_input": 3,
+      "mean_delta_vs_codec_input": 0.007849999999999913
+    }
+  ]
+}

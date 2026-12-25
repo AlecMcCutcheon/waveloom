@@ -1,0 +1,5524 @@
+{
+  "tool": "audio-reconstruct UnCodec experiment",
+  "generated_at": "2026-12-25T02:53:48.838Z",
+  "baseline": "frozen simple rule blend: spectral-weighted fusion of fmt140 AAC + fmt251 Opus",
+  "frozen_blender": true,
+  "scoring": "Same Rust metrics::evaluate as experiments/real/results.json: full song, aligned, one least-squares gain, SNR gain dB, EW-LSD <=20 kHz.",
+  "uncodec": {
+    "repo": "https://github.com/SmezMorePrakezz/UnCodec",
+    "commit": "da9a43fad9b3c0a44b6aebc07783c73a46e06b56",
+    "checkpoints": {
+      "ytopus251": {
+        "file": "ytopus251-e100.pt",
+        "sha256": "ddd081c4b5515e6f7868080f31d83fb76b8c27fe810eb3e2b83ce31ed9d09d92"
+      },
+      "ytaac140": {
+        "file": "ytaac140-e100.pt",
+        "sha256": "f28653e87ac484cd5acece23aeb60ce2734e2fcb57df6338ec4761ac67bcc1c1"
+      }
+    },
+    "device": "NVIDIA GeForce RTX 3080, FP16 autocast",
+    "batch_size": 1,
+    "chunk_seconds": 4,
+    "noise_seed": 1234,
+    "inference_runs": 24,
+    "mean_inference_s": 4.779166666666667,
+    "min_inference_s": 3.44,
+    "max_inference_s": 6.78,
+    "processing": "restore.py with 50% Hann overlap-add; output 48 kHz 24-bit stereo WAV"
+  },
+  "variants": [
+    {
+      "id": "rule_blend",
+      "group": "frozen baseline",
+      "description": "Frozen simple rule: spectral-weighted blend of fmt140 AAC + fmt251 Opus",
+      "n": 6,
+      "mean_snr_gain_db": 20.295334666666665,
+      "mean_lsd_ew20_db": 0.5645098333333334,
+      "mean_delta_snr_db_vs_rule": 0,
+      "mean_delta_lsd_ew20_db_vs_rule": 0,
+      "mean_cutoff_hz": 19488.28125,
+      "min_cutoff_hz": 16523.4375,
+      "max_cutoff_hz": 20414.0625,
+      "mean_high_band_snr_db": 6.8322235000000004,
+      "mean_low_band_snr_db": 27.811073166666663,
+      "wins_snr_vs_rule": 0,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "raw_fmt140",
+      "group": "raw copy",
+      "description": "Raw YouTube AAC fmt140",
+      "n": 6,
+      "mean_snr_gain_db": 19.23517216666667,
+      "mean_lsd_ew20_db": 2.9629616666666667,
+      "mean_delta_snr_db_vs_rule": -1.0601625000000003,
+      "mean_delta_lsd_ew20_db_vs_rule": 2.3984518333333336,
+      "mean_cutoff_hz": 15777.34375,
+      "min_cutoff_hz": 15656.25,
+      "max_cutoff_hz": 15960.9375,
+      "mean_high_band_snr_db": 5.9946364999999995,
+      "mean_low_band_snr_db": 33.16256166666667,
+      "wins_snr_vs_rule": 0,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        -0.4836910000000003,
+        -2.0130029999999977,
+        -0.4714480000000023,
+        -0.395404000000001,
+        -0.8687310000000004,
+        -2.128698
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.52375,
+        0.710236,
+        1.028913,
+        11.00084,
+        0.885645,
+        0.241327
+      ]
+    },
+    {
+      "id": "raw_fmt251",
+      "group": "raw copy",
+      "description": "Raw YouTube Opus fmt251",
+      "n": 6,
+      "mean_snr_gain_db": 17.765289666666664,
+      "mean_lsd_ew20_db": 0.7117058333333334,
+      "mean_delta_snr_db_vs_rule": -2.5300450000000003,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.147196,
+      "mean_cutoff_hz": 19488.28125,
+      "min_cutoff_hz": 16523.4375,
+      "max_cutoff_hz": 20414.0625,
+      "mean_high_band_snr_db": 5.660965666666667,
+      "mean_low_band_snr_db": 23.332802333333333,
+      "wins_snr_vs_rule": 0,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        -3.9456740000000003,
+        -3.1030349999999984,
+        -0.7470370000000024,
+        -0.820119,
+        -3.677935999999999,
+        -2.8864690000000017
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.120004,
+        0.247456,
+        0.05757800000000013,
+        0.11699099999999996,
+        0.13454699999999997,
+        0.20659999999999995
+      ]
+    },
+    {
+      "id": "uncodec_fmt140",
+      "group": "model alone (no blending)",
+      "description": "UnCodec ytaac140 checkpoint applied to raw fmt140",
+      "n": 6,
+      "mean_snr_gain_db": 18.9401455,
+      "mean_lsd_ew20_db": 1.0594970000000001,
+      "mean_delta_snr_db_vs_rule": -1.3551891666666673,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.4949871666666667,
+      "mean_cutoff_hz": 19941.40625,
+      "min_cutoff_hz": 16101.5625,
+      "max_cutoff_hz": 24000,
+      "mean_high_band_snr_db": 5.390787666666667,
+      "mean_low_band_snr_db": 29.914075999999998,
+      "wins_snr_vs_rule": 0,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        -0.9507700000000021,
+        -2.123360999999999,
+        -0.6700610000000005,
+        -0.6003700000000016,
+        -1.5219079999999998,
+        -2.264665000000001
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.11221600000000004,
+        0.2664550000000001,
+        0.090314,
+        2.108643,
+        0.15933599999999998,
+        0.23295899999999997
+      ]
+    },
+    {
+      "id": "uncodec_fmt251",
+      "group": "model alone (no blending)",
+      "description": "UnCodec ytopus251 checkpoint applied to raw fmt251",
+      "n": 6,
+      "mean_snr_gain_db": 18.0676285,
+      "mean_lsd_ew20_db": 0.7222618333333334,
+      "mean_delta_snr_db_vs_rule": -2.227706166666667,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.15775199999999998,
+      "mean_cutoff_hz": 20617.1875,
+      "min_cutoff_hz": 16523.4375,
+      "max_cutoff_hz": 24000,
+      "mean_high_band_snr_db": 5.982792333333333,
+      "mean_low_band_snr_db": 24.689830166666667,
+      "wins_snr_vs_rule": 0,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        -3.1887679999999996,
+        -2.843868999999998,
+        -1.0569280000000028,
+        -0.9928070000000009,
+        -2.669055,
+        -2.614810000000002
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.12024600000000002,
+        0.23947300000000005,
+        0.06921899999999992,
+        0.18540999999999996,
+        0.13216899999999998,
+        0.19999499999999998
+      ]
+    },
+    {
+      "id": "uncodec_rule_opus",
+      "group": "blend before model",
+      "description": "Frozen rule blend -> UnCodec ytopus251 checkpoint",
+      "n": 6,
+      "mean_snr_gain_db": 20.168089500000004,
+      "mean_lsd_ew20_db": 0.5795301666666667,
+      "mean_delta_snr_db_vs_rule": -0.12724516666666683,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.015020333333333335,
+      "mean_cutoff_hz": 20621.09375,
+      "min_cutoff_hz": 16523.4375,
+      "max_cutoff_hz": 24000,
+      "mean_high_band_snr_db": 7.119768333333334,
+      "mean_low_band_snr_db": 27.771985666666666,
+      "wins_snr_vs_rule": 3,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        0.08564299999999747,
+        0.04922700000000191,
+        -0.6779340000000005,
+        -0.2972410000000014,
+        0.08286500000000174,
+        -0.00603100000000012
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.005735000000000018,
+        0.00216700000000003,
+        0.013369999999999993,
+        0.062504,
+        0.0027049999999999574,
+        0.0036410000000000053
+      ]
+    },
+    {
+      "id": "uncodec_rule_aac",
+      "group": "blend before model",
+      "description": "Frozen rule blend -> UnCodec ytaac140 checkpoint",
+      "n": 6,
+      "mean_snr_gain_db": 20.034061499999996,
+      "mean_lsd_ew20_db": 0.5668346666666667,
+      "mean_delta_snr_db_vs_rule": -0.2612731666666666,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.0023248333333333545,
+      "mean_cutoff_hz": 21632.8125,
+      "min_cutoff_hz": 16546.875,
+      "max_cutoff_hz": 24000,
+      "mean_high_band_snr_db": 6.364214999999999,
+      "mean_low_band_snr_db": 27.337614499999997,
+      "wins_snr_vs_rule": 0,
+      "wins_lsd_vs_rule": 1,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        -0.1733469999999997,
+        -0.18907899999999955,
+        -0.14124200000000187,
+        -0.5586200000000012,
+        -0.36036499999999805,
+        -0.1449859999999994
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.001474000000000003,
+        0.018569000000000058,
+        0.0013490000000000446,
+        -0.026850999999999958,
+        0.007166999999999979,
+        0.012241000000000002
+      ]
+    },
+    {
+      "id": "blend_uncodec_both",
+      "group": "model then blend",
+      "description": "UnCodec fmt140 + UnCodec fmt251 -> frozen spectral-weighted blend",
+      "n": 6,
+      "mean_snr_gain_db": 20.39504833333333,
+      "mean_lsd_ew20_db": 0.6016703333333334,
+      "mean_delta_snr_db_vs_rule": 0.09971366666666566,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.03716049999999999,
+      "mean_cutoff_hz": 20441.40625,
+      "min_cutoff_hz": 16523.4375,
+      "max_cutoff_hz": 24000,
+      "mean_high_band_snr_db": 6.941629833333333,
+      "mean_low_band_snr_db": 28.98173816666667,
+      "wins_snr_vs_rule": 4,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        0.40482399999999785,
+        0.13554300000000197,
+        -0.30928800000000223,
+        -0.07084800000000158,
+        0.37782299999999935,
+        0.060227999999998616
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.007276000000000005,
+        0.006886000000000059,
+        0.015213000000000032,
+        0.1661149999999999,
+        0.018524999999999958,
+        0.008948000000000012
+      ]
+    },
+    {
+      "id": "blend_uncodec251_raw140",
+      "group": "model then blend",
+      "description": "UnCodec fmt251 + raw fmt140 -> frozen spectral-weighted blend",
+      "n": 6,
+      "mean_snr_gain_db": 20.443943833333332,
+      "mean_lsd_ew20_db": 0.5775021666666668,
+      "mean_delta_snr_db_vs_rule": 0.1486091666666661,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.012992333333333347,
+      "mean_cutoff_hz": 20617.1875,
+      "min_cutoff_hz": 16523.4375,
+      "max_cutoff_hz": 24000,
+      "mean_high_band_snr_db": 7.1680785,
+      "mean_low_band_snr_db": 29.317294999999998,
+      "wins_snr_vs_rule": 4,
+      "wins_lsd_vs_rule": 4,
+      "wins_both_vs_rule": 4,
+      "per_song_delta_snr_db_vs_rule": [
+        0.5330569999999994,
+        0.1679390000000005,
+        -0.2603160000000031,
+        -0.2774150000000013,
+        0.6011990000000011,
+        0.12719099999999983
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        -0.0028719999999999857,
+        -0.003213999999999939,
+        0.00787199999999999,
+        0.07886000000000004,
+        -0.0015410000000000146,
+        -0.0011510000000000131
+      ]
+    },
+    {
+      "id": "blend_raw251_uncodec140",
+      "group": "model then blend",
+      "description": "raw fmt251 + UnCodec fmt140 -> frozen spectral-weighted blend",
+      "n": 6,
+      "mean_snr_gain_db": 20.262178,
+      "mean_lsd_ew20_db": 0.5796383333333334,
+      "mean_delta_snr_db_vs_rule": -0.03315666666666702,
+      "mean_delta_lsd_ew20_db_vs_rule": 0.015128500000000012,
+      "mean_cutoff_hz": 20414.0625,
+      "min_cutoff_hz": 16523.4375,
+      "max_cutoff_hz": 24000,
+      "mean_high_band_snr_db": 6.757276333333333,
+      "mean_low_band_snr_db": 27.67089366666666,
+      "wins_snr_vs_rule": 2,
+      "wins_lsd_vs_rule": 0,
+      "wins_both_vs_rule": 0,
+      "per_song_delta_snr_db_vs_rule": [
+        -0.10172200000000231,
+        0.010760000000001213,
+        -0.051819000000001836,
+        0.14632199999999962,
+        -0.159793999999998,
+        -0.04268700000000081
+      ],
+      "per_song_delta_lsd_ew20_db_vs_rule": [
+        0.008812000000000014,
+        0.00452600000000003,
+        0.00646100000000005,
+        0.04541200000000001,
+        0.01651999999999998,
+        0.009039999999999992
+      ]
+    }
+  ],
+  "songs": [
+    {
+      "song": "9f0iRfOBb6A",
+      "title": "Solo Dolo (Nightmare)",
+      "duration_s": 266.307,
+      "files": [
+        {
+          "label": "rule_blend",
+          "snr_gain_db": 26.039193,
+          "lsd_ew20_db": 0.224761,
+          "delta_snr_db_vs_rule": 0,
+          "delta_lsd_ew20_db_vs_rule": 0,
+          "cutoff_hz": 19968.75,
+          "high_band_snr_db": 9.354233,
+          "low_band_snr_db": 31.063901,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": -0.010655,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.115969,
+              "name": "Sub <60",
+              "snr_db": 29.230706
+            },
+            {
+              "bias_db": -0.008774,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.121026,
+              "name": "Bass 60-250",
+              "snr_db": 31.826951
+            },
+            {
+              "bias_db": -0.004739,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.152911,
+              "name": "Low-mid 250-500",
+              "snr_db": 32.134047
+            },
+            {
+              "bias_db": -0.006131,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.203065,
+              "name": "Mid 500-2k",
+              "snr_db": 29.540515
+            },
+            {
+              "bias_db": 0.01528,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.701232,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 18.604055
+            },
+            {
+              "bias_db": 0.039923,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.019643,
+              "name": "Presence 6k-10k",
+              "snr_db": 15.109915
+            },
+            {
+              "bias_db": 0.066423,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.418859,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.572213
+            },
+            {
+              "bias_db": 0.669674,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.324109,
+              "name": "Air 16k-20k",
+              "snr_db": 0.38057
+            },
+            {
+              "bias_db": -13.623677,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 39.050015,
+              "name": "Air 20k-24k",
+              "snr_db": -0.083557
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt140",
+          "snr_gain_db": 25.555502,
+          "lsd_ew20_db": 0.748511,
+          "delta_snr_db_vs_rule": -0.4836910000000003,
+          "delta_lsd_ew20_db_vs_rule": 0.52375,
+          "cutoff_hz": 15750,
+          "high_band_snr_db": 7.623512,
+          "low_band_snr_db": 37.288987,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": 0.001172,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.064872,
+              "name": "Sub <60",
+              "snr_db": 39.643174
+            },
+            {
+              "bias_db": -0.004003,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.084578,
+              "name": "Bass 60-250",
+              "snr_db": 37.425735
+            },
+            {
+              "bias_db": -0.007674,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.11334,
+              "name": "Low-mid 250-500",
+              "snr_db": 34.798053
+            },
+            {
+              "bias_db": -0.013241,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.233345,
+              "name": "Mid 500-2k",
+              "snr_db": 28.705769
+            },
+            {
+              "bias_db": -0.092417,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.125532,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.691555
+            },
+            {
+              "bias_db": -0.183213,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.578317,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.6998
+            },
+            {
+              "bias_db": -0.243971,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 5.192474,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 10.17069
+            },
+            {
+              "bias_db": -43.650606,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 74.28163,
+              "name": "Air 16k-20k",
+              "snr_db": 0.000046
+            },
+            {
+              "bias_db": -54.716044,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 74.049896,
+              "name": "Air 20k-24k",
+              "snr_db": -0.000054
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt251",
+          "snr_gain_db": 22.093519,
+          "lsd_ew20_db": 0.344765,
+          "delta_snr_db_vs_rule": -3.9456740000000003,
+          "delta_lsd_ew20_db_vs_rule": 0.120004,
+          "cutoff_hz": 19968.75,
+          "high_band_snr_db": 7.926759,
+          "low_band_snr_db": 25.448513,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": -0.035906,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.214281,
+              "name": "Sub <60",
+              "snr_db": 23.453769
+            },
+            {
+              "bias_db": -0.02851,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.227253,
+              "name": "Bass 60-250",
+              "snr_db": 26.072126
+            },
+            {
+              "bias_db": -0.018773,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.282505,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.819644
+            },
+            {
+              "bias_db": -0.020626,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.328457,
+              "name": "Mid 500-2k",
+              "snr_db": 25.482902
+            },
+            {
+              "bias_db": 0.00347,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.9258,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 16.467491
+            },
+            {
+              "bias_db": 0.018528,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.486388,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.70936
+            },
+            {
+              "bias_db": 0.011227,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.941662,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 10.678785
+            },
+            {
+              "bias_db": 0.652443,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.327575,
+              "name": "Air 16k-20k",
+              "snr_db": 0.392131
+            },
+            {
+              "bias_db": -13.636208,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 38.997312,
+              "name": "Air 20k-24k",
+              "snr_db": -0.083107
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt140",
+          "snr_gain_db": 25.088423,
+          "lsd_ew20_db": 0.336977,
+          "delta_snr_db_vs_rule": -0.9507700000000021,
+          "delta_lsd_ew20_db_vs_rule": 0.11221600000000004,
+          "cutoff_hz": 17648.4375,
+          "high_band_snr_db": 7.291987,
+          "low_band_snr_db": 34.396517,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": -0.051592,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.116856,
+              "name": "Sub <60",
+              "snr_db": 36.2359
+            },
+            {
+              "bias_db": -0.049872,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.134353,
+              "name": "Bass 60-250",
+              "snr_db": 34.812874
+            },
+            {
+              "bias_db": 0.000882,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.179576,
+              "name": "Low-mid 250-500",
+              "snr_db": 32.140778
+            },
+            {
+              "bias_db": 0.052217,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.286885,
+              "name": "Mid 500-2k",
+              "snr_db": 27.4779
+            },
+            {
+              "bias_db": -0.126111,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.093705,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.652315
+            },
+            {
+              "bias_db": -0.182065,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.529124,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.676506
+            },
+            {
+              "bias_db": -0.280712,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.518192,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 10.06596
+            },
+            {
+              "bias_db": -6.379321,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 15.293648,
+              "name": "Air 16k-20k",
+              "snr_db": -0.866506
+            },
+            {
+              "bias_db": 1.152906,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 12.47519,
+              "name": "Air 20k-24k",
+              "snr_db": -3.543866
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt251",
+          "snr_gain_db": 22.850425,
+          "lsd_ew20_db": 0.345007,
+          "delta_snr_db_vs_rule": -3.1887679999999996,
+          "delta_lsd_ew20_db_vs_rule": 0.12024600000000002,
+          "cutoff_hz": 19570.3125,
+          "high_band_snr_db": 8.23861,
+          "low_band_snr_db": 28.045024,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": -0.002471,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.21772,
+              "name": "Sub <60",
+              "snr_db": 29.199599
+            },
+            {
+              "bias_db": -0.014311,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.228282,
+              "name": "Bass 60-250",
+              "snr_db": 28.005747
+            },
+            {
+              "bias_db": -0.015685,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.283365,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.929725
+            },
+            {
+              "bias_db": -0.019534,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.331533,
+              "name": "Mid 500-2k",
+              "snr_db": 25.62575
+            },
+            {
+              "bias_db": -0.065057,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.943843,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 16.598113
+            },
+            {
+              "bias_db": -0.042981,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.468965,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.694248
+            },
+            {
+              "bias_db": -0.062082,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.869863,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 10.629641
+            },
+            {
+              "bias_db": -0.622844,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.725465,
+              "name": "Air 16k-20k",
+              "snr_db": 1.391942
+            },
+            {
+              "bias_db": 2.79017,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.211022,
+              "name": "Air 20k-24k",
+              "snr_db": -4.510673
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_opus",
+          "snr_gain_db": 26.124836,
+          "lsd_ew20_db": 0.230496,
+          "delta_snr_db_vs_rule": 0.08564299999999747,
+          "delta_lsd_ew20_db_vs_rule": 0.005735000000000018,
+          "cutoff_hz": 19593.75,
+          "high_band_snr_db": 9.612287,
+          "low_band_snr_db": 31.663937,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": 0.015674,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.149824,
+              "name": "Sub <60",
+              "snr_db": 30.048907
+            },
+            {
+              "bias_db": 0.000512,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.130456,
+              "name": "Bass 60-250",
+              "snr_db": 32.855751
+            },
+            {
+              "bias_db": -0.007345,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.157331,
+              "name": "Low-mid 250-500",
+              "snr_db": 32.087152
+            },
+            {
+              "bias_db": -0.009184,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.209899,
+              "name": "Mid 500-2k",
+              "snr_db": 29.534263
+            },
+            {
+              "bias_db": -0.0541,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.713733,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 18.710188
+            },
+            {
+              "bias_db": -0.027718,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.021322,
+              "name": "Presence 6k-10k",
+              "snr_db": 15.090904
+            },
+            {
+              "bias_db": -0.01973,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.394295,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.53749
+            },
+            {
+              "bias_db": -0.39066,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.652575,
+              "name": "Air 16k-20k",
+              "snr_db": 1.208469
+            },
+            {
+              "bias_db": 3.683867,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.062949,
+              "name": "Air 20k-24k",
+              "snr_db": -5.161894
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_aac",
+          "snr_gain_db": 25.865846,
+          "lsd_ew20_db": 0.226235,
+          "delta_snr_db_vs_rule": -0.1733469999999997,
+          "delta_lsd_ew20_db_vs_rule": 0.001474000000000003,
+          "cutoff_hz": 20460.9375,
+          "high_band_snr_db": 9.021089,
+          "low_band_snr_db": 30.896082,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": -0.023736,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.12149,
+              "name": "Sub <60",
+              "snr_db": 29.142675
+            },
+            {
+              "bias_db": -0.021085,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.129411,
+              "name": "Bass 60-250",
+              "snr_db": 31.627214
+            },
+            {
+              "bias_db": -0.006139,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.159362,
+              "name": "Low-mid 250-500",
+              "snr_db": 31.918357
+            },
+            {
+              "bias_db": 0.002958,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.209294,
+              "name": "Mid 500-2k",
+              "snr_db": 29.345495
+            },
+            {
+              "bias_db": 0.04448,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.698937,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 18.47397
+            },
+            {
+              "bias_db": 0.132779,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.01956,
+              "name": "Presence 6k-10k",
+              "snr_db": 14.882269
+            },
+            {
+              "bias_db": 0.153978,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.404434,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.221086
+            },
+            {
+              "bias_db": 0.972335,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.182506,
+              "name": "Air 16k-20k",
+              "snr_db": -0.040089
+            },
+            {
+              "bias_db": 7.382343,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 7.953791,
+              "name": "Air 20k-24k",
+              "snr_db": -8.024213
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec_both",
+          "snr_gain_db": 26.444017,
+          "lsd_ew20_db": 0.232037,
+          "delta_snr_db_vs_rule": 0.40482399999999785,
+          "delta_lsd_ew20_db_vs_rule": 0.007276000000000005,
+          "cutoff_hz": 19218.75,
+          "high_band_snr_db": 9.620061,
+          "low_band_snr_db": 33.192792,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": -0.021648,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.120283,
+              "name": "Sub <60",
+              "snr_db": 34.374261
+            },
+            {
+              "bias_db": -0.025453,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.131394,
+              "name": "Bass 60-250",
+              "snr_db": 33.309197
+            },
+            {
+              "bias_db": 0.000862,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.164715,
+              "name": "Low-mid 250-500",
+              "snr_db": 31.894916
+            },
+            {
+              "bias_db": 0.027572,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.217071,
+              "name": "Mid 500-2k",
+              "snr_db": 29.31347
+            },
+            {
+              "bias_db": -0.037833,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.704533,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 18.656641
+            },
+            {
+              "bias_db": 0.005342,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.014162,
+              "name": "Presence 6k-10k",
+              "snr_db": 15.084666
+            },
+            {
+              "bias_db": -0.012885,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.413964,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.519257
+            },
+            {
+              "bias_db": -1.575857,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.192905,
+              "name": "Air 16k-20k",
+              "snr_db": 1.25626
+            },
+            {
+              "bias_db": 2.812237,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.08695,
+              "name": "Air 20k-24k",
+              "snr_db": -4.515173
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec251_raw140",
+          "snr_gain_db": 26.57225,
+          "lsd_ew20_db": 0.221889,
+          "delta_snr_db_vs_rule": 0.5330569999999994,
+          "delta_lsd_ew20_db_vs_rule": -0.0028719999999999857,
+          "cutoff_hz": 19570.3125,
+          "high_band_snr_db": 9.668646,
+          "low_band_snr_db": 33.572517,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": 0.00477,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.109127,
+              "name": "Sub <60",
+              "snr_db": 34.815798
+            },
+            {
+              "bias_db": -0.002617,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.121261,
+              "name": "Bass 60-250",
+              "snr_db": 33.598945
+            },
+            {
+              "bias_db": -0.004104,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.151127,
+              "name": "Low-mid 250-500",
+              "snr_db": 32.302807
+            },
+            {
+              "bias_db": -0.006615,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.200713,
+              "name": "Mid 500-2k",
+              "snr_db": 29.732127
+            },
+            {
+              "bias_db": -0.021066,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.702691,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 18.707678
+            },
+            {
+              "bias_db": 0.006712,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.020662,
+              "name": "Presence 6k-10k",
+              "snr_db": 15.089912
+            },
+            {
+              "bias_db": 0.023242,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.399211,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.527924
+            },
+            {
+              "bias_db": -0.615955,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.722767,
+              "name": "Air 16k-20k",
+              "snr_db": 1.388104
+            },
+            {
+              "bias_db": 2.799889,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.207848,
+              "name": "Air 20k-24k",
+              "snr_db": -4.51712
+            }
+          ]
+        },
+        {
+          "label": "blend_raw251_uncodec140",
+          "snr_gain_db": 25.937471,
+          "lsd_ew20_db": 0.233573,
+          "delta_snr_db_vs_rule": -0.10172200000000231,
+          "delta_lsd_ew20_db_vs_rule": 0.008812000000000014,
+          "cutoff_hz": 19968.75,
+          "high_band_snr_db": 9.402074,
+          "low_band_snr_db": 30.823087,
+          "lag_samples": -13,
+          "bands": [
+            {
+              "bias_db": -0.036803,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.12791,
+              "name": "Sub <60",
+              "snr_db": 29.115229
+            },
+            {
+              "bias_db": -0.03146,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.132832,
+              "name": "Bass 60-250",
+              "snr_db": 31.621583
+            },
+            {
+              "bias_db": 0.000225,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.16688,
+              "name": "Low-mid 250-500",
+              "snr_db": 31.732449
+            },
+            {
+              "bias_db": 0.027973,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.219867,
+              "name": "Mid 500-2k",
+              "snr_db": 29.138641
+            },
+            {
+              "bias_db": -0.001392,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.701696,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 18.570321
+            },
+            {
+              "bias_db": 0.038573,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.010547,
+              "name": "Presence 6k-10k",
+              "snr_db": 15.110481
+            },
+            {
+              "bias_db": 0.030623,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.411823,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.579136
+            },
+            {
+              "bias_db": -0.299682,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.190702,
+              "name": "Air 16k-20k",
+              "snr_db": 0.516604
+            },
+            {
+              "bias_db": 1.140122,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 12.408721,
+              "name": "Air 20k-24k",
+              "snr_db": -3.505992
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "song": "OrhLn2XjMa8",
+      "title": "Bully",
+      "duration_s": 242.747,
+      "files": [
+        {
+          "label": "rule_blend",
+          "snr_gain_db": 19.482113,
+          "lsd_ew20_db": 0.561363,
+          "delta_snr_db_vs_rule": 0,
+          "delta_lsd_ew20_db_vs_rule": 0,
+          "cutoff_hz": 20015.625,
+          "high_band_snr_db": 6.534469,
+          "low_band_snr_db": 26.645214,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.05068,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.256293,
+              "name": "Sub <60",
+              "snr_db": 25.549415
+            },
+            {
+              "bias_db": -0.055837,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.196491,
+              "name": "Bass 60-250",
+              "snr_db": 29.186024
+            },
+            {
+              "bias_db": -0.040812,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.338195,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.200203
+            },
+            {
+              "bias_db": -0.051481,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.496628,
+              "name": "Mid 500-2k",
+              "snr_db": 22.039346
+            },
+            {
+              "bias_db": -0.027496,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.021746,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.856228
+            },
+            {
+              "bias_db": 0.027115,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.42028,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.999015
+            },
+            {
+              "bias_db": 0.1396,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.241786,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.459044
+            },
+            {
+              "bias_db": 2.496485,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.568174,
+              "name": "Air 16k-20k",
+              "snr_db": -2.854651
+            },
+            {
+              "bias_db": -14.078752,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 50.109765,
+              "name": "Air 20k-24k",
+              "snr_db": -0.116356
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt140",
+          "snr_gain_db": 17.46911,
+          "lsd_ew20_db": 1.271599,
+          "delta_snr_db_vs_rule": -2.0130029999999977,
+          "delta_lsd_ew20_db_vs_rule": 0.710236,
+          "cutoff_hz": 15773.4375,
+          "high_band_snr_db": 5.784558,
+          "low_band_snr_db": 32.992895,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.049948,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.128364,
+              "name": "Sub <60",
+              "snr_db": 34.219208
+            },
+            {
+              "bias_db": -0.055056,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.126839,
+              "name": "Bass 60-250",
+              "snr_db": 34.373766
+            },
+            {
+              "bias_db": -0.06048,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.197336,
+              "name": "Low-mid 250-500",
+              "snr_db": 30.385711
+            },
+            {
+              "bias_db": -0.086012,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.675182,
+              "name": "Mid 500-2k",
+              "snr_db": 19.868583
+            },
+            {
+              "bias_db": -0.136001,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.5397,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 12.973607
+            },
+            {
+              "bias_db": -0.223353,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.297316,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.906775
+            },
+            {
+              "bias_db": -0.225926,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 6.007747,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.445569
+            },
+            {
+              "bias_db": -39.092526,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 74.355716,
+              "name": "Air 16k-20k",
+              "snr_db": 0.001329
+            },
+            {
+              "bias_db": -62.797466,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 79.784386,
+              "name": "Air 20k-24k",
+              "snr_db": -0.000008
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt251",
+          "snr_gain_db": 16.379078,
+          "lsd_ew20_db": 0.808819,
+          "delta_snr_db_vs_rule": -3.1030349999999984,
+          "delta_lsd_ew20_db_vs_rule": 0.247456,
+          "cutoff_hz": 20015.625,
+          "high_band_snr_db": 5.112623,
+          "low_band_snr_db": 21.10387,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.114888,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.475868,
+              "name": "Sub <60",
+              "snr_db": 20.107914
+            },
+            {
+              "bias_db": -0.108682,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.378281,
+              "name": "Bass 60-250",
+              "snr_db": 23.527393
+            },
+            {
+              "bias_db": -0.083564,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.649483,
+              "name": "Low-mid 250-500",
+              "snr_db": 19.676303
+            },
+            {
+              "bias_db": -0.0907,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.736699,
+              "name": "Mid 500-2k",
+              "snr_db": 18.675293
+            },
+            {
+              "bias_db": -0.09748,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.398515,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.325987
+            },
+            {
+              "bias_db": -0.126677,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.912152,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.94861
+            },
+            {
+              "bias_db": -0.154784,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.132441,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.208543
+            },
+            {
+              "bias_db": 2.448904,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.57983,
+              "name": "Air 16k-20k",
+              "snr_db": -2.819284
+            },
+            {
+              "bias_db": -14.128269,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 49.803218,
+              "name": "Air 20k-24k",
+              "snr_db": -0.114745
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt140",
+          "snr_gain_db": 17.358752,
+          "lsd_ew20_db": 0.827818,
+          "delta_snr_db_vs_rule": -2.123360999999999,
+          "delta_lsd_ew20_db_vs_rule": 0.2664550000000001,
+          "cutoff_hz": 21960.9375,
+          "high_band_snr_db": 5.184861,
+          "low_band_snr_db": 29.599225,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": 0.073002,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.223006,
+              "name": "Sub <60",
+              "snr_db": 30.439419
+            },
+            {
+              "bias_db": 0.019023,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.220842,
+              "name": "Bass 60-250",
+              "snr_db": 30.708524
+            },
+            {
+              "bias_db": 0.017127,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.297911,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.649732
+            },
+            {
+              "bias_db": -0.077136,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.694502,
+              "name": "Mid 500-2k",
+              "snr_db": 19.596101
+            },
+            {
+              "bias_db": -0.162447,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.529407,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 12.972455
+            },
+            {
+              "bias_db": -0.574366,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.353737,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.914986
+            },
+            {
+              "bias_db": -1.008527,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.632097,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.261943
+            },
+            {
+              "bias_db": -2.929498,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 11.773842,
+              "name": "Air 16k-20k",
+              "snr_db": -1.622347
+            },
+            {
+              "bias_db": -0.159191,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 12.671519,
+              "name": "Air 20k-24k",
+              "snr_db": -2.790621
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt251",
+          "snr_gain_db": 16.638244,
+          "lsd_ew20_db": 0.800836,
+          "delta_snr_db_vs_rule": -2.843868999999998,
+          "delta_lsd_ew20_db_vs_rule": 0.23947300000000005,
+          "cutoff_hz": 22687.5,
+          "high_band_snr_db": 5.679663,
+          "low_band_snr_db": 22.350094,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.048859,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.445278,
+              "name": "Sub <60",
+              "snr_db": 22.95051
+            },
+            {
+              "bias_db": -0.068875,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.36692,
+              "name": "Bass 60-250",
+              "snr_db": 24.331391
+            },
+            {
+              "bias_db": -0.077999,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.647383,
+              "name": "Low-mid 250-500",
+              "snr_db": 19.768381
+            },
+            {
+              "bias_db": -0.071129,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.734616,
+              "name": "Mid 500-2k",
+              "snr_db": 18.787211
+            },
+            {
+              "bias_db": -0.135309,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.399384,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.370363
+            },
+            {
+              "bias_db": -0.194931,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.883692,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.898847
+            },
+            {
+              "bias_db": -0.285119,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.003556,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.174553
+            },
+            {
+              "bias_db": -0.114765,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.258675,
+              "name": "Air 16k-20k",
+              "snr_db": -1.034412
+            },
+            {
+              "bias_db": 2.981921,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.604168,
+              "name": "Air 20k-24k",
+              "snr_db": -4.540324
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_opus",
+          "snr_gain_db": 19.53134,
+          "lsd_ew20_db": 0.56353,
+          "delta_snr_db_vs_rule": 0.04922700000000191,
+          "delta_lsd_ew20_db_vs_rule": 0.00216700000000003,
+          "cutoff_hz": 22664.0625,
+          "high_band_snr_db": 7.061777,
+          "low_band_snr_db": 27.234228,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": 0.010511,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.26076,
+              "name": "Sub <60",
+              "snr_db": 26.6711
+            },
+            {
+              "bias_db": -0.019318,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.194631,
+              "name": "Bass 60-250",
+              "snr_db": 29.834773
+            },
+            {
+              "bias_db": -0.043587,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.34309,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.196811
+            },
+            {
+              "bias_db": -0.043601,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.500432,
+              "name": "Mid 500-2k",
+              "snr_db": 22.104936
+            },
+            {
+              "bias_db": -0.072082,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.03088,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.853373
+            },
+            {
+              "bias_db": -0.054729,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.4277,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.904809
+            },
+            {
+              "bias_db": -0.025704,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.201477,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.487241
+            },
+            {
+              "bias_db": 0.119806,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.04105,
+              "name": "Air 16k-20k",
+              "snr_db": -1.20672
+            },
+            {
+              "bias_db": 3.556227,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.230061,
+              "name": "Air 20k-24k",
+              "snr_db": -5.083035
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_aac",
+          "snr_gain_db": 19.293034,
+          "lsd_ew20_db": 0.579932,
+          "delta_snr_db_vs_rule": -0.18907899999999955,
+          "delta_lsd_ew20_db_vs_rule": 0.018569000000000058,
+          "cutoff_hz": 23812.5,
+          "high_band_snr_db": 6.344527,
+          "low_band_snr_db": 25.887995,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": 0.072303,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.296621,
+              "name": "Sub <60",
+              "snr_db": 24.97303
+            },
+            {
+              "bias_db": -0.000588,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.258054,
+              "name": "Bass 60-250",
+              "snr_db": 27.926434
+            },
+            {
+              "bias_db": -0.046175,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.371089,
+              "name": "Low-mid 250-500",
+              "snr_db": 24.76452
+            },
+            {
+              "bias_db": -0.11778,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.517197,
+              "name": "Mid 500-2k",
+              "snr_db": 21.844117
+            },
+            {
+              "bias_db": -0.049822,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.023071,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.773232
+            },
+            {
+              "bias_db": -0.136393,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.448352,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.855839
+            },
+            {
+              "bias_db": -0.350159,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.346599,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.029825
+            },
+            {
+              "bias_db": 2.423251,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.090833,
+              "name": "Air 16k-20k",
+              "snr_db": -2.852083
+            },
+            {
+              "bias_db": 7.341462,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.303893,
+              "name": "Air 20k-24k",
+              "snr_db": -8.02816
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec_both",
+          "snr_gain_db": 19.617656,
+          "lsd_ew20_db": 0.568249,
+          "delta_snr_db_vs_rule": 0.13554300000000197,
+          "delta_lsd_ew20_db_vs_rule": 0.006886000000000059,
+          "cutoff_hz": 22148.4375,
+          "high_band_snr_db": 7.096135,
+          "low_band_snr_db": 27.83317,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": 0.045321,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.233111,
+              "name": "Sub <60",
+              "snr_db": 28.419992
+            },
+            {
+              "bias_db": 0.004202,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.20394,
+              "name": "Bass 60-250",
+              "snr_db": 29.728316
+            },
+            {
+              "bias_db": 0.003872,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.339049,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.351203
+            },
+            {
+              "bias_db": -0.037547,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.501674,
+              "name": "Mid 500-2k",
+              "snr_db": 22.016358
+            },
+            {
+              "bias_db": -0.061918,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.028696,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.840003
+            },
+            {
+              "bias_db": -0.201505,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.458131,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.95969
+            },
+            {
+              "bias_db": -0.37914,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.332584,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.415255
+            },
+            {
+              "bias_db": -0.7305,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.712231,
+              "name": "Air 16k-20k",
+              "snr_db": -1.08654
+            },
+            {
+              "bias_db": 2.310003,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.846014,
+              "name": "Air 20k-24k",
+              "snr_db": -4.090707
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec251_raw140",
+          "snr_gain_db": 19.650052,
+          "lsd_ew20_db": 0.558149,
+          "delta_snr_db_vs_rule": 0.1679390000000005,
+          "delta_lsd_ew20_db_vs_rule": -0.003213999999999939,
+          "cutoff_hz": 22687.5,
+          "high_band_snr_db": 7.114954,
+          "low_band_snr_db": 27.961932,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.021644,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.22491,
+              "name": "Sub <60",
+              "snr_db": 28.558398
+            },
+            {
+              "bias_db": -0.036585,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.190879,
+              "name": "Bass 60-250",
+              "snr_db": 29.955549
+            },
+            {
+              "bias_db": -0.039077,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.332641,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.37185
+            },
+            {
+              "bias_db": -0.042494,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.494236,
+              "name": "Mid 500-2k",
+              "snr_db": 22.133631
+            },
+            {
+              "bias_db": -0.047645,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.024402,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.875021
+            },
+            {
+              "bias_db": -0.016022,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.421921,
+              "name": "Presence 6k-10k",
+              "snr_db": 12.947447
+            },
+            {
+              "bias_db": 0.051516,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.199543,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.442625
+            },
+            {
+              "bias_db": -0.097039,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.2478,
+              "name": "Air 16k-20k",
+              "snr_db": -1.045211
+            },
+            {
+              "bias_db": 3.006974,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.59401,
+              "name": "Air 20k-24k",
+              "snr_db": -4.557276
+            }
+          ]
+        },
+        {
+          "label": "blend_raw251_uncodec140",
+          "snr_gain_db": 19.492873,
+          "lsd_ew20_db": 0.565889,
+          "delta_snr_db_vs_rule": 0.010760000000001213,
+          "delta_lsd_ew20_db_vs_rule": 0.00452600000000003,
+          "cutoff_hz": 21984.375,
+          "high_band_snr_db": 6.763492,
+          "low_band_snr_db": 26.634756,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": 0.018324,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.25234,
+              "name": "Sub <60",
+              "snr_db": 25.573053
+            },
+            {
+              "bias_db": -0.013596,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.205767,
+              "name": "Bass 60-250",
+              "snr_db": 29.105889
+            },
+            {
+              "bias_db": 0.002178,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.342423,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.225326
+            },
+            {
+              "bias_db": -0.04571,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.503856,
+              "name": "Mid 500-2k",
+              "snr_db": 21.94061
+            },
+            {
+              "bias_db": -0.042345,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.024351,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.835329
+            },
+            {
+              "bias_db": -0.152108,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.443411,
+              "name": "Presence 6k-10k",
+              "snr_db": 13.038782
+            },
+            {
+              "bias_db": -0.257193,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.312208,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.483653
+            },
+            {
+              "bias_db": 1.291809,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.968392,
+              "name": "Air 16k-20k",
+              "snr_db": -2.23196
+            },
+            {
+              "bias_db": -0.052872,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 12.676861,
+              "name": "Air 20k-24k",
+              "snr_db": -2.830048
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "song": "RJzS9DuzalA",
+      "title": "Kaancepts 2",
+      "duration_s": 333.543,
+      "files": [
+        {
+          "label": "rule_blend",
+          "snr_gain_db": 18.385204,
+          "lsd_ew20_db": 0.953522,
+          "delta_snr_db_vs_rule": 0,
+          "delta_lsd_ew20_db_vs_rule": 0,
+          "cutoff_hz": 20015.625,
+          "high_band_snr_db": 4.463694,
+          "low_band_snr_db": 24.721023,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": -0.018418,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.250506,
+              "name": "Sub <60",
+              "snr_db": 23.509969
+            },
+            {
+              "bias_db": -0.022059,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.334106,
+              "name": "Bass 60-250",
+              "snr_db": 25.345061
+            },
+            {
+              "bias_db": -0.028117,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.658773,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.308039
+            },
+            {
+              "bias_db": -0.03727,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.155084,
+              "name": "Mid 500-2k",
+              "snr_db": 21.632401
+            },
+            {
+              "bias_db": -0.18619,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.879248,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.830794
+            },
+            {
+              "bias_db": -0.96446,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.903617,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.334447
+            },
+            {
+              "bias_db": -2.093339,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.380111,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.385512
+            },
+            {
+              "bias_db": -2.254522,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 8.797777,
+              "name": "Air 16k-20k",
+              "snr_db": -0.328877
+            },
+            {
+              "bias_db": -1.852613,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 27.225658,
+              "name": "Air 20k-24k",
+              "snr_db": -1.905176
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt140",
+          "snr_gain_db": 17.913756,
+          "lsd_ew20_db": 1.982435,
+          "delta_snr_db_vs_rule": -0.4714480000000023,
+          "delta_lsd_ew20_db_vs_rule": 1.028913,
+          "cutoff_hz": 15773.4375,
+          "high_band_snr_db": 4.415799,
+          "low_band_snr_db": 23.128062,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": -0.003459,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.25327,
+              "name": "Sub <60",
+              "snr_db": 20.064573
+            },
+            {
+              "bias_db": -0.022767,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.320034,
+              "name": "Bass 60-250",
+              "snr_db": 23.923324
+            },
+            {
+              "bias_db": -0.032308,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.654112,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.39629
+            },
+            {
+              "bias_db": -0.051989,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.166386,
+              "name": "Mid 500-2k",
+              "snr_db": 21.504237
+            },
+            {
+              "bias_db": -0.274295,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.984866,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.302133
+            },
+            {
+              "bias_db": -1.121202,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.231893,
+              "name": "Presence 6k-10k",
+              "snr_db": 7.974973
+            },
+            {
+              "bias_db": -2.266713,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 5.336022,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.272426
+            },
+            {
+              "bias_db": -41.567735,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 83.543135,
+              "name": "Air 16k-20k",
+              "snr_db": -0.000001
+            },
+            {
+              "bias_db": -48.935826,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 79.671813,
+              "name": "Air 20k-24k",
+              "snr_db": -0.000019
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt251",
+          "snr_gain_db": 17.638167,
+          "lsd_ew20_db": 1.0111,
+          "delta_snr_db_vs_rule": -0.7470370000000024,
+          "delta_lsd_ew20_db_vs_rule": 0.05757800000000013,
+          "cutoff_hz": 20015.625,
+          "high_band_snr_db": 4.215931,
+          "low_band_snr_db": 25.185123,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": -0.048327,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.30032,
+              "name": "Sub <60",
+              "snr_db": 26.536649
+            },
+            {
+              "bias_db": -0.038928,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.396824,
+              "name": "Bass 60-250",
+              "snr_db": 24.994374
+            },
+            {
+              "bias_db": -0.040842,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.696114,
+              "name": "Low-mid 250-500",
+              "snr_db": 24.024345
+            },
+            {
+              "bias_db": -0.046289,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.192613,
+              "name": "Mid 500-2k",
+              "snr_db": 20.557942
+            },
+            {
+              "bias_db": -0.174465,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.962404,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.209468
+            },
+            {
+              "bias_db": -0.936405,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.13755,
+              "name": "Presence 6k-10k",
+              "snr_db": 7.949694
+            },
+            {
+              "bias_db": -2.082365,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.826971,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.021388
+            },
+            {
+              "bias_db": -2.27059,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 8.807538,
+              "name": "Air 16k-20k",
+              "snr_db": -0.32329
+            },
+            {
+              "bias_db": -1.869336,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 28.184779,
+              "name": "Air 20k-24k",
+              "snr_db": -1.898816
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt140",
+          "snr_gain_db": 17.715143,
+          "lsd_ew20_db": 1.043836,
+          "delta_snr_db_vs_rule": -0.6700610000000005,
+          "delta_lsd_ew20_db_vs_rule": 0.090314,
+          "cutoff_hz": 20203.125,
+          "high_band_snr_db": 4.156443,
+          "low_band_snr_db": 22.694801,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": -0.044502,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.310132,
+              "name": "Sub <60",
+              "snr_db": 19.894452
+            },
+            {
+              "bias_db": -0.006428,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.348623,
+              "name": "Bass 60-250",
+              "snr_db": 23.663998
+            },
+            {
+              "bias_db": -0.018123,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.68712,
+              "name": "Low-mid 250-500",
+              "snr_db": 24.525954
+            },
+            {
+              "bias_db": -0.044667,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.180186,
+              "name": "Mid 500-2k",
+              "snr_db": 21.190106
+            },
+            {
+              "bias_db": -0.351133,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.995689,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.222961
+            },
+            {
+              "bias_db": -1.190848,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.263028,
+              "name": "Presence 6k-10k",
+              "snr_db": 7.919488
+            },
+            {
+              "bias_db": -2.312238,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.823237,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.226807
+            },
+            {
+              "bias_db": -7.643313,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 16.115347,
+              "name": "Air 16k-20k",
+              "snr_db": -0.676966
+            },
+            {
+              "bias_db": 12.394179,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 12.482106,
+              "name": "Air 20k-24k",
+              "snr_db": -12.607355
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt251",
+          "snr_gain_db": 17.328276,
+          "lsd_ew20_db": 1.022741,
+          "delta_snr_db_vs_rule": -1.0569280000000028,
+          "delta_lsd_ew20_db_vs_rule": 0.06921899999999992,
+          "cutoff_hz": 20882.8125,
+          "high_band_snr_db": 4.287709,
+          "low_band_snr_db": 22.636955,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": 0.003077,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.333862,
+              "name": "Sub <60",
+              "snr_db": 20.401346
+            },
+            {
+              "bias_db": -0.038722,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.405546,
+              "name": "Bass 60-250",
+              "snr_db": 23.513391
+            },
+            {
+              "bias_db": -0.049977,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.698982,
+              "name": "Low-mid 250-500",
+              "snr_db": 23.996127
+            },
+            {
+              "bias_db": -0.059827,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.196774,
+              "name": "Mid 500-2k",
+              "snr_db": 20.542692
+            },
+            {
+              "bias_db": -0.220576,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.974573,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.181903
+            },
+            {
+              "bias_db": -1.017487,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.180233,
+              "name": "Presence 6k-10k",
+              "snr_db": 7.906871
+            },
+            {
+              "bias_db": -2.182087,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.865977,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 4.977617
+            },
+            {
+              "bias_db": -3.606812,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 9.755351,
+              "name": "Air 16k-20k",
+              "snr_db": -0.021361
+            },
+            {
+              "bias_db": 13.865249,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.60128,
+              "name": "Air 20k-24k",
+              "snr_db": -14.005794
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_opus",
+          "snr_gain_db": 17.70727,
+          "lsd_ew20_db": 0.966892,
+          "delta_snr_db_vs_rule": -0.6779340000000005,
+          "delta_lsd_ew20_db_vs_rule": 0.013369999999999993,
+          "cutoff_hz": 20695.3125,
+          "high_band_snr_db": 4.527871,
+          "low_band_snr_db": 22.016656,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": 0.028356,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.310437,
+              "name": "Sub <60",
+              "snr_db": 17.900133
+            },
+            {
+              "bias_db": -0.028336,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.347866,
+              "name": "Bass 60-250",
+              "snr_db": 22.917878
+            },
+            {
+              "bias_db": -0.043416,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.661873,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.231956
+            },
+            {
+              "bias_db": -0.056453,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.158711,
+              "name": "Mid 500-2k",
+              "snr_db": 21.590672
+            },
+            {
+              "bias_db": -0.232488,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.890911,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.79077
+            },
+            {
+              "bias_db": -1.039166,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.951471,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.287885
+            },
+            {
+              "bias_db": -2.179362,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.439735,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.341192
+            },
+            {
+              "bias_db": -3.472673,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 9.64285,
+              "name": "Air 16k-20k",
+              "snr_db": -0.045463
+            },
+            {
+              "bias_db": 13.518147,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.801194,
+              "name": "Air 20k-24k",
+              "snr_db": -13.695604
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_aac",
+          "snr_gain_db": 18.243962,
+          "lsd_ew20_db": 0.954871,
+          "delta_snr_db_vs_rule": -0.14124200000000187,
+          "delta_lsd_ew20_db_vs_rule": 0.0013490000000000446,
+          "cutoff_hz": 21937.5,
+          "high_band_snr_db": 4.372618,
+          "low_band_snr_db": 24.427438,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": -0.013814,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.285613,
+              "name": "Sub <60",
+              "snr_db": 23.26291
+            },
+            {
+              "bias_db": 0.029747,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.356291,
+              "name": "Bass 60-250",
+              "snr_db": 25.039798
+            },
+            {
+              "bias_db": -0.052492,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.67163,
+              "name": "Low-mid 250-500",
+              "snr_db": 24.979606
+            },
+            {
+              "bias_db": -0.071003,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.160454,
+              "name": "Mid 500-2k",
+              "snr_db": 21.479649
+            },
+            {
+              "bias_db": -0.197792,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.876001,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.754212
+            },
+            {
+              "bias_db": -0.920474,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.871813,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.286224
+            },
+            {
+              "bias_db": -2.00913,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.295583,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.361978
+            },
+            {
+              "bias_db": -1.821936,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 8.216651,
+              "name": "Air 16k-20k",
+              "snr_db": -0.530348
+            },
+            {
+              "bias_db": 19.216258,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 11.318407,
+              "name": "Air 20k-24k",
+              "snr_db": -19.258511
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec_both",
+          "snr_gain_db": 18.075916,
+          "lsd_ew20_db": 0.968735,
+          "delta_snr_db_vs_rule": -0.30928800000000223,
+          "delta_lsd_ew20_db_vs_rule": 0.015213000000000032,
+          "cutoff_hz": 20859.375,
+          "high_band_snr_db": 4.528883,
+          "low_band_snr_db": 23.165625,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": -0.013658,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.289424,
+              "name": "Sub <60",
+              "snr_db": 20.305206
+            },
+            {
+              "bias_db": -0.013423,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.344076,
+              "name": "Bass 60-250",
+              "snr_db": 24.128174
+            },
+            {
+              "bias_db": -0.024875,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.668325,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.063495
+            },
+            {
+              "bias_db": -0.040136,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.160036,
+              "name": "Mid 500-2k",
+              "snr_db": 21.537969
+            },
+            {
+              "bias_db": -0.24573,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.888828,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.777022
+            },
+            {
+              "bias_db": -1.03446,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.942634,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.282423
+            },
+            {
+              "bias_db": -2.172994,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.425689,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.347673
+            },
+            {
+              "bias_db": -4.515499,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 10.273292,
+              "name": "Air 16k-20k",
+              "snr_db": -0.043447
+            },
+            {
+              "bias_db": 13.777421,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 10.200226,
+              "name": "Air 20k-24k",
+              "snr_db": -13.917358
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec251_raw140",
+          "snr_gain_db": 18.124888,
+          "lsd_ew20_db": 0.961394,
+          "delta_snr_db_vs_rule": -0.2603160000000031,
+          "delta_lsd_ew20_db_vs_rule": 0.00787199999999999,
+          "cutoff_hz": 20882.8125,
+          "high_band_snr_db": 4.548603,
+          "low_band_snr_db": 23.277446,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": 0.006618,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.272038,
+              "name": "Sub <60",
+              "snr_db": 20.361478
+            },
+            {
+              "bias_db": -0.023181,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.338506,
+              "name": "Bass 60-250",
+              "snr_db": 24.17916
+            },
+            {
+              "bias_db": -0.03391,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.659933,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.291698
+            },
+            {
+              "bias_db": -0.045379,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.156504,
+              "name": "Mid 500-2k",
+              "snr_db": 21.628316
+            },
+            {
+              "bias_db": -0.208816,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.884404,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.814508
+            },
+            {
+              "bias_db": -1.003721,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.927124,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.30988
+            },
+            {
+              "bias_db": -2.145701,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.411139,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.360653
+            },
+            {
+              "bias_db": -3.59385,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 9.745167,
+              "name": "Air 16k-20k",
+              "snr_db": -0.024723
+            },
+            {
+              "bias_db": 13.882232,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.598048,
+              "name": "Air 20k-24k",
+              "snr_db": -14.022176
+            }
+          ]
+        },
+        {
+          "label": "blend_raw251_uncodec140",
+          "snr_gain_db": 18.333385,
+          "lsd_ew20_db": 0.959983,
+          "delta_snr_db_vs_rule": -0.051819000000001836,
+          "delta_lsd_ew20_db_vs_rule": 0.00646100000000005,
+          "cutoff_hz": 20015.625,
+          "high_band_snr_db": 4.49117,
+          "low_band_snr_db": 24.563301,
+          "lag_samples": -112114,
+          "bands": [
+            {
+              "bias_db": -0.037763,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.26872,
+              "name": "Sub <60",
+              "snr_db": 23.355088
+            },
+            {
+              "bias_db": -0.012116,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.34002,
+              "name": "Bass 60-250",
+              "snr_db": 25.258693
+            },
+            {
+              "bias_db": -0.01916,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.667356,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.076122
+            },
+            {
+              "bias_db": -0.032203,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 1.158882,
+              "name": "Mid 500-2k",
+              "snr_db": 21.539558
+            },
+            {
+              "bias_db": -0.223398,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.883355,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 13.796526
+            },
+            {
+              "bias_db": -0.995673,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.91756,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.308569
+            },
+            {
+              "bias_db": -2.121046,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.390682,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.371933
+            },
+            {
+              "bias_db": -3.284181,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 9.163947,
+              "name": "Air 16k-20k",
+              "snr_db": -0.206992
+            },
+            {
+              "bias_db": 12.399271,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 10.523583,
+              "name": "Air 20k-24k",
+              "snr_db": -12.589358
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "song": "U0jcdVHbgcM",
+      "title": "American Kids",
+      "duration_s": 182.983,
+      "files": [
+        {
+          "label": "rule_blend",
+          "snr_gain_db": 13.870672,
+          "lsd_ew20_db": 0.899439,
+          "delta_snr_db_vs_rule": 0,
+          "delta_lsd_ew20_db_vs_rule": 0,
+          "cutoff_hz": 20414.0625,
+          "high_band_snr_db": 5.353062,
+          "low_band_snr_db": 26.552209,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.156146,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.321236,
+              "name": "Sub <60",
+              "snr_db": 24.261949
+            },
+            {
+              "bias_db": -0.161152,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.229284,
+              "name": "Bass 60-250",
+              "snr_db": 28.950201
+            },
+            {
+              "bias_db": -0.148884,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.301882,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.444478
+            },
+            {
+              "bias_db": -0.153094,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.410997,
+              "name": "Mid 500-2k",
+              "snr_db": 23.044868
+            },
+            {
+              "bias_db": -0.08804,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.937638,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.91901
+            },
+            {
+              "bias_db": -0.033814,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.32792,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.350104
+            },
+            {
+              "bias_db": 0.151818,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.067649,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.842401
+            },
+            {
+              "bias_db": 0.819761,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 5.656475,
+              "name": "Air 16k-20k",
+              "snr_db": -0.133318
+            },
+            {
+              "bias_db": -16.100095,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 40.814284,
+              "name": "Air 20k-24k",
+              "snr_db": 0.063143
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt140",
+          "snr_gain_db": 13.475268,
+          "lsd_ew20_db": 11.900279,
+          "delta_snr_db_vs_rule": -0.395404000000001,
+          "delta_lsd_ew20_db_vs_rule": 11.00084,
+          "cutoff_hz": 15960.9375,
+          "high_band_snr_db": 4.899741,
+          "low_band_snr_db": 33.601266,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.063985,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.130589,
+              "name": "Sub <60",
+              "snr_db": 34.27154
+            },
+            {
+              "bias_db": -0.068079,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.115454,
+              "name": "Bass 60-250",
+              "snr_db": 35.352837
+            },
+            {
+              "bias_db": -0.073017,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.170475,
+              "name": "Low-mid 250-500",
+              "snr_db": 31.179422
+            },
+            {
+              "bias_db": -0.097203,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.556462,
+              "name": "Mid 500-2k",
+              "snr_db": 21.051183
+            },
+            {
+              "bias_db": -0.143842,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.660166,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 11.718135
+            },
+            {
+              "bias_db": -0.204667,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.143859,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.647425
+            },
+            {
+              "bias_db": -0.425546,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 9.168909,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 6.051726
+            },
+            {
+              "bias_db": -41.059632,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 88.875874,
+              "name": "Air 16k-20k",
+              "snr_db": 0.000073
+            },
+            {
+              "bias_db": -75.869507,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 100.02405,
+              "name": "Air 20k-24k",
+              "snr_db": -0.000004
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt251",
+          "snr_gain_db": 13.050553,
+          "lsd_ew20_db": 1.01643,
+          "delta_snr_db_vs_rule": -0.820119,
+          "delta_lsd_ew20_db_vs_rule": 0.11699099999999996,
+          "cutoff_hz": 20414.0625,
+          "high_band_snr_db": 4.611367,
+          "low_band_snr_db": 21.730244,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.205346,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.538347,
+              "name": "Sub <60",
+              "snr_db": 19.303035
+            },
+            {
+              "bias_db": -0.199016,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.370303,
+              "name": "Bass 60-250",
+              "snr_db": 24.246527
+            },
+            {
+              "bias_db": -0.181953,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.527222,
+              "name": "Low-mid 250-500",
+              "snr_db": 21.641169
+            },
+            {
+              "bias_db": -0.182263,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.563645,
+              "name": "Mid 500-2k",
+              "snr_db": 20.704902
+            },
+            {
+              "bias_db": -0.153948,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.027285,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.58554
+            },
+            {
+              "bias_db": -0.154927,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.805421,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.277959
+            },
+            {
+              "bias_db": 0.052461,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.975195,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 4.667192
+            },
+            {
+              "bias_db": 0.784775,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 5.665033,
+              "name": "Air 16k-20k",
+              "snr_db": -0.111051
+            },
+            {
+              "bias_db": -16.139471,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 40.772217,
+              "name": "Air 20k-24k",
+              "snr_db": 0.06334
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt140",
+          "snr_gain_db": 13.270302,
+          "lsd_ew20_db": 3.008082,
+          "delta_snr_db_vs_rule": -0.6003700000000016,
+          "delta_lsd_ew20_db_vs_rule": 2.108643,
+          "cutoff_hz": 24000,
+          "high_band_snr_db": 4.800273,
+          "low_band_snr_db": 31.839347,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.071387,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.181768,
+              "name": "Sub <60",
+              "snr_db": 32.152551
+            },
+            {
+              "bias_db": -0.084932,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.167632,
+              "name": "Bass 60-250",
+              "snr_db": 33.082654
+            },
+            {
+              "bias_db": -0.100698,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.206021,
+              "name": "Low-mid 250-500",
+              "snr_db": 30.282837
+            },
+            {
+              "bias_db": -0.127738,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.563549,
+              "name": "Mid 500-2k",
+              "snr_db": 20.968273
+            },
+            {
+              "bias_db": -0.161969,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.631008,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 11.711241
+            },
+            {
+              "bias_db": -0.216137,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.101801,
+              "name": "Presence 6k-10k",
+              "snr_db": 8.637055
+            },
+            {
+              "bias_db": -0.443928,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.763941,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.981382
+            },
+            {
+              "bias_db": -12.793974,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 21.856484,
+              "name": "Air 16k-20k",
+              "snr_db": -0.217619
+            },
+            {
+              "bias_db": -14.076754,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 26.795881,
+              "name": "Air 20k-24k",
+              "snr_db": -0.167707
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt251",
+          "snr_gain_db": 12.877865,
+          "lsd_ew20_db": 1.084849,
+          "delta_snr_db_vs_rule": -0.9928070000000009,
+          "delta_lsd_ew20_db_vs_rule": 0.18540999999999996,
+          "cutoff_hz": 24000,
+          "high_band_snr_db": 5.103322,
+          "low_band_snr_db": 22.922249,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.180736,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.535312,
+              "name": "Sub <60",
+              "snr_db": 22.205907
+            },
+            {
+              "bias_db": -0.187797,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.365042,
+              "name": "Bass 60-250",
+              "snr_db": 24.821264
+            },
+            {
+              "bias_db": -0.186391,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.530772,
+              "name": "Low-mid 250-500",
+              "snr_db": 21.739576
+            },
+            {
+              "bias_db": -0.185182,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.568485,
+              "name": "Mid 500-2k",
+              "snr_db": 20.836524
+            },
+            {
+              "bias_db": -0.209785,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.048689,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.648873
+            },
+            {
+              "bias_db": -0.253319,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.807565,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.318366
+            },
+            {
+              "bias_db": -0.256478,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.961871,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.041443
+            },
+            {
+              "bias_db": -1.224106,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.338552,
+              "name": "Air 16k-20k",
+              "snr_db": 0.950158
+            },
+            {
+              "bias_db": -1.392942,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 13.99763,
+              "name": "Air 20k-24k",
+              "snr_db": -2.19574
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_opus",
+          "snr_gain_db": 13.573431,
+          "lsd_ew20_db": 0.961943,
+          "delta_snr_db_vs_rule": -0.2972410000000014,
+          "delta_lsd_ew20_db_vs_rule": 0.062504,
+          "cutoff_hz": 24000,
+          "high_band_snr_db": 5.813223,
+          "low_band_snr_db": 27.161255,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.143518,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.374919,
+              "name": "Sub <60",
+              "snr_db": 25.533742
+            },
+            {
+              "bias_db": -0.15802,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.230253,
+              "name": "Bass 60-250",
+              "snr_db": 29.532638
+            },
+            {
+              "bias_db": -0.167072,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.315237,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.417384
+            },
+            {
+              "bias_db": -0.16853,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.420965,
+              "name": "Mid 500-2k",
+              "snr_db": 23.139654
+            },
+            {
+              "bias_db": -0.149159,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.952122,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.001897
+            },
+            {
+              "bias_db": -0.125639,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.339827,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.407006
+            },
+            {
+              "bias_db": -0.074313,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.09864,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 6.191878
+            },
+            {
+              "bias_db": -0.960938,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.166283,
+              "name": "Air 16k-20k",
+              "snr_db": 0.840784
+            },
+            {
+              "bias_db": -1.692937,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 13.643024,
+              "name": "Air 20k-24k",
+              "snr_db": -2.084386
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_aac",
+          "snr_gain_db": 13.312052,
+          "lsd_ew20_db": 0.872588,
+          "delta_snr_db_vs_rule": -0.5586200000000012,
+          "delta_lsd_ew20_db_vs_rule": -0.026850999999999958,
+          "cutoff_hz": 24000,
+          "high_band_snr_db": 5.254674,
+          "low_band_snr_db": 25.850658,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.227215,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.3676,
+              "name": "Sub <60",
+              "snr_db": 23.932635
+            },
+            {
+              "bias_db": -0.228281,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.292326,
+              "name": "Bass 60-250",
+              "snr_db": 27.720861
+            },
+            {
+              "bias_db": -0.191281,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.33978,
+              "name": "Low-mid 250-500",
+              "snr_db": 25.898479
+            },
+            {
+              "bias_db": -0.186786,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.44049,
+              "name": "Mid 500-2k",
+              "snr_db": 22.75231
+            },
+            {
+              "bias_db": -0.084944,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.946392,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.795012
+            },
+            {
+              "bias_db": -0.014494,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.346903,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.217579
+            },
+            {
+              "bias_db": 0.128208,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.055876,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.765244
+            },
+            {
+              "bias_db": 0.933454,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 5.264061,
+              "name": "Air 16k-20k",
+              "snr_db": -0.2188
+            },
+            {
+              "bias_db": -1.280326,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 13.032489,
+              "name": "Air 20k-24k",
+              "snr_db": -2.259142
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec_both",
+          "snr_gain_db": 13.799824,
+          "lsd_ew20_db": 1.065554,
+          "delta_snr_db_vs_rule": -0.07084800000000158,
+          "delta_lsd_ew20_db_vs_rule": 0.1661149999999999,
+          "cutoff_hz": 24000,
+          "high_band_snr_db": 5.946527,
+          "low_band_snr_db": 27.973794,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.121682,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.2779,
+              "name": "Sub <60",
+              "snr_db": 27.543604
+            },
+            {
+              "bias_db": -0.134037,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.217386,
+              "name": "Bass 60-250",
+              "snr_db": 29.649797
+            },
+            {
+              "bias_db": -0.13571,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.293579,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.727982
+            },
+            {
+              "bias_db": -0.140472,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.40753,
+              "name": "Mid 500-2k",
+              "snr_db": 23.167282
+            },
+            {
+              "bias_db": -0.091343,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.948991,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.886839
+            },
+            {
+              "bias_db": -0.056175,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.332196,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.346282
+            },
+            {
+              "bias_db": -0.067502,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.183635,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 6.296168
+            },
+            {
+              "bias_db": -2.195966,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.084626,
+              "name": "Air 16k-20k",
+              "snr_db": 1.19713
+            },
+            {
+              "bias_db": -2.325754,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 14.713197,
+              "name": "Air 20k-24k",
+              "snr_db": -1.829955
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec251_raw140",
+          "snr_gain_db": 13.593257,
+          "lsd_ew20_db": 0.978299,
+          "delta_snr_db_vs_rule": -0.2774150000000013,
+          "delta_lsd_ew20_db_vs_rule": 0.07886000000000004,
+          "cutoff_hz": 24000,
+          "high_band_snr_db": 5.859176,
+          "low_band_snr_db": 27.822736,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.154261,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.280897,
+              "name": "Sub <60",
+              "snr_db": 27.529376
+            },
+            {
+              "bias_db": -0.162208,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.230093,
+              "name": "Bass 60-250",
+              "snr_db": 29.364366
+            },
+            {
+              "bias_db": -0.158374,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.303161,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.574465
+            },
+            {
+              "bias_db": -0.161662,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.413256,
+              "name": "Mid 500-2k",
+              "snr_db": 23.139392
+            },
+            {
+              "bias_db": -0.121306,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.949832,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.942274
+            },
+            {
+              "bias_db": -0.091165,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.339698,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.371242
+            },
+            {
+              "bias_db": -0.062953,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.12402,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 6.262853
+            },
+            {
+              "bias_db": -1.208394,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.330277,
+              "name": "Air 16k-20k",
+              "snr_db": 0.943431
+            },
+            {
+              "bias_db": -1.369988,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 13.979775,
+              "name": "Air 20k-24k",
+              "snr_db": -2.205343
+            }
+          ]
+        },
+        {
+          "label": "blend_raw251_uncodec140",
+          "snr_gain_db": 14.016994,
+          "lsd_ew20_db": 0.944851,
+          "delta_snr_db_vs_rule": 0.14632199999999962,
+          "delta_lsd_ew20_db_vs_rule": 0.04541200000000001,
+          "cutoff_hz": 24000,
+          "high_band_snr_db": 5.547295,
+          "low_band_snr_db": 26.688953,
+          "lag_samples": 544,
+          "bands": [
+            {
+              "bias_db": -0.128262,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.311813,
+              "name": "Sub <60",
+              "snr_db": 24.367884
+            },
+            {
+              "bias_db": -0.138058,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.219817,
+              "name": "Bass 60-250",
+              "snr_db": 29.147379
+            },
+            {
+              "bias_db": -0.131436,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.295584,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.551595
+            },
+            {
+              "bias_db": -0.136962,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.407619,
+              "name": "Mid 500-2k",
+              "snr_db": 23.05722
+            },
+            {
+              "bias_db": -0.063122,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.937742,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.865176
+            },
+            {
+              "bias_db": -0.003701,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.319025,
+              "name": "Presence 6k-10k",
+              "snr_db": 10.3288
+            },
+            {
+              "bias_db": 0.124599,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.07835,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 5.9437
+            },
+            {
+              "bias_db": -0.133498,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.075899,
+              "name": "Air 16k-20k",
+              "snr_db": 0.369386
+            },
+            {
+              "bias_db": -12.641351,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 25.341011,
+              "name": "Air 20k-24k",
+              "snr_db": -0.091864
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "song": "V2uscv1zIds",
+      "title": "Water (feat. ZOHARA)",
+      "duration_s": 192.838,
+      "files": [
+        {
+          "label": "rule_blend",
+          "snr_gain_db": 23.937499,
+          "lsd_ew20_db": 0.28121,
+          "delta_snr_db_vs_rule": 0,
+          "delta_lsd_ew20_db_vs_rule": 0,
+          "cutoff_hz": 19992.1875,
+          "high_band_snr_db": 8.830391,
+          "low_band_snr_db": 29.348843,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.021923,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.096054,
+              "name": "Sub <60",
+              "snr_db": 29.81851
+            },
+            {
+              "bias_db": -0.016869,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.115572,
+              "name": "Bass 60-250",
+              "snr_db": 31.232706
+            },
+            {
+              "bias_db": -0.006701,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.272596,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.995314
+            },
+            {
+              "bias_db": -0.009432,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.344293,
+              "name": "Mid 500-2k",
+              "snr_db": 25.096012
+            },
+            {
+              "bias_db": 0.027691,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.808262,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 17.711131
+            },
+            {
+              "bias_db": 0.059929,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.182134,
+              "name": "Presence 6k-10k",
+              "snr_db": 14.506188
+            },
+            {
+              "bias_db": 0.071151,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.50477,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.577498
+            },
+            {
+              "bias_db": 0.697237,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.840273,
+              "name": "Air 16k-20k",
+              "snr_db": -0.592512
+            },
+            {
+              "bias_db": -11.015596,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 40.734971,
+              "name": "Air 20k-24k",
+              "snr_db": -0.235608
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt140",
+          "snr_gain_db": 23.068768,
+          "lsd_ew20_db": 1.166855,
+          "delta_snr_db_vs_rule": -0.8687310000000004,
+          "delta_lsd_ew20_db_vs_rule": 0.885645,
+          "cutoff_hz": 15750,
+          "high_band_snr_db": 7.630136,
+          "low_band_snr_db": 37.876567,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.009323,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.04444,
+              "name": "Sub <60",
+              "snr_db": 43.102966
+            },
+            {
+              "bias_db": -0.01308,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.069921,
+              "name": "Bass 60-250",
+              "snr_db": 39.176778
+            },
+            {
+              "bias_db": -0.024267,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.172785,
+              "name": "Low-mid 250-500",
+              "snr_db": 31.349956
+            },
+            {
+              "bias_db": -0.033667,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.43316,
+              "name": "Mid 500-2k",
+              "snr_db": 23.584667
+            },
+            {
+              "bias_db": -0.084244,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.304196,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.457686
+            },
+            {
+              "bias_db": -0.167411,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.781845,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.933682
+            },
+            {
+              "bias_db": -0.213029,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 4.41491,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 10.954719
+            },
+            {
+              "bias_db": -37.270555,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 77.415053,
+              "name": "Air 16k-20k",
+              "snr_db": 0.002007
+            },
+            {
+              "bias_db": -55.735312,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 78.514561,
+              "name": "Air 20k-24k",
+              "snr_db": 0.000033
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt251",
+          "snr_gain_db": 20.259563,
+          "lsd_ew20_db": 0.415757,
+          "delta_snr_db_vs_rule": -3.677935999999999,
+          "delta_lsd_ew20_db_vs_rule": 0.13454699999999997,
+          "cutoff_hz": 19992.1875,
+          "high_band_snr_db": 6.899892,
+          "low_band_snr_db": 23.641617,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.052376,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.179462,
+              "name": "Sub <60",
+              "snr_db": 23.971175
+            },
+            {
+              "bias_db": -0.039984,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.221714,
+              "name": "Bass 60-250",
+              "snr_db": 25.419175
+            },
+            {
+              "bias_db": -0.023186,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.514906,
+              "name": "Low-mid 250-500",
+              "snr_db": 21.5345
+            },
+            {
+              "bias_db": -0.026712,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.537555,
+              "name": "Mid 500-2k",
+              "snr_db": 21.272334
+            },
+            {
+              "bias_db": 0.00332,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.024383,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.819977
+            },
+            {
+              "bias_db": -0.002311,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.716607,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.757128
+            },
+            {
+              "bias_db": -0.022086,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.325444,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.524559
+            },
+            {
+              "bias_db": 0.682565,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.844057,
+              "name": "Air 16k-20k",
+              "snr_db": -0.58201
+            },
+            {
+              "bias_db": -11.032578,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 40.642905,
+              "name": "Air 20k-24k",
+              "snr_db": -0.234664
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt140",
+          "snr_gain_db": 22.415591,
+          "lsd_ew20_db": 0.440546,
+          "delta_snr_db_vs_rule": -1.5219079999999998,
+          "delta_lsd_ew20_db_vs_rule": 0.15933599999999998,
+          "cutoff_hz": 19734.375,
+          "high_band_snr_db": 7.073332,
+          "low_band_snr_db": 31.052849,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.024243,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.172703,
+              "name": "Sub <60",
+              "snr_db": 33.651592
+            },
+            {
+              "bias_db": 0.003713,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.208866,
+              "name": "Bass 60-250",
+              "snr_db": 31.781398
+            },
+            {
+              "bias_db": -0.004937,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.309942,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.725558
+            },
+            {
+              "bias_db": 0.003551,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.484395,
+              "name": "Mid 500-2k",
+              "snr_db": 22.816886
+            },
+            {
+              "bias_db": -0.183725,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.296841,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.2952
+            },
+            {
+              "bias_db": -0.266814,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.775571,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.824953
+            },
+            {
+              "bias_db": -0.349681,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.187081,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 10.666702
+            },
+            {
+              "bias_db": -4.206115,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 12.092131,
+              "name": "Air 16k-20k",
+              "snr_db": -1.27166
+            },
+            {
+              "bias_db": 8.028725,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.31135,
+              "name": "Air 20k-24k",
+              "snr_db": -8.622919
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt251",
+          "snr_gain_db": 21.268444,
+          "lsd_ew20_db": 0.413379,
+          "delta_snr_db_vs_rule": -2.669055,
+          "delta_lsd_ew20_db_vs_rule": 0.13216899999999998,
+          "cutoff_hz": 20039.0625,
+          "high_band_snr_db": 7.107865,
+          "low_band_snr_db": 27.199787,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.029586,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.171413,
+              "name": "Sub <60",
+              "snr_db": 31.28393
+            },
+            {
+              "bias_db": -0.021419,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.222171,
+              "name": "Bass 60-250",
+              "snr_db": 28.705737
+            },
+            {
+              "bias_db": -0.018817,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.514077,
+              "name": "Low-mid 250-500",
+              "snr_db": 21.609695
+            },
+            {
+              "bias_db": -0.028139,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.540807,
+              "name": "Mid 500-2k",
+              "snr_db": 21.383971
+            },
+            {
+              "bias_db": -0.049903,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.038651,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 15.939033
+            },
+            {
+              "bias_db": -0.092893,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.709589,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.737242
+            },
+            {
+              "bias_db": -0.107855,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.248139,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.459053
+            },
+            {
+              "bias_db": -0.405965,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.633323,
+              "name": "Air 16k-20k",
+              "snr_db": 0.127301
+            },
+            {
+              "bias_db": 6.748127,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.714709,
+              "name": "Air 20k-24k",
+              "snr_db": -7.530819
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_opus",
+          "snr_gain_db": 24.020364,
+          "lsd_ew20_db": 0.283915,
+          "delta_snr_db_vs_rule": 0.08286500000000174,
+          "delta_lsd_ew20_db_vs_rule": 0.0027049999999999574,
+          "cutoff_hz": 20250,
+          "high_band_snr_db": 8.969033,
+          "low_band_snr_db": 29.669588,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.006081,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.104574,
+              "name": "Sub <60",
+              "snr_db": 30.247498
+            },
+            {
+              "bias_db": -0.009561,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.126062,
+              "name": "Bass 60-250",
+              "snr_db": 31.736504
+            },
+            {
+              "bias_db": -0.017175,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.275928,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.024763
+            },
+            {
+              "bias_db": -0.021974,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.350493,
+              "name": "Mid 500-2k",
+              "snr_db": 25.158809
+            },
+            {
+              "bias_db": -0.028213,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.816499,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 17.830744
+            },
+            {
+              "bias_db": -0.027094,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.188086,
+              "name": "Presence 6k-10k",
+              "snr_db": 14.478852
+            },
+            {
+              "bias_db": -0.009096,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.482068,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.4991
+            },
+            {
+              "bias_db": -0.107845,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.44183,
+              "name": "Air 16k-20k",
+              "snr_db": -0.070853
+            },
+            {
+              "bias_db": 6.383439,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.703654,
+              "name": "Air 20k-24k",
+              "snr_db": -7.261733
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_aac",
+          "snr_gain_db": 23.577134,
+          "lsd_ew20_db": 0.288377,
+          "delta_snr_db_vs_rule": -0.36036499999999805,
+          "delta_lsd_ew20_db_vs_rule": 0.007166999999999979,
+          "cutoff_hz": 23039.0625,
+          "high_band_snr_db": 8.403504,
+          "low_band_snr_db": 28.99449,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.029465,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.119697,
+              "name": "Sub <60",
+              "snr_db": 29.543159
+            },
+            {
+              "bias_db": -0.005161,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.143675,
+              "name": "Bass 60-250",
+              "snr_db": 30.65458
+            },
+            {
+              "bias_db": -0.032683,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.285842,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.78573
+            },
+            {
+              "bias_db": -0.038105,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.352137,
+              "name": "Mid 500-2k",
+              "snr_db": 24.952556
+            },
+            {
+              "bias_db": 0.006643,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.807957,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 17.538732
+            },
+            {
+              "bias_db": 0.09027,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.185954,
+              "name": "Presence 6k-10k",
+              "snr_db": 14.263202
+            },
+            {
+              "bias_db": 0.08169,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.494653,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.246071
+            },
+            {
+              "bias_db": 1.501321,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.060538,
+              "name": "Air 16k-20k",
+              "snr_db": -1.298762
+            },
+            {
+              "bias_db": 13.949865,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.864019,
+              "name": "Air 20k-24k",
+              "snr_db": -14.112147
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec_both",
+          "snr_gain_db": 24.315322,
+          "lsd_ew20_db": 0.299735,
+          "delta_snr_db_vs_rule": 0.37782299999999935,
+          "delta_lsd_ew20_db_vs_rule": 0.018524999999999958,
+          "cutoff_hz": 19898.4375,
+          "high_band_snr_db": 8.971276,
+          "low_band_snr_db": 31.676318,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.019042,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.123854,
+              "name": "Sub <60",
+              "snr_db": 35.211311
+            },
+            {
+              "bias_db": 0.000715,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.151588,
+              "name": "Bass 60-250",
+              "snr_db": 33.061541
+            },
+            {
+              "bias_db": 0.004838,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.295364,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.7561
+            },
+            {
+              "bias_db": 0.008569,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.361409,
+              "name": "Mid 500-2k",
+              "snr_db": 24.913143
+            },
+            {
+              "bias_db": -0.050473,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.832314,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 17.582728
+            },
+            {
+              "bias_db": -0.036819,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.19856,
+              "name": "Presence 6k-10k",
+              "snr_db": 14.407587
+            },
+            {
+              "bias_db": -0.05509,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.515334,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.44125
+            },
+            {
+              "bias_db": -1.308659,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.034196,
+              "name": "Air 16k-20k",
+              "snr_db": 0.06499
+            },
+            {
+              "bias_db": 8.103351,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.191851,
+              "name": "Air 20k-24k",
+              "snr_db": -8.672205
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec251_raw140",
+          "snr_gain_db": 24.538698,
+          "lsd_ew20_db": 0.279669,
+          "delta_snr_db_vs_rule": 0.6011990000000011,
+          "delta_lsd_ew20_db_vs_rule": -0.0015410000000000146,
+          "cutoff_hz": 20039.0625,
+          "high_band_snr_db": 9.042049,
+          "low_band_snr_db": 32.780583,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.012716,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.088895,
+              "name": "Sub <60",
+              "snr_db": 36.903494
+            },
+            {
+              "bias_db": -0.009564,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.115844,
+              "name": "Bass 60-250",
+              "snr_db": 34.323868
+            },
+            {
+              "bias_db": -0.006707,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.270065,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.114386
+            },
+            {
+              "bias_db": -0.012276,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.342986,
+              "name": "Mid 500-2k",
+              "snr_db": 25.216355
+            },
+            {
+              "bias_db": -0.000794,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.81297,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 17.779181
+            },
+            {
+              "bias_db": 0.011898,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.186919,
+              "name": "Presence 6k-10k",
+              "snr_db": 14.486287
+            },
+            {
+              "bias_db": 0.021674,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.493775,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.512984
+            },
+            {
+              "bias_db": -0.409043,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.635018,
+              "name": "Air 16k-20k",
+              "snr_db": 0.126877
+            },
+            {
+              "bias_db": 6.754699,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 8.71392,
+              "name": "Air 20k-24k",
+              "snr_db": -7.536269
+            }
+          ]
+        },
+        {
+          "label": "blend_raw251_uncodec140",
+          "snr_gain_db": 23.777705,
+          "lsd_ew20_db": 0.29773,
+          "delta_snr_db_vs_rule": -0.159793999999998,
+          "delta_lsd_ew20_db_vs_rule": 0.01651999999999998,
+          "cutoff_hz": 19992.1875,
+          "high_band_snr_db": 8.874322,
+          "low_band_snr_db": 28.994365,
+          "lag_samples": 0,
+          "bands": [
+            {
+              "bias_db": -0.027916,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.12753,
+              "name": "Sub <60",
+              "snr_db": 29.654752
+            },
+            {
+              "bias_db": -0.00621,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.151829,
+              "name": "Bass 60-250",
+              "snr_db": 30.677643
+            },
+            {
+              "bias_db": 0.004729,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.297999,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.6507
+            },
+            {
+              "bias_db": 0.011101,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.363649,
+              "name": "Mid 500-2k",
+              "snr_db": 24.803027
+            },
+            {
+              "bias_db": -0.0227,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 0.825218,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 17.542336
+            },
+            {
+              "bias_db": 0.010148,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.18671,
+              "name": "Presence 6k-10k",
+              "snr_db": 14.454001
+            },
+            {
+              "bias_db": -0.005484,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.503184,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 12.535258
+            },
+            {
+              "bias_db": -0.363496,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.690221,
+              "name": "Air 16k-20k",
+              "snr_db": -0.366293
+            },
+            {
+              "bias_db": 8.11498,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 9.310806,
+              "name": "Air 20k-24k",
+              "snr_db": -8.687977
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "song": "Y9CSY2Yu94Q",
+      "title": "Emergence",
+      "duration_s": 386.253,
+      "files": [
+        {
+          "label": "rule_blend",
+          "snr_gain_db": 20.057327,
+          "lsd_ew20_db": 0.466764,
+          "delta_snr_db_vs_rule": 0,
+          "delta_lsd_ew20_db_vs_rule": 0,
+          "cutoff_hz": 16523.4375,
+          "high_band_snr_db": 6.457492,
+          "low_band_snr_db": 28.535249,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.052234,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.161936,
+              "name": "Sub <60",
+              "snr_db": 27.816139
+            },
+            {
+              "bias_db": -0.0475,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.16341,
+              "name": "Bass 60-250",
+              "snr_db": 30.341206
+            },
+            {
+              "bias_db": -0.041377,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.263452,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.448403
+            },
+            {
+              "bias_db": -0.042795,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.483675,
+              "name": "Mid 500-2k",
+              "snr_db": 21.950464
+            },
+            {
+              "bias_db": 0.003051,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.107276,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.612327
+            },
+            {
+              "bias_db": 0.0216,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.499362,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.318656
+            },
+            {
+              "bias_db": 0.043159,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.8538,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 9.126239
+            },
+            {
+              "bias_db": 1.201628,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.281594,
+              "name": "Air 16k-20k",
+              "snr_db": -1.072421
+            },
+            {
+              "bias_db": -5.969176,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 49.290884,
+              "name": "Air 20k-24k",
+              "snr_db": -0.97387
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt140",
+          "snr_gain_db": 17.928629,
+          "lsd_ew20_db": 0.708091,
+          "delta_snr_db_vs_rule": -2.128698,
+          "delta_lsd_ew20_db_vs_rule": 0.241327,
+          "cutoff_hz": 15656.25,
+          "high_band_snr_db": 5.614073,
+          "low_band_snr_db": 34.087593,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.045174,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.099948,
+              "name": "Sub <60",
+              "snr_db": 36.462123
+            },
+            {
+              "bias_db": -0.049295,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.114696,
+              "name": "Bass 60-250",
+              "snr_db": 35.221522
+            },
+            {
+              "bias_db": -0.056997,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.187587,
+              "name": "Low-mid 250-500",
+              "snr_db": 30.579135
+            },
+            {
+              "bias_db": -0.087491,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.674397,
+              "name": "Mid 500-2k",
+              "snr_db": 19.656134
+            },
+            {
+              "bias_db": -0.152485,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.739952,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 11.690807
+            },
+            {
+              "bias_db": -0.248948,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.257967,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.28253
+            },
+            {
+              "bias_db": -0.29536,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 3.912694,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.553838
+            },
+            {
+              "bias_db": -31.599435,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 68.978667,
+              "name": "Air 16k-20k",
+              "snr_db": 0.00585
+            },
+            {
+              "bias_db": -36.800795,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 55.87678,
+              "name": "Air 20k-24k",
+              "snr_db": -0.000934
+            }
+          ]
+        },
+        {
+          "label": "raw_fmt251",
+          "snr_gain_db": 17.170858,
+          "lsd_ew20_db": 0.673364,
+          "delta_snr_db_vs_rule": -2.8864690000000017,
+          "delta_lsd_ew20_db_vs_rule": 0.20659999999999995,
+          "cutoff_hz": 16523.4375,
+          "high_band_snr_db": 5.199222,
+          "low_band_snr_db": 22.887447,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.105942,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.305048,
+              "name": "Sub <60",
+              "snr_db": 22.027735
+            },
+            {
+              "bias_db": -0.090974,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.310354,
+              "name": "Bass 60-250",
+              "snr_db": 24.578645
+            },
+            {
+              "bias_db": -0.076436,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.496748,
+              "name": "Low-mid 250-500",
+              "snr_db": 22.055961
+            },
+            {
+              "bias_db": -0.076929,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.708086,
+              "name": "Mid 500-2k",
+              "snr_db": 18.843683
+            },
+            {
+              "bias_db": -0.074892,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.46537,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 12.607522
+            },
+            {
+              "bias_db": -0.089855,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.145135,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.226022
+            },
+            {
+              "bias_db": -0.110378,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.65901,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.425045
+            },
+            {
+              "bias_db": 1.191086,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.286733,
+              "name": "Air 16k-20k",
+              "snr_db": -1.053401
+            },
+            {
+              "bias_db": -5.987852,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 54.397105,
+              "name": "Air 20k-24k",
+              "snr_db": -0.969945
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt140",
+          "snr_gain_db": 17.792662,
+          "lsd_ew20_db": 0.699723,
+          "delta_snr_db_vs_rule": -2.264665000000001,
+          "delta_lsd_ew20_db_vs_rule": 0.23295899999999997,
+          "cutoff_hz": 16101.5625,
+          "high_band_snr_db": 3.83783,
+          "low_band_snr_db": 29.901717,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.036806,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.213737,
+              "name": "Sub <60",
+              "snr_db": 31.448863
+            },
+            {
+              "bias_db": 0.037471,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.210338,
+              "name": "Bass 60-250",
+              "snr_db": 31.261529
+            },
+            {
+              "bias_db": -0.062996,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.343942,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.994759
+            },
+            {
+              "bias_db": -0.109535,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.704807,
+              "name": "Mid 500-2k",
+              "snr_db": 19.382998
+            },
+            {
+              "bias_db": -0.188923,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.718673,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 11.69326
+            },
+            {
+              "bias_db": -0.386787,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.255976,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.253451
+            },
+            {
+              "bias_db": -0.653293,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.893974,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.231041
+            },
+            {
+              "bias_db": 3.304961,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 11.467572,
+              "name": "Air 16k-20k",
+              "snr_db": -4.971003
+            },
+            {
+              "bias_db": 23.210146,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 16.517317,
+              "name": "Air 20k-24k",
+              "snr_db": -23.239352
+            }
+          ]
+        },
+        {
+          "label": "uncodec_fmt251",
+          "snr_gain_db": 17.442517,
+          "lsd_ew20_db": 0.666759,
+          "delta_snr_db_vs_rule": -2.614810000000002,
+          "delta_lsd_ew20_db_vs_rule": 0.19999499999999998,
+          "cutoff_hz": 16523.4375,
+          "high_band_snr_db": 5.479585,
+          "low_band_snr_db": 24.984872,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.041406,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.282336,
+              "name": "Sub <60",
+              "snr_db": 26.816227
+            },
+            {
+              "bias_db": -0.059055,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.30371,
+              "name": "Bass 60-250",
+              "snr_db": 26.019668
+            },
+            {
+              "bias_db": -0.052714,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.492202,
+              "name": "Low-mid 250-500",
+              "snr_db": 22.11872
+            },
+            {
+              "bias_db": -0.070904,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.708095,
+              "name": "Mid 500-2k",
+              "snr_db": 18.888405
+            },
+            {
+              "bias_db": -0.125344,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.464923,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 12.610166
+            },
+            {
+              "bias_db": -0.089878,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 2.09436,
+              "name": "Presence 6k-10k",
+              "snr_db": 9.129765
+            },
+            {
+              "bias_db": -0.055563,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 2.534876,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 7.227249
+            },
+            {
+              "bias_db": -0.070675,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.843878,
+              "name": "Air 16k-20k",
+              "snr_db": 0.081741
+            },
+            {
+              "bias_db": 13.823826,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 11.603884,
+              "name": "Air 20k-24k",
+              "snr_db": -14.020362
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_opus",
+          "snr_gain_db": 20.051296,
+          "lsd_ew20_db": 0.470405,
+          "delta_snr_db_vs_rule": -0.00603100000000012,
+          "delta_lsd_ew20_db_vs_rule": 0.0036410000000000053,
+          "cutoff_hz": 16523.4375,
+          "high_band_snr_db": 6.734419,
+          "low_band_snr_db": 28.88625,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": 0.00751,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.173823,
+              "name": "Sub <60",
+              "snr_db": 28.306708
+            },
+            {
+              "bias_db": -0.021835,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.167465,
+              "name": "Bass 60-250",
+              "snr_db": 30.918776
+            },
+            {
+              "bias_db": -0.026816,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.263474,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.433267
+            },
+            {
+              "bias_db": -0.043304,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.48768,
+              "name": "Mid 500-2k",
+              "snr_db": 21.930423
+            },
+            {
+              "bias_db": -0.053499,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.115381,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.583718
+            },
+            {
+              "bias_db": 0.004367,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.500132,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.192366
+            },
+            {
+              "bias_db": 0.052135,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.827827,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 8.984434
+            },
+            {
+              "bias_db": 0.064904,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.701932,
+              "name": "Air 16k-20k",
+              "snr_db": 0.026458
+            },
+            {
+              "bias_db": 11.97829,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 10.60499,
+              "name": "Air 20k-24k",
+              "snr_db": -12.242576
+            }
+          ]
+        },
+        {
+          "label": "uncodec_rule_aac",
+          "snr_gain_db": 19.912341,
+          "lsd_ew20_db": 0.479005,
+          "delta_snr_db_vs_rule": -0.1449859999999994,
+          "delta_lsd_ew20_db_vs_rule": 0.012241000000000002,
+          "cutoff_hz": 16546.875,
+          "high_band_snr_db": 4.788878,
+          "low_band_snr_db": 27.969024,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.022339,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.189034,
+              "name": "Sub <60",
+              "snr_db": 27.496805
+            },
+            {
+              "bias_db": 0.003227,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.201006,
+              "name": "Bass 60-250",
+              "snr_db": 29.522446
+            },
+            {
+              "bias_db": -0.104007,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.298296,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.887821
+            },
+            {
+              "bias_db": -0.116235,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.501658,
+              "name": "Mid 500-2k",
+              "snr_db": 21.806725
+            },
+            {
+              "bias_db": 0.026258,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.097955,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.51802
+            },
+            {
+              "bias_db": 0.030078,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.495369,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.180467
+            },
+            {
+              "bias_db": -0.068254,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.947853,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 8.763788
+            },
+            {
+              "bias_db": 5.816377,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.730235,
+              "name": "Air 16k-20k",
+              "snr_db": -5.577621
+            },
+            {
+              "bias_db": 22.870508,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 15.228511,
+              "name": "Air 20k-24k",
+              "snr_db": -22.890353
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec_both",
+          "snr_gain_db": 20.117555,
+          "lsd_ew20_db": 0.475712,
+          "delta_snr_db_vs_rule": 0.060227999999998616,
+          "delta_lsd_ew20_db_vs_rule": 0.008948000000000012,
+          "cutoff_hz": 16523.4375,
+          "high_band_snr_db": 5.486897,
+          "low_band_snr_db": 30.04873,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.017292,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.169052,
+              "name": "Sub <60",
+              "snr_db": 31.795682
+            },
+            {
+              "bias_db": 0.014525,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.176413,
+              "name": "Bass 60-250",
+              "snr_db": 31.28035
+            },
+            {
+              "bias_db": -0.033112,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.291738,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.070158
+            },
+            {
+              "bias_db": -0.053063,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.495626,
+              "name": "Mid 500-2k",
+              "snr_db": 21.847188
+            },
+            {
+              "bias_db": -0.043897,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.116112,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.542772
+            },
+            {
+              "bias_db": -0.057434,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.50634,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.238304
+            },
+            {
+              "bias_db": -0.119101,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.895276,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 8.857306
+            },
+            {
+              "bias_db": 3.108504,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.113196,
+              "name": "Air 16k-20k",
+              "snr_db": -3.634919
+            },
+            {
+              "bias_db": 22.414498,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 14.646307,
+              "name": "Air 20k-24k",
+              "snr_db": -22.449661
+            }
+          ]
+        },
+        {
+          "label": "blend_uncodec251_raw140",
+          "snr_gain_db": 20.184518,
+          "lsd_ew20_db": 0.465613,
+          "delta_snr_db_vs_rule": 0.12719099999999983,
+          "delta_lsd_ew20_db_vs_rule": -0.0011510000000000131,
+          "cutoff_hz": 16523.4375,
+          "high_band_snr_db": 6.775043,
+          "low_band_snr_db": 30.488556,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.022222,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.148927,
+              "name": "Sub <60",
+              "snr_db": 32.296548
+            },
+            {
+              "bias_db": -0.032633,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.159905,
+              "name": "Bass 60-250",
+              "snr_db": 31.637922
+            },
+            {
+              "bias_db": -0.03053,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.259973,
+              "name": "Low-mid 250-500",
+              "snr_db": 27.531198
+            },
+            {
+              "bias_db": -0.041073,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.482777,
+              "name": "Mid 500-2k",
+              "snr_db": 21.979019
+            },
+            {
+              "bias_db": -0.023876,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.110894,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.600519
+            },
+            {
+              "bias_db": 0.016778,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.496706,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.249235
+            },
+            {
+              "bias_db": 0.060603,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.833736,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 8.996924
+            },
+            {
+              "bias_db": -0.090552,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 6.846059,
+              "name": "Air 16k-20k",
+              "snr_db": 0.07897
+            },
+            {
+              "bias_db": 13.836282,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 11.614653,
+              "name": "Air 20k-24k",
+              "snr_db": -14.032305
+            }
+          ]
+        },
+        {
+          "label": "blend_raw251_uncodec140",
+          "snr_gain_db": 20.01464,
+          "lsd_ew20_db": 0.475804,
+          "delta_snr_db_vs_rule": -0.04268700000000081,
+          "delta_lsd_ew20_db_vs_rule": 0.009039999999999992,
+          "cutoff_hz": 16523.4375,
+          "high_band_snr_db": 5.465305,
+          "low_band_snr_db": 28.3209,
+          "lag_samples": 503,
+          "bands": [
+            {
+              "bias_db": -0.045523,
+              "high_hz": 60,
+              "low_hz": 0,
+              "lsd_ew_db": 0.184369,
+              "name": "Sub <60",
+              "snr_db": 27.738646
+            },
+            {
+              "bias_db": 0.000628,
+              "high_hz": 250,
+              "low_hz": 60,
+              "lsd_ew_db": 0.176585,
+              "name": "Bass 60-250",
+              "snr_db": 30.23389
+            },
+            {
+              "bias_db": -0.043234,
+              "high_hz": 500,
+              "low_hz": 250,
+              "lsd_ew_db": 0.295484,
+              "name": "Low-mid 250-500",
+              "snr_db": 26.990163
+            },
+            {
+              "bias_db": -0.054557,
+              "high_hz": 2000,
+              "low_hz": 500,
+              "lsd_ew_db": 0.496747,
+              "name": "Mid 500-2k",
+              "snr_db": 21.821654
+            },
+            {
+              "bias_db": -0.018431,
+              "high_hz": 6000,
+              "low_hz": 2000,
+              "lsd_ew_db": 1.111041,
+              "name": "Upper-mid 2k-6k",
+              "snr_db": 14.562499
+            },
+            {
+              "bias_db": -0.051782,
+              "high_hz": 10000,
+              "low_hz": 6000,
+              "lsd_ew_db": 1.501793,
+              "name": "Presence 6k-10k",
+              "snr_db": 11.316069
+            },
+            {
+              "bias_db": -0.129577,
+              "high_hz": 16000,
+              "low_hz": 10000,
+              "lsd_ew_db": 1.889955,
+              "name": "Brilliance 10k-16k",
+              "snr_db": 8.979845
+            },
+            {
+              "bias_db": 3.464785,
+              "high_hz": 20000,
+              "low_hz": 16000,
+              "lsd_ew_db": 7.055389,
+              "name": "Air 16k-20k",
+              "snr_db": -3.899999
+            },
+            {
+              "bias_db": 23.360358,
+              "high_hz": 24000,
+              "low_hz": 20000,
+              "lsd_ew_db": 16.555159,
+              "name": "Air 20k-24k",
+              "snr_db": -23.388684
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "findings": [
+    "No tested UnCodec variant beats the frozen rule blend on both mean metrics over the six songs.",
+    "Model alone improves raw Opus SNR by +0.303 dB on average (4/6 songs) but does not reach the rule blend.",
+    "Model alone lowers tone error on raw AAC (mean EW-LSD 2.963 -> 1.059 dB) but loses waveform SNR (19.235 -> 18.940 dB) and stays below the rule blend.",
+    "Blend before model does not help: UnCodec on the rule blend changes mean SNR by -0.127 dB (Opus checkpoint) or -0.261 dB (AAC checkpoint) and increases mean EW-LSD.",
+    "Best mean SNR variant is blend_uncodec251_raw140: UnCodec(fmt251) blended with raw fmt140 using the frozen spectral blend, +0.149 dB SNR vs rule, but +0.013 dB worse EW-LSD on average. It beats the rule on both metrics on 4/6 songs; it loses on RJzS9DuzalA and U0jcdVHbgcM.",
+    "UnCodec outputs raise measured cutoff above the rule blend on average (about 20.6-21.6 kHz for model outputs vs 19.5 kHz for the rule); EW-LSD <=20 kHz gives no credit for added >20 kHz content."
+  ]
+}

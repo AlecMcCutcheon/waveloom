@@ -1,0 +1,176 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/refs/train_the-so-so-glos-emergency_30s.wav",
+  "windows": [
+    {
+      "start": 0.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "aac_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_the-so-so-glos-emergency__aac_128.m4a",
+      "visqol_mos": 4.5233,
+      "windows": [
+        {
+          "label": "aac_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_the-so-so-glos-emergency__aac_128.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5233,
+          "gain_db": 0.061,
+          "lag_ms": 0.0,
+          "seconds": 27.9,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_the-so-so-glos-emergency__aac_128.flac",
+      "visqol_mos": 4.5267,
+      "windows": [
+        {
+          "label": "aac_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_the-so-so-glos-emergency__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5267,
+          "gain_db": -0.108,
+          "lag_ms": 0.0,
+          "seconds": 28.2,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_the-so-so-glos-emergency__aac_128.flac",
+      "visqol_mos": 4.242,
+      "windows": [
+        {
+          "label": "aac_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_the-so-so-glos-emergency__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.242,
+          "gain_db": 1.226,
+          "lag_ms": 0.0,
+          "seconds": 30.2,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_the-so-so-glos-emergency__opus_128.opus",
+      "visqol_mos": 4.6835,
+      "windows": [
+        {
+          "label": "opus_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_the-so-so-glos-emergency__opus_128.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6835,
+          "gain_db": -0.055,
+          "lag_ms": 0.0,
+          "seconds": 28.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_the-so-so-glos-emergency__opus_128.flac",
+      "visqol_mos": 4.6792,
+      "windows": [
+        {
+          "label": "opus_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_the-so-so-glos-emergency__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6792,
+          "gain_db": -0.225,
+          "lag_ms": 0.0,
+          "seconds": 28.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_the-so-so-glos-emergency__opus_128.flac",
+      "visqol_mos": 4.2746,
+      "windows": [
+        {
+          "label": "opus_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_the-so-so-glos-emergency__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.2746,
+          "gain_db": 0.74,
+          "lag_ms": 0.0,
+          "seconds": 28.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_the-so-so-glos-emergency__mp3_128.mp3",
+      "visqol_mos": 4.3261,
+      "windows": [
+        {
+          "label": "mp3_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_the-so-so-glos-emergency__mp3_128.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3261,
+          "gain_db": 0.397,
+          "lag_ms": 0.0,
+          "seconds": 26.2,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_the-so-so-glos-emergency__mp3_128.flac",
+      "visqol_mos": 4.5448,
+      "windows": [
+        {
+          "label": "mp3_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_the-so-so-glos-emergency__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5448,
+          "gain_db": 0.218,
+          "lag_ms": 0.0,
+          "seconds": 30.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_the-so-so-glos-emergency__mp3_128.flac",
+      "visqol_mos": 4.206,
+      "windows": [
+        {
+          "label": "mp3_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_the-so-so-glos-emergency__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.206,
+          "gain_db": 1.704,
+          "lag_ms": 0.0,
+          "seconds": 23.7,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

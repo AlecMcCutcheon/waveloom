@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile metrics: synthetic</title>
+<style>
+:root {
+  --bg: #090d13;
+  --panel: #111822;
+  --panel2: #0d141d;
+  --line: #223044;
+  --text: #e7eef7;
+  --muted: #8fa1b7;
+  --source: #60a5fa;
+  --fused: #34d399;
+  --audiosr: #c084fc;
+  --sel: #fbbf24;
+  --good: #4ade80;
+  --bad: #f87171;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+body { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.45; }
+.wrap { max-width: 1280px; margin: 0 auto; padding: 22px 20px 60px; }
+header { background: radial-gradient(1000px 260px at 20% -40%, rgba(52, 211, 153, 0.22), transparent 65%), radial-gradient(800px 240px at 85% -30%, rgba(96, 165, 250, 0.18), transparent 60%), #0b1119; border-bottom: 1px solid var(--line); }
+header .wrap { padding-top: 28px; padding-bottom: 24px; }
+h1 { font-size: 26px; letter-spacing: -0.02em; margin: 0 0 8px; }
+h2 { font-size: 16px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h3 { font-size: 13px; margin: 0 0 6px; color: var(--muted); font-weight: 600; }
+.sub { color: var(--muted); margin: 0; max-width: 960px; font-size: 14px; }
+.hint { color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 18px; margin-top: 16px; box-shadow: 0 8px 24px rgba(0,0,0,0.22); }
+.panel h2 { margin-bottom: 2px; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.controls { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+.controls label { font-size: 12px; color: var(--muted); display: flex; gap: 6px; align-items: center; }
+select { background: #0b121b; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 5px 8px; font-size: 12px; max-width: 360px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-top: 16px; }
+.card { background: linear-gradient(180deg, #131c28, #0f1620); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-height: 84px; }
+.card .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.card .v { font-size: 22px; font-weight: 700; margin: 4px 0 2px; letter-spacing: -0.02em; }
+.card .s { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.card.source { border-top: 2px solid var(--source); }
+.card.fused { border-top: 2px solid var(--fused); }
+.card.audiosr { border-top: 2px solid var(--audiosr); }
+.players { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.player-card { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; transition: border-color 0.15s, background 0.15s; }
+.player-card[data-id] { cursor: pointer; }
+.player-card.selected { border-color: var(--sel); box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35); background: #141c26; }
+.player-card.ref { border-style: dashed; }
+.pc-head { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; overflow-wrap: anywhere; }
+.badge { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; }
+.badge.source { background: rgba(96,165,250,0.16); color: #93c5fd; border: 1px solid rgba(96,165,250,0.35); }
+.badge.fused { background: rgba(52,211,153,0.14); color: #6ee7b7; border: 1px solid rgba(52,211,153,0.35); }
+.badge.audiosr { background: rgba(192,132,252,0.14); color: #d8b4fe; border: 1px solid rgba(192,132,252,0.35); }
+.badge.ref { background: rgba(148,163,184,0.14); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.35); }
+audio { width: 100%; height: 34px; display: block; margin: 4px 0 6px; }
+.mini { font-size: 11px; color: var(--muted); }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } .grid2 .panel { margin-top: 0; } }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; }
+th, td { padding: 7px 9px; border-bottom: 1px solid rgba(34,48,68,0.7); text-align: left; vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 11px; white-space: nowrap; background: #0c131c; }
+tbody tr:last-child td { border-bottom: none; }
+#leaderboard tbody tr { cursor: pointer; }
+#leaderboard tbody tr:hover { background: rgba(96,165,250,0.06); }
+#leaderboard tbody tr.selected { background: rgba(251,191,36,0.10); }
+#leaderboard tbody tr.selected td:first-child { box-shadow: inset 3px 0 0 var(--sel); }
+.good { color: var(--good); font-weight: 600; }
+.bad { color: var(--bad); font-weight: 600; }
+.muted { color: var(--muted); }
+canvas { display: block; width: 100%; }
+#chart-bands, #chart-segments { margin-top: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin: 6px 0; }
+.legend .item { display: inline-flex; align-items: center; gap: 6px; }
+.swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.spec-wrap { position: relative; margin-top: 8px; }
+#chart-spec, #chart-bandseg { border-radius: 8px; cursor: crosshair; background: #070b10; margin-top: 8px; }
+.tip { position: absolute; display: none; pointer-events: none; background: rgba(7, 11, 16, 0.94); border: 1px solid #3b4d63; color: #e7eef7; border-radius: 8px; padding: 6px 8px; font-size: 11px; line-height: 1.35; z-index: 5; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+.notes { color: #c5d2e2; font-size: 13px; }
+.notes ul { margin: 6px 0 10px; padding-left: 18px; }
+.notes li { margin: 4px 0; }
+.notes p { color: var(--muted); margin: 8px 0 0; font-size: 12px; }
+.footer { color: var(--muted); font-size: 11px; margin-top: 18px; text-align: center; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Profile metrics: synthetic</h1>
+    <p class="sub">Reference-tested multi-copy audio reconstruction report. All scores compare each copy and reconstruction against the lossless reference after time alignment and gain matching. Higher SNR is better. Lower LSD is better.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="cards" id="summary"></section>
+
+  <section class="panel">
+    <h2>Listen</h2>
+    <p class="hint">Match volume before comparing. Fused outputs are usually a little quieter because they were scaled down to avoid clipping. Click a card to select that track for the charts and spectrogram.</p>
+    <div id="players" class="players"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Leaderboard</h2>
+    <p class="hint">Gain-matched SNR and LSD against the reference. Δ columns compare fused and AudioSR tracks with the best single copy; positive is better.</p>
+    <div class="table-wrap"><table id="leaderboard"></table></div>
+  </section>
+
+  <section class="grid2">
+    <div class="panel">
+      <h2>Waveform accuracy (SNR)</h2>
+      <p class="hint">Higher is better. Gain-matched dB against the reference.</p>
+      <canvas id="chart-snr"></canvas>
+    </div>
+    <div class="panel">
+      <h2>Spectral error (LSD)</h2>
+      <p class="hint">Lower is better. Log-spectral distance against the reference.</p>
+      <canvas id="chart-lsd"></canvas>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <h2>Per-band comparison</h2>
+      <div class="controls">
+        <label>Metric
+          <select id="band-metric">
+            <option value="snr">SNR dB (higher better)</option>
+            <option value="lsd">LSD dB (lower better)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="hint">Shows where the selected track helps or hurts across the frequency range compared with the best single copy and best fused track.</p>
+    <div id="band-legend" class="legend"></div>
+    <canvas id="chart-bands"></canvas>
+    <div class="table-wrap"><table id="band-table"></table></div>
+    <div id="band-summary" class="hint"></div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <h2>Consistency over time</h2>
+      <div class="controls">
+        <label>Metric
+          <select id="segment-metric">
+            <option value="snr">SNR dB (higher better)</option>
+            <option value="lsd">LSD dB (lower better)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="hint">Each point is a 10-second segment. Shows if a track wins across the song, not only on average.</p>
+    <div id="segment-summary" class="hint"></div>
+    <div id="segment-legend" class="legend"></div>
+    <canvas id="chart-segments"></canvas>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <h2>Band-by-time map (whole song)</h2>
+      <div class="controls">
+        <label>Metric
+          <select id="bandseg-metric">
+            <option value="snr">SNR dB (higher better)</option>
+            <option value="lsd">LSD dB (lower better)</option>
+          </select>
+        </label>
+        <label>View
+          <select id="bandseg-view">
+            <option value="abs">Selected track</option>
+            <option value="delta">Delta vs first fused (+ better)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="hint">All 8 frequency bands across every 10-second segment of the whole song. Delta view compares the selected track with the first fused track: green means better, red means worse. Hover for exact values.</p>
+    <div class="spec-wrap">
+      <canvas id="chart-bandseg"></canvas>
+      <div id="bandseg-tip" class="tip"></div>
+    </div>
+    <div id="bandseg-caption" class="hint"></div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <h2>Spectrogram map</h2>
+      <div class="controls">
+        <label>Track <select id="spec-track"></select></label>
+        <label>Mode
+          <select id="spec-mode">
+            <option value="mag">Magnitude (dB)</option>
+            <option value="diff">Difference from reference (dB)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <p class="hint">Whole-song log-frequency map. In difference mode, blue means less energy than the reference (loss), red means more energy or added artifacts (noise). Hover for values. Use --cols and --rows to change the data resolution.</p>
+    <div class="spec-wrap">
+      <canvas id="chart-spec"></canvas>
+      <div id="spec-tip" class="tip"></div>
+    </div>
+    <div id="spec-caption" class="hint"></div>
+  </section>
+
+  <section class="panel">
+    <h2>What is measured and why it matters</h2>
+    <div class="notes">
+      <ul>
+        <li><b>Gain-matched SNR:</b> waveform error after a single volume scale is applied to match the reference. This avoids rewarding a copy that is just louder. Higher is better.</li>
+        <li><b>LSD (log-spectral distance):</b> average difference in spectral shape in dB after gain matching. Lower is better. A copy can have strong SNR but poor LSD if its frequency balance or bandwidth differs. Near-silent bins count too, so the Air band can dominate overall LSD; check the band view and waveform SNR.</li>
+        <li><b>Per-band SNR and LSD:</b> the same tests split into eight bands from sub-bass to air above 16 kHz. Shows which parts of the sound improve or get worse.</li>
+        <li><b>10-second segments:</b> the same comparison over time, to check that an average gain is not hiding sections where the result is worse.</li>
+        <li><b>Band-by-time map:</b> SNR or LSD for all 8 bands across every 10-second segment of the whole song. Delta view shows where a track beats or loses to the first fused track. Green is better; red is worse.</li>
+        <li><b>Spectrogram difference:</b> shows missing energy and added codec artifacts as a whole-song time-frequency map. Blue is missing energy; red is extra energy or noise.</li>
+        <li><b>Blind indicators:</b> clipping, peak, RMS, stereo correlation, bandwidth, cutoff and spectral centroid. Useful context, but not a direct quality score.</li>
+      </ul>
+      <p>A single song against one lossless reference does not prove that every YouTube download can be improved. A real improvement needs complementary errors in the available copies. If all copies share the same missing information, no fusion can restore it. Use several songs and independent sources to test further.</p>
+    </div>
+  </section>
+  <div class="footer">Generated by audio-reconstruct report</div>
+</main>
+<script>
+const DATA = {"title":"Profile metrics: synthetic","duration_s":12.000,"rows":10,"cols":20,"freq_min":30,"freq_max":20000,"bands":[{"name":"Sub \u003c60","low_hz":0,"high_hz":60},{"name":"Bass 60-250","low_hz":60,"high_hz":250},{"name":"Low-mid 250-500","low_hz":250,"high_hz":500},{"name":"Mid 500-2k","low_hz":500,"high_hz":2000},{"name":"Upper-mid 2k-6k","low_hz":2000,"high_hz":6000},{"name":"Presence 6k-10k","low_hz":6000,"high_hz":10000},{"name":"Brilliance 10k-16k","low_hz":10000,"high_hz":16000},{"name":"Air \u003e16k","low_hz":16000,"high_hz":24000}],"reference":{"label":"Reference: reference.wav","audio":"../../synthetic/reference.wav","blind":{"rms_dbfs":-25.26,"peak_dbfs":-9.27,"crest_db":15.99,"clipped_pct":0.000,"stereo_corr":0.961,"quiet_rms_dbfs":-34.86,"bandwidth_95_hz":445,"bandwidth_999_hz":22430,"cutoff_hz":24000,"centroid_hz":373,"hf_above_16k_pct":0.507},"spec":[[-14,-14,-18,-13,-19,-14,-13,-25,-13,-29,-13,-13,-21,-12,-26,-13,-14,-26,-13,-37],[0,0,-16,-1,-19,-1,-1,-18,-1,-27,0,-1,-17,0,-21,-1,0,-22,0,-19],[-30,-8,-32,-5,-10,-12,-5,-35,-7,-22,-6,-6,-34,-7,-32,-5,-8,-32,-5,-33],[-19,-22,-21,-21,-28,-35,-28,-9,-8,-13,-17,-24,-8,-6,-12,-2,-6,-13,-22,-26],[-23,-27,-21,-25,-29,-43,-25,-36,-39,-44,-22,-27,-33,-42,-28,-23,-28,-24,-25,-29],[-28,-32,-30,-30,-35,-20,-24,-22,-22,-27,-28,-32,-36,-47,-47,-41,-48,-30,-29,-34],[-48,-58,-45,-45,-43,-45,-50,-42,-44,-45,-47,-55,-41,-46,-43,-41,-53,-44,-45,-46],[-46,-56,-39,-42,-41,-38,-49,-43,-46,-46,-43,-51,-37,-49,-44,-43,-39,-46,-49,-54],[-42,-49,-44,-44,-43,-41,-47,-39,-56,-40,-44,-52,-39,-51,-49,-40,-50,-43,-46,-43],[-43,-56,-43,-39,-40,-43,-43,-41,-43,-44,-42,-47,-43,-52,-45,-44,-48,-40,-40,-46]]},"tracks":[{"id":"t0","label":"Synthetic aac_128","role":"fused","audio":"../../synthetic/copies/aac_128.m4a","lag_ms":0.00,"gain_db":0.01,"raw_snr_db":19.47,"snr_db":19.47,"lsd_db":30.03,"blind":{"rms_dbfs":-25.32,"peak_dbfs":-9.08,"crest_db":16.23,"clipped_pct":0.000,"stereo_corr":0.965,"quiet_rms_dbfs":-34.86,"bandwidth_95_hz":445,"bandwidth_999_hz":16148,"cutoff_hz":18141,"centroid_hz":291,"hf_above_16k_pct":0.111},"bands":[{"snr_db":28.13,"lsd_db":1.65},{"snr_db":33.96,"lsd_db":2.42},{"snr_db":31.61,"lsd_db":1.51},{"snr_db":20.13,"lsd_db":7.82},{"snr_db":9.59,"lsd_db":19.23},{"snr_db":6.73,"lsd_db":23.46},{"snr_db":6.08,"lsd_db":22.82},{"snr_db":0.74,"lsd_db":48.01}],"band_segments":[[{"snr_db":26.02,"lsd_db":1.79},{"snr_db":32.51,"lsd_db":1.49}],[{"snr_db":33.19,"lsd_db":2.40},{"snr_db":34.97,"lsd_db":2.43}],[{"snr_db":31.71,"lsd_db":1.43},{"snr_db":31.51,"lsd_db":1.60}],[{"snr_db":19.93,"lsd_db":7.65},{"snr_db":20.34,"lsd_db":8.00}],[{"snr_db":9.84,"lsd_db":19.87},{"snr_db":9.36,"lsd_db":18.57}],[{"snr_db":7.33,"lsd_db":24.02},{"snr_db":6.20,"lsd_db":22.88}],[{"snr_db":6.71,"lsd_db":22.76},{"snr_db":5.53,"lsd_db":22.87}],[{"snr_db":0.76,"lsd_db":45.50},{"snr_db":0.72,"lsd_db":50.41}]],"segments":[{"start_s":0.00,"end_s":6.00,"snr_db":21.70,"lsd_db":31.42},{"start_s":6.00,"end_s":12.00,"snr_db":21.47,"lsd_db":33.60}],"spec":[[-14,-13,-17,-13,-20,-14,-13,-25,-13,-29,-13,-13,-21,-12,-27,-13,-13,-26,-13,-38],[0,0,-16,-1,-20,-1,-1,-18,-1,-27,0,-1,-17,0,-21,-1,-1,-22,0,-19],[-29,-8,-31,-5,-10,-12,-5,-35,-7,-22,-6,-6,-35,-7,-32,-5,-8,-32,-5,-33],[-19,-23,-21,-21,-28,-36,-28,-9,-8,-13,-17,-24,-8,-6,-12,-2,-6,-13,-22,-26],[-23,-27,-21,-26,-29,-40,-25,-35,-40,-43,-23,-27,-33,-41,-28,-23,-28,-24,-25,-29],[-28,-32,-30,-30,-35,-20,-24,-22,-22,-27,-28,-32,-37,-46,-46,-42,-47,-30,-29,-34],[-46,-54,-46,-48,-43,-44,-50,-43,-45,-45,-49,-55,-42,-46,-44,-42,-52,-46,-47,-46],[-45,-50,-38,-41,-42,-38,-48,-43,-47,-45,-43,-52,-37,-50,-44,-44,-39,-45,-45,-50],[-40,-48,-45,-40,-43,-40,-47,-39,-55,-41,-45,-53,-40,-53,-48,-42,-51,-44,-47,-42],[-90,-90,-90,-89,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90]]},{"id":"t1","label":"Synthetic mp3_192","role":"fused","audio":"../../synthetic/copies/mp3_192.mp3","lag_ms":0.00,"gain_db":0.25,"raw_snr_db":21.20,"snr_db":21.70,"lsd_db":27.88,"blind":{"rms_dbfs":-25.54,"peak_dbfs":-9.53,"crest_db":16.01,"clipped_pct":0.000,"stereo_corr":0.963,"quiet_rms_dbfs":-35.13,"bandwidth_95_hz":445,"bandwidth_999_hz":17297,"cutoff_hz":18914,"centroid_hz":309,"hf_above_16k_pct":0.186},"bands":[{"snr_db":46.15,"lsd_db":0.59},{"snr_db":44.00,"lsd_db":1.03},{"snr_db":39.35,"lsd_db":0.72},{"snr_db":31.35,"lsd_db":4.82},{"snr_db":14.95,"lsd_db":12.41},{"snr_db":11.07,"lsd_db":15.58},{"snr_db":9.67,"lsd_db":16.56},{"snr_db":1.51,"lsd_db":47.60}],"band_segments":[[{"snr_db":48.26,"lsd_db":0.51},{"snr_db":44.71,"lsd_db":0.66}],[{"snr_db":45.03,"lsd_db":0.97},{"snr_db":43.11,"lsd_db":1.08}],[{"snr_db":39.99,"lsd_db":0.62},{"snr_db":38.80,"lsd_db":0.81}],[{"snr_db":32.09,"lsd_db":4.90},{"snr_db":30.70,"lsd_db":4.74}],[{"snr_db":15.26,"lsd_db":13.50},{"snr_db":14.67,"lsd_db":11.22}],[{"snr_db":11.57,"lsd_db":16.58},{"snr_db":10.62,"lsd_db":14.50}],[{"snr_db":10.13,"lsd_db":16.61},{"snr_db":9.25,"lsd_db":16.51}],[{"snr_db":1.60,"lsd_db":45.86},{"snr_db":1.42,"lsd_db":49.29}]],"segments":[{"start_s":0.00,"end_s":6.00,"snr_db":23.83,"lsd_db":29.16},{"start_s":6.00,"end_s":12.00,"snr_db":23.38,"lsd_db":30.64}],"spec":[[-14,-14,-18,-13,-19,-14,-13,-25,-13,-29,-13,-13,-21,-12,-26,-13,-14,-26,-13,-37],[0,0,-16,-1,-19,-1,-1,-18,-1,-27,0,-1,-17,0,-21,-1,-1,-22,0,-19],[-29,-8,-32,-5,-10,-12,-5,-35,-7,-22,-6,-6,-35,-7,-32,-5,-8,-32,-5,-32],[-19,-22,-21,-21,-28,-36,-28,-9,-8,-13,-17,-24,-8,-6,-12,-2,-6,-13,-22,-26],[-23,-27,-21,-25,-29,-44,-25,-36,-39,-43,-23,-27,-33,-41,-28,-23,-28,-24,-25,-29],[-28,-32,-30,-30,-35,-20,-24,-22,-22,-27,-28,-32,-37,-47,-47,-41,-48,-30,-29,-34],[-49,-61,-44,-45,-42,-45,-49,-42,-44,-45,-46,-54,-41,-47,-44,-41,-52,-43,-45,-46],[-46,-58,-38,-43,-41,-38,-48,-43,-48,-45,-43,-52,-37,-49,-43,-45,-39,-46,-53,-56],[-43,-50,-44,-46,-43,-42,-47,-40,-55,-40,-44,-53,-38,-50,-46,-39,-49,-42,-44,-40],[-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90]]},{"id":"t2","label":"Synthetic mp3_96","role":"fused","audio":"../../synthetic/copies/mp3_96.mp3","lag_ms":0.00,"gain_db":0.42,"raw_snr_db":17.66,"snr_db":18.27,"lsd_db":36.02,"blind":{"rms_dbfs":-25.75,"peak_dbfs":-9.61,"crest_db":16.14,"clipped_pct":0.000,"stereo_corr":0.968,"quiet_rms_dbfs":-35.30,"bandwidth_95_hz":445,"bandwidth_999_hz":12398,"cutoff_hz":15117,"centroid_hz":255,"hf_above_16k_pct":0.000},"bands":[{"snr_db":35.08,"lsd_db":1.43},{"snr_db":33.54,"lsd_db":2.70},{"snr_db":29.14,"lsd_db":1.86},{"snr_db":23.13,"lsd_db":8.09},{"snr_db":7.85,"lsd_db":14.53},{"snr_db":3.68,"lsd_db":17.79},{"snr_db":1.55,"lsd_db":30.10},{"snr_db":0.00,"lsd_db":60.80}],"band_segments":[[{"snr_db":35.77,"lsd_db":1.62},{"snr_db":34.48,"lsd_db":1.20}],[{"snr_db":34.26,"lsd_db":2.62},{"snr_db":32.88,"lsd_db":2.77}],[{"snr_db":29.72,"lsd_db":1.67},{"snr_db":28.63,"lsd_db":2.03}],[{"snr_db":23.30,"lsd_db":8.44},{"snr_db":22.95,"lsd_db":7.72}],[{"snr_db":8.10,"lsd_db":15.67},{"snr_db":7.61,"lsd_db":13.28}],[{"snr_db":3.95,"lsd_db":18.46},{"snr_db":3.43,"lsd_db":17.08}],[{"snr_db":1.69,"lsd_db":28.52},{"snr_db":1.42,"lsd_db":31.62}],[{"snr_db":0.00,"lsd_db":58.51},{"snr_db":0.00,"lsd_db":63.02}]],"segments":[{"start_s":0.00,"end_s":6.00,"snr_db":20.18,"lsd_db":38.07},{"start_s":6.00,"end_s":12.00,"snr_db":19.81,"lsd_db":40.73}],"spec":[[-14,-14,-18,-13,-19,-14,-13,-25,-13,-28,-13,-13,-21,-12,-26,-13,-14,-26,-13,-35],[0,0,-16,-1,-19,-1,-1,-18,-1,-27,0,-1,-17,0,-21,-1,-1,-22,0,-19],[-30,-8,-31,-5,-10,-12,-5,-34,-7,-22,-6,-6,-34,-7,-33,-5,-8,-32,-5,-33],[-19,-22,-21,-21,-28,-32,-28,-9,-8,-13,-17,-24,-8,-6,-12,-2,-6,-13,-22,-25],[-23,-27,-21,-25,-29,-42,-25,-35,-39,-43,-23,-27,-33,-41,-28,-23,-28,-24,-25,-29],[-28,-32,-30,-30,-35,-20,-24,-22,-22,-27,-28,-32,-37,-47,-47,-40,-50,-30,-29,-34],[-44,-55,-42,-45,-43,-44,-49,-38,-42,-46,-47,-54,-39,-49,-42,-40,-51,-43,-47,-45],[-42,-50,-39,-44,-42,-39,-48,-39,-46,-43,-42,-58,-37,-55,-41,-41,-39,-45,-48,-49],[-46,-53,-42,-44,-46,-39,-46,-37,-57,-43,-44,-50,-45,-58,-48,-43,-55,-48,-55,-46],[-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90]]},{"id":"t3","label":"Synthetic opus_96","role":"fused","audio":"../../synthetic/copies/opus_96.ogg","lag_ms":0.00,"gain_db":-0.05,"raw_snr_db":18.32,"snr_db":18.33,"lsd_db":24.17,"blind":{"rms_dbfs":-25.27,"peak_dbfs":-9.34,"crest_db":15.93,"clipped_pct":0.000,"stereo_corr":0.967,"quiet_rms_dbfs":-34.81,"bandwidth_95_hz":445,"bandwidth_999_hz":18727,"cutoff_hz":20180,"centroid_hz":333,"hf_above_16k_pct":0.306},"bands":[{"snr_db":22.86,"lsd_db":3.17},{"snr_db":27.70,"lsd_db":5.33},{"snr_db":28.60,"lsd_db":2.39},{"snr_db":24.55,"lsd_db":8.39},{"snr_db":13.20,"lsd_db":16.06},{"snr_db":10.00,"lsd_db":15.75},{"snr_db":4.57,"lsd_db":15.95},{"snr_db":-0.95,"lsd_db":39.58}],"band_segments":[[{"snr_db":22.93,"lsd_db":3.48},{"snr_db":22.79,"lsd_db":2.83}],[{"snr_db":27.66,"lsd_db":5.29},{"snr_db":27.75,"lsd_db":5.37}],[{"snr_db":28.44,"lsd_db":2.23},{"snr_db":28.76,"lsd_db":2.54}],[{"snr_db":24.41,"lsd_db":8.60},{"snr_db":24.69,"lsd_db":8.17}],[{"snr_db":13.20,"lsd_db":18.03},{"snr_db":13.19,"lsd_db":13.79}],[{"snr_db":10.10,"lsd_db":17.70},{"snr_db":9.90,"lsd_db":13.50}],[{"snr_db":4.56,"lsd_db":16.70},{"snr_db":4.58,"lsd_db":15.17}],[{"snr_db":-1.00,"lsd_db":37.79},{"snr_db":-0.91,"lsd_db":41.30}]],"segments":[{"start_s":0.00,"end_s":6.00,"snr_db":20.02,"lsd_db":25.69},{"start_s":6.00,"end_s":12.00,"snr_db":19.97,"lsd_db":26.39}],"spec":[[-14,-14,-18,-13,-19,-14,-13,-25,-13,-29,-13,-13,-21,-12,-27,-13,-14,-25,-13,-36],[0,0,-16,-1,-20,-1,-1,-18,-1,-27,0,-1,-17,0,-21,-1,-1,-22,0,-19],[-30,-8,-31,-5,-10,-12,-5,-34,-7,-22,-6,-6,-34,-7,-33,-5,-8,-32,-5,-34],[-19,-22,-21,-21,-27,-35,-28,-9,-8,-13,-17,-24,-8,-7,-12,-2,-6,-13,-22,-27],[-23,-27,-21,-25,-29,-40,-25,-35,-39,-43,-22,-27,-32,-40,-28,-23,-28,-24,-25,-29],[-28,-32,-30,-30,-35,-20,-24,-22,-22,-27,-28,-32,-36,-49,-46,-42,-48,-30,-29,-33],[-49,-58,-45,-45,-44,-44,-51,-42,-46,-46,-46,-55,-42,-47,-44,-41,-53,-44,-45,-46],[-49,-52,-38,-41,-41,-38,-50,-43,-47,-45,-43,-52,-36,-50,-43,-43,-39,-45,-52,-52],[-41,-50,-43,-42,-45,-41,-49,-39,-51,-40,-43,-53,-38,-48,-48,-41,-52,-43,-48,-44],[-41,-62,-45,-46,-48,-50,-62,-45,-54,-44,-45,-49,-43,-54,-43,-42,-52,-47,-56,-50]]},{"id":"t4","label":"Synthetic vorbis_q3","role":"fused","audio":"../../synthetic/copies/vorbis_q3.ogg","lag_ms":0.00,"gain_db":-0.05,"raw_snr_db":18.65,"snr_db":18.66,"lsd_db":34.02,"blind":{"rms_dbfs":-25.27,"peak_dbfs":-9.25,"crest_db":16.02,"clipped_pct":0.000,"stereo_corr":0.971,"quiet_rms_dbfs":-34.84,"bandwidth_95_hz":445,"bandwidth_999_hz":16500,"cutoff_hz":18141,"centroid_hz":329,"hf_above_16k_pct":0.155},"bands":[{"snr_db":29.69,"lsd_db":2.68},{"snr_db":32.92,"lsd_db":5.28},{"snr_db":32.27,"lsd_db":2.38},{"snr_db":21.56,"lsd_db":8.27},{"snr_db":11.45,"lsd_db":13.63},{"snr_db":4.69,"lsd_db":17.06},{"snr_db":3.38,"lsd_db":20.88},{"snr_db":0.35,"lsd_db":59.97}],"band_segments":[[{"snr_db":28.65,"lsd_db":2.98},{"snr_db":31.08,"lsd_db":2.34}],[{"snr_db":32.82,"lsd_db":5.28},{"snr_db":33.03,"lsd_db":5.28}],[{"snr_db":31.91,"lsd_db":2.30},{"snr_db":32.65,"lsd_db":2.45}],[{"snr_db":21.33,"lsd_db":8.02},{"snr_db":21.81,"lsd_db":8.50}],[{"snr_db":11.50,"lsd_db":13.23},{"snr_db":11.40,"lsd_db":14.03}],[{"snr_db":4.87,"lsd_db":17.05},{"snr_db":4.52,"lsd_db":17.08}],[{"snr_db":3.47,"lsd_db":21.87},{"snr_db":3.29,"lsd_db":19.82}],[{"snr_db":0.41,"lsd_db":56.55},{"snr_db":0.30,"lsd_db":63.24}]],"segments":[{"start_s":0.00,"end_s":6.00,"snr_db":20.95,"lsd_db":35.64},{"start_s":6.00,"end_s":12.00,"snr_db":20.75,"lsd_db":39.00}],"spec":[[-14,-14,-18,-13,-20,-14,-13,-25,-13,-29,-13,-13,-21,-12,-27,-13,-14,-26,-13,-38],[0,0,-16,-1,-20,-1,-1,-18,-1,-27,0,-1,-17,0,-21,-1,0,-22,0,-20],[-29,-8,-31,-5,-10,-12,-5,-34,-7,-22,-6,-6,-34,-7,-32,-5,-8,-32,-5,-33],[-19,-22,-21,-21,-27,-33,-28,-9,-8,-13,-17,-24,-8,-6,-12,-2,-6,-13,-22,-26],[-23,-27,-21,-26,-29,-36,-25,-34,-36,-42,-22,-27,-33,-41,-28,-23,-28,-24,-25,-29],[-28,-32,-30,-30,-35,-20,-25,-22,-22,-27,-29,-33,-37,-50,-48,-40,-47,-30,-29,-34],[-51,-57,-47,-43,-45,-44,-54,-42,-45,-46,-48,-55,-43,-46,-44,-41,-52,-45,-48,-45],[-48,-55,-40,-44,-42,-39,-48,-46,-46,-45,-46,-54,-37,-49,-44,-44,-39,-45,-47,-53],[-41,-46,-44,-39,-40,-38,-47,-38,-53,-39,-43,-48,-38,-49,-46,-37,-43,-40,-39,-42],[-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90,-90]]}]};
+const tracks = DATA.tracks || [];
+const reference = DATA.reference;
+const roleColor = { source: '#60a5fa', fused: '#34d399', audiosr: '#c084fc' };
+const roleLabel = { source: 'copy', fused: 'fused', audiosr: 'AudioSR' };
+const COLORS = { source: '#60a5fa', fused: '#34d399', audiosr: '#c084fc', selected: '#fbbf24', grid: 'rgba(148,163,184,0.16)', text: '#cbd5e1', muted: '#8b9bb0' };
+const state = {
+  selected: (tracks.find(t => t.role === 'fused') || tracks[0] || {}).id || null,
+  specTrack: (tracks.find(t => t.role === 'fused') || tracks[0] || {}).id || null,
+  specMode: 'mag',
+  bandMetric: 'snr',
+  segmentMetric: 'snr',
+  bandSegMetric: 'snr',
+  bandSegView: 'abs'
+};
+let specGeom = null;
+let bandSegGeom = null;
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const n2 = (v) => (Number.isFinite(Number(v)) ? Number(v).toFixed(2) : '—');
+const n1 = (v) => (Number.isFinite(Number(v)) ? Number(v).toFixed(1) : '—');
+const signed = (v, d = 2) => { const x = Number(v); return (x >= 0 ? '+' : '') + x.toFixed(d); };
+const fmtTime = (s) => { s = Math.max(0, s); const m = Math.floor(s / 60); const r = Math.floor(s % 60); return m + ':' + String(r).padStart(2, '0'); };
+const byId = (id) => tracks.find(t => t.id === id) || null;
+const bestTrack = (role, key, higher) => {
+  const list = tracks.filter(t => !role || t.role === role);
+  if (!list.length) return null;
+  return list.slice().sort((a, b) => higher ? b[key] - a[key] : a[key] - b[key])[0];
+};
+const bestSourceSnr = bestTrack('source', 'snr_db', true);
+const bestSourceLsd = bestTrack('source', 'lsd_db', false);
+const bestFusedSnr = bestTrack('fused', 'snr_db', true);
+const bestFusedLsd = bestTrack('fused', 'lsd_db', false);
+const bestAudiosrSnr = bestTrack('audiosr', 'snr_db', true);
+const bestAudiosrLsd = bestTrack('audiosr', 'lsd_db', false);
+const isDerived = (t) => t && (t.role === 'fused' || t.role === 'audiosr');
+
+function card(k, v, s, cls = '') {
+  return `<div class="card ${cls}"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`;
+}
+
+function renderSummary() {
+  const cards = [];
+  cards.push(card('Reference', n1(reference.blind.rms_dbfs) + ' dBFS RMS', 'peak ' + n1(reference.blind.peak_dbfs) + ' dBFS · cutoff ' + Math.round(reference.blind.cutoff_hz) + ' Hz'));
+  if (bestSourceSnr) cards.push(card('Best single copy · SNR', n2(bestSourceSnr.snr_db) + ' dB', bestSourceSnr.label, 'source'));
+  if (bestFusedSnr) cards.push(card('Best fused · SNR', n2(bestFusedSnr.snr_db) + ' dB', signed(bestFusedSnr.snr_db - (bestSourceSnr ? bestSourceSnr.snr_db : 0)) + ' dB vs best single', 'fused'));
+  if (bestAudiosrSnr) cards.push(card('Best AudioSR · SNR', n2(bestAudiosrSnr.snr_db) + ' dB', bestAudiosrSnr.label + ' · ' + signed(bestAudiosrSnr.snr_db - (bestSourceSnr ? bestSourceSnr.snr_db : 0)) + ' dB vs best single', 'audiosr'));
+  if (bestSourceLsd) cards.push(card('Best single copy · LSD', n2(bestSourceLsd.lsd_db) + ' dB', bestSourceLsd.label, 'source'));
+  if (bestFusedLsd) cards.push(card('Best fused · LSD', n2(bestFusedLsd.lsd_db) + ' dB', signed((bestSourceLsd ? bestSourceLsd.lsd_db : 0) - bestFusedLsd.lsd_db) + ' dB lower than best single', 'fused'));
+  if (bestAudiosrLsd) cards.push(card('Best AudioSR · LSD', n2(bestAudiosrLsd.lsd_db) + ' dB', bestAudiosrLsd.label + ' · ' + signed((bestSourceLsd ? bestSourceLsd.lsd_db : 0) - bestAudiosrLsd.lsd_db) + ' dB lower than best single', 'audiosr'));
+  const counts = [tracks.filter(t => t.role === 'source').length + ' raw copies', tracks.filter(t => t.role === 'fused').length + ' fused outputs'];
+  if (tracks.some(t => t.role === 'audiosr')) counts.push(tracks.filter(t => t.role === 'audiosr').length + ' AudioSR outputs');
+  cards.push(card('Tracks tested', String(tracks.length), counts.join(' · ')));
+  $('summary').innerHTML = cards.join('');
+}
+
+function renderPlayers() {
+  const parts = [];
+  parts.push(`<div class="player-card ref">
+    <div class="pc-head"><span class="badge ref">reference</span><b>${esc(reference.label)}</b></div>
+    <audio controls preload="metadata" src="${esc(reference.audio)}"></audio>
+    <div class="mini">RMS ${n2(reference.blind.rms_dbfs)} dBFS · peak ${n2(reference.blind.peak_dbfs)} dBFS · cutoff ${Math.round(reference.blind.cutoff_hz)} Hz</div>
+  </div>`);
+  for (const t of tracks) {
+    const sel = t.id === state.selected ? ' selected' : '';
+    parts.push(`<div class="player-card ${esc(t.role)}${sel}" data-id="${esc(t.id)}">
+      <div class="pc-head"><span class="badge ${esc(t.role)}">${esc(roleLabel[t.role] || t.role)}</span><b>${esc(t.label)}</b></div>
+      <audio controls preload="metadata" src="${esc(t.audio)}"></audio>
+      <div class="mini">Gain SNR ${n2(t.snr_db)} dB · LSD ${n2(t.lsd_db)} dB · lag ${n2(t.lag_ms)} ms · peak ${n2(t.blind.peak_dbfs)} dBFS</div>
+    </div>`);
+  }
+  const el = $('players');
+  el.innerHTML = parts.join('');
+  el.querySelectorAll('.player-card[data-id]').forEach(cardEl => {
+    cardEl.addEventListener('click', (ev) => {
+      if (ev.target.closest('audio')) return;
+      selectTrack(cardEl.dataset.id);
+    });
+  });
+}
+
+function renderLeaderboard() {
+  const bs = bestSourceSnr, bl = bestSourceLsd;
+  const head = `<thead><tr>
+    <th>Track</th><th>Type</th><th>Lag ms</th><th>Raw SNR dB</th><th>Gain SNR dB</th><th>LSD dB</th>
+    <th>Cutoff Hz</th><th>Clip %</th><th>Δ SNR vs best copy</th><th>Δ LSD vs best copy (+ better)</th>
+  </tr></thead>`;
+  const rows = tracks.map(t => {
+    const dSnr = t.snr_db - (bs ? bs.snr_db : 0);
+    const dLsd = (bl ? bl.lsd_db : 0) - t.lsd_db;
+    const derived = isDerived(t);
+    const cls = (t.id === state.selected ? 'selected ' : '') + (t.role === 'fused' ? 'fused-row' : (t.role === 'audiosr' ? 'audiosr-row' : ''));
+    return `<tr class="${cls}" data-id="${esc(t.id)}">
+      <td>${esc(t.label)}</td>
+      <td><span class="badge ${esc(t.role)}">${esc(roleLabel[t.role] || t.role)}</span></td>
+      <td>${n2(t.lag_ms)}</td>
+      <td>${n2(t.raw_snr_db)}</td>
+      <td><b>${n2(t.snr_db)}</b></td>
+      <td><b>${n2(t.lsd_db)}</b></td>
+      <td>${Math.round(t.blind.cutoff_hz)}</td>
+      <td>${n2(t.blind.clipped_pct)}</td>
+      <td class="${derived ? (dSnr >= 0 ? 'good' : 'bad') : 'muted'}">${derived ? signed(dSnr) : '—'}</td>
+      <td class="${derived ? (dLsd >= 0 ? 'good' : 'bad') : 'muted'}">${derived ? signed(dLsd) : '—'}</td>
+    </tr>`;
+  }).join('');
+  const el = $('leaderboard');
+  el.innerHTML = head + '<tbody>' + rows + '</tbody>';
+  el.querySelectorAll('tbody tr').forEach(tr => tr.addEventListener('click', () => selectTrack(tr.dataset.id)));
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function canvasSetup(canvas, cssHeight) {
+  const dpr = window.devicePixelRatio || 1;
+  const w = Math.max(320, canvas.clientWidth || canvas.parentElement.clientWidth || 800);
+  canvas.style.height = cssHeight + 'px';
+  canvas.width = Math.round(w * dpr);
+  canvas.height = Math.round(cssHeight * dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, w, cssHeight);
+  ctx.font = '12px ui-sans-serif, system-ui, -apple-system, sans-serif';
+  return { ctx, w, h: cssHeight };
+}
+
+function drawBarChart(canvasId, metricKey, higher, baseline) {
+  const canvas = $(canvasId);
+  const items = tracks.slice().sort((a, b) => higher ? b[metricKey] - a[metricKey] : a[metricKey] - b[metricKey]);
+  const rowH = 30, top = 28, bottom = 12, left = 230, right = 78;
+  const cssH = top + bottom + Math.max(1, items.length) * rowH;
+  const { ctx, w, h } = canvasSetup(canvas, cssH);
+  const plotW = Math.max(60, w - left - right);
+  const maxV = Math.max(0.5, ...items.map(t => Math.abs(t[metricKey]))) * 1.08;
+  ctx.textBaseline = 'middle';
+  // vertical grid
+  for (let i = 0; i <= 4; i++) {
+    const x = left + plotW * i / 4;
+    ctx.strokeStyle = COLORS.grid;
+    ctx.beginPath(); ctx.moveTo(x, top - 6); ctx.lineTo(x, h - bottom); ctx.stroke();
+    ctx.fillStyle = COLORS.muted; ctx.font = '10px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText((maxV * i / 4).toFixed(1), x, h - 5);
+  }
+  items.forEach((t, i) => {
+    const y = top + i * rowH;
+    const val = Number(t[metricKey]);
+    const barW = Math.max(0, Math.min(1, Math.abs(val) / maxV)) * plotW;
+    const isSel = t.id === state.selected;
+    ctx.fillStyle = isSel ? COLORS.selected : (roleColor[t.role] || '#94a3b8');
+    ctx.globalAlpha = isSel ? 1.0 : 0.86;
+    roundRect(ctx, left, y + 4, barW, rowH - 12, 4);
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.font = isSel ? '600 12px ui-sans-serif, system-ui, sans-serif' : '12px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillStyle = isSel ? '#fde68a' : '#cbd5e1';
+    ctx.textAlign = 'right';
+    const short = t.label.length > 31 ? t.label.slice(0, 29) + '…' : t.label;
+    ctx.fillText((isSel ? '▶ ' : '') + short, left - 8, y + rowH / 2);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '11px ui-sans-serif, system-ui, sans-serif';
+    ctx.fillText(val.toFixed(2) + ' dB', Math.min(left + barW + 6, w - 62), y + rowH / 2);
+  });
+  if (baseline) {
+    const bx = left + plotW * (Number(baseline[metricKey]) / maxV);
+    ctx.strokeStyle = '#fbbf24';
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath(); ctx.moveTo(bx, top - 8); ctx.lineTo(bx, h - bottom); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = '10px ui-sans-serif, system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('best single', bx - 4, top - 14);
+    ctx.textAlign = 'left';
+  }
+}
+
+function uniqueSeries(sel, baseSource, baseFused) {
+  const out = [];
+  const seen = new Set();
+  const add = (name, t, color) => {
+    if (!t || seen.has(t.id)) return;
+    seen.add(t.id);
+    out.push({ name: name + ': ' + t.label, track: t, color });
+  };
+  add('Selected', sel, COLORS.selected);
+  add('Best single', baseSource, roleColor.source);
+  add('Best fused', baseFused, roleColor.fused);
+  return out;
+}
+
+function legendHtml(series) {
+  return series.map(s => `<span class="item"><span class="swatch" style="background:${s.color}"></span>${esc(s.name)}</span>`).join('');
+}
+
+function drawBandChart() {
+  if (!tracks.length) return;
+  const metric = state.bandMetric;
+  const field = metric === 'snr' ? 'snr_db' : 'lsd_db';
+  const higher = metric === 'snr';
+  const sel = byId(state.selected) || tracks[0];
+  const baseSource = metric === 'snr' ? bestSourceSnr : bestSourceLsd;
+  const baseFused = metric === 'snr' ? bestFusedSnr : bestFusedLsd;
+  const series = uniqueSeries(sel, baseSource, baseFused);
+  $('band-legend').innerHTML = legendHtml(series);
+  const canvas = $('chart-bands');
+  const { ctx, w, h } = canvasSetup(canvas, 330);
+  const left = 52, right = 18, top = 18, bottom = 62;
+  const plotW = Math.max(80, w - left - right), plotH = Math.max(80, h - top - bottom);
+  const nBands = DATA.bands.length;
+  const vals = [];
+  for (const s of series) for (const b of s.track.bands) vals.push(Number(b[field]));
+  const maxV = Math.max(0.5, ...vals) * 1.1;
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i <= 4; i++) {
+    const y = top + plotH - plotH * i / 4;
+    ctx.strokeStyle = COLORS.grid;
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + plotW, y); ctx.stroke();
+    ctx.fillStyle = COLORS.muted; ctx.font = '10px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText((maxV * i / 4).toFixed(1), left - 6, y);
+  }
+  const shortBands = ['Sub', 'Bass', 'Low-mid', 'Mid', 'Upper-mid', 'Presence', 'Brilliance', 'Air'];
+  const groupW = plotW / nBands;
+  const barW = Math.min(22, Math.max(5, (groupW * 0.72) / series.length));
+  for (let bi = 0; bi < nBands; bi++) {
+    const cx = left + groupW * (bi + 0.5);
+    const totalW = barW * series.length + 2 * (series.length - 1);
+    let x = cx - totalW / 2;
+    for (const s of series) {
+      const v = Math.max(0, Number(s.track.bands[bi][field]));
+      const bh = plotH * Math.min(1, v / maxV);
+      ctx.fillStyle = s.color;
+      ctx.globalAlpha = s.track.id === state.selected ? 1 : 0.82;
+      roundRect(ctx, x, top + plotH - bh, barW, bh, 2);
+      ctx.fill();
+      ctx.globalAlpha = 1;
+      x += barW + 2;
+    }
+    ctx.fillStyle = '#cbd5e1'; ctx.font = '11px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(shortBands[bi] || DATA.bands[bi].name, cx, top + plotH + 14);
+    ctx.fillStyle = COLORS.muted; ctx.font = '10px ui-sans-serif, system-ui, sans-serif';
+    const lo = DATA.bands[bi].low_hz, hi = DATA.bands[bi].high_hz;
+    const range = hi >= 1000 ? (hi / 1000) + 'k' : String(hi);
+    ctx.fillText((lo >= 1000 ? (lo / 1000) + 'k' : String(lo)) + '–' + range, cx, top + plotH + 28);
+  }
+  ctx.save();
+  ctx.translate(13, top + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center'; ctx.fillStyle = COLORS.muted; ctx.font = '11px ui-sans-serif, system-ui, sans-serif';
+  ctx.fillText(higher ? 'SNR (dB, higher better)' : 'LSD (dB, lower better)', 0, 0);
+  ctx.restore();
+
+  // Band table
+  const bt = $('band-table');
+  const unit = higher ? 'SNR dB' : 'LSD dB';
+  let html = `<thead><tr><th>Band</th><th>${esc(sel.label)} (${unit})</th><th>Best single (${unit})</th><th>Best fused (${unit})</th><th>Selected vs best single (+ better)</th></tr></thead><tbody>`;
+  let betterBands = 0;
+  DATA.bands.forEach((band, i) => {
+    const sv = Number(sel.bands[i][field]);
+    const bsv = baseSource ? Number(baseSource.bands[i][field]) : NaN;
+    const bfv = baseFused ? Number(baseFused.bands[i][field]) : NaN;
+    const diff = higher ? sv - bsv : bsv - sv;
+    if (diff >= 0) betterBands++;
+    html += `<tr><td>${esc(band.name)}</td><td>${n2(sv)}</td><td>${baseSource ? n2(bsv) : '—'}</td><td>${baseFused ? n2(bfv) : '—'}</td><td class="${diff >= 0 ? 'good' : 'bad'}">${signed(diff)} dB</td></tr>`;
+  });
+  html += '</tbody>';
+  bt.innerHTML = html;
+  $('band-summary').textContent = baseSource
+    ? `Selected beats the best single copy in ${betterBands} of ${DATA.bands.length} bands on ${higher ? 'SNR' : 'LSD'}. Positive difference means better than the best single copy.`
+    : 'No single source copy was provided for comparison.';
+}
+
+function drawSegmentChart() {
+  if (!tracks.length) return;
+  const metric = state.segmentMetric;
+  const field = metric === 'snr' ? 'snr_db' : 'lsd_db';
+  const higher = metric === 'snr';
+  const sel = byId(state.selected) || tracks[0];
+  const baseSource = metric === 'snr' ? bestSourceSnr : bestSourceLsd;
+  const baseFused = metric === 'snr' ? bestFusedSnr : bestFusedLsd;
+  const series = uniqueSeries(sel, baseSource, baseFused);
+  $('segment-legend').innerHTML = legendHtml(series);
+  const canvas = $('chart-segments');
+  const { ctx, w, h } = canvasSetup(canvas, 330);
+  const left = 56, right = 18, top = 18, bottom = 44;
+  const plotW = Math.max(100, w - left - right), plotH = Math.max(80, h - top - bottom);
+  let minV = Infinity, maxV = -Infinity;
+  for (const s of series) for (const seg of s.track.segments) {
+    const v = Number(seg[field]);
+    if (Number.isFinite(v)) { if (v < minV) minV = v; if (v > maxV) maxV = v; }
+  }
+  if (!Number.isFinite(minV)) { minV = 0; maxV = 1; }
+  const pad = Math.max(1, (maxV - minV) * 0.08);
+  minV -= pad; maxV += pad;
+  const span = Math.max(1e-6, maxV - minV);
+  const duration = Math.max(1, DATA.duration_s);
+  const xOf = (s) => left + plotW * Math.min(1, Math.max(0, s / duration));
+  const yOf = (v) => top + plotH * (1 - (v - minV) / span);
+  ctx.textBaseline = 'middle';
+  for (let i = 0; i <= 4; i++) {
+    const y = top + plotH * i / 4;
+    const val = maxV - span * i / 4;
+    ctx.strokeStyle = COLORS.grid;
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + plotW, y); ctx.stroke();
+    ctx.fillStyle = COLORS.muted; ctx.font = '10px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'right';
+    ctx.fillText(val.toFixed(1), left - 6, y);
+  }
+  for (let i = 0; i <= 6; i++) {
+    const frac = i / 6;
+    const x = left + plotW * frac;
+    ctx.strokeStyle = COLORS.grid;
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + plotH); ctx.stroke();
+    ctx.fillStyle = COLORS.muted; ctx.font = '10px ui-sans-serif, system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(fmtTime(duration * frac), x, top + plotH + 7);
+  }
+  ctx.textBaseline = 'middle';
+  for (const s of series) {
+    const segs = s.track.segments;
+    ctx.strokeStyle = s.color;
+    ctx.lineWidth = s.track.id === state.selected ? 2.6 : 1.7;
+    ctx.globalAlpha = s.track.id === state.selected ? 1 : 0.88;
+    ctx.beginPath();
+    segs.forEach((seg, i) => {
+      const v = Number(seg[field]);
+      const x = xOf((Number(seg.start_s) + Number(seg.end_s)) / 2);
+      const y = yOf(v);
+      if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+    ctx.globalAlpha = 1;
+    ctx.lineWidth = 1;
+  }
+  ctx.save();
+  ctx.translate(14, top + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center'; ctx.fillStyle = COLORS.muted; ctx.font = '11px ui-sans-serif, system-ui, sans-serif';
+  ctx.fillText(higher ? 'SNR per 10 s segment (dB, higher better)' : 'LSD per 10 s segment (dB, lower better)', 0, 0);
+  ctx.restore();
+  if (baseSource && baseSource.id !== sel.id) {
+    const n = Math.min(sel.segments.length, baseSource.segments.length);
+    let wins = 0, sum = 0;
+    for (let i = 0; i < n; i++) {
+      const d = higher
+        ? Number(sel.segments[i][field]) - Number(baseSource.segments[i][field])
+        : Number(baseSource.segments[i][field]) - Number(sel.segments[i][field]);
+      sum += d;
+      if (d > 0) wins++;
+    }
+    $('segment-summary').textContent = `Selected beats the best single copy in ${wins} of ${n} segments on ${higher ? 'SNR' : 'LSD'}; mean ${signed(n ? sum / n : 0)} dB.`;
+  } else {
+    $('segment-summary').textContent = 'Selected track is the best single copy for this metric.';
+  }
+}
+
+function bandSegColor(q) {
+  q = clamp01(q);
+  const stops = [
+    [0.00, [150, 48, 56]],
+    [0.30, [84, 44, 54]],
+    [0.50, [23, 32, 44]],
+    [0.70, [28, 92, 84]],
+    [1.00, [190, 218, 96]]
+  ];
+  for (let i = 1; i < stops.length; i++) {
+    if (q <= stops[i][0]) {
+      const [t0, c0] = stops[i - 1], [t1, c1] = stops[i];
+      return mix(c0, c1, (q - t0) / (t1 - t0));
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+
+function drawBandSegMap() {
+  if (!tracks.length) return;
+  const sel = byId(state.selected) || tracks[0];
+  if (!sel.band_segments) return;
+  const metric = state.bandSegMetric;
+  const field = metric === 'snr' ? 'snr_db' : 'lsd_db';
+  const higherBetter = metric === 'snr';
+  const base = tracks.find(t => t.role === 'fused') || null;
+  const useDelta = state.bandSegView === 'delta' && base && base.band_segments;
+  const mat = sel.band_segments;
+  const baseMat = useDelta ? base.band_segments : null;
+  const rows = DATA.bands.length;
+  const cols = sel.segments.length;
+  const canvas = $('chart-bandseg');
+  const rowH = 34;
+  const { ctx, w, h } = canvasSetup(canvas, 60 + rows * rowH);
+  const left = 112, right = 24, top = 18, bottom = 40;
+  const plotW = Math.max(120, w - left - right), plotH = rows * rowH;
+  const vals = [];
+  for (let b = 0; b < rows; b++) {
+    for (let s = 0; s < cols; s++) {
+      const v = Number(mat[b]?.[s]?.[field]);
+      if (useDelta) {
+        const bv = Number(baseMat[b]?.[s]?.[field]);
+        vals.push(higherBetter ? v - bv : bv - v);
+      } else {
+        vals.push(v);
+      }
+    }
+  }
+  let minV = Math.min(...vals), maxV = Math.max(...vals);
+  if (!Number.isFinite(minV) || !Number.isFinite(maxV)) { minV = 0; maxV = 1; }
+  const span = useDelta ? Math.max(1.0, Math.abs(minV), Math.abs(maxV)) : Math.max(1e-6, maxV - minV);
+  const cw = plotW / cols;
+  let better = 0, worse = 0, equal = 0;
+  for (let b = 0; b < rows; b++) {
+    for (let s = 0; s < cols; s++) {
+      const v = Number(mat[b]?.[s]?.[field]);
+      let q, val;
+      if (useDelta) {
+        const bv = Number(baseMat[b]?.[s]?.[field]);
+        val = higherBetter ? v - bv : bv - v;
+        q = 0.5 + 0.5 * Math.max(-1, Math.min(1, val / span));
+        if (val > 0.05) better++; else if (val < -0.05) worse++; else equal++;
+      } else {
+        val = v;
+        const norm = (val - minV) / span;
+        q = higherBetter ? norm : 1 - norm;
+      }
+      const [R, G, B] = bandSegColor(q);
+      ctx.fillStyle = `rgb(${R},${G},${B})`;
+      ctx.fillRect(left + s * cw + 0.5, top + b * rowH + 0.5, Math.max(1, cw - 1), rowH - 1);
+    }
+  }
+  const shortBands = ['Sub', 'Bass', 'Low-mid', 'Mid', 'U-mid', 'Presence', 'Brilliance', 'Air'];
+  ctx.textBaseline = 'middle';
+  ctx.font = '11px ui-sans-serif, system-ui, sans-serif';
+  for (let b = 0; b < rows; b++) {
+    ctx.fillStyle = COLORS.muted;
+    ctx.textAlign = 'right';
+    const hi = DATA.bands[b].high_hz >= 1000 ? (DATA.bands[b].high_hz / 1000) + 'k' : String(DATA.bands[b].high_hz);
+    ctx.fillText((shortBands[b] || DATA.bands[b].name) + ' · ' + hi, left - 8, top + b * rowH + rowH / 2);
+  }
+  for (let i = 0; i <= 6; i++) {
+    const frac = i / 6;
+    const x = left + plotW * frac;
+    ctx.strokeStyle = 'rgba(226,232,240,0.22)';
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + plotH); ctx.stroke();
+    ctx.fillStyle = COLORS.muted;
+    ctx.font = '10px ui-sans-serif, system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(fmtTime(DATA.duration_s * frac), x, top + plotH + 8);
+  }
+  ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillStyle = COLORS.muted;
+  ctx.fillText('Whole song, 10 s segments', left + plotW / 2, h - 4);
+  bandSegGeom = { left, top, plotW, plotH, rows, cols, cw, rowH, sel, base, useDelta, metric, field, higherBetter, mat, baseMat };
+  const unit = metric === 'snr' ? 'SNR' : 'LSD';
+  if (useDelta) {
+    $('bandseg-caption').textContent = `${sel.label} vs ${base.label}: delta ${unit} by band and 10 s segment. Green = better than fused; red = worse. ${better} cells better, ${worse} worse, ${equal} about equal.`;
+  } else {
+    $('bandseg-caption').textContent = `${sel.label}: ${unit} by band and 10 s segment across the whole song (${cols} segments). Green/yellow = better, red = worse within this track.`;
+  }
+}
+
+function handleBandSegMove(ev) {
+  const tip = $('bandseg-tip');
+  if (!bandSegGeom) return;
+  const canvas = $('chart-bandseg');
+  const rect = canvas.getBoundingClientRect();
+  const x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+  const g = bandSegGeom;
+  if (x < g.left || x > g.left + g.plotW || y < g.top || y > g.top + g.plotH) {
+    tip.style.display = 'none';
+    return;
+  }
+  const s = Math.min(g.cols - 1, Math.max(0, Math.floor((x - g.left) / g.plotW * g.cols)));
+  const b = Math.min(g.rows - 1, Math.max(0, Math.floor((y - g.top) / g.rowH)));
+  const band = DATA.bands[b];
+  const seg = g.sel.segments[s];
+  const val = Number(g.mat[b]?.[s]?.[g.field]);
+  let html = `<b>${esc(band.name)}</b> · ${fmtTime(seg.start_s)}–${fmtTime(seg.end_s)}<br>Selected ${val.toFixed(2)} dB`;
+  if (g.useDelta) {
+    const bv = Number(g.baseMat[b]?.[s]?.[g.field]);
+    const d = g.higherBetter ? val - bv : bv - val;
+    html += `<br>${esc(g.base.label)} ${bv.toFixed(2)} dB<br>Delta ${signed(d)} dB (positive better)`;
+  }
+  tip.innerHTML = html;
+  tip.style.display = 'block';
+  const wrap = canvas.parentElement;
+  const maxX = wrap.clientWidth - tip.offsetWidth - 8;
+  const maxY = canvas.clientHeight - tip.offsetHeight - 8;
+  tip.style.left = Math.max(4, Math.min(maxX, x + 14)) + 'px';
+  tip.style.top = Math.max(4, Math.min(maxY, y + 14)) + 'px';
+}
+
+function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+function mix(a, b, t) { return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)]; }
+function rampMag(t) {
+  t = clamp01(t);
+  const stops = [
+    [0.00, [5, 8, 24]],
+    [0.22, [22, 30, 86]],
+    [0.45, [25, 104, 158]],
+    [0.68, [52, 176, 128]],
+    [0.85, [224, 194, 62]],
+    [1.00, [255, 246, 206]]
+  ];
+  for (let i = 1; i < stops.length; i++) {
+    if (t <= stops[i][0]) {
+      const [t0, c0] = stops[i - 1], [t1, c1] = stops[i];
+      return mix(c0, c1, (t - t0) / (t1 - t0));
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+function rampDiff(v) {
+  v = Math.max(-24, Math.min(24, v));
+  const zero = [12, 16, 22];
+  if (v >= 0) return mix(zero, [255, 110, 48], v / 24);
+  return mix(zero, [56, 132, 255], -v / 24);
+}
+function colorFor(v, mode) {
+  if (mode === 'diff') return rampDiff(v);
+  return rampMag((Math.max(-80, Math.min(0, v)) + 80) / 80);
+}
+
+function drawSpectrogram() {
+  if (!tracks.length) return;
+  const selT = byId(state.specTrack) || tracks[0];
+  const spec = selT.spec, refSpec = reference.spec;
+  const rows = DATA.rows, cols = DATA.cols;
+  const mode = state.specMode;
+  const canvas = $('chart-spec');
+  const { ctx, w, h } = canvasSetup(canvas, 470);
+  const left = 66, right = 98, top = 18, bottom = 46;
+  const plotW = Math.max(100, w - left - right), plotH = Math.max(80, h - top - bottom);
+
+  const off = document.createElement('canvas');
+  off.width = cols; off.height = rows;
+  const octx = off.getContext('2d');
+  const img = octx.createImageData(cols, rows);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const raw = Number(spec[r][c]);
+      const val = mode === 'diff' ? raw - Number(refSpec[r][c]) : raw;
+      const [R, G, B] = colorFor(val, mode);
+      const y = rows - 1 - r;
+      const idx = (y * cols + c) * 4;
+      img.data[idx] = R; img.data[idx + 1] = G; img.data[idx + 2] = B; img.data[idx + 3] = 255;
+    }
+  }
+  octx.putImageData(img, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+  ctx.drawImage(off, left, top, plotW, plotH);
+
+  ctx.strokeStyle = 'rgba(226,232,240,0.22)';
+  ctx.lineWidth = 1;
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '10px ui-sans-serif, system-ui, sans-serif';
+  // time ticks
+  for (let i = 0; i <= 4; i++) {
+    const frac = i / 4;
+    const x = left + plotW * frac;
+    ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + plotH); ctx.stroke();
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText(fmtTime(DATA.duration_s * frac), x, top + plotH + 7);
+  }
+  // frequency ticks
+  const freqs = [50, 100, 250, 500, 1000, 2000, 4000, 8000, 16000];
+  for (const f of freqs) {
+    const frac = Math.log(f / DATA.freq_min) / Math.log(DATA.freq_max / DATA.freq_min);
+    const y = top + plotH * (1 - frac);
+    ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(left + plotW, y); ctx.stroke();
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    ctx.fillText(f >= 1000 ? (f / 1000) + 'k' : String(f), left - 7, y);
+  }
+  ctx.save();
+  ctx.translate(13, top + plotH / 2);
+  ctx.rotate(-Math.PI / 2);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#94a3b8';
+  ctx.fillText('Frequency (Hz, log)', 0, 0);
+  ctx.restore();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillStyle = '#94a3b8';
+  ctx.fillText('Time', left + plotW / 2, h - 3);
+
+  // colorbar
+  const cbW = 14, cbX = w - 76, cbY = top, cbH = plotH;
+  for (let y = 0; y < cbH; y++) {
+    const frac = 1 - y / Math.max(1, cbH - 1);
+    let color;
+    if (mode === 'diff') {
+      const v = -24 + frac * 48;
+      color = rampDiff(v);
+    } else {
+      color = rampMag(frac);
+    }
+    ctx.fillStyle = `rgb(${color[0]},${color[1]},${color[2]})`;
+    ctx.fillRect(cbX, cbY + y, cbW, 1);
+  }
+  ctx.strokeStyle = 'rgba(226,232,240,0.35)';
+  ctx.strokeRect(cbX, cbY, cbW, cbH);
+  ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+  const topLabel = mode === 'diff' ? '+24' : '0';
+  const midLabel = mode === 'diff' ? '0' : '−40';
+  const bottomLabel = mode === 'diff' ? '−24' : '−80';
+  ctx.fillText(topLabel, cbX + cbW + 5, cbY + 5);
+  ctx.fillText(midLabel, cbX + cbW + 5, cbY + cbH / 2);
+  ctx.fillText(bottomLabel, cbX + cbW + 5, cbY + cbH - 5);
+  ctx.fillText('dB', cbX + cbW + 5, cbY - 8);
+
+  specGeom = { left, top, plotW, plotH, cols, rows, spec, refSpec, mode, selT };
+  const colSec = DATA.duration_s / Math.max(1, DATA.cols);
+  const whole = `Whole song (${DATA.duration_s.toFixed(1)} s): ${DATA.cols} columns (${colSec.toFixed(2)} s each) × ${DATA.rows} log-frequency rows, ${Math.round(DATA.freq_min)} Hz–${(DATA.freq_max / 1000).toFixed(0)} kHz. `;
+  $('spec-caption').textContent = whole + (mode === 'diff'
+    ? `${selT.label}: difference from reference in dB (candidate minus reference). Blue = less energy than the reference; red = more energy or added noise.`
+    : `${selT.label}: magnitude in dB relative to the reference peak. Brighter means more energy.`);
+}
+
+function handleSpecMove(ev) {
+  const tip = $('spec-tip');
+  if (!specGeom) return;
+  const canvas = $('chart-spec');
+  const rect = canvas.getBoundingClientRect();
+  const x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+  const g = specGeom;
+  if (x < g.left || x > g.left + g.plotW || y < g.top || y > g.top + g.plotH) {
+    tip.style.display = 'none';
+    return;
+  }
+  const col = Math.min(g.cols - 1, Math.max(0, Math.floor((x - g.left) / g.plotW * g.cols)));
+  const rowTop = Math.min(g.rows - 1, Math.max(0, Math.floor((y - g.top) / g.plotH * g.rows)));
+  const row = g.rows - 1 - rowTop;
+  const t = (col + 0.5) / g.cols * DATA.duration_s;
+  const f = DATA.freq_min * Math.pow(DATA.freq_max / DATA.freq_min, row / Math.max(1, g.rows - 1));
+  const mag = Number(g.spec[row][col]);
+  const diff = mag - Number(g.refSpec[row][col]);
+  const fLabel = f >= 1000 ? (f / 1000).toFixed(1) + ' kHz' : Math.round(f) + ' Hz';
+  tip.innerHTML = `<b>${fmtTime(t)}</b> (${t.toFixed(1)} s)<br>${fLabel}<br>Magnitude ${mag.toFixed(0)} dB<br>Difference ${signed(diff, 0)} dB`;
+  tip.style.display = 'block';
+  const wrap = canvas.parentElement;
+  const maxX = wrap.clientWidth - tip.offsetWidth - 8;
+  const maxY = canvas.clientHeight - tip.offsetHeight - 8;
+  tip.style.left = Math.max(4, Math.min(maxX, x + 14)) + 'px';
+  tip.style.top = Math.max(4, Math.min(maxY, y + 14)) + 'px';
+}
+
+function updateSelectionClasses() {
+  document.querySelectorAll('.player-card[data-id]').forEach(el => {
+    el.classList.toggle('selected', el.dataset.id === state.selected);
+  });
+  document.querySelectorAll('#leaderboard tbody tr').forEach(tr => {
+    tr.classList.toggle('selected', tr.dataset.id === state.selected);
+  });
+  const sel = $('spec-track');
+  if (sel && [...sel.options].some(o => o.value === state.specTrack)) sel.value = state.specTrack;
+}
+
+function selectTrack(id) {
+  if (!byId(id)) return;
+  state.selected = id;
+  state.specTrack = id;
+  updateSelectionClasses();
+  drawAll();
+}
+
+function drawAll() {
+  drawBarChart('chart-snr', 'snr_db', true, bestSourceSnr);
+  drawBarChart('chart-lsd', 'lsd_db', false, bestSourceLsd);
+  drawBandChart();
+  drawSegmentChart();
+  drawBandSegMap();
+  drawSpectrogram();
+}
+
+let resizeTimer = null;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(drawAll, 120);
+});
+
+function init() {
+  const sel = $('spec-track');
+  sel.innerHTML = tracks.map(t => `<option value="${esc(t.id)}">${esc(t.label)}</option>`).join('');
+  sel.value = state.specTrack || (tracks[0] || {}).id || '';
+  sel.addEventListener('change', () => { state.specTrack = sel.value; drawSpectrogram(); });
+  $('spec-mode').addEventListener('change', (e) => { state.specMode = e.target.value; drawSpectrogram(); });
+  $('band-metric').addEventListener('change', (e) => { state.bandMetric = e.target.value; drawBandChart(); });
+  $('segment-metric').addEventListener('change', (e) => { state.segmentMetric = e.target.value; drawSegmentChart(); });
+  $('bandseg-metric').addEventListener('change', (e) => { state.bandSegMetric = e.target.value; drawBandSegMap(); });
+  $('bandseg-view').addEventListener('change', (e) => { state.bandSegView = e.target.value; drawBandSegMap(); });
+  $('chart-bandseg').addEventListener('mousemove', handleBandSegMove);
+  $('chart-bandseg').addEventListener('mouseleave', () => { $('bandseg-tip').style.display = 'none'; });
+  $('chart-spec').addEventListener('mousemove', handleSpecMove);
+  $('chart-spec').addEventListener('mouseleave', () => { $('spec-tip').style.display = 'none'; });
+  renderSummary();
+  renderPlayers();
+  renderLeaderboard();
+  drawAll();
+}
+
+init();
+</script>
+</body>
+</html>

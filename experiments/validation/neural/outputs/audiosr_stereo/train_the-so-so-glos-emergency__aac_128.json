@@ -1,0 +1,99 @@
+{
+  "input_id": "train_the-so-so-glos-emergency__aac_128",
+  "codec": "aac_128",
+  "track_id": "train_the-so-so-glos-emergency",
+  "method": "audiosr_stereo_lr_separate",
+  "sr_hz": 48000,
+  "chunk_duration_s": 8.0,
+  "seed": 42,
+  "channel_meta": {
+    "L": {
+      "service": "AudioSR",
+      "model": "basic",
+      "device": "cuda:0",
+      "input": "/tmp/audiosr_stereo/train_the-so-so-glos-emergency__aac_128__L_in.wav",
+      "input_info": {
+        "codec": "pcm_f32le",
+        "sample_rate": 48000,
+        "channels": 1,
+        "duration_s": 30.0,
+        "size_bytes": 5760080
+      },
+      "output_wav": "/tmp/audiosr_stereo/train_the-so-so-glos-emergency__aac_128__L_out.wav",
+      "output_flac": null,
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "settings": {
+        "seed": 42,
+        "ddim_steps": 50,
+        "guidance_scale": 3.5,
+        "chunk_duration_s": 8.0,
+        "overlap_duration_s": 1.0,
+        "pre_lowpass_hz": null,
+        "mode": "super_resolution_long_audio"
+      },
+      "output": {
+        "peak_dbfs": -0.938,
+        "rms_dbfs": -16.618,
+        "clipped_samples": 0
+      },
+      "timing": {
+        "decode_seconds": 0.139,
+        "inference_seconds": 26.875,
+        "total_seconds": 27.06
+      },
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "cuda": "11.8",
+        "python": "3.10.20"
+      }
+    },
+    "R": {
+      "service": "AudioSR",
+      "model": "basic",
+      "device": "cuda:0",
+      "input": "/tmp/audiosr_stereo/train_the-so-so-glos-emergency__aac_128__R_in.wav",
+      "input_info": {
+        "codec": "pcm_f32le",
+        "sample_rate": 48000,
+        "channels": 1,
+        "duration_s": 30.0,
+        "size_bytes": 5760080
+      },
+      "output_wav": "/tmp/audiosr_stereo/train_the-so-so-glos-emergency__aac_128__R_out.wav",
+      "output_flac": null,
+      "sample_rate": 48000,
+      "channels": 1,
+      "duration_s": 30.0,
+      "settings": {
+        "seed": 42,
+        "ddim_steps": 50,
+        "guidance_scale": 3.5,
+        "chunk_duration_s": 8.0,
+        "overlap_duration_s": 1.0,
+        "pre_lowpass_hz": null,
+        "mode": "super_resolution_long_audio"
+      },
+      "output": {
+        "peak_dbfs": -0.427,
+        "rms_dbfs": -16.51,
+        "clipped_samples": 0
+      },
+      "timing": {
+        "decode_seconds": 0.167,
+        "inference_seconds": 25.671,
+        "total_seconds": 25.858
+      },
+      "versions": {
+        "torch": "2.0.1+cu118",
+        "cuda": "11.8",
+        "python": "3.10.20"
+      }
+    }
+  },
+  "shape": [
+    1440000,
+    2
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "n": 6,
+  "baseline_mean": 4.429633333333332,
+  "audiosr_mono_mean": 3.8824833333333335,
+  "audiosr_stereo_mean": 3.8206333333333333,
+  "per_track": {
+    "train_aimee-norwich-child": {
+      "input": 4.4487,
+      "mono": 3.8883,
+      "stereo": 3.7958
+    },
+    "train_lushlife-toynbee-suite": {
+      "input": 4.4278,
+      "mono": 3.4517,
+      "stereo": 3.4794
+    },
+    "train_matthew-entwistle-dont-you-ever": {
+      "input": 4.103,
+      "mono": 3.3629,
+      "stereo": 3.121
+    },
+    "train_music-delta-country1": {
+      "input": 4.5744,
+      "mono": 4.0872,
+      "stereo": 4.0983
+    },
+    "train_music-delta-disco": {
+      "input": 4.5006,
+      "mono": 4.2628,
+      "stereo": 4.2641
+    },
+    "train_the-so-so-glos-emergency": {
+      "input": 4.5233,
+      "mono": 4.242,
+      "stereo": 4.1652
+    }
+  }
+}

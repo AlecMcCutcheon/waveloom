@@ -1,0 +1,3501 @@
+{
+  "errors": [],
+  "generated_at": "2026-12-25T00:00:18Z",
+  "methods": [
+    "spectral-weighted",
+    "waveform-avg"
+  ],
+  "n_tracks": 30,
+  "paired_spectral_minus_waveform": {
+    "by_set": {
+      "all_five_128": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.084412,
+            -0.032113
+          ],
+          "mean": -0.055746,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.456906,
+            -0.30327
+          ],
+          "mean": -0.37624,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "mix_aacfdk128_opus64": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 3,
+          "ci95": [
+            -0.058444,
+            -0.020524
+          ],
+          "mean": -0.037453,
+          "spectral_wins": 27
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.602499,
+            -0.448392
+          ],
+          "mean": -0.522496,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "mix_aacff128_opus160": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 2,
+          "ci95": [
+            -0.039988,
+            -0.017818
+          ],
+          "mean": -0.028202,
+          "spectral_wins": 28
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 28,
+          "ci95": [
+            -0.256881,
+            -0.142028
+          ],
+          "mean": -0.194959,
+          "spectral_wins": 2
+        },
+        "n_pairs": 30
+      },
+      "mix_aacff128_opus64": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 3,
+          "ci95": [
+            -0.052947,
+            -0.020603
+          ],
+          "mean": -0.035246,
+          "spectral_wins": 27
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.574435,
+            -0.441391
+          ],
+          "mean": -0.50405,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "mix_aacff64_opus128": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.139309,
+            -0.078033
+          ],
+          "mean": -0.106343,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.31679,
+            -0.242804
+          ],
+          "mean": -0.281046,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "pair_aacfdk_mp3": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.065867,
+            -0.033851
+          ],
+          "mean": -0.048946,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 26,
+          "ci95": [
+            -0.163016,
+            -0.093026
+          ],
+          "mean": -0.128077,
+          "spectral_wins": 4
+        },
+        "n_pairs": 30
+      },
+      "pair_aacfdk_vorbis": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.047815,
+            -0.026992
+          ],
+          "mean": -0.036434,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 24,
+          "ci95": [
+            -0.18359,
+            -0.052683
+          ],
+          "mean": -0.11329,
+          "spectral_wins": 6
+        },
+        "n_pairs": 30
+      },
+      "pair_aacff_mp3": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.060393,
+            -0.030335
+          ],
+          "mean": -0.044258,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.374525,
+            -0.266259
+          ],
+          "mean": -0.314424,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "pair_aacff_vorbis": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.046888,
+            -0.028555
+          ],
+          "mean": -0.037138,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.292004,
+            -0.180828
+          ],
+          "mean": -0.232879,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "pair_mp3_vorbis": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.041077,
+            -0.022737
+          ],
+          "mean": -0.031125,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.321724,
+            -0.2255
+          ],
+          "mean": -0.267981,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "pair_opus_vorbis": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.030097,
+            -0.014775
+          ],
+          "mean": -0.021563,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.294788,
+            -0.184044
+          ],
+          "mean": -0.235553,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "quad_aacfdk_opus_mp3_vorbis": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.072929,
+            -0.027265
+          ],
+          "mean": -0.047733,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.450469,
+            -0.307929
+          ],
+          "mean": -0.372021,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "quad_aacff_opus_mp3_vorbis": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.062707,
+            -0.024287
+          ],
+          "mean": -0.04176,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.499996,
+            -0.357082
+          ],
+          "mean": -0.423228,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "rule_aac_fdk_opus_128": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 1,
+          "ci95": [
+            -0.051529,
+            -0.018017
+          ],
+          "mean": -0.032954,
+          "spectral_wins": 29
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 29,
+          "ci95": [
+            -0.358266,
+            -0.214241
+          ],
+          "mean": -0.281074,
+          "spectral_wins": 1
+        },
+        "n_pairs": 30
+      },
+      "rule_aac_ff_opus_128": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 2,
+          "ci95": [
+            -0.04561,
+            -0.019726
+          ],
+          "mean": -0.031628,
+          "spectral_wins": 28
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.359997,
+            -0.242372
+          ],
+          "mean": -0.29722,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "rule_all_128": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 3,
+          "ci95": [
+            -0.03879,
+            -0.013497
+          ],
+          "mean": -0.024848,
+          "spectral_wins": 27
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.403438,
+            -0.287565
+          ],
+          "mean": -0.342073,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "rule_mp3_opus": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 3,
+          "ci95": [
+            -0.03879,
+            -0.013497
+          ],
+          "mean": -0.024848,
+          "spectral_wins": 27
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.403438,
+            -0.287565
+          ],
+          "mean": -0.342073,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "rule_no_opus": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.041077,
+            -0.022737
+          ],
+          "mean": -0.031125,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.321724,
+            -0.2255
+          ],
+          "mean": -0.267981,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "same_aac_ff_fdk": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 1,
+          "ci95": [
+            -0.043608,
+            -0.021353
+          ],
+          "mean": -0.031634,
+          "spectral_wins": 29
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 28,
+          "ci95": [
+            -0.253624,
+            -0.119868
+          ],
+          "mean": -0.180625,
+          "spectral_wins": 2
+        },
+        "n_pairs": 30
+      },
+      "same_aacff_64_128": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.110778,
+            -0.066569
+          ],
+          "mean": -0.087437,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 29,
+          "ci95": [
+            -0.359661,
+            -0.269047
+          ],
+          "mean": -0.31516,
+          "spectral_wins": 1
+        },
+        "n_pairs": 30
+      },
+      "same_opus_128_160": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 7,
+          "ci95": [
+            -0.015871,
+            -0.00344
+          ],
+          "mean": -0.008957,
+          "spectral_wins": 23
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.181497,
+            -0.11842
+          ],
+          "mean": -0.147109,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "same_opus_64_128": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 6,
+          "ci95": [
+            -0.036337,
+            -0.011306
+          ],
+          "mean": -0.022444,
+          "spectral_wins": 24
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.436533,
+            -0.324333
+          ],
+          "mean": -0.377741,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "triple_aacfdk_opus_mp3": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 3,
+          "ci95": [
+            -0.080536,
+            -0.029551
+          ],
+          "mean": -0.0524,
+          "spectral_wins": 27
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.500619,
+            -0.332748
+          ],
+          "mean": -0.411967,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "triple_aacff_opus_mp3": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 3,
+          "ci95": [
+            -0.066794,
+            -0.025039
+          ],
+          "mean": -0.043971,
+          "spectral_wins": 27
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.530423,
+            -0.383259
+          ],
+          "mean": -0.450528,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      },
+      "triple_aacff_opus_vorbis": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.049454,
+            -0.02286
+          ],
+          "mean": -0.034844,
+          "spectral_wins": 30
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 30,
+          "ci95": [
+            -0.414629,
+            -0.273637
+          ],
+          "mean": -0.338365,
+          "spectral_wins": 0
+        },
+        "n_pairs": 30
+      }
+    },
+    "overall": {
+      "delta_lsd_spectral_minus_avg": {
+        "avg_wins": 37,
+        "ci95": [
+          -0.043743,
+          -0.036392
+        ],
+        "mean": -0.039961,
+        "spectral_wins": 713
+      },
+      "delta_snr_spectral_minus_avg": {
+        "avg_wins": 734,
+        "ci95": [
+          -0.322686,
+          -0.294463
+        ],
+        "mean": -0.308726,
+        "spectral_wins": 16
+      },
+      "n_pairs": 750
+    }
+  },
+  "rule_explanations": {
+    "high_role_note": "The legacy cutoff rule is kept only as a comparison. Cutoff measures bandwidth, not perceived sound quality.",
+    "selection": "Exact rule: among available families, use matched-128 controlled profiles to pick the highest low-band SNR family, then a different available family with lowest EW-LSD <=20k; take highest-bitrate copy in each family."
+  },
+  "seconds_per_track": 20.0,
+  "sets": [
+    {
+      "description": "All five 128k family copies available; rule should pick MP3 + Opus",
+      "id": "rule_all_128",
+      "kind": "exact_rule",
+      "members": [
+        "aac_ff_128",
+        "aac_fdk_128",
+        "opus_128",
+        "mp3_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.785973,
+          "chosen_counts": {
+            "mp3_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 18339.84375,
+          "delta_lsd_vs_best_mean": -0.099005,
+          "delta_snr_vs_best_mean": 1.134963,
+          "high_band_snr_db_mean": 7.658526,
+          "low_band_snr_db_mean": 28.426801,
+          "lsd_ew16_db_mean": 0.25578,
+          "lsd_ew20_db_mean": 0.272618,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 19.858869,
+          "snr_db_mean": 25.920936,
+          "snr_wins_vs_best": 25
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.785973,
+          "chosen_counts": {
+            "mp3_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 16644.53125,
+          "delta_lsd_vs_best_mean": -0.074157,
+          "delta_snr_vs_best_mean": 1.477036,
+          "high_band_snr_db_mean": 8.52557,
+          "low_band_snr_db_mean": 28.743446,
+          "lsd_ew16_db_mean": 0.262972,
+          "lsd_ew20_db_mean": 0.297467,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 20.150166,
+          "snr_db_mean": 26.263009,
+          "snr_wins_vs_best": 27
+        }
+      },
+      "rule": true
+    },
+    {
+      "description": "Only ffmpeg AAC + Opus available (YouTube-like pool)",
+      "id": "rule_aac_ff_opus_128",
+      "kind": "exact_rule",
+      "members": [
+        "aac_ff_128",
+        "opus_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.376761,
+          "best_member_snr_mean": 23.445366,
+          "chosen_counts": {
+            "aac_ff_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 18315.625,
+          "delta_lsd_vs_best_mean": -0.079954,
+          "delta_snr_vs_best_mean": 1.755795,
+          "high_band_snr_db_mean": 7.727648,
+          "low_band_snr_db_mean": 27.387471,
+          "lsd_ew16_db_mean": 0.284021,
+          "lsd_ew20_db_mean": 0.296806,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 18.991341,
+          "snr_db_mean": 25.20116,
+          "snr_wins_vs_best": 30
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.376761,
+          "best_member_snr_mean": 23.445366,
+          "chosen_counts": {
+            "aac_ff_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 17073.4375,
+          "delta_lsd_vs_best_mean": -0.048327,
+          "delta_snr_vs_best_mean": 2.053015,
+          "high_band_snr_db_mean": 8.526458,
+          "low_band_snr_db_mean": 27.611142,
+          "lsd_ew16_db_mean": 0.302327,
+          "lsd_ew20_db_mean": 0.328434,
+          "lsd_wins_vs_best": 26,
+          "n": 30,
+          "side_snr_db_mean": 19.299515,
+          "snr_db_mean": 25.49838,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": true
+    },
+    {
+      "description": "Only FDK AAC + Opus available",
+      "id": "rule_aac_fdk_opus_128",
+      "kind": "exact_rule",
+      "members": [
+        "aac_fdk_128",
+        "opus_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {
+            "aac_fdk_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 18322.65625,
+          "delta_lsd_vs_best_mean": -0.118894,
+          "delta_snr_vs_best_mean": -0.844717,
+          "high_band_snr_db_mean": 8.944003,
+          "low_band_snr_db_mean": 29.178288,
+          "lsd_ew16_db_mean": 0.221364,
+          "lsd_ew20_db_mean": 0.242515,
+          "lsd_wins_vs_best": 28,
+          "n": 30,
+          "side_snr_db_mean": 20.671881,
+          "snr_db_mean": 26.88598,
+          "snr_wins_vs_best": 9
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {
+            "aac_fdk_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 16532.8125,
+          "delta_lsd_vs_best_mean": -0.085939,
+          "delta_snr_vs_best_mean": -0.563643,
+          "high_band_snr_db_mean": 9.737539,
+          "low_band_snr_db_mean": 29.411177,
+          "lsd_ew16_db_mean": 0.233311,
+          "lsd_ew20_db_mean": 0.275469,
+          "lsd_wins_vs_best": 27,
+          "n": 30,
+          "side_snr_db_mean": 20.887776,
+          "snr_db_mean": 27.167054,
+          "snr_wins_vs_best": 12
+        }
+      },
+      "rule": true
+    },
+    {
+      "description": "Opus missing; rule should pick MP3 + Vorbis",
+      "id": "rule_no_opus",
+      "kind": "exact_rule",
+      "members": [
+        "aac_ff_128",
+        "mp3_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.556654,
+          "best_member_snr_mean": 24.747923,
+          "chosen_counts": {
+            "mp3_128+vorbis_128": 30
+          },
+          "cutoff_hz_mean": 17326.5625,
+          "delta_lsd_vs_best_mean": -0.113396,
+          "delta_snr_vs_best_mean": 0.867489,
+          "high_band_snr_db_mean": 7.253118,
+          "low_band_snr_db_mean": 30.503183,
+          "lsd_ew16_db_mean": 0.28906,
+          "lsd_ew20_db_mean": 0.443258,
+          "lsd_wins_vs_best": 27,
+          "n": 30,
+          "side_snr_db_mean": 19.736528,
+          "snr_db_mean": 25.615412,
+          "snr_wins_vs_best": 23
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.556654,
+          "best_member_snr_mean": 24.747923,
+          "chosen_counts": {
+            "mp3_128+vorbis_128": 30
+          },
+          "cutoff_hz_mean": 16203.125,
+          "delta_lsd_vs_best_mean": -0.082271,
+          "delta_snr_vs_best_mean": 1.13547,
+          "high_band_snr_db_mean": 7.952532,
+          "low_band_snr_db_mean": 30.708349,
+          "lsd_ew16_db_mean": 0.30336,
+          "lsd_ew20_db_mean": 0.474383,
+          "lsd_wins_vs_best": 26,
+          "n": 30,
+          "side_snr_db_mean": 19.967768,
+          "snr_db_mean": 25.883393,
+          "snr_wins_vs_best": 25
+        }
+      },
+      "rule": true
+    },
+    {
+      "description": "MP3 + Opus available",
+      "id": "rule_mp3_opus",
+      "kind": "exact_rule",
+      "members": [
+        "mp3_128",
+        "opus_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.785973,
+          "chosen_counts": {
+            "mp3_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 18339.84375,
+          "delta_lsd_vs_best_mean": -0.099005,
+          "delta_snr_vs_best_mean": 1.134963,
+          "high_band_snr_db_mean": 7.658526,
+          "low_band_snr_db_mean": 28.426801,
+          "lsd_ew16_db_mean": 0.25578,
+          "lsd_ew20_db_mean": 0.272618,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 19.858869,
+          "snr_db_mean": 25.920936,
+          "snr_wins_vs_best": 25
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.785973,
+          "chosen_counts": {
+            "mp3_128+opus_128": 30
+          },
+          "cutoff_hz_mean": 16644.53125,
+          "delta_lsd_vs_best_mean": -0.074157,
+          "delta_snr_vs_best_mean": 1.477036,
+          "high_band_snr_db_mean": 8.52557,
+          "low_band_snr_db_mean": 28.743446,
+          "lsd_ew16_db_mean": 0.262972,
+          "lsd_ew20_db_mean": 0.297467,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 20.150166,
+          "snr_db_mean": 26.263009,
+          "snr_wins_vs_best": 27
+        }
+      },
+      "rule": true
+    },
+    {
+      "description": "Cross-family low/mid pair",
+      "id": "pair_aacff_mp3",
+      "kind": "cross_pair",
+      "members": [
+        "aac_ff_128",
+        "mp3_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.795716,
+          "best_member_snr_mean": 24.734055,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16097.65625,
+          "delta_lsd_vs_best_mean": -0.103303,
+          "delta_snr_vs_best_mean": 1.34089,
+          "high_band_snr_db_mean": 6.850647,
+          "low_band_snr_db_mean": 30.803246,
+          "lsd_ew16_db_mean": 0.287259,
+          "lsd_ew20_db_mean": 0.692413,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 20.296821,
+          "snr_db_mean": 26.074946,
+          "snr_wins_vs_best": 29
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.795716,
+          "best_member_snr_mean": 24.734055,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 15359.375,
+          "delta_lsd_vs_best_mean": -0.059044,
+          "delta_snr_vs_best_mean": 1.655314,
+          "high_band_snr_db_mean": 7.249853,
+          "low_band_snr_db_mean": 31.063385,
+          "lsd_ew16_db_mean": 0.305913,
+          "lsd_ew20_db_mean": 0.736671,
+          "lsd_wins_vs_best": 27,
+          "n": 30,
+          "side_snr_db_mean": 20.691687,
+          "snr_db_mean": 26.389369,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Cross-family pair",
+      "id": "pair_aacff_vorbis",
+      "kind": "cross_pair",
+      "members": [
+        "aac_ff_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.576055,
+          "best_member_snr_mean": 23.237399,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 17233.59375,
+          "delta_lsd_vs_best_mean": -0.11227,
+          "delta_snr_vs_best_mean": 1.667622,
+          "high_band_snr_db_mean": 7.337493,
+          "low_band_snr_db_mean": 28.822759,
+          "lsd_ew16_db_mean": 0.316653,
+          "lsd_ew20_db_mean": 0.463785,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 18.872674,
+          "snr_db_mean": 24.905021,
+          "snr_wins_vs_best": 28
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.576055,
+          "best_member_snr_mean": 23.237399,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16700.0,
+          "delta_lsd_vs_best_mean": -0.075132,
+          "delta_snr_vs_best_mean": 1.900501,
+          "high_band_snr_db_mean": 7.909196,
+          "low_band_snr_db_mean": 28.956959,
+          "lsd_ew16_db_mean": 0.342055,
+          "lsd_ew20_db_mean": 0.500923,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 19.157037,
+          "snr_db_mean": 25.1379,
+          "snr_wins_vs_best": 28
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Cross-family pair",
+      "id": "pair_aacfdk_mp3",
+      "kind": "cross_pair",
+      "members": [
+        "aac_fdk_128",
+        "mp3_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.896966,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 15134.375,
+          "delta_lsd_vs_best_mean": -0.09967,
+          "delta_snr_vs_best_mean": 0.787026,
+          "high_band_snr_db_mean": 7.660045,
+          "low_band_snr_db_mean": 34.998578,
+          "lsd_ew16_db_mean": 0.218599,
+          "lsd_ew20_db_mean": 0.797296,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 22.949075,
+          "snr_db_mean": 28.517722,
+          "snr_wins_vs_best": 26
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.896966,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 14817.1875,
+          "delta_lsd_vs_best_mean": -0.050725,
+          "delta_snr_vs_best_mean": 0.915102,
+          "high_band_snr_db_mean": 7.925476,
+          "low_band_snr_db_mean": 35.065037,
+          "lsd_ew16_db_mean": 0.236109,
+          "lsd_ew20_db_mean": 0.846242,
+          "lsd_wins_vs_best": 24,
+          "n": 30,
+          "side_snr_db_mean": 23.080512,
+          "snr_db_mean": 28.645799,
+          "snr_wins_vs_best": 26
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Cross-family pair",
+      "id": "pair_aacfdk_vorbis",
+      "kind": "cross_pair",
+      "members": [
+        "aac_fdk_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.539702,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 17314.84375,
+          "delta_lsd_vs_best_mean": -0.119399,
+          "delta_snr_vs_best_mean": -1.082042,
+          "high_band_snr_db_mean": 8.245932,
+          "low_band_snr_db_mean": 31.505161,
+          "lsd_ew16_db_mean": 0.25197,
+          "lsd_ew20_db_mean": 0.420303,
+          "lsd_wins_vs_best": 27,
+          "n": 30,
+          "side_snr_db_mean": 20.626586,
+          "snr_db_mean": 26.648655,
+          "snr_wins_vs_best": 12
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.539702,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16036.71875,
+          "delta_lsd_vs_best_mean": -0.082965,
+          "delta_snr_vs_best_mean": -0.968752,
+          "high_band_snr_db_mean": 8.745178,
+          "low_band_snr_db_mean": 31.574091,
+          "lsd_ew16_db_mean": 0.272611,
+          "lsd_ew20_db_mean": 0.456737,
+          "lsd_wins_vs_best": 26,
+          "n": 30,
+          "side_snr_db_mean": 20.742217,
+          "snr_db_mean": 26.761945,
+          "snr_wins_vs_best": 12
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Cross-family pair",
+      "id": "pair_opus_vorbis",
+      "kind": "cross_pair",
+      "members": [
+        "opus_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.377723,
+          "best_member_snr_mean": 22.835745,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18308.59375,
+          "delta_lsd_vs_best_mean": -0.087039,
+          "delta_snr_vs_best_mean": 2.139326,
+          "high_band_snr_db_mean": 8.005054,
+          "low_band_snr_db_mean": 27.6833,
+          "lsd_ew16_db_mean": 0.282394,
+          "lsd_ew20_db_mean": 0.290684,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 18.771819,
+          "snr_db_mean": 24.975071,
+          "snr_wins_vs_best": 30
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.377723,
+          "best_member_snr_mean": 22.835745,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 17450.0,
+          "delta_lsd_vs_best_mean": -0.065476,
+          "delta_snr_vs_best_mean": 2.374879,
+          "high_band_snr_db_mean": 9.11269,
+          "low_band_snr_db_mean": 27.848877,
+          "lsd_ew16_db_mean": 0.296552,
+          "lsd_ew20_db_mean": 0.312246,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 18.961755,
+          "snr_db_mean": 25.210624,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Cross-family pair",
+      "id": "pair_mp3_vorbis",
+      "kind": "cross_pair",
+      "members": [
+        "mp3_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.556654,
+          "best_member_snr_mean": 24.747923,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 17326.5625,
+          "delta_lsd_vs_best_mean": -0.113396,
+          "delta_snr_vs_best_mean": 0.867489,
+          "high_band_snr_db_mean": 7.253118,
+          "low_band_snr_db_mean": 30.503183,
+          "lsd_ew16_db_mean": 0.28906,
+          "lsd_ew20_db_mean": 0.443258,
+          "lsd_wins_vs_best": 27,
+          "n": 30,
+          "side_snr_db_mean": 19.736528,
+          "snr_db_mean": 25.615412,
+          "snr_wins_vs_best": 23
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.556654,
+          "best_member_snr_mean": 24.747923,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16203.125,
+          "delta_lsd_vs_best_mean": -0.082271,
+          "delta_snr_vs_best_mean": 1.13547,
+          "high_band_snr_db_mean": 7.952532,
+          "low_band_snr_db_mean": 30.708349,
+          "lsd_ew16_db_mean": 0.30336,
+          "lsd_ew20_db_mean": 0.474383,
+          "lsd_wins_vs_best": 26,
+          "n": 30,
+          "side_snr_db_mean": 19.967768,
+          "snr_db_mean": 25.883393,
+          "snr_wins_vs_best": 25
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Two different AAC encoders at 128k",
+      "id": "same_aac_ff_fdk",
+      "kind": "same_family",
+      "members": [
+        "aac_ff_128",
+        "aac_fdk_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.778073,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16106.25,
+          "delta_lsd_vs_best_mean": -0.090673,
+          "delta_snr_vs_best_mean": -0.691487,
+          "high_band_snr_db_mean": 7.793021,
+          "low_band_snr_db_mean": 31.629015,
+          "lsd_ew16_db_mean": 0.254442,
+          "lsd_ew20_db_mean": 0.687401,
+          "lsd_wins_vs_best": 27,
+          "n": 30,
+          "side_snr_db_mean": 21.036554,
+          "snr_db_mean": 27.03921,
+          "snr_wins_vs_best": 6
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.778073,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 15214.0625,
+          "delta_lsd_vs_best_mean": -0.059039,
+          "delta_snr_vs_best_mean": -0.510861,
+          "high_band_snr_db_mean": 7.93869,
+          "low_band_snr_db_mean": 31.757573,
+          "lsd_ew16_db_mean": 0.279375,
+          "lsd_ew20_db_mean": 0.719034,
+          "lsd_wins_vs_best": 26,
+          "n": 30,
+          "side_snr_db_mean": 21.355716,
+          "snr_db_mean": 27.219836,
+          "snr_wins_vs_best": 9
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Same AAC encoder, two bitrates",
+      "id": "same_aacff_64_128",
+      "kind": "same_family",
+      "members": [
+        "aac_ff_64",
+        "aac_ff_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.821261,
+          "best_member_snr_mean": 22.811325,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16082.03125,
+          "delta_lsd_vs_best_mean": 0.134308,
+          "delta_snr_vs_best_mean": -3.262916,
+          "high_band_snr_db_mean": 4.312603,
+          "low_band_snr_db_mean": 22.419287,
+          "lsd_ew16_db_mean": 0.63865,
+          "lsd_ew20_db_mean": 0.955569,
+          "lsd_wins_vs_best": 0,
+          "n": 30,
+          "side_snr_db_mean": 13.820567,
+          "snr_db_mean": 19.548409,
+          "snr_wins_vs_best": 0
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.821261,
+          "best_member_snr_mean": 22.811325,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 14792.1875,
+          "delta_lsd_vs_best_mean": 0.221745,
+          "delta_snr_vs_best_mean": -2.947757,
+          "high_band_snr_db_mean": 4.274027,
+          "low_band_snr_db_mean": 22.860618,
+          "lsd_ew16_db_mean": 0.740169,
+          "lsd_ew20_db_mean": 1.043006,
+          "lsd_wins_vs_best": 0,
+          "n": 30,
+          "side_snr_db_mean": 14.310325,
+          "snr_db_mean": 19.863568,
+          "snr_wins_vs_best": 0
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Same Opus encoder, two bitrates",
+      "id": "same_opus_64_128",
+      "kind": "same_family",
+      "members": [
+        "opus_64",
+        "opus_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.377723,
+          "best_member_snr_mean": 22.641923,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18509.375,
+          "delta_lsd_vs_best_mean": 0.057453,
+          "delta_snr_vs_best_mean": -1.454663,
+          "high_band_snr_db_mean": 5.739368,
+          "low_band_snr_db_mean": 22.675728,
+          "lsd_ew16_db_mean": 0.425114,
+          "lsd_ew20_db_mean": 0.435176,
+          "lsd_wins_vs_best": 0,
+          "n": 30,
+          "side_snr_db_mean": 14.853036,
+          "snr_db_mean": 21.18726,
+          "snr_wins_vs_best": 0
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.377723,
+          "best_member_snr_mean": 22.641923,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 17138.28125,
+          "delta_lsd_vs_best_mean": 0.079897,
+          "delta_snr_vs_best_mean": -1.076923,
+          "high_band_snr_db_mean": 6.670126,
+          "low_band_snr_db_mean": 23.124405,
+          "lsd_ew16_db_mean": 0.439243,
+          "lsd_ew20_db_mean": 0.457619,
+          "lsd_wins_vs_best": 0,
+          "n": 30,
+          "side_snr_db_mean": 15.144032,
+          "snr_db_mean": 21.565,
+          "snr_wins_vs_best": 0
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Same Opus encoder, two bitrates",
+      "id": "same_opus_128_160",
+      "kind": "same_family",
+      "members": [
+        "opus_128",
+        "opus_160"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.300466,
+          "best_member_snr_mean": 24.171691,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18251.5625,
+          "delta_lsd_vs_best_mean": -0.039698,
+          "delta_snr_vs_best_mean": 0.810312,
+          "high_band_snr_db_mean": 10.87363,
+          "low_band_snr_db_mean": 25.706993,
+          "lsd_ew16_db_mean": 0.254806,
+          "lsd_ew20_db_mean": 0.260768,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 18.7032,
+          "snr_db_mean": 24.982003,
+          "snr_wins_vs_best": 29
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.300466,
+          "best_member_snr_mean": 24.171691,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 17708.59375,
+          "delta_lsd_vs_best_mean": -0.030742,
+          "delta_snr_vs_best_mean": 0.95742,
+          "high_band_snr_db_mean": 11.48172,
+          "low_band_snr_db_mean": 25.853923,
+          "lsd_ew16_db_mean": 0.257794,
+          "lsd_ew20_db_mean": 0.269724,
+          "lsd_wins_vs_best": 28,
+          "n": 30,
+          "side_snr_db_mean": 18.829171,
+          "snr_db_mean": 25.129111,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "Low-bitrate AAC + 128k Opus",
+      "id": "mix_aacff64_opus128",
+      "kind": "mixed_bitrate",
+      "members": [
+        "aac_ff_64",
+        "opus_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.377723,
+          "best_member_snr_mean": 22.641923,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18335.9375,
+          "delta_lsd_vs_best_mean": 0.222258,
+          "delta_snr_vs_best_mean": -2.94736,
+          "high_band_snr_db_mean": 4.728143,
+          "low_band_snr_db_mean": 21.834782,
+          "lsd_ew16_db_mean": 0.590425,
+          "lsd_ew20_db_mean": 0.599981,
+          "lsd_wins_vs_best": 0,
+          "n": 30,
+          "side_snr_db_mean": 13.845881,
+          "snr_db_mean": 19.694564,
+          "snr_wins_vs_best": 0
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.377723,
+          "best_member_snr_mean": 22.641923,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16178.125,
+          "delta_lsd_vs_best_mean": 0.328601,
+          "delta_snr_vs_best_mean": -2.666314,
+          "high_band_snr_db_mean": 4.967191,
+          "low_band_snr_db_mean": 22.274933,
+          "lsd_ew16_db_mean": 0.688596,
+          "lsd_ew20_db_mean": 0.706324,
+          "lsd_wins_vs_best": 0,
+          "n": 30,
+          "side_snr_db_mean": 14.228855,
+          "snr_db_mean": 19.975609,
+          "snr_wins_vs_best": 1
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "128k AAC + low-bitrate Opus",
+      "id": "mix_aacff128_opus64",
+      "kind": "mixed_bitrate",
+      "members": [
+        "aac_ff_128",
+        "opus_64"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.635934,
+          "best_member_snr_mean": 22.811325,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18422.65625,
+          "delta_lsd_vs_best_mean": -0.173781,
+          "delta_snr_vs_best_mean": -1.41514,
+          "high_band_snr_db_mean": 4.82432,
+          "low_band_snr_db_mean": 23.651515,
+          "lsd_ew16_db_mean": 0.441158,
+          "lsd_ew20_db_mean": 0.462153,
+          "lsd_wins_vs_best": 25,
+          "n": 30,
+          "side_snr_db_mean": 15.167476,
+          "snr_db_mean": 21.396185,
+          "snr_wins_vs_best": 5
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.635934,
+          "best_member_snr_mean": 22.811325,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16605.46875,
+          "delta_lsd_vs_best_mean": -0.138535,
+          "delta_snr_vs_best_mean": -0.911089,
+          "high_band_snr_db_mean": 5.938869,
+          "low_band_snr_db_mean": 24.235243,
+          "lsd_ew16_db_mean": 0.463592,
+          "lsd_ew20_db_mean": 0.497399,
+          "lsd_wins_vs_best": 25,
+          "n": 30,
+          "side_snr_db_mean": 15.599345,
+          "snr_db_mean": 21.900236,
+          "snr_wins_vs_best": 10
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "FDK AAC + low-bitrate Opus",
+      "id": "mix_aacfdk128_opus64",
+      "kind": "mixed_bitrate",
+      "members": [
+        "aac_fdk_128",
+        "opus_64"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.609596,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18101.5625,
+          "delta_lsd_vs_best_mean": -0.179479,
+          "delta_snr_vs_best_mean": -5.64992,
+          "high_band_snr_db_mean": 5.207796,
+          "low_band_snr_db_mean": 24.392007,
+          "lsd_ew16_db_mean": 0.400153,
+          "lsd_ew20_db_mean": 0.430117,
+          "lsd_wins_vs_best": 21,
+          "n": 30,
+          "side_snr_db_mean": 15.900381,
+          "snr_db_mean": 22.080776,
+          "snr_wins_vs_best": 0
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.609596,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16547.65625,
+          "delta_lsd_vs_best_mean": -0.142027,
+          "delta_snr_vs_best_mean": -5.127425,
+          "high_band_snr_db_mean": 6.357993,
+          "low_band_snr_db_mean": 25.032282,
+          "lsd_ew16_db_mean": 0.419456,
+          "lsd_ew20_db_mean": 0.46757,
+          "lsd_wins_vs_best": 21,
+          "n": 30,
+          "side_snr_db_mean": 16.282721,
+          "snr_db_mean": 22.603272,
+          "snr_wins_vs_best": 0
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "128k AAC + 160k Opus",
+      "id": "mix_aacff128_opus160",
+      "kind": "mixed_bitrate",
+      "members": [
+        "aac_ff_128",
+        "opus_160"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.300466,
+          "best_member_snr_mean": 24.524315,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 17760.15625,
+          "delta_lsd_vs_best_mean": -0.033254,
+          "delta_snr_vs_best_mean": 1.525513,
+          "high_band_snr_db_mean": 10.074612,
+          "low_band_snr_db_mean": 27.904098,
+          "lsd_ew16_db_mean": 0.262318,
+          "lsd_ew20_db_mean": 0.267211,
+          "lsd_wins_vs_best": 26,
+          "n": 30,
+          "side_snr_db_mean": 19.794933,
+          "snr_db_mean": 26.049828,
+          "snr_wins_vs_best": 29
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.300466,
+          "best_member_snr_mean": 24.524315,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16963.28125,
+          "delta_lsd_vs_best_mean": -0.005052,
+          "delta_snr_vs_best_mean": 1.720472,
+          "high_band_snr_db_mean": 10.058199,
+          "low_band_snr_db_mean": 28.074576,
+          "lsd_ew16_db_mean": 0.28007,
+          "lsd_ew20_db_mean": 0.295414,
+          "lsd_wins_vs_best": 18,
+          "n": 30,
+          "side_snr_db_mean": 20.080123,
+          "snr_db_mean": 26.244788,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "AAC + Opus + MP3",
+      "id": "triple_aacff_opus_mp3",
+      "kind": "multi_codec",
+      "members": [
+        "aac_ff_128",
+        "opus_128",
+        "mp3_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.785973,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18338.28125,
+          "delta_lsd_vs_best_mean": -0.130718,
+          "delta_snr_vs_best_mean": 2.364358,
+          "high_band_snr_db_mean": 8.302305,
+          "low_band_snr_db_mean": 30.050433,
+          "lsd_ew16_db_mean": 0.226071,
+          "lsd_ew20_db_mean": 0.240906,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 21.101174,
+          "snr_db_mean": 27.15033,
+          "snr_wins_vs_best": 30
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.785973,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16136.71875,
+          "delta_lsd_vs_best_mean": -0.086746,
+          "delta_snr_vs_best_mean": 2.814886,
+          "high_band_snr_db_mean": 9.248452,
+          "low_band_snr_db_mean": 30.458995,
+          "lsd_ew16_db_mean": 0.239234,
+          "lsd_ew20_db_mean": 0.284877,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 21.524495,
+          "snr_db_mean": 27.600858,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "AAC + Opus + Vorbis",
+      "id": "triple_aacff_opus_vorbis",
+      "kind": "multi_codec",
+      "members": [
+        "aac_ff_128",
+        "opus_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.376761,
+          "best_member_snr_mean": 23.55841,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18312.5,
+          "delta_lsd_vs_best_mean": -0.127835,
+          "delta_snr_vs_best_mean": 2.972346,
+          "high_band_snr_db_mean": 8.581134,
+          "low_band_snr_db_mean": 29.39883,
+          "lsd_ew16_db_mean": 0.240294,
+          "lsd_ew20_db_mean": 0.248926,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 20.377932,
+          "snr_db_mean": 26.530755,
+          "snr_wins_vs_best": 30
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.376761,
+          "best_member_snr_mean": 23.55841,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16908.59375,
+          "delta_lsd_vs_best_mean": -0.09299,
+          "delta_snr_vs_best_mean": 3.310711,
+          "high_band_snr_db_mean": 9.770259,
+          "low_band_snr_db_mean": 29.666345,
+          "lsd_ew16_db_mean": 0.259207,
+          "lsd_ew20_db_mean": 0.28377,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 20.689327,
+          "snr_db_mean": 26.86912,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "FDK AAC + Opus + MP3",
+      "id": "triple_aacfdk_opus_mp3",
+      "kind": "multi_codec",
+      "members": [
+        "aac_fdk_128",
+        "opus_128",
+        "mp3_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18339.84375,
+          "delta_lsd_vs_best_mean": -0.150128,
+          "delta_snr_vs_best_mean": 0.619095,
+          "high_band_snr_db_mean": 8.854454,
+          "low_band_snr_db_mean": 31.537807,
+          "lsd_ew16_db_mean": 0.189646,
+          "lsd_ew20_db_mean": 0.211281,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 22.35634,
+          "snr_db_mean": 28.349792,
+          "snr_wins_vs_best": 20
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 15888.28125,
+          "delta_lsd_vs_best_mean": -0.097727,
+          "delta_snr_vs_best_mean": 1.031062,
+          "high_band_snr_db_mean": 9.792655,
+          "low_band_snr_db_mean": 31.93166,
+          "lsd_ew16_db_mean": 0.201074,
+          "lsd_ew20_db_mean": 0.263681,
+          "lsd_wins_vs_best": 28,
+          "n": 30,
+          "side_snr_db_mean": 22.672536,
+          "snr_db_mean": 28.761759,
+          "snr_wins_vs_best": 21
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "AAC + Opus + MP3 + Vorbis",
+      "id": "quad_aacff_opus_mp3_vorbis",
+      "kind": "multi_codec",
+      "members": [
+        "aac_ff_128",
+        "opus_128",
+        "mp3_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.799841,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18364.0625,
+          "delta_lsd_vs_best_mean": -0.157051,
+          "delta_snr_vs_best_mean": 3.134874,
+          "high_band_snr_db_mean": 9.019846,
+          "low_band_snr_db_mean": 31.264883,
+          "lsd_ew16_db_mean": 0.204905,
+          "lsd_ew20_db_mean": 0.214573,
+          "lsd_wins_vs_best": 30,
+          "n": 30,
+          "side_snr_db_mean": 21.890777,
+          "snr_db_mean": 27.934715,
+          "snr_wins_vs_best": 29
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.371623,
+          "best_member_snr_mean": 24.799841,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16320.3125,
+          "delta_lsd_vs_best_mean": -0.115291,
+          "delta_snr_vs_best_mean": 3.558102,
+          "high_band_snr_db_mean": 10.255388,
+          "low_band_snr_db_mean": 31.653744,
+          "lsd_ew16_db_mean": 0.218391,
+          "lsd_ew20_db_mean": 0.256333,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 22.248155,
+          "snr_db_mean": 28.357943,
+          "snr_wins_vs_best": 30
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "FDK AAC + Opus + MP3 + Vorbis",
+      "id": "quad_aacfdk_opus_mp3_vorbis",
+      "kind": "multi_codec",
+      "members": [
+        "aac_fdk_128",
+        "opus_128",
+        "mp3_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18325.0,
+          "delta_lsd_vs_best_mean": -0.167925,
+          "delta_snr_vs_best_mean": 1.03097,
+          "high_band_snr_db_mean": 9.421934,
+          "low_band_snr_db_mean": 32.430397,
+          "lsd_ew16_db_mean": 0.181793,
+          "lsd_ew20_db_mean": 0.193484,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 22.74036,
+          "snr_db_mean": 28.761667,
+          "snr_wins_vs_best": 22
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16168.75,
+          "delta_lsd_vs_best_mean": -0.120192,
+          "delta_snr_vs_best_mean": 1.402991,
+          "high_band_snr_db_mean": 10.629039,
+          "low_band_snr_db_mean": 32.787023,
+          "lsd_ew16_db_mean": 0.193754,
+          "lsd_ew20_db_mean": 0.241217,
+          "lsd_wins_vs_best": 28,
+          "n": 30,
+          "side_snr_db_mean": 23.006463,
+          "snr_db_mean": 29.133688,
+          "snr_wins_vs_best": 24
+        }
+      },
+      "rule": false
+    },
+    {
+      "description": "All five 128k family copies",
+      "id": "all_five_128",
+      "kind": "multi_codec",
+      "members": [
+        "aac_ff_128",
+        "aac_fdk_128",
+        "opus_128",
+        "mp3_128",
+        "vorbis_128"
+      ],
+      "methods": {
+        "spectral-weighted": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 18314.0625,
+          "delta_lsd_vs_best_mean": -0.177145,
+          "delta_snr_vs_best_mean": 1.578104,
+          "high_band_snr_db_mean": 9.799128,
+          "low_band_snr_db_mean": 32.964661,
+          "lsd_ew16_db_mean": 0.173044,
+          "lsd_ew20_db_mean": 0.184264,
+          "lsd_wins_vs_best": 29,
+          "n": 30,
+          "side_snr_db_mean": 23.262123,
+          "snr_db_mean": 29.308801,
+          "snr_wins_vs_best": 26
+        },
+        "waveform-avg": {
+          "best_member_lsd_mean": 0.361409,
+          "best_member_snr_mean": 27.730697,
+          "chosen_counts": {},
+          "cutoff_hz_mean": 16003.125,
+          "delta_lsd_vs_best_mean": -0.121399,
+          "delta_snr_vs_best_mean": 1.954344,
+          "high_band_snr_db_mean": 10.824145,
+          "low_band_snr_db_mean": 33.370841,
+          "lsd_ew16_db_mean": 0.186383,
+          "lsd_ew20_db_mean": 0.240009,
+          "lsd_wins_vs_best": 28,
+          "n": 30,
+          "side_snr_db_mean": 23.582931,
+          "snr_db_mean": 29.685041,
+          "snr_wins_vs_best": 27
+        }
+      },
+      "rule": false
+    }
+  ],
+  "synthetic": {
+    "generated_at": "2026-12-25T00:00:33Z",
+    "methods": [
+      "spectral-weighted",
+      "waveform-avg"
+    ],
+    "n_tracks": 1,
+    "paired_spectral_minus_waveform": {
+      "by_set": {
+        "all_five_128": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.14997,
+              -0.14997
+            ],
+            "mean": -0.14997,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.231552,
+              -0.231552
+            ],
+            "mean": -0.231552,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "mix_aacfdk128_opus64": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.074743,
+              -0.074743
+            ],
+            "mean": -0.074743,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.775083,
+              -0.775083
+            ],
+            "mean": -0.775083,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "mix_aacff128_opus160": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.061443,
+              -0.061443
+            ],
+            "mean": -0.061443,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              0.013836,
+              0.013836
+            ],
+            "mean": 0.013836,
+            "spectral_wins": 1
+          },
+          "n_pairs": 1
+        },
+        "mix_aacff128_opus64": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.064335,
+              -0.064335
+            ],
+            "mean": -0.064335,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.692854,
+              -0.692854
+            ],
+            "mean": -0.692854,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "mix_aacff64_opus128": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.071868,
+              -0.071868
+            ],
+            "mean": -0.071868,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.403587,
+              -0.403587
+            ],
+            "mean": -0.403587,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "pair_aacfdk_mp3": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.101913,
+              -0.101913
+            ],
+            "mean": -0.101913,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              0.01011,
+              0.01011
+            ],
+            "mean": 0.01011,
+            "spectral_wins": 1
+          },
+          "n_pairs": 1
+        },
+        "pair_aacfdk_vorbis": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.05511,
+              -0.05511
+            ],
+            "mean": -0.05511,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.197091,
+              -0.197091
+            ],
+            "mean": -0.197091,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "pair_aacff_mp3": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.097314,
+              -0.097314
+            ],
+            "mean": -0.097314,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.132614,
+              -0.132614
+            ],
+            "mean": -0.132614,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "pair_aacff_vorbis": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.049824,
+              -0.049824
+            ],
+            "mean": -0.049824,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.297403,
+              -0.297403
+            ],
+            "mean": -0.297403,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "pair_mp3_vorbis": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.053735,
+              -0.053735
+            ],
+            "mean": -0.053735,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.349224,
+              -0.349224
+            ],
+            "mean": -0.349224,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "pair_opus_vorbis": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.034163,
+              -0.034163
+            ],
+            "mean": -0.034163,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.419599,
+              -0.419599
+            ],
+            "mean": -0.419599,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "quad_aacfdk_opus_mp3_vorbis": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.122494,
+              -0.122494
+            ],
+            "mean": -0.122494,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.365859,
+              -0.365859
+            ],
+            "mean": -0.365859,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "quad_aacff_opus_mp3_vorbis": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.112855,
+              -0.112855
+            ],
+            "mean": -0.112855,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.384469,
+              -0.384469
+            ],
+            "mean": -0.384469,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "rule_aac_fdk_opus_128": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.082705,
+              -0.082705
+            ],
+            "mean": -0.082705,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.49555,
+              -0.49555
+            ],
+            "mean": -0.49555,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "rule_aac_ff_opus_128": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.068967,
+              -0.068967
+            ],
+            "mean": -0.068967,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.439397,
+              -0.439397
+            ],
+            "mean": -0.439397,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "rule_all_128": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.071576,
+              -0.071576
+            ],
+            "mean": -0.071576,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.485721,
+              -0.485721
+            ],
+            "mean": -0.485721,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "rule_mp3_opus": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.071576,
+              -0.071576
+            ],
+            "mean": -0.071576,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.485721,
+              -0.485721
+            ],
+            "mean": -0.485721,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "rule_no_opus": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.053735,
+              -0.053735
+            ],
+            "mean": -0.053735,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.349224,
+              -0.349224
+            ],
+            "mean": -0.349224,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "same_aac_ff_fdk": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.053889,
+              -0.053889
+            ],
+            "mean": -0.053889,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.016891,
+              -0.016891
+            ],
+            "mean": -0.016891,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "same_aacff_64_128": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.070361,
+              -0.070361
+            ],
+            "mean": -0.070361,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.270191,
+              -0.270191
+            ],
+            "mean": -0.270191,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "same_opus_128_160": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.02309,
+              -0.02309
+            ],
+            "mean": -0.02309,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.142814,
+              -0.142814
+            ],
+            "mean": -0.142814,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "same_opus_64_128": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.032559,
+              -0.032559
+            ],
+            "mean": -0.032559,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.308812,
+              -0.308812
+            ],
+            "mean": -0.308812,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "triple_aacfdk_opus_mp3": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.135728,
+              -0.135728
+            ],
+            "mean": -0.135728,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.534175,
+              -0.534175
+            ],
+            "mean": -0.534175,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "triple_aacff_opus_mp3": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.123344,
+              -0.123344
+            ],
+            "mean": -0.123344,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.49802,
+              -0.49802
+            ],
+            "mean": -0.49802,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        },
+        "triple_aacff_opus_vorbis": {
+          "delta_lsd_spectral_minus_avg": {
+            "avg_wins": 0,
+            "ci95": [
+              -0.075283,
+              -0.075283
+            ],
+            "mean": -0.075283,
+            "spectral_wins": 1
+          },
+          "delta_snr_spectral_minus_avg": {
+            "avg_wins": 1,
+            "ci95": [
+              -0.450264,
+              -0.450264
+            ],
+            "mean": -0.450264,
+            "spectral_wins": 0
+          },
+          "n_pairs": 1
+        }
+      },
+      "overall": {
+        "delta_lsd_spectral_minus_avg": {
+          "avg_wins": 0,
+          "ci95": [
+            -0.08896,
+            -0.064081
+          ],
+          "mean": -0.076503,
+          "spectral_wins": 25
+        },
+        "delta_snr_spectral_minus_avg": {
+          "avg_wins": 23,
+          "ci95": [
+            -0.428268,
+            -0.266683
+          ],
+          "mean": -0.348087,
+          "spectral_wins": 2
+        },
+        "n_pairs": 25
+      }
+    },
+    "rule_explanations": {
+      "high_role_note": "The legacy cutoff rule is kept only as a comparison. Cutoff measures bandwidth, not perceived sound quality.",
+      "selection": "Exact rule: among available families, use matched-128 controlled profiles to pick the highest low-band SNR family, then a different available family with lowest EW-LSD <=20k; take highest-bitrate copy in each family."
+    },
+    "seconds_per_track": 12.0,
+    "sets": [
+      {
+        "description": "All five 128k family copies available; rule should pick MP3 + Opus",
+        "id": "rule_all_128",
+        "kind": "exact_rule",
+        "members": [
+          "aac_ff_128",
+          "aac_fdk_128",
+          "opus_128",
+          "mp3_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {
+              "mp3_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.023033,
+            "delta_snr_vs_best_mean": -0.60338,
+            "high_band_snr_db_mean": 5.843666,
+            "low_band_snr_db_mean": 32.80021,
+            "lsd_ew16_db_mean": 0.104959,
+            "lsd_ew20_db_mean": 0.178051,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.51439,
+            "snr_db_mean": 26.216147,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {
+              "mp3_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": 0.048543,
+            "delta_snr_vs_best_mean": -0.117659,
+            "high_band_snr_db_mean": 6.760746,
+            "low_band_snr_db_mean": 33.078322,
+            "lsd_ew16_db_mean": 0.116206,
+            "lsd_ew20_db_mean": 0.249627,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.861161,
+            "snr_db_mean": 26.701868,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": true
+      },
+      {
+        "description": "Only ffmpeg AAC + Opus available (YouTube-like pool)",
+        "id": "rule_aac_ff_opus_128",
+        "kind": "exact_rule",
+        "members": [
+          "aac_ff_128",
+          "opus_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {
+              "aac_ff_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.029581,
+            "delta_snr_vs_best_mean": -0.597862,
+            "high_band_snr_db_mean": 6.492259,
+            "low_band_snr_db_mean": 32.753589,
+            "lsd_ew16_db_mean": 0.098563,
+            "lsd_ew20_db_mean": 0.171503,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.700367,
+            "snr_db_mean": 26.440135,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {
+              "aac_ff_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": 0.039386,
+            "delta_snr_vs_best_mean": -0.158465,
+            "high_band_snr_db_mean": 7.442069,
+            "low_band_snr_db_mean": 33.012875,
+            "lsd_ew16_db_mean": 0.107595,
+            "lsd_ew20_db_mean": 0.24047,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.052082,
+            "snr_db_mean": 26.879532,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": true
+      },
+      {
+        "description": "Only FDK AAC + Opus available",
+        "id": "rule_aac_fdk_opus_128",
+        "kind": "exact_rule",
+        "members": [
+          "aac_fdk_128",
+          "opus_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {
+              "aac_fdk_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.03055,
+            "delta_snr_vs_best_mean": -1.639627,
+            "high_band_snr_db_mean": 8.142301,
+            "low_band_snr_db_mean": 33.770094,
+            "lsd_ew16_db_mean": 0.081515,
+            "lsd_ew20_db_mean": 0.170534,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.978735,
+            "snr_db_mean": 26.549802,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {
+              "aac_fdk_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": 0.052155,
+            "delta_snr_vs_best_mean": -1.144077,
+            "high_band_snr_db_mean": 9.229398,
+            "low_band_snr_db_mean": 33.956471,
+            "lsd_ew16_db_mean": 0.097623,
+            "lsd_ew20_db_mean": 0.253239,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.276207,
+            "snr_db_mean": 27.045352,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": true
+      },
+      {
+        "description": "Opus missing; rule should pick MP3 + Vorbis",
+        "id": "rule_no_opus",
+        "kind": "exact_rule",
+        "members": [
+          "aac_ff_128",
+          "mp3_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {
+              "mp3_128+vorbis_128": 1
+            },
+            "cutoff_hz_mean": 19312.5,
+            "delta_lsd_vs_best_mean": -0.023743,
+            "delta_snr_vs_best_mean": 0.717772,
+            "high_band_snr_db_mean": 5.449893,
+            "low_band_snr_db_mean": 37.913496,
+            "lsd_ew16_db_mean": 0.111913,
+            "lsd_ew20_db_mean": 0.5712,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.157276,
+            "snr_db_mean": 27.537299,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {
+              "mp3_128+vorbis_128": 1
+            },
+            "cutoff_hz_mean": 19171.875,
+            "delta_lsd_vs_best_mean": 0.029992,
+            "delta_snr_vs_best_mean": 1.066996,
+            "high_band_snr_db_mean": 6.792433,
+            "low_band_snr_db_mean": 38.438564,
+            "lsd_ew16_db_mean": 0.113531,
+            "lsd_ew20_db_mean": 0.624935,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.169771,
+            "snr_db_mean": 27.886523,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": true
+      },
+      {
+        "description": "MP3 + Opus available",
+        "id": "rule_mp3_opus",
+        "kind": "exact_rule",
+        "members": [
+          "mp3_128",
+          "opus_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {
+              "mp3_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.023033,
+            "delta_snr_vs_best_mean": -0.60338,
+            "high_band_snr_db_mean": 5.843666,
+            "low_band_snr_db_mean": 32.80021,
+            "lsd_ew16_db_mean": 0.104959,
+            "lsd_ew20_db_mean": 0.178051,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.51439,
+            "snr_db_mean": 26.216147,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {
+              "mp3_128+opus_128": 1
+            },
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": 0.048543,
+            "delta_snr_vs_best_mean": -0.117659,
+            "high_band_snr_db_mean": 6.760746,
+            "low_band_snr_db_mean": 33.078322,
+            "lsd_ew16_db_mean": 0.116206,
+            "lsd_ew20_db_mean": 0.249627,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.861161,
+            "snr_db_mean": 26.701868,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": true
+      },
+      {
+        "description": "Cross-family low/mid pair",
+        "id": "pair_aacff_mp3",
+        "kind": "cross_pair",
+        "members": [
+          "aac_ff_128",
+          "mp3_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 1.147669,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 17226.5625,
+            "delta_lsd_vs_best_mean": -0.018384,
+            "delta_snr_vs_best_mean": 0.669346,
+            "high_band_snr_db_mean": 5.75856,
+            "low_band_snr_db_mean": 39.044536,
+            "lsd_ew16_db_mean": 0.101578,
+            "lsd_ew20_db_mean": 1.129285,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.51787,
+            "snr_db_mean": 27.707343,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 1.147669,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 16968.75,
+            "delta_lsd_vs_best_mean": 0.07893,
+            "delta_snr_vs_best_mean": 0.80196,
+            "high_band_snr_db_mean": 6.07262,
+            "low_band_snr_db_mean": 39.539305,
+            "lsd_ew16_db_mean": 0.117717,
+            "lsd_ew20_db_mean": 1.226599,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.674723,
+            "snr_db_mean": 27.839957,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Cross-family pair",
+        "id": "pair_aacff_vorbis",
+        "kind": "cross_pair",
+        "members": [
+          "aac_ff_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19312.5,
+            "delta_lsd_vs_best_mean": -0.032176,
+            "delta_snr_vs_best_mean": 0.681589,
+            "high_band_snr_db_mean": 6.012921,
+            "low_band_snr_db_mean": 37.631384,
+            "lsd_ew16_db_mean": 0.108797,
+            "lsd_ew20_db_mean": 0.562767,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.373884,
+            "snr_db_mean": 27.719586,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19148.4375,
+            "delta_lsd_vs_best_mean": 0.017648,
+            "delta_snr_vs_best_mean": 0.978992,
+            "high_band_snr_db_mean": 7.151693,
+            "low_band_snr_db_mean": 38.060304,
+            "lsd_ew16_db_mean": 0.111364,
+            "lsd_ew20_db_mean": 0.612591,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.445924,
+            "snr_db_mean": 28.016989,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Cross-family pair",
+        "id": "pair_aacfdk_mp3",
+        "kind": "cross_pair",
+        "members": [
+          "aac_fdk_128",
+          "mp3_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 1.502403,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 16593.75,
+            "delta_lsd_vs_best_mean": -0.164231,
+            "delta_snr_vs_best_mean": -0.093299,
+            "high_band_snr_db_mean": 7.188706,
+            "low_band_snr_db_mean": 42.326909,
+            "lsd_ew16_db_mean": 0.094545,
+            "lsd_ew20_db_mean": 1.338172,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.929437,
+            "snr_db_mean": 28.09613,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 1.502403,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 16523.4375,
+            "delta_lsd_vs_best_mean": -0.062318,
+            "delta_snr_vs_best_mean": -0.103409,
+            "high_band_snr_db_mean": 7.091102,
+            "low_band_snr_db_mean": 42.780162,
+            "lsd_ew16_db_mean": 0.121277,
+            "lsd_ew20_db_mean": 1.440085,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.903676,
+            "snr_db_mean": 28.08602,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Cross-family pair",
+        "id": "pair_aacfdk_vorbis",
+        "kind": "cross_pair",
+        "members": [
+          "aac_fdk_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19312.5,
+            "delta_lsd_vs_best_mean": -0.030492,
+            "delta_snr_vs_best_mean": -0.051881,
+            "high_band_snr_db_mean": 7.025883,
+            "low_band_snr_db_mean": 39.890186,
+            "lsd_ew16_db_mean": 0.09166,
+            "lsd_ew20_db_mean": 0.564451,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.815943,
+            "snr_db_mean": 28.137548,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19148.4375,
+            "delta_lsd_vs_best_mean": 0.024618,
+            "delta_snr_vs_best_mean": 0.14521,
+            "high_band_snr_db_mean": 8.246854,
+            "low_band_snr_db_mean": 40.194236,
+            "lsd_ew16_db_mean": 0.09783,
+            "lsd_ew20_db_mean": 0.619561,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.693733,
+            "snr_db_mean": 28.334639,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Cross-family pair",
+        "id": "pair_opus_vorbis",
+        "kind": "cross_pair",
+        "members": [
+          "opus_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 26.348405,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.051862,
+            "delta_snr_vs_best_mean": 0.077539,
+            "high_band_snr_db_mean": 6.14174,
+            "low_band_snr_db_mean": 33.120008,
+            "lsd_ew16_db_mean": 0.10712,
+            "lsd_ew20_db_mean": 0.149222,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.400783,
+            "snr_db_mean": 26.425944,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 26.348405,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": -0.017699,
+            "delta_snr_vs_best_mean": 0.497138,
+            "high_band_snr_db_mean": 7.731908,
+            "low_band_snr_db_mean": 33.322804,
+            "lsd_ew16_db_mean": 0.106746,
+            "lsd_ew20_db_mean": 0.183385,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.626869,
+            "snr_db_mean": 26.845543,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Cross-family pair",
+        "id": "pair_mp3_vorbis",
+        "kind": "cross_pair",
+        "members": [
+          "mp3_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19312.5,
+            "delta_lsd_vs_best_mean": -0.023743,
+            "delta_snr_vs_best_mean": 0.717772,
+            "high_band_snr_db_mean": 5.449893,
+            "low_band_snr_db_mean": 37.913496,
+            "lsd_ew16_db_mean": 0.111913,
+            "lsd_ew20_db_mean": 0.5712,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.157276,
+            "snr_db_mean": 27.537299,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.594943,
+            "best_member_snr_mean": 26.819527,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19171.875,
+            "delta_lsd_vs_best_mean": 0.029992,
+            "delta_snr_vs_best_mean": 1.066996,
+            "high_band_snr_db_mean": 6.792433,
+            "low_band_snr_db_mean": 38.438564,
+            "lsd_ew16_db_mean": 0.113531,
+            "lsd_ew20_db_mean": 0.624935,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.169771,
+            "snr_db_mean": 27.886523,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Two different AAC encoders at 128k",
+        "id": "same_aac_ff_fdk",
+        "kind": "same_family",
+        "members": [
+          "aac_ff_128",
+          "aac_fdk_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 1.147669,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 17226.5625,
+            "delta_lsd_vs_best_mean": 0.003037,
+            "delta_snr_vs_best_mean": 0.021931,
+            "high_band_snr_db_mean": 7.766709,
+            "low_band_snr_db_mean": 41.347632,
+            "lsd_ew16_db_mean": 0.077564,
+            "lsd_ew20_db_mean": 1.150706,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 14.988068,
+            "snr_db_mean": 28.21136,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 1.147669,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 16945.3125,
+            "delta_lsd_vs_best_mean": 0.056926,
+            "delta_snr_vs_best_mean": 0.038822,
+            "high_band_snr_db_mean": 7.720374,
+            "low_band_snr_db_mean": 41.779445,
+            "lsd_ew16_db_mean": 0.100063,
+            "lsd_ew20_db_mean": 1.204595,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.067757,
+            "snr_db_mean": 28.228251,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Same AAC encoder, two bitrates",
+        "id": "same_aacff_64_128",
+        "kind": "same_family",
+        "members": [
+          "aac_ff_64",
+          "aac_ff_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 1.147669,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 17226.5625,
+            "delta_lsd_vs_best_mean": 0.051818,
+            "delta_snr_vs_best_mean": -4.491756,
+            "high_band_snr_db_mean": 4.059743,
+            "low_band_snr_db_mean": 25.400342,
+            "lsd_ew16_db_mean": 0.348945,
+            "lsd_ew20_db_mean": 1.199487,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 10.952394,
+            "snr_db_mean": 22.546241,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 1.147669,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 16968.75,
+            "delta_lsd_vs_best_mean": 0.122179,
+            "delta_snr_vs_best_mean": -4.221565,
+            "high_band_snr_db_mean": 3.743331,
+            "low_band_snr_db_mean": 25.666628,
+            "lsd_ew16_db_mean": 0.389043,
+            "lsd_ew20_db_mean": 1.269848,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 11.202749,
+            "snr_db_mean": 22.816432,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Same Opus encoder, two bitrates",
+        "id": "same_opus_64_128",
+        "kind": "same_family",
+        "members": [
+          "opus_64",
+          "opus_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 23.73568,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": 0.000164,
+            "delta_snr_vs_best_mean": -0.336631,
+            "high_band_snr_db_mean": 4.702486,
+            "low_band_snr_db_mean": 27.870734,
+            "lsd_ew16_db_mean": 0.156119,
+            "lsd_ew20_db_mean": 0.201248,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 13.124391,
+            "snr_db_mean": 23.399049,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 23.73568,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20015.625,
+            "delta_lsd_vs_best_mean": 0.032723,
+            "delta_snr_vs_best_mean": -0.027819,
+            "high_band_snr_db_mean": 5.565151,
+            "low_band_snr_db_mean": 28.058603,
+            "lsd_ew16_db_mean": 0.16084,
+            "lsd_ew20_db_mean": 0.233807,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 13.523964,
+            "snr_db_mean": 23.707861,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Same Opus encoder, two bitrates",
+        "id": "same_opus_128_160",
+        "kind": "same_family",
+        "members": [
+          "opus_128",
+          "opus_160"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.13276,
+            "best_member_snr_mean": 24.622961,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.000273,
+            "delta_snr_vs_best_mean": -0.145772,
+            "high_band_snr_db_mean": 8.872536,
+            "low_band_snr_db_mean": 29.084682,
+            "lsd_ew16_db_mean": 0.09774,
+            "lsd_ew20_db_mean": 0.132487,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.770941,
+            "snr_db_mean": 24.477189,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.13276,
+            "best_member_snr_mean": 24.622961,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": 0.022817,
+            "delta_snr_vs_best_mean": -0.002958,
+            "high_band_snr_db_mean": 9.58027,
+            "low_band_snr_db_mean": 29.158067,
+            "lsd_ew16_db_mean": 0.100706,
+            "lsd_ew20_db_mean": 0.155577,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.00314,
+            "snr_db_mean": 24.620003,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "Low-bitrate AAC + 128k Opus",
+        "id": "mix_aacff64_opus128",
+        "kind": "mixed_bitrate",
+        "members": [
+          "aac_ff_64",
+          "opus_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 23.73568,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": 0.168478,
+            "delta_snr_vs_best_mean": -1.691263,
+            "high_band_snr_db_mean": 4.020756,
+            "low_band_snr_db_mean": 24.77043,
+            "lsd_ew16_db_mean": 0.337975,
+            "lsd_ew20_db_mean": 0.369562,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 11.015756,
+            "snr_db_mean": 22.044417,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 23.73568,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": 0.240346,
+            "delta_snr_vs_best_mean": -1.287676,
+            "high_band_snr_db_mean": 4.405359,
+            "low_band_snr_db_mean": 24.990879,
+            "lsd_ew16_db_mean": 0.374868,
+            "lsd_ew20_db_mean": 0.44143,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 11.33823,
+            "snr_db_mean": 22.448004,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "128k AAC + low-bitrate Opus",
+        "id": "mix_aacff128_opus64",
+        "kind": "mixed_bitrate",
+        "members": [
+          "aac_ff_128",
+          "opus_64"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.314371,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.1071,
+            "delta_snr_vs_best_mean": -1.771942,
+            "high_band_snr_db_mean": 4.125297,
+            "low_band_snr_db_mean": 31.098595,
+            "lsd_ew16_db_mean": 0.144784,
+            "lsd_ew20_db_mean": 0.207271,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 13.579107,
+            "snr_db_mean": 25.266055,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.314371,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": -0.042765,
+            "delta_snr_vs_best_mean": -1.079088,
+            "high_band_snr_db_mean": 5.300367,
+            "low_band_snr_db_mean": 31.553388,
+            "lsd_ew16_db_mean": 0.154509,
+            "lsd_ew20_db_mean": 0.271606,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.036518,
+            "snr_db_mean": 25.958909,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "FDK AAC + low-bitrate Opus",
+        "id": "mix_aacfdk128_opus64",
+        "kind": "mixed_bitrate",
+        "members": [
+          "aac_fdk_128",
+          "opus_64"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.314371,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.107706,
+            "delta_snr_vs_best_mean": -2.897228,
+            "high_band_snr_db_mean": 4.730006,
+            "low_band_snr_db_mean": 31.584641,
+            "lsd_ew16_db_mean": 0.133769,
+            "lsd_ew20_db_mean": 0.206665,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 13.822998,
+            "snr_db_mean": 25.292201,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.314371,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": -0.032963,
+            "delta_snr_vs_best_mean": -2.122145,
+            "high_band_snr_db_mean": 6.065014,
+            "low_band_snr_db_mean": 32.030501,
+            "lsd_ew16_db_mean": 0.145813,
+            "lsd_ew20_db_mean": 0.281408,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 14.214773,
+            "snr_db_mean": 26.067284,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "128k AAC + 160k Opus",
+        "id": "mix_aacff128_opus160",
+        "kind": "mixed_bitrate",
+        "members": [
+          "aac_ff_128",
+          "opus_160"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.13276,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20062.5,
+            "delta_lsd_vs_best_mean": -0.019227,
+            "delta_snr_vs_best_mean": 0.532592,
+            "high_band_snr_db_mean": 9.436604,
+            "low_band_snr_db_mean": 33.100395,
+            "lsd_ew16_db_mean": 0.087285,
+            "lsd_ew20_db_mean": 0.113533,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 15.660421,
+            "snr_db_mean": 27.570589,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.13276,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19992.1875,
+            "delta_lsd_vs_best_mean": 0.042216,
+            "delta_snr_vs_best_mean": 0.518756,
+            "high_band_snr_db_mean": 9.272257,
+            "low_band_snr_db_mean": 33.360203,
+            "lsd_ew16_db_mean": 0.094125,
+            "lsd_ew20_db_mean": 0.174976,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.705149,
+            "snr_db_mean": 27.556753,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "AAC + Opus + MP3",
+        "id": "triple_aacff_opus_mp3",
+        "kind": "multi_codec",
+        "members": [
+          "aac_ff_128",
+          "opus_128",
+          "mp3_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.038827,
+            "delta_snr_vs_best_mean": 0.248253,
+            "high_band_snr_db_mean": 6.9658,
+            "low_band_snr_db_mean": 35.24007,
+            "lsd_ew16_db_mean": 0.084364,
+            "lsd_ew20_db_mean": 0.162257,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 15.07669,
+            "snr_db_mean": 27.28625,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19757.8125,
+            "delta_lsd_vs_best_mean": 0.084517,
+            "delta_snr_vs_best_mean": 0.746273,
+            "high_band_snr_db_mean": 7.874539,
+            "low_band_snr_db_mean": 35.751168,
+            "lsd_ew16_db_mean": 0.097235,
+            "lsd_ew20_db_mean": 0.285601,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.325782,
+            "snr_db_mean": 27.78427,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "AAC + Opus + Vorbis",
+        "id": "triple_aacff_opus_vorbis",
+        "kind": "multi_codec",
+        "members": [
+          "aac_ff_128",
+          "opus_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.066847,
+            "delta_snr_vs_best_mean": 0.512989,
+            "high_band_snr_db_mean": 7.211271,
+            "low_band_snr_db_mean": 35.395618,
+            "lsd_ew16_db_mean": 0.087837,
+            "lsd_ew20_db_mean": 0.134237,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 15.088837,
+            "snr_db_mean": 27.550986,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19757.8125,
+            "delta_lsd_vs_best_mean": 0.008436,
+            "delta_snr_vs_best_mean": 0.963253,
+            "high_band_snr_db_mean": 8.816468,
+            "low_band_snr_db_mean": 35.864768,
+            "lsd_ew16_db_mean": 0.089009,
+            "lsd_ew20_db_mean": 0.20952,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.203953,
+            "snr_db_mean": 28.00125,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "FDK AAC + Opus + MP3",
+        "id": "triple_aacfdk_opus_mp3",
+        "kind": "multi_codec",
+        "members": [
+          "aac_fdk_128",
+          "opus_128",
+          "mp3_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.038099,
+            "delta_snr_vs_best_mean": -0.881941,
+            "high_band_snr_db_mean": 7.612231,
+            "low_band_snr_db_mean": 36.035119,
+            "lsd_ew16_db_mean": 0.075237,
+            "lsd_ew20_db_mean": 0.162985,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 15.187192,
+            "snr_db_mean": 27.307488,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19757.8125,
+            "delta_lsd_vs_best_mean": 0.097629,
+            "delta_snr_vs_best_mean": -0.347766,
+            "high_band_snr_db_mean": 8.564659,
+            "low_band_snr_db_mean": 36.48391,
+            "lsd_ew16_db_mean": 0.094728,
+            "lsd_ew20_db_mean": 0.298713,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.387701,
+            "snr_db_mean": 27.841663,
+            "snr_wins_vs_best": 0
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "AAC + Opus + MP3 + Vorbis",
+        "id": "quad_aacff_opus_mp3_vorbis",
+        "kind": "multi_codec",
+        "members": [
+          "aac_ff_128",
+          "opus_128",
+          "mp3_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.073515,
+            "delta_snr_vs_best_mean": 0.980231,
+            "high_band_snr_db_mean": 7.620605,
+            "low_band_snr_db_mean": 37.019137,
+            "lsd_ew16_db_mean": 0.078197,
+            "lsd_ew20_db_mean": 0.127569,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 15.363941,
+            "snr_db_mean": 28.018228,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 27.037997,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19242.1875,
+            "delta_lsd_vs_best_mean": 0.03934,
+            "delta_snr_vs_best_mean": 1.3647,
+            "high_band_snr_db_mean": 9.157658,
+            "low_band_snr_db_mean": 37.709176,
+            "lsd_ew16_db_mean": 0.080789,
+            "lsd_ew20_db_mean": 0.240424,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.322962,
+            "snr_db_mean": 28.402697,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "FDK AAC + Opus + MP3 + Vorbis",
+        "id": "quad_aacfdk_opus_mp3_vorbis",
+        "kind": "multi_codec",
+        "members": [
+          "aac_fdk_128",
+          "opus_128",
+          "mp3_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.075876,
+            "delta_snr_vs_best_mean": -0.118655,
+            "high_band_snr_db_mean": 8.056832,
+            "low_band_snr_db_mean": 37.743571,
+            "lsd_ew16_db_mean": 0.071687,
+            "lsd_ew20_db_mean": 0.125208,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 15.446657,
+            "snr_db_mean": 28.070774,
+            "snr_wins_vs_best": 0
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 19242.1875,
+            "delta_lsd_vs_best_mean": 0.046618,
+            "delta_snr_vs_best_mean": 0.247204,
+            "high_band_snr_db_mean": 9.614605,
+            "low_band_snr_db_mean": 38.345888,
+            "lsd_ew16_db_mean": 0.078238,
+            "lsd_ew20_db_mean": 0.247702,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.344616,
+            "snr_db_mean": 28.436633,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      },
+      {
+        "description": "All five 128k family copies",
+        "id": "all_five_128",
+        "kind": "multi_codec",
+        "members": [
+          "aac_ff_128",
+          "aac_fdk_128",
+          "opus_128",
+          "mp3_128",
+          "vorbis_128"
+        ],
+        "methods": {
+          "spectral-weighted": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 20039.0625,
+            "delta_lsd_vs_best_mean": -0.080847,
+            "delta_snr_vs_best_mean": 0.251157,
+            "high_band_snr_db_mean": 8.738481,
+            "low_band_snr_db_mean": 38.731784,
+            "lsd_ew16_db_mean": 0.065409,
+            "lsd_ew20_db_mean": 0.120237,
+            "lsd_wins_vs_best": 1,
+            "n": 1,
+            "side_snr_db_mean": 15.694973,
+            "snr_db_mean": 28.440586,
+            "snr_wins_vs_best": 1
+          },
+          "waveform-avg": {
+            "best_member_lsd_mean": 0.201084,
+            "best_member_snr_mean": 28.189429,
+            "chosen_counts": {},
+            "cutoff_hz_mean": 18914.0625,
+            "delta_lsd_vs_best_mean": 0.069123,
+            "delta_snr_vs_best_mean": 0.482709,
+            "high_band_snr_db_mean": 9.948463,
+            "low_band_snr_db_mean": 39.548897,
+            "lsd_ew16_db_mean": 0.071849,
+            "lsd_ew20_db_mean": 0.270207,
+            "lsd_wins_vs_best": 0,
+            "n": 1,
+            "side_snr_db_mean": 15.491233,
+            "snr_db_mean": 28.672138,
+            "snr_wins_vs_best": 1
+          }
+        },
+        "rule": false
+      }
+    ],
+    "tool": "audio-reconstruct mix-study (Rust)"
+  },
+  "tool": "audio-reconstruct mix-study (Rust)"
+}

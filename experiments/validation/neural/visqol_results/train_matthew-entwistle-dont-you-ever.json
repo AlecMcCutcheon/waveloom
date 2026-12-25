@@ -1,0 +1,176 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/refs/train_matthew-entwistle-dont-you-ever_30s.wav",
+  "windows": [
+    {
+      "start": 0.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "aac_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_matthew-entwistle-dont-you-ever__aac_128.m4a",
+      "visqol_mos": 4.103,
+      "windows": [
+        {
+          "label": "aac_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_matthew-entwistle-dont-you-ever__aac_128.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.103,
+          "gain_db": 0.037,
+          "lag_ms": 0.0,
+          "seconds": 32.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_matthew-entwistle-dont-you-ever__aac_128.flac",
+      "visqol_mos": 4.1073,
+      "windows": [
+        {
+          "label": "aac_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_matthew-entwistle-dont-you-ever__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1073,
+          "gain_db": -0.079,
+          "lag_ms": 0.0,
+          "seconds": 31.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__aac_128.flac",
+      "visqol_mos": 3.3629,
+      "windows": [
+        {
+          "label": "aac_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 3.3629,
+          "gain_db": 0.012,
+          "lag_ms": 0.0,
+          "seconds": 36.4,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_matthew-entwistle-dont-you-ever__opus_128.opus",
+      "visqol_mos": 4.1345,
+      "windows": [
+        {
+          "label": "opus_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_matthew-entwistle-dont-you-ever__opus_128.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1345,
+          "gain_db": -0.011,
+          "lag_ms": 0.0,
+          "seconds": 31.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_matthew-entwistle-dont-you-ever__opus_128.flac",
+      "visqol_mos": 4.2017,
+      "windows": [
+        {
+          "label": "opus_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_matthew-entwistle-dont-you-ever__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.2017,
+          "gain_db": -0.073,
+          "lag_ms": 0.0,
+          "seconds": 31.2,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__opus_128.flac",
+      "visqol_mos": 3.2601,
+      "windows": [
+        {
+          "label": "opus_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 3.2601,
+          "gain_db": -0.139,
+          "lag_ms": 0.0,
+          "seconds": 33.9,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_matthew-entwistle-dont-you-ever__mp3_128.mp3",
+      "visqol_mos": 4.112,
+      "windows": [
+        {
+          "label": "mp3_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_matthew-entwistle-dont-you-ever__mp3_128.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.112,
+          "gain_db": 0.436,
+          "lag_ms": 0.0,
+          "seconds": 30.9,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_matthew-entwistle-dont-you-ever__mp3_128.flac",
+      "visqol_mos": 4.2247,
+      "windows": [
+        {
+          "label": "mp3_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_matthew-entwistle-dont-you-ever__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.2247,
+          "gain_db": 0.361,
+          "lag_ms": 0.0,
+          "seconds": 29.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__mp3_128.flac",
+      "visqol_mos": 3.1071,
+      "windows": [
+        {
+          "label": "mp3_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 3.1071,
+          "gain_db": 0.49,
+          "lag_ms": 0.0,
+          "seconds": 29.3,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

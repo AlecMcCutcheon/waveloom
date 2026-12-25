@@ -1,0 +1,40 @@
+{
+  "entries": [
+    {
+      "label": "aac_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__aac_128.m4a"
+    },
+    {
+      "label": "aac_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__aac_128.flac"
+    },
+    {
+      "label": "aac_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__aac_128.flac"
+    },
+    {
+      "label": "opus_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__opus_128.opus"
+    },
+    {
+      "label": "opus_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__opus_128.flac"
+    },
+    {
+      "label": "opus_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__opus_128.flac"
+    },
+    {
+      "label": "mp3_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_aimee-norwich-child__mp3_128.mp3"
+    },
+    {
+      "label": "mp3_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_aimee-norwich-child__mp3_128.flac"
+    },
+    {
+      "label": "mp3_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_aimee-norwich-child__mp3_128.flac"
+    }
+  ]
+}

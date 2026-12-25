@@ -1,0 +1,395 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "experiments/9f0iRfOBb6A/reference.flac",
+  "windows": [
+    {
+      "start": 60.0,
+      "duration": 30.0
+    },
+    {
+      "start": 150.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "Solo Dolo raw fmt251 Opus",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
+      "visqol_mos": 4.5824,
+      "windows": [
+        {
+          "label": "Solo Dolo raw fmt251 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5019,
+          "gain_db": -0.127,
+          "lag_ms": 0.271,
+          "seconds": 28.0,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo raw fmt251 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt251.webm",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.663,
+          "gain_db": -0.118,
+          "lag_ms": 0.271,
+          "seconds": 23.8,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo raw fmt140 AAC",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
+      "visqol_mos": 4.2379,
+      "windows": [
+        {
+          "label": "Solo Dolo raw fmt140 AAC",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1285,
+          "gain_db": -0.092,
+          "lag_ms": 0.271,
+          "seconds": 23.9,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo raw fmt140 AAC",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt140.m4a",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3473,
+          "gain_db": -0.087,
+          "lag_ms": 0.271,
+          "seconds": 22.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo raw fmt250 Opus",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
+      "visqol_mos": 4.0789,
+      "windows": [
+        {
+          "label": "Solo Dolo raw fmt250 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 3.7713,
+          "gain_db": -0.205,
+          "lag_ms": 0.271,
+          "seconds": 29.6,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo raw fmt250 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt250.webm",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3865,
+          "gain_db": -0.172,
+          "lag_ms": 0.271,
+          "seconds": 22.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo raw fmt249 Opus",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
+      "visqol_mos": 4.0888,
+      "windows": [
+        {
+          "label": "Solo Dolo raw fmt249 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 3.7986,
+          "gain_db": -0.251,
+          "lag_ms": 0.271,
+          "seconds": 25.4,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo raw fmt249 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt249.webm",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.379,
+          "gain_db": -0.202,
+          "lag_ms": 0.271,
+          "seconds": 22.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo raw fmt139 HE-AAC",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
+      "visqol_mos": 3.8715,
+      "windows": [
+        {
+          "label": "Solo Dolo raw fmt139 HE-AAC",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 3.7982,
+          "gain_db": -0.178,
+          "lag_ms": 22.083,
+          "seconds": 23.6,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo raw fmt139 HE-AAC",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/copies/9f0iRfOBb6A.fmt139.m4a",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 3.9448,
+          "gain_db": -0.138,
+          "lag_ms": 22.083,
+          "seconds": 22.3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo fused main",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/reconstructed.flac",
+      "visqol_mos": 4.5809,
+      "windows": [
+        {
+          "label": "Solo Dolo fused main",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/reconstructed.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.4998,
+          "gain_db": 0.82,
+          "lag_ms": 0.271,
+          "seconds": 25.3,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo fused main",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/reconstructed.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6621,
+          "gain_db": 0.828,
+          "lag_ms": 0.271,
+          "seconds": 21.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo profile low",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
+      "visqol_mos": 4.5826,
+      "windows": [
+        {
+          "label": "Solo Dolo profile low",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5013,
+          "gain_db": 0.703,
+          "lag_ms": 0.271,
+          "seconds": 22.8,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo profile low",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-profile-low.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.664,
+          "gain_db": 0.708,
+          "lag_ms": 0.271,
+          "seconds": 21.9,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo forced SR0.5 top",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
+      "visqol_mos": 4.5858,
+      "windows": [
+        {
+          "label": "Solo Dolo forced SR0.5 top",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.507,
+          "gain_db": 0.703,
+          "lag_ms": 0.271,
+          "seconds": 24.0,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo forced SR0.5 top",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr0.5-forced.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6646,
+          "gain_db": 0.708,
+          "lag_ms": 0.271,
+          "seconds": 21.4,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo forced SR1.0 top",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
+      "visqol_mos": 4.5841,
+      "windows": [
+        {
+          "label": "Solo Dolo forced SR1.0 top",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5038,
+          "gain_db": 0.703,
+          "lag_ms": 0.271,
+          "seconds": 22.1,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo forced SR1.0 top",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-rule-sr1.0-forced.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6644,
+          "gain_db": 0.708,
+          "lag_ms": 0.271,
+          "seconds": 21.3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo HE-AAC low alt",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
+      "visqol_mos": 4.5844,
+      "windows": [
+        {
+          "label": "Solo Dolo HE-AAC low alt",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5022,
+          "gain_db": 0.84,
+          "lag_ms": 0.271,
+          "seconds": 23.9,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo HE-AAC low alt",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-heaac-low.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6665,
+          "gain_db": 0.837,
+          "lag_ms": 0.271,
+          "seconds": 24.1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo AAC hard800 alt",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
+      "visqol_mos": 4.5826,
+      "windows": [
+        {
+          "label": "Solo Dolo AAC hard800 alt",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5013,
+          "gain_db": 0.701,
+          "lag_ms": 0.271,
+          "seconds": 21.5,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo AAC hard800 alt",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/tuning/fused-holdout-hard800.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.664,
+          "gain_db": 0.704,
+          "lag_ms": 0.271,
+          "seconds": 20.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo AudioSR CFG0.5 full",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+      "visqol_mos": 4.1168,
+      "windows": [
+        {
+          "label": "Solo Dolo AudioSR CFG0.5 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1337,
+          "gain_db": 1.306,
+          "lag_ms": 0.271,
+          "seconds": 20.3,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo AudioSR CFG0.5 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg05-fused.wav",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1,
+          "gain_db": 1.397,
+          "lag_ms": 0.271,
+          "seconds": 20.8,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Solo Dolo AudioSR CFG1.0 full",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
+      "visqol_mos": 4.3383,
+      "windows": [
+        {
+          "label": "Solo Dolo AudioSR CFG1.0 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3423,
+          "gain_db": 1.278,
+          "lag_ms": 0.271,
+          "seconds": 20.8,
+          "error": null
+        },
+        {
+          "label": "Solo Dolo AudioSR CFG1.0 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/9f0iRfOBb6A/audiosr/audiosr-cfg10-fused.wav",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3343,
+          "gain_db": 1.573,
+          "lag_ms": 0.271,
+          "seconds": 20.4,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

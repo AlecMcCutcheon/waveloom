@@ -1,0 +1,32 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/refs/train_aimee-norwich-child_30s.wav",
+  "windows": [
+    {
+      "start": 0.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "audiosr_stereo",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr_stereo/train_aimee-norwich-child__aac_128.flac",
+      "visqol_mos": 3.7958,
+      "windows": [
+        {
+          "label": "audiosr_stereo",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr_stereo/train_aimee-norwich-child__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 3.7958,
+          "gain_db": 0.139,
+          "lag_ms": 0.0,
+          "seconds": 21.0,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

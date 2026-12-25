@@ -1,0 +1,42 @@
+{
+  "service": "AudioSR",
+  "model": "basic",
+  "device": "cuda:0",
+  "input": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__aac_128.m4a",
+  "input_info": {
+    "codec": "aac",
+    "sample_rate": 44100,
+    "channels": 2,
+    "duration_s": 30.0,
+    "size_bytes": 527804
+  },
+  "output_wav": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.wav",
+  "output_flac": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.flac",
+  "sample_rate": 48000,
+  "channels": 1,
+  "duration_s": 30.0,
+  "settings": {
+    "seed": 42,
+    "ddim_steps": 50,
+    "guidance_scale": 3.5,
+    "chunk_duration_s": 8.0,
+    "overlap_duration_s": 1.0,
+    "pre_lowpass_hz": null,
+    "mode": "super_resolution_long_audio"
+  },
+  "output": {
+    "peak_dbfs": 0.0,
+    "rms_dbfs": -16.039,
+    "clipped_samples": 3
+  },
+  "timing": {
+    "decode_seconds": 0.307,
+    "inference_seconds": 34.075,
+    "total_seconds": 34.787
+  },
+  "versions": {
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "python": "3.10.20"
+  }
+}

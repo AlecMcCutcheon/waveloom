@@ -1,0 +1,338 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "experiments/profiles/samples/reference.flac",
+  "windows": [
+    {
+      "start": 0.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "mp3_96 (generated 30s)",
+      "path": "experiments/profiles/samples/mp3_96.mp3",
+      "visqol_mos": 4.4093,
+      "windows": [
+        {
+          "label": "mp3_96 (generated 30s)",
+          "path": "experiments/profiles/samples/mp3_96.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.4093,
+          "gain_db": 0.291,
+          "lag_ms": 0.0,
+          "seconds": 24.3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128 (generated 30s)",
+      "path": "experiments/profiles/samples/mp3_128.mp3",
+      "visqol_mos": 4.6069,
+      "windows": [
+        {
+          "label": "mp3_128 (generated 30s)",
+          "path": "experiments/profiles/samples/mp3_128.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6069,
+          "gain_db": 0.37,
+          "lag_ms": 0.0,
+          "seconds": 24.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_192 (generated 30s)",
+      "path": "experiments/profiles/samples/mp3_192.mp3",
+      "visqol_mos": 4.6569,
+      "windows": [
+        {
+          "label": "mp3_192 (generated 30s)",
+          "path": "experiments/profiles/samples/mp3_192.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6569,
+          "gain_db": 0.247,
+          "lag_ms": 0.0,
+          "seconds": 23.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_320 (generated 30s)",
+      "path": "experiments/profiles/samples/mp3_320.mp3",
+      "visqol_mos": 4.682,
+      "windows": [
+        {
+          "label": "mp3_320 (generated 30s)",
+          "path": "experiments/profiles/samples/mp3_320.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.682,
+          "gain_db": -0.001,
+          "lag_ms": 0.0,
+          "seconds": 23.1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_64 (generated 30s)",
+      "path": "experiments/profiles/samples/aac_64.m4a",
+      "visqol_mos": 4.1249,
+      "windows": [
+        {
+          "label": "aac_64 (generated 30s)",
+          "path": "experiments/profiles/samples/aac_64.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1249,
+          "gain_db": -0.582,
+          "lag_ms": 0.0,
+          "seconds": 23.9,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_96 (generated 30s)",
+      "path": "experiments/profiles/samples/aac_96.m4a",
+      "visqol_mos": 4.5519,
+      "windows": [
+        {
+          "label": "aac_96 (generated 30s)",
+          "path": "experiments/profiles/samples/aac_96.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5519,
+          "gain_db": -0.085,
+          "lag_ms": 0.0,
+          "seconds": 22.1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128 (generated 30s)",
+      "path": "experiments/profiles/samples/aac_128.m4a",
+      "visqol_mos": 4.6326,
+      "windows": [
+        {
+          "label": "aac_128 (generated 30s)",
+          "path": "experiments/profiles/samples/aac_128.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6326,
+          "gain_db": 0.187,
+          "lag_ms": 0.0,
+          "seconds": 23.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_192 (generated 30s)",
+      "path": "experiments/profiles/samples/aac_192.m4a",
+      "visqol_mos": 4.664,
+      "windows": [
+        {
+          "label": "aac_192 (generated 30s)",
+          "path": "experiments/profiles/samples/aac_192.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.664,
+          "gain_db": 0.38,
+          "lag_ms": 0.0,
+          "seconds": 25.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_256 (generated 30s)",
+      "path": "experiments/profiles/samples/aac_256.m4a",
+      "visqol_mos": 4.7163,
+      "windows": [
+        {
+          "label": "aac_256 (generated 30s)",
+          "path": "experiments/profiles/samples/aac_256.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.7163,
+          "gain_db": 0.345,
+          "lag_ms": 0.0,
+          "seconds": 23.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_48 (generated 30s)",
+      "path": "experiments/profiles/samples/opus_48.opus",
+      "visqol_mos": 3.9739,
+      "windows": [
+        {
+          "label": "opus_48 (generated 30s)",
+          "path": "experiments/profiles/samples/opus_48.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 3.9739,
+          "gain_db": -0.421,
+          "lag_ms": 0.0,
+          "seconds": 26.9,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_64 (generated 30s)",
+      "path": "experiments/profiles/samples/opus_64.opus",
+      "visqol_mos": 4.0581,
+      "windows": [
+        {
+          "label": "opus_64 (generated 30s)",
+          "path": "experiments/profiles/samples/opus_64.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.0581,
+          "gain_db": -0.303,
+          "lag_ms": 0.0,
+          "seconds": 21.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_96 (generated 30s)",
+      "path": "experiments/profiles/samples/opus_96.opus",
+      "visqol_mos": 4.2376,
+      "windows": [
+        {
+          "label": "opus_96 (generated 30s)",
+          "path": "experiments/profiles/samples/opus_96.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.2376,
+          "gain_db": -0.126,
+          "lag_ms": 0.0,
+          "seconds": 22.3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128 (generated 30s)",
+      "path": "experiments/profiles/samples/opus_128.opus",
+      "visqol_mos": 4.5149,
+      "windows": [
+        {
+          "label": "opus_128 (generated 30s)",
+          "path": "experiments/profiles/samples/opus_128.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5149,
+          "gain_db": -0.07,
+          "lag_ms": 0.0,
+          "seconds": 21.4,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_160 (generated 30s)",
+      "path": "experiments/profiles/samples/opus_160.opus",
+      "visqol_mos": 4.7171,
+      "windows": [
+        {
+          "label": "opus_160 (generated 30s)",
+          "path": "experiments/profiles/samples/opus_160.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.7171,
+          "gain_db": -0.046,
+          "lag_ms": 0.0,
+          "seconds": 21.4,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_192 (generated 30s)",
+      "path": "experiments/profiles/samples/opus_192.opus",
+      "visqol_mos": 4.7222,
+      "windows": [
+        {
+          "label": "opus_192 (generated 30s)",
+          "path": "experiments/profiles/samples/opus_192.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.7222,
+          "gain_db": -0.031,
+          "lag_ms": 0.0,
+          "seconds": 21.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "vorbis_q2 (generated 30s)",
+      "path": "experiments/profiles/samples/vorbis_q2.ogg",
+      "visqol_mos": 4.5844,
+      "windows": [
+        {
+          "label": "vorbis_q2 (generated 30s)",
+          "path": "experiments/profiles/samples/vorbis_q2.ogg",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5844,
+          "gain_db": -0.155,
+          "lag_ms": 0.0,
+          "seconds": 21.8,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "vorbis_q4 (generated 30s)",
+      "path": "experiments/profiles/samples/vorbis_q4.ogg",
+      "visqol_mos": 4.5461,
+      "windows": [
+        {
+          "label": "vorbis_q4 (generated 30s)",
+          "path": "experiments/profiles/samples/vorbis_q4.ogg",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5461,
+          "gain_db": 0.064,
+          "lag_ms": 0.0,
+          "seconds": 21.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "vorbis_q6 (generated 30s)",
+      "path": "experiments/profiles/samples/vorbis_q6.ogg",
+      "visqol_mos": 4.7132,
+      "windows": [
+        {
+          "label": "vorbis_q6 (generated 30s)",
+          "path": "experiments/profiles/samples/vorbis_q6.ogg",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.7132,
+          "gain_db": 0.021,
+          "lag_ms": 0.0,
+          "seconds": 20.6,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

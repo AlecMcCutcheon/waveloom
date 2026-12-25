@@ -1,0 +1,40 @@
+  aac_128.m4a: alignment lag +0.00 ms (0 samples), 576000 frames
+  mp3_192.mp3: alignment lag +0.00 ms (0 samples), 576000 frames
+  mp3_96.mp3: alignment lag +0.00 ms (0 samples), 576000 frames
+  opus_96.ogg: alignment lag +0.00 ms (0 samples), 576000 frames
+  vorbis_q3.ogg: alignment lag +0.00 ms (0 samples), 576000 frames
+Aligned overlap: 12.00 s (576000 frames). Fusion method: spectral-fuse.
+Wrote WAV: experiments/synthetic/out_spectral-fuse.wav
+Wrote FLAC: experiments/synthetic/out_spectral-fuse.flac
+
+Blind metrics on the aligned overlap:
+Signal          RMS dB  Peak dB  Crest dB  Clip %  L/R corr  Quiet dB  BW95 Hz  BW99.9 Hz  Cutoff Hz  >16k %  Centroid Hz
+--------------  ------  -------  --------  ------  --------  --------  -------  ---------  ---------  ------  -----------
+aac_128.m4a     -25.3   -9.1     16.2      0.00    0.96      -34.9     445      16148      18141      0.11    291
+mp3_192.mp3     -25.5   -9.5     16.0      0.00    0.96      -35.1     445      17297      18914      0.19    309
+mp3_96.mp3      -25.7   -9.6     16.1      0.00    0.97      -35.3     445      12398      15117      0.00    255
+opus_96.ogg     -25.3   -9.3     15.9      0.00    0.97      -34.8     445      18727      20180      0.31    333
+vorbis_q3.ogg   -25.3   -9.3     16.0      0.00    0.97      -34.8     445      16500      18141      0.15    329
+FUSED (output)  -25.4   -9.4     16.1      0.00    0.97      -35.0     445      18703      20180      0.27    325
+
+These are indicators only; they do not prove the output is closer to the lost original.
+
+Comparison against reference experiments/synthetic/reference.wav (lower LSD is better, higher SNR is better):
+Signal          Lag ms  SNR dB  Gain-matched SNR dB  LSD dB
+--------------  ------  ------  -------------------  ------
+aac_128.m4a     0.00    19.47   19.47                30.03
+mp3_192.mp3     0.00    21.20   21.70                27.89
+mp3_96.mp3      0.00    17.66   18.27                36.09
+opus_96.ogg     0.00    18.32   18.33                24.18
+vorbis_q3.ogg   0.00    18.65   18.66                34.03
+FUSED (output)  0.00    21.23   21.37                26.65
+
+Hold-one-out test: fuse the other copies and compare to the held-out copy.
+Held-out copy  Other copies LSD mean  Fusion LSD  Other copies SNR mean  Fusion SNR  Fusion closer?
+-------------  ---------------------  ----------  ---------------------  ----------  --------------
+aac_128.m4a    21.60                  20.36       19.18                  20.42       yes
+mp3_192.mp3    20.61                  18.93       19.45                  21.49       yes
+mp3_96.mp3     26.48                  31.23       17.96                  18.49       no
+opus_96.ogg    24.47                  19.47       18.19                  19.26       yes
+vorbis_q3.ogg  23.92                  30.33       18.76                  19.66       no
+Fusion was closer to the held-out copy on 3 of 5 copies. This checks consistency, not true fidelity.

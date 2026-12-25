@@ -1,0 +1,176 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/refs/train_music-delta-disco_30s.wav",
+  "windows": [
+    {
+      "start": 0.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "aac_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__aac_128.m4a",
+      "visqol_mos": 4.5006,
+      "windows": [
+        {
+          "label": "aac_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__aac_128.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5006,
+          "gain_db": 0.037,
+          "lag_ms": 0.0,
+          "seconds": 28.1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__aac_128.flac",
+      "visqol_mos": 4.6,
+      "windows": [
+        {
+          "label": "aac_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6,
+          "gain_db": -0.163,
+          "lag_ms": 0.0,
+          "seconds": 26.8,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.flac",
+      "visqol_mos": 4.2628,
+      "windows": [
+        {
+          "label": "aac_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.2628,
+          "gain_db": 0.587,
+          "lag_ms": 0.0,
+          "seconds": 27.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__opus_128.opus",
+      "visqol_mos": 4.6983,
+      "windows": [
+        {
+          "label": "opus_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__opus_128.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6983,
+          "gain_db": -0.046,
+          "lag_ms": 0.0,
+          "seconds": 27.8,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__opus_128.flac",
+      "visqol_mos": 4.7011,
+      "windows": [
+        {
+          "label": "opus_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.7011,
+          "gain_db": -0.248,
+          "lag_ms": 0.0,
+          "seconds": 26.3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__opus_128.flac",
+      "visqol_mos": 4.4805,
+      "windows": [
+        {
+          "label": "opus_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.4805,
+          "gain_db": 0.396,
+          "lag_ms": 0.0,
+          "seconds": 28.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__mp3_128.mp3",
+      "visqol_mos": 4.4144,
+      "windows": [
+        {
+          "label": "mp3_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-disco__mp3_128.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.4144,
+          "gain_db": 0.399,
+          "lag_ms": 0.0,
+          "seconds": 26.9,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__mp3_128.flac",
+      "visqol_mos": 4.5814,
+      "windows": [
+        {
+          "label": "mp3_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-disco__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5814,
+          "gain_db": 0.167,
+          "lag_ms": 0.0,
+          "seconds": 29.0,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__mp3_128.flac",
+      "visqol_mos": 4.3129,
+      "windows": [
+        {
+          "label": "mp3_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-disco__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3129,
+          "gain_db": 0.878,
+          "lag_ms": 0.0,
+          "seconds": 24.9,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/refs/train_music-delta-country1_30s.wav",
+  "windows": [
+    {
+      "start": 0.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "aac_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-country1__aac_128.m4a",
+      "visqol_mos": 4.5744,
+      "windows": [
+        {
+          "label": "aac_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-country1__aac_128.m4a",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5744,
+          "gain_db": 0.022,
+          "lag_ms": 0.0,
+          "seconds": 29.1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-country1__aac_128.flac",
+      "visqol_mos": 4.403,
+      "windows": [
+        {
+          "label": "aac_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-country1__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.403,
+          "gain_db": -0.269,
+          "lag_ms": 0.0,
+          "seconds": 29.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "aac_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__aac_128.flac",
+      "visqol_mos": 4.0872,
+      "windows": [
+        {
+          "label": "aac_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__aac_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.0872,
+          "gain_db": 0.728,
+          "lag_ms": 0.0,
+          "seconds": 27.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-country1__opus_128.opus",
+      "visqol_mos": 4.6847,
+      "windows": [
+        {
+          "label": "opus_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-country1__opus_128.opus",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6847,
+          "gain_db": -0.021,
+          "lag_ms": 0.0,
+          "seconds": 26.8,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-country1__opus_128.flac",
+      "visqol_mos": 4.6657,
+      "windows": [
+        {
+          "label": "opus_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-country1__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6657,
+          "gain_db": -0.16,
+          "lag_ms": 0.0,
+          "seconds": 25.3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "opus_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__opus_128.flac",
+      "visqol_mos": 4.1505,
+      "windows": [
+        {
+          "label": "opus_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__opus_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1505,
+          "gain_db": 0.546,
+          "lag_ms": 0.0,
+          "seconds": 26.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__codec_input",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-country1__mp3_128.mp3",
+      "visqol_mos": 4.4091,
+      "windows": [
+        {
+          "label": "mp3_128__codec_input",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_music-delta-country1__mp3_128.mp3",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.4091,
+          "gain_db": 0.434,
+          "lag_ms": 0.0,
+          "seconds": 26.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__overtone_base",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-country1__mp3_128.flac",
+      "visqol_mos": 4.4743,
+      "windows": [
+        {
+          "label": "mp3_128__overtone_base",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/overtone_base/train_music-delta-country1__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.4743,
+          "gain_db": 0.143,
+          "lag_ms": 0.0,
+          "seconds": 26.2,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "mp3_128__audiosr",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__mp3_128.flac",
+      "visqol_mos": 4.0873,
+      "windows": [
+        {
+          "label": "mp3_128__audiosr",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_music-delta-country1__mp3_128.flac",
+          "start": 0.0,
+          "duration": 30.0,
+          "visqol_mos": 4.0873,
+          "gain_db": 0.794,
+          "lag_ms": 0.0,
+          "seconds": 23.8,
+          "error": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "service": "AudioSR",
+  "model": "basic",
+  "device": "cuda:0",
+  "input": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/inputs/train_matthew-entwistle-dont-you-ever__opus_128.opus",
+  "input_info": {
+    "codec": "opus",
+    "sample_rate": 48000,
+    "channels": 2,
+    "duration_s": 30.0065,
+    "size_bytes": 536419
+  },
+  "output_wav": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__opus_128.wav",
+  "output_flac": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/validation/neural/outputs/audiosr/train_matthew-entwistle-dont-you-ever__opus_128.flac",
+  "sample_rate": 48000,
+  "channels": 1,
+  "duration_s": 30.0,
+  "settings": {
+    "seed": 42,
+    "ddim_steps": 50,
+    "guidance_scale": 3.5,
+    "chunk_duration_s": 10.24,
+    "overlap_duration_s": 1.0,
+    "pre_lowpass_hz": null,
+    "mode": "super_resolution_long_audio"
+  },
+  "output": {
+    "peak_dbfs": -1.377,
+    "rms_dbfs": -19.597,
+    "clipped_samples": 0
+  },
+  "timing": {
+    "decode_seconds": 0.154,
+    "inference_seconds": 15.461,
+    "total_seconds": 15.777
+  },
+  "versions": {
+    "torch": "2.0.1+cu118",
+    "cuda": "11.8",
+    "python": "3.10.20"
+  }
+}

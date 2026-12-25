@@ -1,0 +1,366 @@
+{
+  "tool": "Google ViSQOL v3 (speequal==3.3.3.post1, audio mode, 48 kHz mono)",
+  "mode": "fixed_windows",
+  "reference": "experiments/Y9CSY2Yu94Q/reference.flac",
+  "windows": [
+    {
+      "start": 60.0,
+      "duration": 30.0
+    },
+    {
+      "start": 150.0,
+      "duration": 30.0
+    }
+  ],
+  "gain_matched": true,
+  "scores": [
+    {
+      "label": "Emergence raw fmt251 Opus",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt251.webm",
+      "visqol_mos": 4.5517,
+      "windows": [
+        {
+          "label": "Emergence raw fmt251 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt251.webm",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5025,
+          "gain_db": -0.036,
+          "lag_ms": -10.479,
+          "seconds": 23.3,
+          "error": null
+        },
+        {
+          "label": "Emergence raw fmt251 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt251.webm",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6009,
+          "gain_db": -0.07,
+          "lag_ms": -10.479,
+          "seconds": 25.1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence raw fmt140 AAC",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt140.m4a",
+      "visqol_mos": 4.519,
+      "windows": [
+        {
+          "label": "Emergence raw fmt140 AAC",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt140.m4a",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.4985,
+          "gain_db": 0.009,
+          "lag_ms": -10.479,
+          "seconds": 22.8,
+          "error": null
+        },
+        {
+          "label": "Emergence raw fmt140 AAC",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt140.m4a",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5395,
+          "gain_db": -0.022,
+          "lag_ms": -10.479,
+          "seconds": 25.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence raw fmt250 Opus",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt250.webm",
+      "visqol_mos": 4.0622,
+      "windows": [
+        {
+          "label": "Emergence raw fmt250 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt250.webm",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 3.9021,
+          "gain_db": -0.15,
+          "lag_ms": -10.479,
+          "seconds": 28.9,
+          "error": null
+        },
+        {
+          "label": "Emergence raw fmt250 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt250.webm",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.2223,
+          "gain_db": -0.271,
+          "lag_ms": -10.479,
+          "seconds": 22.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence raw fmt249 Opus",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt249.webm",
+      "visqol_mos": 3.9334,
+      "windows": [
+        {
+          "label": "Emergence raw fmt249 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt249.webm",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 3.7071,
+          "gain_db": -0.219,
+          "lag_ms": -10.479,
+          "seconds": 23.2,
+          "error": null
+        },
+        {
+          "label": "Emergence raw fmt249 Opus",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/copies/Y9CSY2Yu94Q.fmt249.webm",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.1598,
+          "gain_db": -0.416,
+          "lag_ms": -10.479,
+          "seconds": 22.1,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence fused main",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/reconstructed.flac",
+      "visqol_mos": 4.5583,
+      "windows": [
+        {
+          "label": "Emergence fused main",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/reconstructed.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5076,
+          "gain_db": 1.483,
+          "lag_ms": -10.479,
+          "seconds": 23.6,
+          "error": null
+        },
+        {
+          "label": "Emergence fused main",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/reconstructed.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6091,
+          "gain_db": 1.451,
+          "lag_ms": -10.479,
+          "seconds": 25.3,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence tuned low",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low.flac",
+      "visqol_mos": 4.5648,
+      "windows": [
+        {
+          "label": "Emergence tuned low",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5177,
+          "gain_db": 1.511,
+          "lag_ms": -10.479,
+          "seconds": 21.9,
+          "error": null
+        },
+        {
+          "label": "Emergence tuned low",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6119,
+          "gain_db": 1.468,
+          "lag_ms": -10.479,
+          "seconds": 24.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence alt hard800",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-hard800-aac-low.flac",
+      "visqol_mos": 4.5649,
+      "windows": [
+        {
+          "label": "Emergence alt hard800",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-hard800-aac-low.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5179,
+          "gain_db": 1.508,
+          "lag_ms": -10.479,
+          "seconds": 22.5,
+          "error": null
+        },
+        {
+          "label": "Emergence alt hard800",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-hard800-aac-low.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.6119,
+          "gain_db": 1.466,
+          "lag_ms": -10.479,
+          "seconds": 22.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence tuned + SR top g0.15",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low-asr-cfg0.5-top-g0.15.flac",
+      "visqol_mos": 4.4789,
+      "windows": [
+        {
+          "label": "Emergence tuned + SR top g0.15",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low-asr-cfg0.5-top-g0.15.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3793,
+          "gain_db": 1.511,
+          "lag_ms": -10.479,
+          "seconds": 23.2,
+          "error": null
+        },
+        {
+          "label": "Emergence tuned + SR top g0.15",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/fused-smooth-aac-low-asr-cfg0.5-top-g0.15.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5785,
+          "gain_db": 1.468,
+          "lag_ms": -10.479,
+          "seconds": 24.6,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence profile rule verify",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/profiles/verify/emergence-profile-rule.flac",
+      "visqol_mos": 4.4852,
+      "windows": [
+        {
+          "label": "Emergence profile rule verify",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/profiles/verify/emergence-profile-rule.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 4.3889,
+          "gain_db": 1.376,
+          "lag_ms": -10.479,
+          "seconds": 23.9,
+          "error": null
+        },
+        {
+          "label": "Emergence profile rule verify",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/profiles/verify/emergence-profile-rule.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 4.5815,
+          "gain_db": 1.329,
+          "lag_ms": -10.479,
+          "seconds": 22.7,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence AudioSR CFG0.5 full",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/audiosr-cfg0.5-fused.flac",
+      "visqol_mos": 3.6672,
+      "windows": [
+        {
+          "label": "Emergence AudioSR CFG0.5 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/audiosr-cfg0.5-fused.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 3.3797,
+          "gain_db": 1.429,
+          "lag_ms": -10.479,
+          "seconds": 21.3,
+          "error": null
+        },
+        {
+          "label": "Emergence AudioSR CFG0.5 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/tuning/audiosr-cfg0.5-fused.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 3.9547,
+          "gain_db": 2.204,
+          "lag_ms": -10.479,
+          "seconds": 25.2,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence AudioSR CFG1.0 full",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/candidates/audiosr-cfg1.0-fused.flac",
+      "visqol_mos": 3.5645,
+      "windows": [
+        {
+          "label": "Emergence AudioSR CFG1.0 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/candidates/audiosr-cfg1.0-fused.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 3.3375,
+          "gain_db": 1.416,
+          "lag_ms": -10.479,
+          "seconds": 20.1,
+          "error": null
+        },
+        {
+          "label": "Emergence AudioSR CFG1.0 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/candidates/audiosr-cfg1.0-fused.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 3.7916,
+          "gain_db": 3.145,
+          "lag_ms": -10.479,
+          "seconds": 20.5,
+          "error": null
+        }
+      ]
+    },
+    {
+      "label": "Emergence AudioSR CFG3.5 full",
+      "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/audiosr/audiosr-from-fused.flac",
+      "visqol_mos": 2.9782,
+      "windows": [
+        {
+          "label": "Emergence AudioSR CFG3.5 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/audiosr/audiosr-from-fused.flac",
+          "start": 60.0,
+          "duration": 30.0,
+          "visqol_mos": 2.8599,
+          "gain_db": 1.468,
+          "lag_ms": -10.479,
+          "seconds": 20.0,
+          "error": null
+        },
+        {
+          "label": "Emergence AudioSR CFG3.5 full",
+          "path": "/var/mnt/NVME/Programs/audio-reconstruct/experiments/Y9CSY2Yu94Q/audiosr/audiosr-from-fused.flac",
+          "start": 150.0,
+          "duration": 30.0,
+          "visqol_mos": 3.0964,
+          "gain_db": 4.953,
+          "lag_ms": -10.479,
+          "seconds": 19.5,
+          "error": null
+        }
+      ]
+    }
+  ]
+}
