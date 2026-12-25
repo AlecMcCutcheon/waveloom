@@ -1,0 +1,108 @@
+{
+  "reviewer": "R4 architecture and test reviewer",
+  "date": "2026-12-25",
+  "base_commit": "ff93fec",
+  "checks": {
+    "cargo_test_offline": "5 passed; 0 failed (5.37 s)",
+    "cargo_check_offline_warnings": 10,
+    "source_lines": 10830
+  },
+  "issues": [
+    {
+      "id": "ARCH-001",
+      "severity": "high",
+      "title": "No library target or separate product/research binaries",
+      "evidence": "Cargo.toml:1-14; src/main.rs:1-13",
+      "detail": "All modules are private modules of one binary. Production code cannot be reused or tested as a library, and every build includes the full research suite.",
+      "action": "Add src/lib.rs and separate audio-reconstruct and audio-lab binaries; keep one package for the first step."
+    },
+    {
+      "id": "ARCH-002",
+      "severity": "high",
+      "title": "Blend pipeline duplicated in profiles.rs with different clipping and alignment reporting",
+      "evidence": "src/main.rs:263-326; src/profiles.rs:699-729",
+      "detail": "reconstruct_cmd applies a peak guard and prints lags; run_profile_reconstruct repeats decode/align/fuse/write but has no peak guard and writes duplicate manifests. A band-aware config would need two implementations.",
+      "action": "Extract one pipeline function in audio-core and call it from both commands."
+    },
+    {
+      "id": "ARCH-003",
+      "severity": "high",
+      "title": "No band-aware blend or blend config file",
+      "evidence": "src/fuse.rs:8-36,39-69; src/main.rs:263-326",
+      "detail": "Fusion supports only global weights and a fixed Method enum. There is no JSON config, no per-band weights, no smooth crossovers and no serialized rule-v1 preset. The raw-AAC-low hypothesis cannot be expressed.",
+      "action": "Add config v1 and band-spectral-weighted fusion; ship presets/rule-v1.json matching the frozen rule."
+    },
+    {
+      "id": "ARCH-004",
+      "severity": "medium",
+      "title": "CLI parsing is duplicated and inconsistent; parsers call process::exit",
+      "evidence": "src/main.rs:203-261,434-522,537-566; src/ingest.rs:173-240; src/profiles.rs:651-685; src/listening.rs:135-165; src/null_test.rs:470-500",
+      "detail": "Most research commands accept only --flag value while reconstruct/report also accept --flag=value. Missing --seconds prints invalid '' on analyze. --help inside reconstruct/report exits the process, preventing parser unit tests. A -- separator is not supported.",
+      "action": "Use one argument parser returning options; move help/exit handling to main; support --flag=value consistently."
+    },
+    {
+      "id": "ARCH-005",
+      "severity": "medium",
+      "title": "Implicit source gain policy for weighted and band blends",
+      "evidence": "src/main.rs:284-304; src/fuse.rs:39-69; src/dsp.rs:468-485",
+      "detail": "Inputs are not globally gain-matched before fusion. Spectral methods and WaveformAvg have different sensitivity to level differences. optimal_gain exists but is not used in the blend pipeline.",
+      "action": "Document the policy and add an explicit config option (for example gain_match: none|optimal) with default none for backward compatibility; test it."
+    },
+    {
+      "id": "ARCH-006",
+      "severity": "medium",
+      "title": "STFT implementations and band tables are repeated",
+      "evidence": "src/fuse.rs:102-210; src/metrics.rs:12-22,129-240; src/dsp.rs:522; src/refblend.rs:21-24; src/null_test.rs:13-20",
+      "detail": "Multiple window/hop setups and three different band definitions exist. A band config can drift from metric bands, and FFT bug fixes must be repeated.",
+      "action": "Centralize STFT iterator/help functions and the canonical metric band table in audio-core; keep research-specific settings explicit at call sites."
+    },
+    {
+      "id": "ARCH-007",
+      "severity": "medium",
+      "title": "Research commands rely on repository-relative hardcoded paths",
+      "evidence": "src/full_report.rs:7-15; src/study.rs:14-18; src/profiles.rs:7-12,656; src/refblend.rs:16-24; src/listening.rs:11-12,289; src/null_test.rs:11-20; src/report.rs:9",
+      "detail": "Running from another working directory reads or writes the wrong place. profile-reconstruct defaults to experiments/out, which leaks research layout into a blend-like command.",
+      "action": "Pass data/output paths explicitly or resolve them from one documented root helper; keep production free of experiments/ paths."
+    },
+    {
+      "id": "ARCH-008",
+      "severity": "medium",
+      "title": "External tool and platform assumptions are spread through the code",
+      "evidence": "src/audio.rs:71-136,138-190,223-238; src/ingest.rs:45-52; src/audio.rs:195; src/audio.rs:6",
+      "detail": "ffmpeg/ffprobe are required at runtime through PATH; ingest shells out to GNU date -u -d; ingest also needs yt-dlp and node; WAV data length is u32 and overflows above 4 GB; only 48 kHz stereo is supported by design.",
+      "action": "Move ingest/yt-dlp to audio-lab; replace date shell-out with pure Rust or a maintained crate; give typed errors for missing tools; document or guard the WAV size limit."
+    },
+    {
+      "id": "ARCH-009",
+      "severity": "medium",
+      "title": "Writes are not atomic and some paths can panic",
+      "evidence": "src/audio.rs:193-221; src/main.rs:311-321; src/full_report.rs:706; src/listening.rs:271/282; src/refblend.rs:938/2429; src/report.rs:140/249",
+      "detail": "A failed write can leave a partial WAV/FLAC. Some writer/report paths call unwrap. Default output reconstructed.wav silently goes into the current directory.",
+      "action": "Write to a temp file and rename on success in the product pipeline; remove panics from product paths; document or require explicit output path."
+    },
+    {
+      "id": "ARCH-010",
+      "severity": "high",
+      "title": "Only 5 unit tests; no audio, CLI, config or pipeline integration tests",
+      "evidence": "src/dsp.rs:817; src/metrics.rs:376,383; src/fuse.rs:436,449; cargo test --offline output",
+      "detail": "Tested: one lag case, two reference-leak cases, identity for spectral-fuse and waveform-avg. Untested: spectral-avg/weighted/median, weighted fusion, short/silent inputs, decode/write, config parsing, CLI parsing, output clipping, pipeline lags.",
+      "action": "Add unit tests for config/fusion edge cases and integration tests under tests/ using generated synthetic WAVs; gate ffmpeg-dependent tests with a runtime check."
+    },
+    {
+      "id": "ARCH-011",
+      "severity": "low",
+      "title": "Ten compiler warnings and no CI/clippy/rustfmt config",
+      "evidence": "cargo check --offline output; src/metrics.rs:160-161,205-206; src/dsp.rs:488; src/listening.rs:22; src/profiles.rs:31; src/refblend.rs:1177,2260; src/synthetic.rs:50",
+      "detail": "Unused variables/fields/functions remain. No .github/workflows exists; no MSRV or formatting policy. Cargo.lock exists but offline CI needs a populated cache or network fetch.",
+      "action": "Clear warnings; add CI for cargo test/build and a tracked-audio check; add rustfmt/clippy after the split."
+    },
+    {
+      "id": "ARCH-012",
+      "severity": "low",
+      "title": "No default blend preset or documented weight semantics",
+      "evidence": "README.md command list; src/fuse.rs:39-69; src/main.rs:20-48",
+      "detail": "The frozen rule blend exists only as CLI method name spectral-weighted with uniform weights. There is no preset file or config documentation tied to research results.",
+      "action": "Create presets/rule-v1.json, document weight semantics and require --config for product blend; keep spectral-weighted enum behavior unchanged for lab compatibility."
+    }
+  ]
+}
