@@ -1,16 +1,7 @@
-mod audio;
-mod dsp;
-mod full_report;
-mod fuse;
-mod ingest;
-mod listening;
-mod metrics;
-mod null_test;
-mod profiles;
-mod refblend;
-mod report;
-mod study;
-mod synthetic;
+use audio_reconstruct::{
+    audio, dsp, full_report, fuse, ingest, listening, null_test, profiles, refblend,
+    report, study, synthetic,
+};
 
 use audio::{decode, encode_flac, probe, write_wav_f32, Audio, SAMPLE_RATE};
 use dsp::{align_sources, basic_metrics, compare, BasicMetrics};
@@ -18,7 +9,7 @@ use fuse::{fuse_sources, Method};
 use std::path::{Path, PathBuf};
 
 const USAGE: &str = "\
-audio-reconstruct - test combining multiple lossy copies of the same audio
+audio-lab - research, validation and reporting tools for WaveLoom
 
 USAGE:
   audio-reconstruct analyze [--seconds N] <file...>

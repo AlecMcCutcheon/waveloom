@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "name": "rule-v1",
+  "method": "spectral-weighted",
+  "sources": [
+    "fmt140 AAC",
+    "fmt251 Opus"
+  ],
+  "weights": [
+    1.0,
+    1.0
+  ],
+  "notes": "Frozen simple rule blend: spectral-weighted fusion of fmt140 AAC followed by fmt251 Opus. Input order matters."
+}
