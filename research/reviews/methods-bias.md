@@ -211,7 +211,7 @@ track can also differ strongly from a middle excerpt.
   full-band SNR next to ≤20 kHz EW-LSD.
 - `OrhLn2XjMa8` (Bully) reference has a decode error around 71.9 s
   (`RUN_REPORT.md:287-288`), yet its full-song metrics are in the main Section
-  3 table (line 207) without a row-level warning.
+  3 table (line 208) without a row-level warning.
 
 **Why it matters**
 
