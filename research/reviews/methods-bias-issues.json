@@ -1,0 +1,157 @@
+{
+  "reviewer": "R2",
+  "review": "Methods and bias review",
+  "reviewed_at": "2026-12-25",
+  "base_commit": "ff93fec",
+  "branch": "review/methods-bias",
+  "issues": [
+    {
+      "id": "MB-01",
+      "severity": "high",
+      "category": "selection_leakage",
+      "title": "Rule profiles and controlled evaluation reuse the same 30 tracks",
+      "status": "open",
+      "evidence": [
+        {"path": "experiments/profiles/profiles.json", "note": "n_tracks=36: 30 controlled tracks incl. both dev and test lists, plus 6 real songs"},
+        {"path": "experiments/validation/VALIDATION_REPORT.md", "lines": "9,72,118", "note": "Matched-128 controlled profiles used for selection; report says rule verified end to end"},
+        {"path": "RUN_REPORT.md", "lines": "234-256", "note": "Controlled rule tables on the same 30 tracks"},
+        {"path": "experiments/validation/results/RESULTS_CODEC_BITRATE.md", "note": "Earlier codec/rule development context"}
+      ],
+      "impact": "Controlled rule performance and family ordering are not independently validated; results can be optimistic and 'verified' wording is too strong for performance.",
+      "recommended_action": "Rebuild family ordering with leave-one-track-out or dev-only profiles and report test-track metrics; confirm on a new cleared/open dataset; label current table in-sample until then.",
+      "affected_claims": ["Rule verified end to end", "This verifies the end-to-end selection"]
+    },
+    {
+      "id": "MB-02",
+      "severity": "high",
+      "category": "tuning_bias",
+      "title": "Filtered band-hybrid cutoffs were selected on the same six songs and only selected variants are archived",
+      "status": "open",
+      "evidence": [
+        {"path": "experiments/studies/uncodec_filtered.json", "lines": "34-43", "note": "low cutoffs [500,1000], air band [16000,20000]; filter_basis says exploratory tuning on same six songs"},
+        {"path": "experiments/studies/uncodec_filtered.json", "lines": "4608-4615", "note": "Findings list 7 variants; earlier exploratory grid variants are not archived"},
+        {"path": "RUN_REPORT.md", "lines": "414-437", "note": "Headlines raw AAC low SNR +0.470/+0.541 dB and 5/6 wins"},
+        {"path": "README.md", "lines": "270-293", "note": "Public summary of filtered hybrid"}
+      ],
+      "impact": "Multiple cutoffs tested on six songs can produce optimistic means; bootstrap CIs over six songs do not account for cutoff search. Six songs cannot establish a population regularity claim.",
+      "recommended_action": "Archive the full search grid and failed variants; predefine a reference-free cutoff rule; validate on a held-out open set; label public filtered results exploratory and not production.",
+      "affected_claims": ["Raw AAC low gains are an established improvement", "Effect regularly happens across codecs"]
+    },
+    {
+      "id": "MB-03",
+      "severity": "high",
+      "category": "uncertainty",
+      "title": "Overall 95% CIs bootstrap 750 correlated set/track rows as independent",
+      "status": "open",
+      "evidence": [
+        {"path": "src/study.rs", "lines": "504-525", "note": "bootstrap_ci resamples flat values"},
+        {"path": "src/study.rs", "lines": "667-700", "note": "all_pairs = 25 sets x 30 tracks = 750; overall uses delta_summary(&all_pairs)"},
+        {"path": "experiments/validation/VALIDATION_REPORT.md", "lines": "12,154-157", "note": "SNR -0.31 dB CI [-0.32,-0.29], LSD -0.04 dB CI [-0.04,-0.04] over 750 pairs"},
+        {"path": "src/full_report.rs", "lines": "311,456-467", "note": "Report prints unclustered overall CIs"}
+      ],
+      "impact": "CIs are too narrow because only 30 tracks are independent and each track repeats across 25 overlapping sets; uncertainty of the spectral-vs-average tradeoff is understated.",
+      "recommended_action": "Use a track-clustered bootstrap or mixed model; keep per-set CIs descriptive; report n=30 tracks x 25 sets = 750 correlated pairs and regenerate report tables."
+    },
+    {
+      "id": "MB-04",
+      "severity": "medium",
+      "category": "sample_counting",
+      "title": "Refblend '66 songs' counts 30 tracks twice",
+      "status": "open",
+      "evidence": [
+        {"path": "experiments/studies/refblend.json", "note": "n_songs=66, per_song length 66, unique id count 36; controlled128 and controlled_mixed both use the same 30 tracks"},
+        {"path": "RUN_REPORT.md", "lines": "307", "note": "Says study ran 66 songs and 3,492 candidates"},
+        {"path": "README.md", "lines": "143-181", "note": "Separate dev/test tables for both pools do not state shared tracks"}
+      ],
+      "impact": "Overstates independent evidence as 66 songs; uncertainty and split interpretation should account for the same 30 controlled tracks appearing in both copy-pool conditions.",
+      "recommended_action": "Report 66 dataset-song cases across 36 unique tracks (30 controlled + 6 real); cluster uncertainty by track; clarify shared tracks in methods."
+    },
+    {
+      "id": "MB-05",
+      "severity": "medium",
+      "category": "external_validity",
+      "title": "Real evidence is 6 single-platform songs; controlled evidence is 30 first-20s direct encodes; no listening responses",
+      "status": "open",
+      "evidence": [
+        {"path": "RUN_REPORT.md", "lines": "198-227,258-268,279-293", "note": "6 full songs, 1 rejected; ViSQOL real subset n=4 older songs; limits stated"},
+        {"path": "VALIDATION_REPORT.md", "lines": "5,29-68,305-316", "note": "30 MUSDB18-HQ tracks, 20 s clips, direct encodes; real streams may share master"},
+        {"path": "README.md", "lines": "145,441-451,562-577", "note": "Different clip windows; no listening responses; limits stated"},
+        {"path": "experiments/real/results.json", "note": "n_songs=6, n_rejected=1"}
+      ],
+      "impact": "Cannot establish population-level or 'regular' codec behavior, exact real-world gains, or audible quality from this sample alone; clip-window and master-sharing effects remain untested.",
+      "recommended_action": "Add a cleared/open lossless test set and more real songs; test clip-start sensitivity; collect blind listening responses; report sample sizes and CIs; soften general claims.",
+      "affected_claims": ["Proven for codecs", "Regularly happens across codecs", "Always/overall winner"]
+    },
+    {
+      "id": "MB-06",
+      "severity": "medium",
+      "category": "metric_completeness",
+      "title": "Full-band SNR is paired with <=20 kHz EW-LSD; clipping/true peak is absent from main results and Orh has a known reference decode error",
+      "status": "open",
+      "evidence": [
+        {"path": "src/metrics.rs", "lines": "52-68", "note": "EvalMetrics has full-band SNR and EW-LSD20/16; no clipping, peak or true-peak fields"},
+        {"path": "experiments/studies/uncodec.json", "note": "Song entries have SNR/LSD/bands/lag but no clipping/peak"},
+        {"path": "experiments/studies/uncodec_filtered.json", "note": "Variant rows have SNR/LSD/bands/lag but no clipping/peak"},
+        {"path": "RUN_REPORT.md", "lines": "287-288,405-410", "note": "Orh reference decode error around 71.9 s; >20 kHz content noted as ignored by EW-LSD<=20k"},
+        {"path": "RUN_REPORT.md", "lines": "198-227", "note": "Full-song Section 3 table includes Orh without a row-level warning"}
+      ],
+      "impact": "Adding >20 kHz content can move SNR without changing EW-LSD<=20k; clipping or distortion could be hidden; full-song Orh numbers are affected by a known reference error.",
+      "recommended_action": "Add clipping sample share, true peak/headroom and SNR<=20k; report band-limited SNR next to EW-LSD and band >20k separately; flag Orh row or exclude/recheck it."
+    },
+    {
+      "id": "MB-07",
+      "severity": "medium",
+      "category": "documentation_integrity",
+      "title": "Stale Python-era audit document reads like current evidence",
+      "status": "open",
+      "evidence": [
+        {"path": "experiments/validation/AUDIT_AND_VALIDATION_PLAN.md", "lines": "9-14,25,51,85,107", "note": "Describes older Python pipeline, two-song hybrid, Emergence samples-excerpt leakage and no 30-track dataset"},
+        {"path": "experiments/validation/VALIDATION_REPORT.md", "note": "Current Rust report has 30-track matrix and 6 real songs"},
+        {"path": "experiments/profiles/profiles.json", "note": "Zero 'samples-excerpt' occurrences; old leakage not present in current profile file"},
+        {"path": "README.md", "note": "No references to AUDIT_AND_VALIDATION_PLAN"}
+      ],
+      "impact": "Public readers or reviewers may cite superseded leakage/hybrid claims as current; confusion about which pipeline is active.",
+      "recommended_action": "Move to archive or add prominent HISTORICAL/SUPERSEDED header; exclude from current evidence links and public paper except a history note."
+    },
+    {
+      "id": "MB-08",
+      "severity": "medium",
+      "category": "claim_wording",
+      "title": "'Verified end to end' overstates replay of deterministic selection as performance validation",
+      "status": "open",
+      "evidence": [
+        {"path": "experiments/validation/VALIDATION_REPORT.md", "lines": "9,118", "note": "Rule verified end to end; verifies end-to-end selection; FDK SNR wins 9/30, tone 28/30"},
+        {"path": "README.md", "lines": "378-400", "note": "Tradeoff and losing sets shown deeper in results"}
+      ],
+      "impact": "Implementation replay is correct but is not independent evidence of rule superiority on new data.",
+      "recommended_action": "Rename to 'selection logic replayed on controlled matrix'; present held-out performance separately after MB-01 rerun; keep FDK tradeoff beside headline."
+    },
+    {
+      "id": "MB-09",
+      "severity": "medium",
+      "category": "reproducibility",
+      "title": "Main real-song result JSON and null-test manifests are absent from the public git tree",
+      "status": "open",
+      "evidence": [
+        {"path": ".gitignore", "note": "Ignores experiments/real/ and experiments/listening_real/, which also excludes results.json and manifests"},
+        {"path": "RUN_REPORT.md", "lines": "17-18", "note": "Cites experiments/real/results.json and null manifest as data sources"},
+        {"path": "README.md", "lines": "508-549", "note": "Lists artifacts including real-study results and blind test manifests"}
+      ],
+      "impact": "A fresh public clone cannot recompute or audit the six-song baseline and null-test tables without local files; 'open data' claim is weakened even though only audio should be excluded.",
+      "recommended_action": "Track sanitized JSON/CSV and manifests with no audio; keep only media patterns blocked; add CI check that fails if audio is staged."
+    },
+    {
+      "id": "MB-10",
+      "severity": "low",
+      "category": "reporting_clarity",
+      "title": "Two different 'rule' baselines (full-song vs 30 s clip) are easy to conflate",
+      "status": "open",
+      "evidence": [
+        {"path": "RUN_REPORT.md", "lines": "198-227,323-334", "note": "20.295/0.565 full-song vs 20.986/0.465 on 30 s clips"},
+        {"path": "README.md", "lines": "145-158", "note": "Refblend 30 s real clips labeled near table; same 'rule' name used in prose"}
+      ],
+      "impact": "Readers may think one baseline number is wrong or compare results across different windows.",
+      "recommended_action": "Use explicit baseline names everywhere and put both windows in one small methods table; never present them as directly comparable."
+    }
+  ]
+}
