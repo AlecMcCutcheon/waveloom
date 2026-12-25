@@ -1,0 +1,94 @@
+{
+  "reviewer": "R1 data integrity",
+  "snapshot": "ff93fec",
+  "reviewed_at": "2026-12-25",
+  "issues": [
+    {
+      "id": "DI-01",
+      "severity": "high",
+      "title": "Core result and provenance JSON files are missing from the public checkout",
+      "files": [
+        "experiments/real/results.json",
+        "experiments/listening_real/null/manifest.json",
+        "experiments/listening_real/answer_key.json",
+        "experiments/listening/manifest.json",
+        "experiments/listening/answer_key.json",
+        "experiments/validation/dataset/musdb_cc30/manifest.json",
+        "experiments/validation/dataset/musdb_cc30/reference_qa.json",
+        "experiments/validation/dataset/musdb_cc30/candidates_qa.json"
+      ],
+      "evidence": "These non-audio files exist in the local working copy but are absent from git ls-files. .gitignore ignores experiments/real/, experiments/listening/, experiments/listening_real/ and experiments/validation/dataset/ as whole directories. README.md and RUN_REPORT.md cite experiments/real/results.json and experiments/listening_real/null/manifest.json as data sources.",
+      "impact": "A clean clone cannot trace the six-song baselines, real-study tables, null-test tables or dataset provenance to their source files.",
+      "suggested_fix": "Keep audio ignored, but add narrow negation rules or git add -f for the non-audio JSON/Markdown manifests and result files (or sanitized copies under a tracked data/ directory). Never commit audio."
+    },
+    {
+      "id": "DI-02",
+      "severity": "medium",
+      "title": "Additional doc-referenced non-audio results are untracked or unstaged",
+      "files": [
+        "experiments/validation/profiles_dev.json",
+        "experiments/profiles/README.txt",
+        "experiments/profiles/checksums.sha256",
+        "experiments/profiles/report-profiles.html",
+        "experiments/profiles/visqol-hybrid-emergence.json",
+        "experiments/profiles/visqol-hybrid-emergence-manifest.json"
+      ],
+      "evidence": "profiles_dev.json (833,912 bytes locally) is referenced in README.md line 59 but is absent from the worktree and not covered by .gitignore; it was simply not staged. The profiles README/checksum/report files and visqol-hybrid-emergence files also exist locally but are untracked.",
+      "impact": "Docs reference files that disappear in a clean clone; generated evidence cannot be traced.",
+      "suggested_fix": "Choose which generated artifacts are public evidence. Track non-audio ones or mark them local-only in docs. Add a check that flags doc-referenced result JSON files missing from git."
+    },
+    {
+      "id": "DI-03",
+      "severity": "medium",
+      "title": "Listening-test pages are local-only but docs do not label them that way",
+      "files": [
+        "README.md",
+        "RUN_REPORT.md",
+        "experiments/listening/index.html",
+        "experiments/listening_real/index.html",
+        "experiments/listening_real/null/index.html"
+      ],
+      "evidence": "README.md and RUN_REPORT.md describe these pages, but the listening directories are ignored and absent from the public checkout. The pages include real-song audio/clips. The non-audio manifests and answer keys are also untracked.",
+      "impact": "Readers of the public repo see broken references; there is a risk someone later forces copyrighted audio into git to 'fix' them.",
+      "suggested_fix": "Label those pages as local-only in docs; track only manifests/answer keys or sanitized metadata; use charts and spectrograms without playable real audio on the public site."
+    },
+    {
+      "id": "DI-04",
+      "severity": "low",
+      "title": "Model studies are preserved but not explicitly labelled shelved in README/RUN_REPORT",
+      "files": [
+        "README.md",
+        "RUN_REPORT.md",
+        "experiments/studies/uncodec.json",
+        "experiments/studies/uncodec_filtered.json"
+      ],
+      "evidence": "The docs report the UnCodec experiments and state no variant beats the rule; 'shelved'/'archived' wording appears only in PLAN.md. No model checkpoints, restore code or model binaries are tracked: git ls-files matches only the two JSON result files.",
+      "impact": "Readers may think the model is still an active product component.",
+      "suggested_fix": "Label both model sections and the public site page as shelved/archived evidence; keep the result JSON; keep model code/weights out of the product."
+    },
+    {
+      "id": "DI-05",
+      "severity": "low",
+      "title": "UnCodec study files use different song-ID field names",
+      "files": [
+        "experiments/studies/uncodec.json",
+        "experiments/studies/uncodec_filtered.json"
+      ],
+      "evidence": "uncodec.json songs use key 'song' (keys: song, title, duration_s, files) while uncodec_filtered.json songs use key 'id' (keys: id, reference, files). Both contain the same six IDs and internally consistent labels.",
+      "impact": "A shared script that reads .id will get undefined for the original UnCodec study.",
+      "suggested_fix": "Document both schemas in the data dictionary or add an id alias in readers; avoid changing archived result files without versioning."
+    },
+    {
+      "id": "DI-06",
+      "severity": "low",
+      "title": "README profile wording conflates tracks and copy entries",
+      "files": [
+        "README.md",
+        "experiments/profiles/profiles.json"
+      ],
+      "evidence": "README.md lines 57-58 say profiles.json has '30 controlled tracks plus 30 real platform copies from 6 valid songs'. profiles.json has n_tracks=36 (30 controlled + 6 real songs), n_entries=600 = 570 controlled_validation_lossy entries + 30 real_platform_copy entries, with dataset.real_songs=6 and dataset.real_entries=30. README line 512 says '600 entries, 36 tracks' correctly.",
+      "impact": "Ambiguous count may confuse readers comparing entries and tracks.",
+      "suggested_fix": "Rephrase as: 30 controlled tracks (570 entries) plus 30 real platform copies from 6 valid songs (30 entries); 36 track IDs and 600 entries total."
+    }
+  ]
+}
