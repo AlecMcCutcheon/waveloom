@@ -68,11 +68,17 @@ For WaveLoom, a no-hallucination design should keep every output inside the span
 
 Training on the 15 locked controlled dev tracks risks overfitting; multi-track augmentation, synthetic mixes from open-license/CC0 audio, and later more independent data are needed. ViSQOL is not yet installed or validated here, and the archived UnCodec rows cannot be rerun. Any model should stay out of production until it wins a predeclared held-out test on both metrics across real platform copies and open tracks.
 
-## 6. Independent audit and fixes
+## 6. Trained RuleNet model (added after the agent round)
+
+A real trainable model was then built and trained with PyTorch CPU: 247 copy-only features -> 32 band AAC/Opus log-weight ratios -> spectral-weighted fusion of the two copies. Training used 10 controlled-dev tracks at four AAC/Opus bitrate pairs plus 20 open-initial tracks, with random 6 s crops and a loss of `-SNR_dB + 25 * LSD_dB` (an SNR-only ablation was also trained). Validation used 5 controlled-dev and 4 open-initial tracks; controlled test 15, open expansion 26 and the six full real songs were untouched.
+
+The joint model improved both metrics on held-out 128k clips: controlled test +0.392 dB SNR / −0.0080 dB EW-LSD (12/15 both wins) and open expansion +1.646 dB / −0.0337 dB (22/26 both wins; mostly three known outlier tracks, median +0.632 / −0.0120 dB). It failed on all six real full platform songs: −0.954 dB SNR / +0.0618 dB EW-LSD, 0/6 both wins. The SNR-only model was close on clips and also failed real songs (−0.709 dB / +0.0520 dB). Shrinking or clipping the predicted weights did not fix the real-song failure. Production stays on the frozen rule. Full report: [`rulenet.md`](rulenet.md); code: [`research/models/rulenet/`](../models/rulenet/README.md); results: [`rulenet-results.json`](rulenet-results.json).
+
+## 7. Independent audit and fixes
 
 An audit verified all 50 open-corpus hashes, manifest totals, initial-batch equivalence to the earlier 24-track summary, and site checks. It found and this change fixes: format 139 was mislabeled AAC-LC (it is HE-AAC with SBR, 22.05 kHz core / 44.1 kHz decoded), real-song bitrate ranges mixed computed file bitrate and declared approximate bitrate, stale low-band review status still said “exploratory” after the open test failed, the architecture issue title still mentioned old compiler warnings, and one main-page sentence called outlier copies “very low SNR” instead of weaker than the best copy.
 
 ## Bottom line
 
-- Production rule: unchanged (`presets/rule-v1.json`), because every promising 128k-proxy refinement or two-copy model failed to transfer to the six real full songs on tone error.
-- Best next step: collect more independent real platform-copy songs and recording groups, then predeclare a test of a fixed high-frequency Opus weighting and a constrained per-track config predictor. Use SNR, EW-LSD, per-band errors, and ViSQOL or listening tests together; never let a model generate audio outside the two copies.
+- Production rule: unchanged (`presets/rule-v1.json`), because every promising 128k-proxy refinement, trained RuleNet model, or two-copy model failed to transfer to the six real full songs on both metrics.
+- The trained RuleNet shows that copy-only features can select better band weights on held-out 128k proxies, and the model has no generation path. Its real-song failure is a data/domain gap, not leakage. The next useful step is more independent platform-copy songs and encoder/bitrate augmentation, then a predeclared held-out test of RuleNet and a frame-level direct weight model. Use SNR, EW-LSD, per-band errors, and ViSQOL or listening tests together; never let a model generate audio outside the two copies.

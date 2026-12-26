@@ -978,6 +978,23 @@ def build_experiments():
     else:
         open_set_html = ""
 
+    rulenet_html = f'''
+    <h3 id="rulenet">Follow-up RuleNet model: trained with metric feedback, good on 128k proxies, fails real songs</h3>
+    <div class="callout warn">
+      <span class="label">Trained rule-set model, not promoted</span>
+      <p>A small PyTorch model (247 copy-only features -> 32 band AAC/Opus weights) was trained with a loss of SNR plus tone error. Every output sample is a weighted combination of the two input copies; no reference or generation path is used at inference. It improved both metrics on held-out 128k clips, but lost on all six full real platform songs on both metrics, so <code>rule-v1</code> stays in production. Code: <a href="{GH}research/models/rulenet/README.md">research/models/rulenet</a> · report: <a href="{GH}research/experiments/rulenet.md">rulenet.md</a> · results: <a href="{GH}research/experiments/rulenet-results.json">rulenet-results.json</a>.</p>
+    </div>
+    <div class="table-wrap"><table class="table-compact"><caption>RuleNet vs the frozen rule on the same audio. Δ is RuleNet minus frozen; positive ΔSNR and negative ΔEW-LSD are better. Training used 10 controlled-dev and 20 open-initial tracks; tests were untouched. Real songs are full length.</caption><thead><tr><th scope="col">Model</th><th scope="col">Set</th><th scope="col">n</th><th scope="col">ΔSNR dB [95% CI]</th><th scope="col">ΔEW-LSD dB [95% CI]</th><th scope="col">Both wins</th></tr></thead><tbody>
+<tr><td>RuleNet joint SNR+tone</td><td>Controlled test</td><td>15</td><td>+0.392 [+0.162, +0.629]</td><td>−0.0080 [−0.0143, −0.0023]</td><td>12/15</td></tr>
+<tr><td>RuleNet joint SNR+tone</td><td>Open expansion</td><td>26</td><td>+1.646 [+0.654, +3.154]</td><td>−0.0337 [−0.0806, −0.0055]</td><td>22/26</td></tr>
+<tr><td>RuleNet joint SNR+tone</td><td><strong>Real full songs</strong></td><td>6</td><td><strong>−0.954 [−1.333, −0.565]</strong></td><td><strong>+0.0618 [+0.0334, +0.0943]</strong></td><td><strong>0/6</strong></td></tr>
+<tr><td>RuleNet SNR-only</td><td>Controlled test</td><td>15</td><td>+0.447 [+0.200, +0.694]</td><td>−0.0079 [−0.0143, −0.0023]</td><td>11/15</td></tr>
+<tr><td>RuleNet SNR-only</td><td>Open expansion</td><td>26</td><td>+1.831 [+0.825, +3.306]</td><td>−0.0333 [−0.0798, −0.0042]</td><td>21/26</td></tr>
+<tr><td>RuleNet SNR-only</td><td><strong>Real full songs</strong></td><td>6</td><td><strong>−0.709 [−1.043, −0.408]</strong></td><td><strong>+0.0520 [+0.0265, +0.0808]</strong></td><td><strong>0/6</strong></td></tr>
+</tbody></table></div>
+    <p class="table-note">The open-expansion mean gain is outlier-driven: three tracks where the Opus copy is much weaker than the best copy carry it; median ΔSNR is +0.632 dB and median ΔEW-LSD is −0.0120 dB. On real songs the predicted weights saturate. Post-hoc chunk-averaging, first-20 s features, clipping, and shrinking log-ratios by 0.25–0.5 did not fix real-song transfer (even 0.25 gave −0.055 dB SNR / +0.0050 dB EW-LSD, 0/6 both wins). Weights and real audio are not tracked.</p>
+'''
+
     # band heatmap fallback tables
     def band_table(group_key, label):
         source = bands[group_key]
@@ -1226,6 +1243,7 @@ def build_experiments():
 {heldout_html}
     <h3 id="open-set">Independent open-license test on {os["n_tracks"]} tracks: mixed SNR, small tone gain for the AAC + Opus pair, low band fails</h3>
 {open_set_html}
+{rulenet_html}
     <div class="callout good">
       <span class="label">Gain-matching fix</span>
       <p>{esc(lb['gain_match_note'])}</p>

@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+import os, sys, json, time, argparse, random, glob, math
+import numpy as np
+import torch
+import audio_eval as AE
+import train_rulenet as TR
+
+torch.set_num_threads(4)
+TR.WIN_T = torch.hann_window(TR.WIN)
+TR.BAND_OF_BIN_T = torch.from_numpy(TR.BAND_OF_BIN)
+
+def load_model(path):
+    ck = torch.load(path, map_location='cpu', weights_only=False)
+    m = TR.RuleNet(ck['in_dim'], n_bands=ck['n_bands'], hidden=128, dropout=0.0)
+    m.load_state_dict(ck['state_dict']); m.eval()
+    return m, ck['mean'], ck['std'], ck
+
+def summarize(rows, groups=None):
+    d_snr = np.array([r['snr'] - r['base_snr'] for r in rows])
+    d_lsd = np.array([r['lsd'] - r['base_lsd'] for r in rows])
+    def boot(x, idx_list=None, B=2000):
+        rng = np.random.default_rng(20261226)
+        if idx_list is not None:
+            vals = []
+            for _ in range(B):
+                pick = rng.integers(0, len(idx_list), len(idx_list))
+                sub = np.concatenate([idx_list[i] for i in pick])
+                vals.append(float(np.mean(x[sub])))
+            return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+        vals = []
+        for _ in range(B):
+            pick = rng.integers(0, len(x), len(x))
+            vals.append(float(np.mean(x[pick])))
+        return [float(np.percentile(vals, 2.5)), float(np.percentile(vals, 97.5))]
+    out = {
+        'n': len(rows),
+        'snr_db_mean': float(np.mean([r['snr'] for r in rows])),
+        'lsd_db_mean': float(np.mean([r['lsd'] for r in rows])),
+        'base_snr_db_mean': float(np.mean([r['base_snr'] for r in rows])),
+        'base_lsd_db_mean': float(np.mean([r['base_lsd'] for r in rows])),
+        'delta_snr_db_mean': float(np.mean(d_snr)),
+        'delta_lsd_db_mean': float(np.mean(d_lsd)),
+        'median_delta_snr_db': float(np.median(d_snr)),
+        'median_delta_lsd_db': float(np.median(d_lsd)),
+        'delta_snr_ci95_track': boot(d_snr),
+        'delta_lsd_ci95_track': boot(d_lsd),
+        'snr_wins': int(np.sum(d_snr > 0)),
+        'lsd_wins': int(np.sum(d_lsd < 0)),
+        'both_wins': int(np.sum((d_snr > 0) & (d_lsd < 0))),
+        'snr_losses': int(np.sum(d_snr < 0)),
+        'lsd_losses': int(np.sum(d_lsd > 0)),
+        'worst_snr_delta': float(np.min(d_snr)),
+        'worst_lsd_delta': float(np.max(d_lsd)),
+    }
+    if groups is not None:
+        uniq = sorted(set(groups))
+        idx_by_group = []
+        for g in uniq:
+            idx_by_group.append(np.array([i for i, x in enumerate(groups) if x == g]))
+        out['n_groups'] = len(uniq)
+        out['delta_snr_ci95_group'] = boot(d_snr, idx_by_group)
+        out['delta_lsd_ci95_group'] = boot(d_lsd, idx_by_group)
+    return out
+
+def eval_track(tid, ref, aac, opus, model, mean, std, group=None, batch=None):
+    r = TR.predict_r(model, mean, std, aac, opus)
+    td = AE.TrackData(tid, ref, aac, opus, {'group': group or tid, 'batch': batch})
+    bs, bl = td.blend_spectral(np.ones(td.sp1.shape[2], np.float32), np.ones(td.sp1.shape[2], np.float32))
+    w1, w2 = TR.bin_weights(r)
+    if len(w1) != td.sp1.shape[2]:
+        w1 = np.exp(np.clip(r, -2.5, 2.5))[TR.BAND_OF_BIN[:td.sp1.shape[2]]].astype(np.float32)
+        w2 = np.ones_like(w1)
+    snr, lsd = td.blend_spectral(w1, w2)
+    return {'track_id': tid, 'group': group or tid, 'batch': batch,
+            'base_snr': bs, 'base_lsd': bl, 'snr': snr, 'lsd': lsd,
+            'r_bands': [round(float(x), 4) for x in r],
+            'band_ratio_aac_over_opus': [round(float(np.exp(np.clip(x, -2.5, 2.5))), 4) for x in r]}, td
+
+def main():
+    ap = argparse.ArgumentParser(description='Evaluate RuleNet with WaveLoom-style SNR and EW-LSD metrics.')
+    ap.add_argument('--model', required=True, help='Local RuleNet checkpoint (.pt)')
+    ap.add_argument('--out', required=True, help='Output JSON path')
+    ap.add_argument('--sets', default='ctrl_test,open_expansion,open_val')
+    ap.add_argument('--max-tracks', type=int, default=0)
+    ap.add_argument('--open-raw', default=None, help='Local open-corpus FLAC directory (needed for open sets)')
+    ap.add_argument('--open-cache', default=None, help='Directory for encoded open clips (optional)')
+    ap.add_argument('--work-dir', default=None, help='Directory under which open-cache is created if --open-cache is omitted')
+    args = ap.parse_args()
+    if args.open_raw or args.open_cache or args.work_dir:
+        TR.configure_paths(args.open_raw, args.open_cache, args.work_dir)
+    elif any(s.startswith('open') for s in args.sets.split(',')):
+        raise SystemExit('Pass --open-raw (and --open-cache or --work-dir) to evaluate open sets')
+    model, mean, std, ck = load_model(args.model)
+    splits = json.load(open(os.path.join(TR.CONTROL, 'splits.json')))
+    man = TR.load_manifest()
+    # reconstruct val split exactly as training script
+    dev = sorted(splits['dev']); val_ctrl = set(dev[::3])
+    initial = [t for t in man['tracks'] if t.get('batch', 'initial') == 'initial']
+    initial_sorted = sorted(initial, key=lambda t: t['id'])
+    seen = set(); val_open_ids = []
+    for t in initial_sorted:
+        g = t.get('recording_group', t['id'])
+        if g in seen: continue
+        seen.add(g); val_open_ids.append(t['id'])
+        if len(val_open_ids) == 4: break
+    val_open = set(val_open_ids)
+    sets = args.sets.split(',')
+    res = {'model': args.model, 'checkpoint_info': {'tag': ck.get('tag'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss')}, 'sets': {}}
+    t0 = time.time()
+    for sname in sets:
+        rows = []; groups = []
+        if sname == 'ctrl_test':
+            ids = splits['test']
+            items = [(tid, lambda tid=tid: TR.controlled_track(tid, 20.0)) for tid in ids]
+            batch = None
+        elif sname == 'ctrl_dev_all':
+            ids = splits['dev']
+            items = [(tid, lambda tid=tid: TR.controlled_track(tid, 20.0)) for tid in ids]
+            batch = None
+        elif sname == 'open_expansion':
+            ts = [t for t in man['tracks'] if t.get('batch') == 'expansion']
+            items = [(t['id'], lambda t=t: TR.open_track(t, 20.0)) for t in ts]
+            groups = [next(x for x in ts if x['id'] == tid).get('recording_group', tid) for tid, _ in items]
+            batch = 'expansion'
+        elif sname == 'open_val':
+            ts = [t for t in initial if t['id'] in val_open]
+            items = [(t['id'], lambda t=t: TR.open_track(t, 20.0)) for t in ts]
+            groups = [t.get('recording_group', t['id']) for t in ts]
+            batch = 'initial_val'
+        elif sname == 'open_all':
+            ts = man['tracks']
+            items = [(t['id'], lambda t=t: TR.open_track(t, 20.0)) for t in ts]
+            groups = [t.get('recording_group', t['id']) for t in ts]
+            batch = None
+        elif sname == 'real':
+            ids = sorted(os.path.basename(d) for d in glob.glob(os.path.join(TR.REAL, '*')) if os.path.isdir(d))
+            items = [(tid, lambda tid=tid: TR.real_track(tid)) for tid in ids]
+            groups = ids; batch = 'real'
+        else:
+            raise ValueError(sname)
+        if args.max_tracks:
+            items = items[:args.max_tracks]
+            if groups: groups = groups[:args.max_tracks]
+        TR.log('eval set', sname, 'n', len(items))
+        for i, (tid, loader) in enumerate(items):
+            ref, aac, opus = loader()
+            grp = groups[i] if groups else tid
+            if sname == 'real':
+                # full-song track-level prediction via chunked features
+                row, td = eval_track(tid, ref, aac, opus, model, mean, std, group=grp, batch=batch)
+            else:
+                row, td = eval_track(tid, ref, aac, opus, model, mean, std, group=grp, batch=batch)
+            rows.append(row)
+            TR.log(' ', sname, i+1, '/', len(items), tid, 'dSNR', round(row['snr']-row['base_snr'], 3), 'dLSD', round(row['lsd']-row['base_lsd'], 4))
+            del td
+        summary = summarize(rows, groups if groups else None)
+        res['sets'][sname] = {'summary': summary, 'rows': rows}
+        TR.log('SUMMARY', sname, json.dumps({k: (round(v, 4) if isinstance(v, float) else v) for k, v in summary.items() if k not in ('delta_snr_ci95_group','delta_lsd_ci95_group')}))
+        if 'delta_snr_ci95_group' in summary:
+            TR.log('  group CIs', summary['delta_snr_ci95_group'], summary['delta_lsd_ci95_group'])
+    # mean predicted band weights across clip test sets
+    res['runtime_seconds'] = round(time.time() - t0, 1)
+    json.dump(res, open(args.out, 'w'), indent=1)
+    TR.log('wrote', args.out, 'runtime', res['runtime_seconds'])
+
+if __name__ == '__main__':
+    main()

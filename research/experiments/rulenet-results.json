@@ -1,0 +1,1597 @@
+{
+ "schema_version": 1,
+ "date": "2026-12-26",
+ "model": "RuleNet: copy-only features -> 32 log AAC/Opus band weights; spectral-weighted fusion of the two copies only",
+ "training": {
+  "seed": 20261226,
+  "epochs": 20,
+  "best_epoch": 15,
+  "loss": "mean(-SNR_dB + alpha * LSD_dB)",
+  "joint_alpha": 25.0,
+  "snr_only_alpha": 0.0,
+  "model_arch": "MLP 247->128->128->32, GELU, dropout 0.2, residual log-ratio initialized at 0 (frozen rule)",
+  "bands": 32,
+  "band_edges_hz": "log-spaced 20..20000",
+  "feature_count": 247,
+  "train_controlled_dev_tracks": 10,
+  "train_open_initial_tracks": 20,
+  "train_pairs": "controlled dev: 128/128, 96/128, 128/96, 160/160; open initial: 128/128; random 6 s crops",
+  "val_controlled_dev_tracks": [
+   "cand_test_the-easton-ellises-falcon-69",
+   "train_alexander-ross-goodbye-bolero",
+   "train_lushlife-toynbee-suite",
+   "train_music-delta-country1",
+   "train_night-panther-fire"
+  ],
+  "val_open_initial_tracks": [
+   "commons_arirang_2021",
+   "commons_asari_love_song",
+   "commons_bach_goldberg_aria",
+   "commons_redwing_dobro"
+  ],
+  "held_out_primary": [
+   "controlled test 15 (never trained or selected)",
+   "open expansion 26 (never trained or selected)",
+   "six full real songs (never trained or selected)"
+  ],
+  "val_loss_joint": -20.5821,
+  "val_loss_snronly": -27.3045,
+  "note": "Weights are local-only and not tracked. No audio or reference is used at inference."
+ },
+ "results": {
+  "joint_snr_plus_tone": {
+   "ctrl_test": {
+    "summary": {
+     "n": 15,
+     "source_snr_db_mean": 25.660134807611655,
+     "source_lsd_db_mean": 0.28770592490481034,
+     "base_snr_db_mean": 25.268015430603143,
+     "base_lsd_db_mean": 0.2956966339806175,
+     "delta_snr_db_mean": 0.39211937700851796,
+     "delta_lsd_db_mean": -0.007990709075807106,
+     "median_delta_snr_db": 0.3141315389603321,
+     "median_delta_lsd_db": -0.0060911146843776465,
+     "delta_snr_ci95_track": [
+      0.1620146246053294,
+      0.6286646952470106
+     ],
+     "delta_lsd_ci95_track": [
+      -0.014279229685689418,
+      -0.0023455621475323334
+     ],
+     "snr_wins": 13,
+     "lsd_wins": 13,
+     "both_wins": 12,
+     "worst_snr_delta": -0.6551802610146353,
+     "worst_lsd_delta": 0.014906210172075274
+    },
+    "rows": [
+     {
+      "track_id": "cand_test_the-easton-ellises-baumi-sdrnr",
+      "group": "cand_test_the-easton-ellises-baumi-sdrnr",
+      "batch": null,
+      "base_snr": 18.267961099783154,
+      "base_lsd": 0.6935469778416289,
+      "snr": 18.298357200283586,
+      "lsd": 0.6862287264134245
+     },
+     {
+      "track_id": "cand_train_clara-berry-and-wooldog-stella",
+      "group": "cand_train_clara-berry-and-wooldog-stella",
+      "batch": null,
+      "base_snr": 30.154225456666374,
+      "base_lsd": 0.14846487371824948,
+      "snr": 31.34760009833712,
+      "lsd": 0.1392433874673082
+     },
+     {
+      "track_id": "cand_train_clara-berry-and-wooldog-waltz-for-my-victims",
+      "group": "cand_train_clara-berry-and-wooldog-waltz-for-my-victims",
+      "batch": null,
+      "base_snr": 31.304794212401216,
+      "base_lsd": 0.14263142797810668,
+      "snr": 32.42935305697372,
+      "lsd": 0.13654031329372904
+     },
+     {
+      "track_id": "cand_train_dreamers-of-the-ghetto-heavy-love",
+      "group": "cand_train_dreamers-of-the-ghetto-heavy-love",
+      "batch": null,
+      "base_snr": 28.195364344649896,
+      "base_lsd": 0.19470844926947375,
+      "snr": 28.323462127922035,
+      "lsd": 0.19512271452779734
+     },
+     {
+      "track_id": "cand_train_secret-mountains-high-horse",
+      "group": "cand_train_secret-mountains-high-horse",
+      "batch": null,
+      "base_snr": 25.004696044426584,
+      "base_lsd": 0.2747248286019042,
+      "snr": 25.244803996330457,
+      "lsd": 0.2713064636186605
+     },
+     {
+      "track_id": "cand_train_strand-of-oaks-spacestation",
+      "group": "cand_train_strand-of-oaks-spacestation",
+      "batch": null,
+      "base_snr": 24.744524628877002,
+      "base_lsd": 0.34724941236258333,
+      "snr": 24.991766954321633,
+      "lsd": 0.33768528704362905
+     },
+     {
+      "track_id": "train_avaluna-waterduct",
+      "group": "train_avaluna-waterduct",
+      "batch": null,
+      "base_snr": 24.086701276186208,
+      "base_lsd": 0.2769102252254502,
+      "snr": 24.656222058303094,
+      "lsd": 0.26242909056335323
+     },
+     {
+      "track_id": "train_celestial-shore-die-for-us",
+      "group": "train_celestial-shore-die-for-us",
+      "batch": null,
+      "base_snr": 26.9384355843381,
+      "base_lsd": 0.2290793910835117,
+      "snr": 27.43332991801557,
+      "lsd": 0.22413887752074493
+     },
+     {
+      "track_id": "train_creepoid-oldtree",
+      "group": "train_creepoid-oldtree",
+      "batch": null,
+      "base_snr": 23.284411281189378,
+      "base_lsd": 0.3174800419257174,
+      "snr": 23.61591935325663,
+      "lsd": 0.30632762906453287
+     },
+     {
+      "track_id": "train_grants-punchdrunk",
+      "group": "train_grants-punchdrunk",
+      "batch": null,
+      "base_snr": 23.09360392317047,
+      "base_lsd": 0.32720195731344454,
+      "snr": 24.319764037606024,
+      "lsd": 0.2863518240238285
+     },
+     {
+      "track_id": "train_meaxic-you-listen",
+      "group": "train_meaxic-you-listen",
+      "batch": null,
+      "base_snr": 28.734414753088828,
+      "base_lsd": 0.2137985281106717,
+      "snr": 29.04854629204916,
+      "lsd": 0.21041968685407864
+     },
+     {
+      "track_id": "train_port-st-willow-stay-even",
+      "group": "train_port-st-willow-stay-even",
+      "batch": null,
+      "base_snr": 22.85009202526676,
+      "base_lsd": 0.3674475885447362,
+      "snr": 23.214052544343726,
+      "lsd": 0.3464228529516423
+     },
+     {
+      "track_id": "train_snowmine-curfews",
+      "group": "train_snowmine-curfews",
+      "batch": null,
+      "base_snr": 25.27991783958566,
+      "base_lsd": 0.2502215812826088,
+      "snr": 25.579514147203067,
+      "lsd": 0.2495398577706234
+     },
+     {
+      "track_id": "train_sweet-lights-you-let-me-down",
+      "group": "train_sweet-lights-you-let-me-down",
+      "batch": null,
+      "base_snr": 24.275622729212532,
+      "base_lsd": 0.3092497446544336,
+      "snr": 24.24904433003875,
+      "lsd": 0.30619147048998613
+     },
+     {
+      "track_id": "train_the-districts-vermont",
+      "group": "train_the-districts-vermont",
+      "batch": null,
+      "base_snr": 22.805466260204938,
+      "base_lsd": 0.3427344817967415,
+      "snr": 22.150285999190302,
+      "lsd": 0.35764069196881676
+     }
+    ],
+    "mean_predicted_r_bands": [
+     0.799,
+     0.713,
+     0.718,
+     0.8,
+     0.666,
+     0.616,
+     0.541,
+     0.528,
+     0.425,
+     0.26,
+     0.284,
+     0.17,
+     0.176,
+     0.132,
+     -0.047,
+     -0.122,
+     -0.328,
+     -0.222,
+     -0.172,
+     -0.179,
+     -0.161,
+     -0.076,
+     -0.088,
+     -0.189,
+     -0.218,
+     -0.568,
+     -0.746,
+     -0.641,
+     -0.535,
+     -0.455,
+     -0.263,
+     0.043
+    ]
+   },
+   "open_expansion": {
+    "summary": {
+     "n": 26,
+     "source_snr_db_mean": 27.288131866787644,
+     "source_lsd_db_mean": 0.27132860124753366,
+     "base_snr_db_mean": 25.641981151362657,
+     "base_lsd_db_mean": 0.3050439275861176,
+     "delta_snr_db_mean": 1.646150715424994,
+     "delta_lsd_db_mean": -0.033715326338583984,
+     "median_delta_snr_db": 0.6320435482197126,
+     "median_delta_lsd_db": -0.011974581150995131,
+     "delta_snr_ci95_track": [
+      0.6536467516992023,
+      3.154436499280877
+     ],
+     "delta_lsd_ci95_track": [
+      -0.0805621715849525,
+      -0.005466277825320935
+     ],
+     "snr_wins": 24,
+     "lsd_wins": 22,
+     "both_wins": 22,
+     "worst_snr_delta": -0.26617193238244496,
+     "worst_lsd_delta": 0.050685638215353435,
+     "n_groups": 22,
+     "delta_snr_ci95_group": [
+      0.642177375883576,
+      3.3240407788983797
+     ],
+     "delta_lsd_ci95_group": [
+      -0.0847954174883998,
+      -0.006164729042481149
+     ]
+    },
+    "rows": [
+     {
+      "track_id": "ia_artificial_music_change_your_world",
+      "group": "Artificial.Music",
+      "batch": "expansion",
+      "base_snr": 27.118225569546194,
+      "base_lsd": 0.2016987546038418,
+      "snr": 26.85205363716375,
+      "lsd": 0.25004592598762454
+     },
+     {
+      "track_id": "ia_chump_change_footage",
+      "group": "Chump Change",
+      "batch": "expansion",
+      "base_snr": 24.52304371377638,
+      "base_lsd": 0.297601277393349,
+      "snr": 25.156564254442397,
+      "lsd": 0.2835097314162319
+     },
+     {
+      "track_id": "ia_choknuty_propeller_we_wanna_rock",
+      "group": "\u0427\u043e\u043a\u043d\u0443\u0442\u044b\u0439 \u041f\u0440\u043e\u043f\u0435\u043b\u043b\u0435\u0440",
+      "batch": "expansion",
+      "base_snr": 17.694370396330722,
+      "base_lsd": 0.7784717577242378,
+      "snr": 17.46709406942059,
+      "lsd": 0.8291573959395913
+     },
+     {
+      "track_id": "ia_sans_nom_unconscious_bliss",
+      "group": "Sans Nom",
+      "batch": "expansion",
+      "base_snr": 21.169896548845173,
+      "base_lsd": 0.42943604770492444,
+      "snr": 21.71946933877347,
+      "lsd": 0.39144653851001115
+     },
+     {
+      "track_id": "ia_pixel_nya_poofodeibohr",
+      "group": "Pixel Nya",
+      "batch": "expansion",
+      "base_snr": 25.09965649304415,
+      "base_lsd": 0.33311176612797405,
+      "snr": 25.87381101163153,
+      "lsd": 0.3127932678390191
+     },
+     {
+      "track_id": "ia_88_diagrams_left_right",
+      "group": "88 Diagrams",
+      "batch": "expansion",
+      "base_snr": 22.387020864579146,
+      "base_lsd": 0.38983355194040054,
+      "snr": 23.07058282438006,
+      "lsd": 0.37811083063856793
+     },
+     {
+      "track_id": "ia_prime8s_uyirin_vali",
+      "group": "The PRIME8s",
+      "batch": "expansion",
+      "base_snr": 24.01419107086365,
+      "base_lsd": 0.26851852085035766,
+      "snr": 25.154412149627294,
+      "lsd": 0.23989363599786226
+     },
+     {
+      "track_id": "ia_gurdonark_rosevere_blooming_flower",
+      "group": "Gurdonark and Lee Rosevere",
+      "batch": "expansion",
+      "base_snr": 33.16961285715891,
+      "base_lsd": 0.0938941651982425,
+      "snr": 33.502839824428165,
+      "lsd": 0.08218971063018728
+     },
+     {
+      "track_id": "ia_grove_of_whispers_light_and_shadow",
+      "group": "Grove of Whispers",
+      "batch": "expansion",
+      "base_snr": 33.888583064747564,
+      "base_lsd": 0.10899135612431915,
+      "snr": 36.29678416661941,
+      "lsd": 0.08065540490998771
+     },
+     {
+      "track_id": "ia_lezet_a_bubble_of_hostility",
+      "group": "Lezet",
+      "batch": "expansion",
+      "base_snr": 37.15464277233494,
+      "base_lsd": 0.08457213505772795,
+      "snr": 45.04778049802373,
+      "lsd": 0.03524727886662091
+     },
+     {
+      "track_id": "ia_tale_twist_road_to_marrocos",
+      "group": "Tale Twist",
+      "batch": "expansion",
+      "base_snr": 27.981860781894564,
+      "base_lsd": 0.16898867973159754,
+      "snr": 29.50109783784281,
+      "lsd": 0.14929278483407646
+     },
+     {
+      "track_id": "ia_circulatory_system_0707",
+      "group": "The Circulatory System",
+      "batch": "expansion",
+      "base_snr": 12.704920811953322,
+      "base_lsd": 0.7687041989197182,
+      "snr": 28.304530154028846,
+      "lsd": 0.24367003552447966
+     },
+     {
+      "track_id": "ia_psychosid_lit",
+      "group": "Tobias Peterson",
+      "batch": "expansion",
+      "base_snr": 18.77142761904728,
+      "base_lsd": 0.5160717279273064,
+      "snr": 19.627759611292145,
+      "lsd": 0.4594003073319423
+     },
+     {
+      "track_id": "ia_digi_hartatak_elevator_music",
+      "group": "Digi Hartatak",
+      "batch": "expansion",
+      "base_snr": 20.1232191039875,
+      "base_lsd": 0.5880457933804561,
+      "snr": 20.352225631428308,
+      "lsd": 0.5785396141048019
+     },
+     {
+      "track_id": "ia_dafuqex_maybe_later_ill_care",
+      "group": "Dafuqex",
+      "batch": "expansion",
+      "base_snr": 24.9312550576079,
+      "base_lsd": 0.24577097292507602,
+      "snr": 26.636839701920657,
+      "lsd": 0.19452904064649001
+     },
+     {
+      "track_id": "ia_yukiga_futte_uresii_nuuoonnuo",
+      "group": "Yukiga Futte Uresii",
+      "batch": "expansion",
+      "base_snr": 29.62946877722146,
+      "base_lsd": 0.09882909648155913,
+      "snr": 34.39003486739166,
+      "lsd": 0.08417381983304802
+     },
+     {
+      "track_id": "musopen_quartet_beethoven_op18no6_1",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 28.31796244280283,
+      "base_lsd": 0.1926235420819563,
+      "snr": 28.50687671368643,
+      "lsd": 0.19235864740703107
+     },
+     {
+      "track_id": "musopen_quartet_dvorak_american_3",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 28.035227701333135,
+      "base_lsd": 0.19250516259712505,
+      "snr": 28.204970292780352,
+      "lsd": 0.1892853704503305
+     },
+     {
+      "track_id": "musopen_quartet_borodin_1_3",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 26.781596424541952,
+      "base_lsd": 0.2179203153538311,
+      "snr": 26.943563318143827,
+      "lsd": 0.21399785221119844
+     },
+     {
+      "track_id": "musopen_quartet_haydn_lark_4",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 27.11928580517042,
+      "base_lsd": 0.21670814636259308,
+      "snr": 27.303748359057973,
+      "lsd": 0.21264004056425043
+     },
+     {
+      "track_id": "commons_purcell_fairy_queen_overture",
+      "group": "ESMUC Purcell Fairy Queen",
+      "batch": "expansion",
+      "base_snr": 27.420899502264632,
+      "base_lsd": 0.18643372553636306,
+      "snr": 27.93381927303531,
+      "lsd": 0.18806156965570536
+     },
+     {
+      "track_id": "commons_purcell_fairy_queen_aire",
+      "group": "ESMUC Purcell Fairy Queen",
+      "batch": "expansion",
+      "base_snr": 24.34478738715653,
+      "base_lsd": 0.2805529372445698,
+      "snr": 24.50352737770167,
+      "lsd": 0.2778968490176811
+     },
+     {
+      "track_id": "commons_claude_reid_exploration_jazz",
+      "group": "Claude Reid",
+      "batch": "expansion",
+      "base_snr": 27.75101630729302,
+      "base_lsd": 0.20237882554842168,
+      "snr": 28.550395501390074,
+      "lsd": 0.19015238454826403
+     },
+     {
+      "track_id": "commons_nachtwaechterlied",
+      "group": "Flopinot2012",
+      "batch": "expansion",
+      "base_snr": 30.83237812504443,
+      "base_lsd": 0.1432099654424748,
+      "snr": 31.385541189555592,
+      "lsd": 0.140571776666525
+     },
+     {
+      "track_id": "commons_pteraxys_part1",
+      "group": "Cyrille R W Chaussepied",
+      "batch": "expansion",
+      "base_snr": 16.44813465965595,
+      "base_lsd": 0.7702421956436434,
+      "snr": 17.07870121542936,
+      "lsd": 0.6968771065245538
+     },
+     {
+      "track_id": "commons_america_the_beautiful_duolectar",
+      "group": "David Douglas Bunker",
+      "batch": "expansion",
+      "base_snr": 29.278826077227222,
+      "base_lsd": 0.15602749933699153,
+      "snr": 30.1264057172834,
+      "lsd": 0.16004671237979254
+     }
+    ],
+    "mean_predicted_r_bands": [
+     1.554,
+     1.298,
+     1.194,
+     1.181,
+     0.971,
+     0.872,
+     0.78,
+     0.784,
+     0.603,
+     -0.204,
+     -0.067,
+     -0.275,
+     -0.33,
+     -0.388,
+     -0.569,
+     -0.637,
+     -0.765,
+     -0.578,
+     -0.397,
+     -0.235,
+     -0.442,
+     -0.46,
+     -0.528,
+     -0.818,
+     -0.881,
+     -1.332,
+     -1.508,
+     -1.31,
+     -1.133,
+     -0.996,
+     -0.684,
+     0.419
+    ]
+   },
+   "open_val": {
+    "summary": {
+     "n": 4,
+     "source_snr_db_mean": 27.15553606836611,
+     "source_lsd_db_mean": 0.3576937264636812,
+     "base_snr_db_mean": 26.458316422096644,
+     "base_lsd_db_mean": 0.3654798285596139,
+     "delta_snr_db_mean": 0.697219646269474,
+     "delta_lsd_db_mean": -0.007786102095932713,
+     "median_delta_snr_db": 0.43520218484609785,
+     "median_delta_lsd_db": -0.019914930779363495,
+     "delta_snr_ci95_track": [
+      -0.44804062144991796,
+      2.104497375412242
+     ],
+     "delta_lsd_ci95_track": [
+      -0.04043360340678056,
+      0.02706242960373544
+     ],
+     "snr_wins": 3,
+     "lsd_wins": 2,
+     "both_wins": 2,
+     "worst_snr_delta": -0.8259617397700367,
+     "worst_lsd_delta": 0.04945059460087475,
+     "n_groups": 4,
+     "delta_snr_ci95_group": [
+      -0.44804062144991796,
+      2.104497375412242
+     ],
+     "delta_lsd_ci95_group": [
+      -0.04043360340678056,
+      0.02706242960373544
+     ]
+    },
+    "rows": [
+     {
+      "track_id": "commons_arirang_2021",
+      "group": "Yoon Do-hyun et al.",
+      "batch": "initial_val",
+      "base_snr": 18.459395114459234,
+      "base_lsd": 0.601306849591986,
+      "snr": 17.633433374689197,
+      "lsd": 0.6507574441928607
+     },
+     {
+      "track_id": "commons_asari_love_song",
+      "group": "Kitty",
+      "batch": "initial_val",
+      "base_snr": 18.409462510838864,
+      "base_lsd": 0.633295343966193,
+      "snr": 19.095185244349302,
+      "lsd": 0.5925302025403144
+     },
+     {
+      "track_id": "commons_bach_goldberg_aria",
+      "group": "Kimiko Ishizaka",
+      "batch": "initial_val",
+      "base_snr": 33.93851017690413,
+      "base_lsd": 0.10396547918639294,
+      "snr": 34.12319181308589,
+      "lsd": 0.10423768301534846
+     },
+     {
+      "track_id": "commons_redwing_dobro",
+      "group": "Ragesoss",
+      "batch": "initial_val",
+      "base_snr": 35.02589788618433,
+      "base_lsd": 0.12335164149388383,
+      "snr": 37.77033384134007,
+      "lsd": 0.08324957610620133
+     }
+    ],
+    "mean_predicted_r_bands": [
+     2.354,
+     2.024,
+     1.842,
+     1.764,
+     1.371,
+     1.155,
+     1.043,
+     1.115,
+     0.772,
+     -0.042,
+     0.183,
+     -0.052,
+     -0.242,
+     -0.337,
+     -0.41,
+     -0.447,
+     -0.461,
+     -0.227,
+     -0.112,
+     -0.008,
+     -0.162,
+     -0.258,
+     -0.534,
+     -1.221,
+     -1.303,
+     -1.888,
+     -2.054,
+     -1.829,
+     -1.54,
+     -1.355,
+     -0.864,
+     0.422
+    ]
+   },
+   "combined_fair_clip_holdout": {
+    "summary": {
+     "n": 41,
+     "source_snr_db_mean": 26.69252318660131,
+     "source_lsd_db_mean": 0.2773203050245861,
+     "base_snr_db_mean": 25.505164424255515,
+     "base_lsd_db_mean": 0.3016241860231298,
+     "delta_snr_db_mean": 1.1873587623457955,
+     "delta_lsd_db_mean": -0.024303880998543664,
+     "median_delta_snr_db": 0.5129197707706794,
+     "median_delta_lsd_db": -0.009506179275654225,
+     "delta_snr_ci95_track": [
+      0.5297262222371262,
+      2.1163100900388865
+     ],
+     "delta_lsd_ci95_track": [
+      -0.05447753819369042,
+      -0.006813077926406332
+     ],
+     "snr_wins": 37,
+     "lsd_wins": 35,
+     "both_wins": 34,
+     "worst_snr_delta": -0.6551802610146353,
+     "worst_lsd_delta": 0.050685638215353435,
+     "n_groups": 37,
+     "delta_snr_ci95_group": [
+      0.5440951016539544,
+      2.174674724419843
+     ],
+     "delta_lsd_ci95_group": [
+      -0.05449865032557564,
+      -0.006345600313581496
+     ]
+    }
+   },
+   "real_full_songs": {
+    "summary": {
+     "n": 6,
+     "source_snr_db_mean": 19.341286135144696,
+     "source_lsd_db_mean": 0.6263268542744348,
+     "base_snr_db_mean": 20.295334535071202,
+     "base_lsd_db_mean": 0.5645096761734435,
+     "delta_snr_db_mean": -0.9540483999265049,
+     "delta_lsd_db_mean": 0.06181717810099144,
+     "median_delta_snr_db": -1.0337703365442685,
+     "median_delta_lsd_db": 0.05008913947846473,
+     "delta_snr_ci95_track": [
+      -1.3332825244045168,
+      -0.5651738615903223
+     ],
+     "delta_lsd_ci95_track": [
+      0.033373763684344006,
+      0.09432312642018599
+     ],
+     "snr_wins": 0,
+     "lsd_wins": 0,
+     "both_wins": 0,
+     "worst_snr_delta": -1.7054226657710956,
+     "worst_lsd_delta": 0.13256740052133809
+    },
+    "rows": [
+     {
+      "track_id": "9f0iRfOBb6A",
+      "base_snr": 26.03919278679488,
+      "base_lsd": 0.22476093107670328,
+      "snr": 25.104335899269753,
+      "lsd": 0.26312412288089193
+     },
+     {
+      "track_id": "OrhLn2XjMa8",
+      "base_snr": 19.48211286644691,
+      "base_lsd": 0.5613633879488472,
+      "snr": 17.776690200675816,
+      "lsd": 0.6939307884701853
+     },
+     {
+      "track_id": "RJzS9DuzalA",
+      "base_snr": 18.385204091835185,
+      "base_lsd": 0.9535214927923823,
+      "snr": 17.819815396834436,
+      "lsd": 0.977697937488212
+     },
+     {
+      "track_id": "U0jcdVHbgcM",
+      "base_snr": 13.870671934568898,
+      "base_lsd": 0.8994387256062386,
+      "snr": 13.67539593232381,
+      "lsd": 0.9220520957997184
+     },
+     {
+      "track_id": "V2uscv1zIds",
+      "base_snr": 23.937498735900448,
+      "base_lsd": 0.2812098807893784,
+      "snr": 22.80481495033704,
+      "lsd": 0.34302496794211923
+     },
+     {
+      "track_id": "Y9CSY2Yu94Q",
+      "base_snr": 20.05732679488088,
+      "base_lsd": 0.46676363882711086,
+      "snr": 18.86666443142732,
+      "lsd": 0.5581312130654825
+     }
+    ],
+    "mean_predicted_r_bands": [
+     2.764,
+     2.659,
+     2.602,
+     2.56,
+     2.507,
+     2.468,
+     2.457,
+     2.451,
+     2.396,
+     1.714,
+     2.084,
+     1.444,
+     -1.103,
+     -1.746,
+     -2.2,
+     -2.443,
+     -2.422,
+     -1.517,
+     0.99,
+     1.303,
+     -1.398,
+     -1.844,
+     -2.453,
+     -2.765,
+     -2.784,
+     -2.835,
+     -2.847,
+     -2.77,
+     -2.732,
+     -2.684,
+     -2.561,
+     2.223
+    ]
+   }
+  },
+  "snr_only": {
+   "ctrl_test": {
+    "summary": {
+     "n": 15,
+     "source_snr_db_mean": 25.715299984273635,
+     "source_lsd_db_mean": 0.28779258461949636,
+     "base_snr_db_mean": 25.268015430603143,
+     "base_lsd_db_mean": 0.2956966339806175,
+     "delta_snr_db_mean": 0.44728455367048975,
+     "delta_lsd_db_mean": -0.007904049361121117,
+     "median_delta_snr_db": 0.3808336462864652,
+     "median_delta_lsd_db": -0.0057647666345096715,
+     "delta_snr_ci95_track": [
+      0.19970302953305488,
+      0.6939827649842482
+     ],
+     "delta_lsd_ci95_track": [
+      -0.014275691399518007,
+      -0.0022791747817330356
+     ],
+     "snr_wins": 13,
+     "lsd_wins": 12,
+     "both_wins": 11,
+     "worst_snr_delta": -0.6115206639618442,
+     "worst_lsd_delta": 0.013862303606370474
+    },
+    "rows": [
+     {
+      "track_id": "cand_test_the-easton-ellises-baumi-sdrnr",
+      "group": "cand_test_the-easton-ellises-baumi-sdrnr",
+      "batch": null,
+      "base_snr": 18.267961099783154,
+      "base_lsd": 0.6935469778416289,
+      "snr": 18.366104090120675,
+      "lsd": 0.6810371776492121
+     },
+     {
+      "track_id": "cand_train_clara-berry-and-wooldog-stella",
+      "group": "cand_train_clara-berry-and-wooldog-stella",
+      "batch": null,
+      "base_snr": 30.154225456666374,
+      "base_lsd": 0.14846487371824948,
+      "snr": 31.356049641871778,
+      "lsd": 0.13991268280811034
+     },
+     {
+      "track_id": "cand_train_clara-berry-and-wooldog-waltz-for-my-victims",
+      "group": "cand_train_clara-berry-and-wooldog-waltz-for-my-victims",
+      "batch": null,
+      "base_snr": 31.304794212401216,
+      "base_lsd": 0.14263142797810668,
+      "snr": 32.44726367412402,
+      "lsd": 0.136866661343597
+     },
+     {
+      "track_id": "cand_train_dreamers-of-the-ghetto-heavy-love",
+      "group": "cand_train_dreamers-of-the-ghetto-heavy-love",
+      "batch": null,
+      "base_snr": 28.195364344649896,
+      "base_lsd": 0.19470844926947375,
+      "snr": 28.314740221871673,
+      "lsd": 0.19556241036431224
+     },
+     {
+      "track_id": "cand_train_secret-mountains-high-horse",
+      "group": "cand_train_secret-mountains-high-horse",
+      "batch": null,
+      "base_snr": 25.004696044426584,
+      "base_lsd": 0.2747248286019042,
+      "snr": 25.26813149206327,
+      "lsd": 0.2731999406048572
+     },
+     {
+      "track_id": "cand_train_strand-of-oaks-spacestation",
+      "group": "cand_train_strand-of-oaks-spacestation",
+      "batch": null,
+      "base_snr": 24.744524628877002,
+      "base_lsd": 0.34724941236258333,
+      "snr": 25.125358275163467,
+      "lsd": 0.333742340235545
+     },
+     {
+      "track_id": "train_avaluna-waterduct",
+      "group": "train_avaluna-waterduct",
+      "batch": null,
+      "base_snr": 24.086701276186208,
+      "base_lsd": 0.2769102252254502,
+      "snr": 24.7220505371478,
+      "lsd": 0.2647723736196807
+     },
+     {
+      "track_id": "train_celestial-shore-die-for-us",
+      "group": "train_celestial-shore-die-for-us",
+      "batch": null,
+      "base_snr": 26.9384355843381,
+      "base_lsd": 0.2290793910835117,
+      "snr": 27.428581893708763,
+      "lsd": 0.22570018453853516
+     },
+     {
+      "track_id": "train_creepoid-oldtree",
+      "group": "train_creepoid-oldtree",
+      "batch": null,
+      "base_snr": 23.284411281189378,
+      "base_lsd": 0.3174800419257174,
+      "snr": 23.64465815280508,
+      "lsd": 0.30783108982663043
+     },
+     {
+      "track_id": "train_grants-punchdrunk",
+      "group": "train_grants-punchdrunk",
+      "batch": null,
+      "base_snr": 23.09360392317047,
+      "base_lsd": 0.32720195731344454,
+      "snr": 24.551369461852396,
+      "lsd": 0.28512944916802957
+     },
+     {
+      "track_id": "train_meaxic-you-listen",
+      "group": "train_meaxic-you-listen",
+      "batch": null,
+      "base_snr": 28.734414753088828,
+      "base_lsd": 0.2137985281106717,
+      "snr": 29.200449013599197,
+      "lsd": 0.21201169851607904
+     },
+     {
+      "track_id": "train_port-st-willow-stay-even",
+      "group": "train_port-st-willow-stay-even",
+      "batch": null,
+      "base_snr": 22.85009202526676,
+      "base_lsd": 0.3674475885447362,
+      "snr": 23.24323037509383,
+      "lsd": 0.3467941996858427
+     },
+     {
+      "track_id": "train_snowmine-curfews",
+      "group": "train_snowmine-curfews",
+      "batch": null,
+      "base_snr": 25.27991783958566,
+      "base_lsd": 0.2502215812826088,
+      "snr": 25.598089329433176,
+      "lsd": 0.2517819321474973
+     },
+     {
+      "track_id": "train_sweet-lights-you-let-me-down",
+      "group": "train_sweet-lights-you-let-me-down",
+      "batch": null,
+      "base_snr": 24.275622729212532,
+      "base_lsd": 0.3092497446544336,
+      "snr": 24.269478009006235,
+      "lsd": 0.3059498433814045
+     },
+     {
+      "track_id": "train_the-districts-vermont",
+      "group": "train_the-districts-vermont",
+      "batch": null,
+      "base_snr": 22.805466260204938,
+      "base_lsd": 0.3427344817967415,
+      "snr": 22.193945596243093,
+      "lsd": 0.35659678540311196
+     }
+    ],
+    "mean_predicted_r_bands": [
+     1.699,
+     1.343,
+     1.165,
+     1.108,
+     0.973,
+     0.938,
+     0.819,
+     0.778,
+     0.607,
+     0.461,
+     0.432,
+     0.284,
+     0.284,
+     0.276,
+     -0.005,
+     -0.074,
+     -0.303,
+     -0.19,
+     -0.143,
+     -0.183,
+     -0.154,
+     -0.044,
+     -0.085,
+     -0.127,
+     -0.16,
+     -0.666,
+     -0.833,
+     -0.759,
+     -0.639,
+     -0.562,
+     -0.278,
+     0.404
+    ]
+   },
+   "open_expansion": {
+    "summary": {
+     "n": 26,
+     "source_snr_db_mean": 27.47255460811327,
+     "source_lsd_db_mean": 0.27171303134449765,
+     "base_snr_db_mean": 25.641981151362657,
+     "base_lsd_db_mean": 0.3050439275861176,
+     "delta_snr_db_mean": 1.8305734567506196,
+     "delta_lsd_db_mean": -0.03333089624161997,
+     "median_delta_snr_db": 0.669765140567673,
+     "median_delta_lsd_db": -0.010535178988342393,
+     "delta_snr_ci95_track": [
+      0.8250704454335894,
+      3.3058645597447835
+     ],
+     "delta_lsd_ci95_track": [
+      -0.07979698886146919,
+      -0.004172638432513708
+     ],
+     "snr_wins": 25,
+     "lsd_wins": 21,
+     "both_wins": 21,
+     "worst_snr_delta": -0.29371369816760406,
+     "worst_lsd_delta": 0.06354302815017043,
+     "n_groups": 22,
+     "delta_snr_ci95_group": [
+      0.7929796672340769,
+      3.538398797544805
+     ],
+     "delta_lsd_ci95_group": [
+      -0.0837847684431445,
+      -0.005369250036075194
+     ]
+    },
+    "rows": [
+     {
+      "track_id": "ia_artificial_music_change_your_world",
+      "group": "Artificial.Music",
+      "batch": "expansion",
+      "base_snr": 27.118225569546194,
+      "base_lsd": 0.2016987546038418,
+      "snr": 27.194047580038717,
+      "lsd": 0.2502335077215532
+     },
+     {
+      "track_id": "ia_chump_change_footage",
+      "group": "Chump Change",
+      "batch": "expansion",
+      "base_snr": 24.52304371377638,
+      "base_lsd": 0.297601277393349,
+      "snr": 25.198143356557814,
+      "lsd": 0.28696872240863364
+     },
+     {
+      "track_id": "ia_choknuty_propeller_we_wanna_rock",
+      "group": "\u0427\u043e\u043a\u043d\u0443\u0442\u044b\u0439 \u041f\u0440\u043e\u043f\u0435\u043b\u043b\u0435\u0440",
+      "batch": "expansion",
+      "base_snr": 17.694370396330722,
+      "base_lsd": 0.7784717577242378,
+      "snr": 17.400656698163118,
+      "lsd": 0.8420147858744083
+     },
+     {
+      "track_id": "ia_sans_nom_unconscious_bliss",
+      "group": "Sans Nom",
+      "batch": "expansion",
+      "base_snr": 21.169896548845173,
+      "base_lsd": 0.42943604770492444,
+      "snr": 21.834327187199086,
+      "lsd": 0.39433880286929396
+     },
+     {
+      "track_id": "ia_pixel_nya_poofodeibohr",
+      "group": "Pixel Nya",
+      "batch": "expansion",
+      "base_snr": 25.09965649304415,
+      "base_lsd": 0.33311176612797405,
+      "snr": 26.47238705972944,
+      "lsd": 0.31076362606169927
+     },
+     {
+      "track_id": "ia_88_diagrams_left_right",
+      "group": "88 Diagrams",
+      "batch": "expansion",
+      "base_snr": 22.387020864579146,
+      "base_lsd": 0.38983355194040054,
+      "snr": 23.18800470011221,
+      "lsd": 0.3874923866258128
+     },
+     {
+      "track_id": "ia_prime8s_uyirin_vali",
+      "group": "The PRIME8s",
+      "batch": "expansion",
+      "base_snr": 24.01419107086365,
+      "base_lsd": 0.26851852085035766,
+      "snr": 26.91103843009776,
+      "lsd": 0.21603578388541733
+     },
+     {
+      "track_id": "ia_gurdonark_rosevere_blooming_flower",
+      "group": "Gurdonark and Lee Rosevere",
+      "batch": "expansion",
+      "base_snr": 33.16961285715891,
+      "base_lsd": 0.0938941651982425,
+      "snr": 33.6891382613764,
+      "lsd": 0.08345636220627309
+     },
+     {
+      "track_id": "ia_grove_of_whispers_light_and_shadow",
+      "group": "Grove of Whispers",
+      "batch": "expansion",
+      "base_snr": 33.888583064747564,
+      "base_lsd": 0.10899135612431915,
+      "snr": 36.408889601676876,
+      "lsd": 0.0790766923434563
+     },
+     {
+      "track_id": "ia_lezet_a_bubble_of_hostility",
+      "group": "Lezet",
+      "batch": "expansion",
+      "base_snr": 37.15464277233494,
+      "base_lsd": 0.08457213505772795,
+      "snr": 45.610293432416846,
+      "lsd": 0.032933472001953686
+     },
+     {
+      "track_id": "ia_tale_twist_road_to_marrocos",
+      "group": "Tale Twist",
+      "batch": "expansion",
+      "base_snr": 27.981860781894564,
+      "base_lsd": 0.16898867973159754,
+      "snr": 29.645608680179834,
+      "lsd": 0.15187142576652968
+     },
+     {
+      "track_id": "ia_circulatory_system_0707",
+      "group": "The Circulatory System",
+      "batch": "expansion",
+      "base_snr": 12.704920811953322,
+      "base_lsd": 0.7687041989197182,
+      "snr": 28.1096640669858,
+      "lsd": 0.25178136967907866
+     },
+     {
+      "track_id": "ia_psychosid_lit",
+      "group": "Tobias Peterson",
+      "batch": "expansion",
+      "base_snr": 18.77142761904728,
+      "base_lsd": 0.5160717279273064,
+      "snr": 20.654924853900035,
+      "lsd": 0.43562236481806904
+     },
+     {
+      "track_id": "ia_digi_hartatak_elevator_music",
+      "group": "Digi Hartatak",
+      "batch": "expansion",
+      "base_snr": 20.1232191039875,
+      "base_lsd": 0.5880457933804561,
+      "snr": 20.37331407112847,
+      "lsd": 0.5824706726094647
+     },
+     {
+      "track_id": "ia_dafuqex_maybe_later_ill_care",
+      "group": "Dafuqex",
+      "batch": "expansion",
+      "base_snr": 24.9312550576079,
+      "base_lsd": 0.24577097292507602,
+      "snr": 26.511009230360013,
+      "lsd": 0.1981326876806521
+     },
+     {
+      "track_id": "ia_yukiga_futte_uresii_nuuoonnuo",
+      "group": "Yukiga Futte Uresii",
+      "batch": "expansion",
+      "base_snr": 29.62946877722146,
+      "base_lsd": 0.09882909648155913,
+      "snr": 34.46870403965217,
+      "lsd": 0.08495990588778196
+     },
+     {
+      "track_id": "musopen_quartet_beethoven_op18no6_1",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 28.31796244280283,
+      "base_lsd": 0.1926235420819563,
+      "snr": 28.498436712410466,
+      "lsd": 0.19304384173638184
+     },
+     {
+      "track_id": "musopen_quartet_dvorak_american_3",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 28.035227701333135,
+      "base_lsd": 0.19250516259712505,
+      "snr": 28.20510965607868,
+      "lsd": 0.1896976025254776
+     },
+     {
+      "track_id": "musopen_quartet_borodin_1_3",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 26.781596424541952,
+      "base_lsd": 0.2179203153538311,
+      "snr": 26.975180393082855,
+      "lsd": 0.2145601660509416
+     },
+     {
+      "track_id": "musopen_quartet_haydn_lark_4",
+      "group": "Musopen String Quartet",
+      "batch": "expansion",
+      "base_snr": 27.11928580517042,
+      "base_lsd": 0.21670814636259308,
+      "snr": 27.29941844713041,
+      "lsd": 0.21295213254643142
+     },
+     {
+      "track_id": "commons_purcell_fairy_queen_overture",
+      "group": "ESMUC Purcell Fairy Queen",
+      "batch": "expansion",
+      "base_snr": 27.420899502264632,
+      "base_lsd": 0.18643372553636306,
+      "snr": 27.958814490302135,
+      "lsd": 0.1880282627273332
+     },
+     {
+      "track_id": "commons_purcell_fairy_queen_aire",
+      "group": "ESMUC Purcell Fairy Queen",
+      "batch": "expansion",
+      "base_snr": 24.34478738715653,
+      "base_lsd": 0.2805529372445698,
+      "snr": 24.51309311721769,
+      "lsd": 0.27780693690917835
+     },
+     {
+      "track_id": "commons_claude_reid_exploration_jazz",
+      "group": "Claude Reid",
+      "batch": "expansion",
+      "base_snr": 27.75101630729302,
+      "base_lsd": 0.20237882554842168,
+      "snr": 28.58401545810817,
+      "lsd": 0.19128542847026428
+     },
+     {
+      "track_id": "commons_nachtwaechterlied",
+      "group": "Flopinot2012",
+      "batch": "expansion",
+      "base_snr": 30.83237812504443,
+      "base_lsd": 0.1432099654424748,
+      "snr": 31.415153141142387,
+      "lsd": 0.1406442837792825
+     },
+     {
+      "track_id": "commons_pteraxys_part1",
+      "group": "Cyrille R W Chaussepied",
+      "batch": "expansion",
+      "base_snr": 16.44813465965595,
+      "base_lsd": 0.7702421956436434,
+      "snr": 17.06542866869641,
+      "lsd": 0.7054696719994509
+     },
+     {
+      "track_id": "commons_america_the_beautiful_duolectar",
+      "group": "David Douglas Bunker",
+      "batch": "expansion",
+      "base_snr": 29.278826077227222,
+      "base_lsd": 0.15602749933699153,
+      "snr": 30.101618477201303,
+      "lsd": 0.1628979197721195
+     }
+    ],
+    "mean_predicted_r_bands": [
+     2.246,
+     1.856,
+     1.624,
+     1.495,
+     1.313,
+     1.246,
+     1.129,
+     1.092,
+     0.857,
+     0.442,
+     0.433,
+     -0.101,
+     -0.227,
+     -0.236,
+     -0.536,
+     -0.585,
+     -0.72,
+     -0.206,
+     -0.08,
+     -0.06,
+     -0.287,
+     -0.381,
+     -0.475,
+     -0.66,
+     -0.743,
+     -1.378,
+     -1.545,
+     -1.403,
+     -1.211,
+     -1.082,
+     -0.715,
+     0.888
+    ]
+   },
+   "open_val": {
+    "summary": {
+     "n": 4,
+     "source_snr_db_mean": 27.13187253964252,
+     "source_lsd_db_mean": 0.3642989931339639,
+     "base_snr_db_mean": 26.458316422096644,
+     "base_lsd_db_mean": 0.3654798285596139,
+     "delta_snr_db_mean": 0.6735561175458766,
+     "delta_lsd_db_mean": -0.0011808354256500515,
+     "median_delta_snr_db": 0.3916907949802191,
+     "median_delta_lsd_db": -0.014637512003597176,
+     "delta_snr_ci95_track": [
+      -0.4877347447861293,
+      2.11671230244354
+     ],
+     "delta_lsd_ci95_track": [
+      -0.035085950892565276,
+      0.041342210287473424
+     ],
+     "snr_wins": 3,
+     "lsd_wins": 2,
+     "both_wins": 2,
+     "worst_snr_delta": -0.8493842205614861,
+     "worst_lsd_delta": 0.0650231063099046,
+     "n_groups": 4,
+     "delta_snr_ci95_group": [
+      -0.4877347447861293,
+      2.11671230244354
+     ],
+     "delta_lsd_ci95_group": [
+      -0.037778687448937864,
+      0.041342210287473424
+     ]
+    },
+    "rows": [
+     {
+      "track_id": "commons_arirang_2021",
+      "group": "Yoon Do-hyun et al.",
+      "batch": "initial_val",
+      "base_snr": 18.459395114459234,
+      "base_lsd": 0.601306849591986,
+      "snr": 17.610010893897748,
+      "lsd": 0.6663299559018906
+     },
+     {
+      "track_id": "commons_asari_love_song",
+      "group": "Kitty",
+      "batch": "initial_val",
+      "base_snr": 18.409462510838864,
+      "base_lsd": 0.633295343966193,
+      "snr": 19.006676193378805,
+      "lsd": 0.6035948661863729
+     },
+     {
+      "track_id": "commons_bach_goldberg_aria",
+      "group": "Kimiko Ishizaka",
+      "batch": "initial_val",
+      "base_snr": 33.93851017690413,
+      "base_lsd": 0.10396547918639294,
+      "snr": 34.12467808432463,
+      "lsd": 0.10439093295901869
+     },
+     {
+      "track_id": "commons_redwing_dobro",
+      "group": "Ragesoss",
+      "batch": "initial_val",
+      "base_snr": 35.02589788618433,
+      "base_lsd": 0.12335164149388383,
+      "snr": 37.786124986968886,
+      "lsd": 0.08288021748857338
+     }
+    ],
+    "mean_predicted_r_bands": [
+     2.706,
+     2.374,
+     2.173,
+     2.074,
+     1.832,
+     1.729,
+     1.581,
+     1.569,
+     1.222,
+     0.517,
+     0.541,
+     0.172,
+     -0.094,
+     -0.134,
+     -0.309,
+     -0.296,
+     -0.334,
+     0.049,
+     0.145,
+     0.184,
+     -0.049,
+     -0.155,
+     -0.473,
+     -1.004,
+     -1.126,
+     -1.881,
+     -2.044,
+     -1.879,
+     -1.635,
+     -1.477,
+     -1.073,
+     0.763
+    ]
+   },
+   "combined_fair_clip_holdout": {
+    "summary": {
+     "n": 41,
+     "source_snr_db_mean": 26.82965657500121,
+     "source_lsd_db_mean": 0.2775957947377898,
+     "base_snr_db_mean": 25.505164424255515,
+     "base_lsd_db_mean": 0.3016241860231298,
+     "delta_snr_db_mean": 1.3244921507456942,
+     "delta_lsd_db_mean": -0.0240283912853399,
+     "median_delta_snr_db": 0.5379149880375032,
+     "median_delta_lsd_db": -0.008552190910139146,
+     "delta_snr_ci95_track": [
+      0.6472425271376729,
+      2.239426464538703
+     ],
+     "delta_lsd_ci95_track": [
+      -0.054678339623560016,
+      -0.006018638133570491
+     ],
+     "snr_wins": 38,
+     "lsd_wins": 33,
+     "both_wins": 32,
+     "worst_snr_delta": -0.6115206639618442,
+     "worst_lsd_delta": 0.06354302815017043,
+     "n_groups": 37,
+     "delta_snr_ci95_group": [
+      0.6603233709723954,
+      2.2909023905707606
+     ],
+     "delta_lsd_ci95_group": [
+      -0.054105863664817226,
+      -0.005489895461758703
+     ]
+    }
+   },
+   "real_full_songs": {
+    "summary": {
+     "n": 6,
+     "source_snr_db_mean": 19.586649533208853,
+     "source_lsd_db_mean": 0.6164865568088347,
+     "base_snr_db_mean": 20.295334535071202,
+     "base_lsd_db_mean": 0.5645096761734435,
+     "delta_snr_db_mean": -0.7086850018623453,
+     "delta_lsd_db_mean": 0.05197688063539121,
+     "median_delta_snr_db": -0.5985788498279074,
+     "median_delta_lsd_db": 0.038240408015295865,
+     "delta_snr_ci95_track": [
+      -1.0427410689101992,
+      -0.4080779749038313
+     ],
+     "delta_lsd_ci95_track": [
+      0.026483004681705904,
+      0.08080318814418434
+     ],
+     "snr_wins": 0,
+     "lsd_wins": 0,
+     "both_wins": 0,
+     "worst_snr_delta": -1.3993789307157556,
+     "worst_lsd_delta": 0.111207245766345
+    },
+    "rows": [
+     {
+      "track_id": "9f0iRfOBb6A",
+      "base_snr": 26.03919278679488,
+      "base_lsd": 0.22476093107670328,
+      "snr": 25.54625267263176,
+      "lsd": 0.253093860728907
+     },
+     {
+      "track_id": "OrhLn2XjMa8",
+      "base_snr": 19.48211286644691,
+      "base_lsd": 0.5613633879488472,
+      "snr": 18.082733935731156,
+      "lsd": 0.6725706337151922
+     },
+     {
+      "track_id": "RJzS9DuzalA",
+      "base_snr": 18.385204091835185,
+      "base_lsd": 0.9535214927923823,
+      "snr": 17.90500106424353,
+      "lsd": 0.9739910713539462
+     },
+     {
+      "track_id": "U0jcdVHbgcM",
+      "base_snr": 13.870671934568898,
+      "base_lsd": 0.8994387256062386,
+      "snr": 13.718738215742812,
+      "lsd": 0.9200879367722652
+     },
+     {
+      "track_id": "V2uscv1zIds",
+      "base_snr": 23.937498735900448,
+      "base_lsd": 0.2812098807893784,
+      "snr": 23.233281150407755,
+      "lsd": 0.32935776716776644
+     },
+     {
+      "track_id": "Y9CSY2Yu94Q",
+      "base_snr": 20.05732679488088,
+      "base_lsd": 0.46676363882711086,
+      "snr": 19.033890160496117,
+      "lsd": 0.5498180711149309
+     }
+    ],
+    "mean_predicted_r_bands": [
+     2.96,
+     2.867,
+     2.776,
+     2.711,
+     2.643,
+     2.615,
+     2.587,
+     2.579,
+     2.507,
+     2.346,
+     2.336,
+     1.996,
+     1.327,
+     1.14,
+     -1.937,
+     -2.158,
+     -1.991,
+     1.555,
+     1.9,
+     1.851,
+     0.408,
+     -1.42,
+     -2.336,
+     -2.689,
+     -2.725,
+     -2.853,
+     -2.864,
+     -2.82,
+     -2.763,
+     -2.724,
+     -2.599,
+     2.719
+    ]
+   }
+  }
+ },
+ "diagnostics_real_only": {
+  "note": "Post-hoc diagnostic after the real-song failure; not used for model selection and not a fair held-out result.",
+  "configs": {
+   "frozen": {
+    "delta_snr_mean": 0.0,
+    "delta_lsd_mean": 0.0,
+    "both_wins": 0,
+    "snr_wins": 0,
+    "lsd_wins": 0
+   },
+   "full_s1": {
+    "delta_snr_mean": -0.9540483848419509,
+    "delta_lsd_mean": 0.06181717716736776,
+    "both_wins": 0,
+    "snr_wins": 0,
+    "lsd_wins": 0
+   },
+   "chunk_avg": {
+    "delta_snr_mean": -0.8070521263888691,
+    "delta_lsd_mean": 0.052767711209982575,
+    "both_wins": 0,
+    "snr_wins": 0,
+    "lsd_wins": 0
+   },
+   "clip20_r": {
+    "delta_snr_mean": -0.406199376809556,
+    "delta_lsd_mean": 0.034916210696000434,
+    "both_wins": 1,
+    "snr_wins": 1,
+    "lsd_wins": 1
+   },
+   "full_s05": {
+    "delta_snr_mean": -0.43472346005928725,
+    "delta_lsd_mean": 0.027824206326463544,
+    "both_wins": 0,
+    "snr_wins": 0,
+    "lsd_wins": 0
+   },
+   "full_s025": {
+    "delta_snr_mean": -0.054660347996920024,
+    "delta_lsd_mean": 0.004983701647411104,
+    "both_wins": 0,
+    "snr_wins": 2,
+    "lsd_wins": 1
+   },
+   "full_clip1": {
+    "delta_snr_mean": -0.2521493423927996,
+    "delta_lsd_mean": 0.016689197115877043,
+    "both_wins": 0,
+    "snr_wins": 0,
+    "lsd_wins": 0
+   }
+  }
+ }
+}
