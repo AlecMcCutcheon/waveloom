@@ -9,6 +9,7 @@ pub mod ingest;
 pub mod listening;
 pub mod metrics;
 pub mod null_test;
+pub mod open_study;
 pub mod profiles;
 pub mod refblend;
 pub mod report;

@@ -96,6 +96,8 @@ fn help_lists_commands() {
     assert!(out.contains("mix-study"));
     assert!(out.contains("--from-rows"));
     assert!(out.contains("lowband-heldout"));
+    assert!(out.contains("open-study"));
+    assert!(out.contains("--audio-root"));
     assert!(out.contains("full-report"));
 
     let o = run(product_bin(), &["average", "--help"], Path::new("."));
@@ -285,6 +287,44 @@ fn blend_cli_runs_config_and_rejects_invalid_configs() {
     );
     assert!(!o.status.success());
     assert!(String::from_utf8_lossy(&o.stderr).contains("--config"));
+}
+
+#[test]
+fn open_study_requires_audio_root_and_writes_nothing_on_error() {
+    let dir = TempDir::new("open-study");
+    let out = dir.join("open.json");
+    let help = run(lab_bin(), &["open-study", "--help"], dir.path());
+    assert!(help.status.success());
+    assert!(String::from_utf8_lossy(&help.stdout).contains("--audio-root"));
+    let o = run(
+        lab_bin(),
+        &["open-study", "--out", out.to_str().unwrap()],
+        dir.path(),
+    );
+    assert!(!o.status.success());
+    assert!(String::from_utf8_lossy(&o.stderr).contains("--audio-root"));
+    assert!(!out.exists(), "failed open-study must not write output");
+
+    let bad = dir.join("empty-root");
+    fs::create_dir_all(&bad).unwrap();
+    let manifest = dir.join("manifest.json");
+    fs::write(&manifest, r#"{"tracks": []}"#).unwrap();
+    let o = run(
+        lab_bin(),
+        &[
+            "open-study",
+            "--audio-root",
+            bad.to_str().unwrap(),
+            "--manifest",
+            manifest.to_str().unwrap(),
+            "--out",
+            out.to_str().unwrap(),
+        ],
+        dir.path(),
+    );
+    assert!(!o.status.success());
+    assert!(String::from_utf8_lossy(&o.stderr).contains("no tracks"));
+    assert!(!out.exists());
 }
 
 #[test]

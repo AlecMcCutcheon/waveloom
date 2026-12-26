@@ -73,8 +73,22 @@ tuned on those six songs, so a predeclared held-out test ran at 1000 Hz on 30
 controlled MUSDB18 tracks (15 dev / 15 test, first 20 s). It lost on both
 metrics: ΔSNR −0.949 dB (track-clustered 95% CI −1.259 to −0.655), ΔEW-LSD
 +0.0594 dB (CI 0.0483 to 0.0724), 0/30 both-metric wins; test split ΔSNR
-−1.011 dB. Every cutoff hurt tone error. It is **not** a preset and is not
-promoted. Full sweep, held-out results and caveats:
-`research/experiments/low-band-results.json`,
-`research/experiments/lowband-heldout-results.json` and
+−1.011 dB. Every cutoff hurt tone error. On 24 independent open-license tracks
+the 1000 Hz variant also lost: ΔSNR −1.208 dB (track CI −1.632 to −0.688,
+group CI −1.705 to −0.086), ΔEW-LSD +0.0568 dB (track CI 0.0389 to 0.0767,
+group CI 0.0284 to 0.0817), 2/24 both-metric wins; every cutoff hurt mean
+tone error. It is **not** a preset and is not promoted. Full sweep, held-out,
+open-license results and caveats: `research/experiments/low-band-results.json`,
+`research/experiments/lowband-heldout-results.json`,
+`research/experiments/open-set-results.json` and
 `research/reviews/low-band-experiments.md`.
+
+The frozen rule itself was also checked on those 24 open-license tracks. Fixed
+profiles pick MP3+Opus 24/24; against the best member per metric, the rule
+lowers mean EW-LSD (ΔEW-LSD −0.0329 dB; track CI −0.0586 to −0.0096,
+recording-group CI −0.0738 to +0.0049 includes zero) and wins both metrics on
+15/24, but mean SNR does not improve (ΔSNR −0.215 dB; track CI −1.387 to
++0.851; median +0.555 dB). The AAC ffmpeg + Opus pair (same pairing as
+`rule-v1`, on 128k proxies) wins both on 21/24 (ΔLSD group CI −0.0556 to
+−0.0244; ΔSNR group CI −0.006 to +1.729). The 24 tracks form 7 recording groups
+(20/24 from three groups); `rule-v1.json` is unchanged.

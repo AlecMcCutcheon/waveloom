@@ -103,6 +103,8 @@ def main() -> None:
     mix = load("experiments/studies/mix_study.json")
     lowband = load("research/experiments/low-band-results.json")
     lowband_heldout = load("research/experiments/lowband-heldout-results.json")
+    open_set_results = load("research/experiments/open-set-results.json")
+    open_corpus = load("research/open/open-corpus.json")
     null = load("experiments/listening_real/null/manifest.json")
     visqol = load("experiments/validation/results/visqol_fusion.json")
     syn_rows = jloadl("experiments/studies/synthetic_rows.jsonl")
@@ -348,6 +350,130 @@ def main() -> None:
     }
     write("docs/data/lowband.json", lowband_data)
 
+    # ------------------------------------------ open-license external test
+    osr = open_set_results["summary"]
+    osr_tracks = sorted(open_set_results["tracks"], key=lambda t: t["track_id"])
+
+    def _orule(sid):
+        rset = osr["rules"][sid]
+        m = rset["methods"]["spectral-weighted"]
+        w = rset["methods"]["waveform-avg"]
+        return {
+            "chosen_counts": rset["chosen_counts"],
+            "n": m["n"],
+            "n_groups": m.get("n_groups"),
+            "snr_db_mean": r(m["snr_db_mean"], 3),
+            "lsd_ew20_db_mean": r(m["lsd_ew20_db_mean"], 4),
+            "delta_snr_vs_best_mean": r(m["delta_snr_vs_best_mean"], 3),
+            "delta_snr_vs_best_median": r(m.get("delta_snr_vs_best_median"), 3),
+            "delta_snr_ci95": [r(x, 3) for x in m["delta_snr_ci95_track_clustered"]],
+            "delta_snr_ci95_group": [r(x, 3) for x in m.get("delta_snr_ci95_group_clustered", [])] or None,
+            "delta_lsd_vs_best_mean": r(m["delta_lsd_vs_best_mean"], 4),
+            "delta_lsd_vs_best_median": r(m.get("delta_lsd_vs_best_median"), 4),
+            "delta_lsd_ci95": [r(x, 4) for x in m["delta_lsd_ci95_track_clustered"]],
+            "delta_lsd_ci95_group": [r(x, 4) for x in m.get("delta_lsd_ci95_group_clustered", [])] or None,
+            "snr_wins_vs_best": m["snr_wins_vs_best"],
+            "lsd_wins_vs_best": m["lsd_wins_vs_best"],
+            "both_metrics_win_vs_best": m["both_metrics_win_vs_best"],
+            "max_true_peak_dbfs": r(m["max_true_peak_dbfs"], 3),
+            "waveform_avg": {
+                "snr_db_mean": r(w["snr_db_mean"], 3),
+                "lsd_ew20_db_mean": r(w["lsd_ew20_db_mean"], 4),
+                "delta_snr_vs_best_mean": r(w["delta_snr_vs_best_mean"], 3),
+                "delta_lsd_vs_best_mean": r(w["delta_lsd_vs_best_mean"], 4),
+                "snr_wins_vs_best": w["snr_wins_vs_best"],
+                "lsd_wins_vs_best": w["lsd_wins_vs_best"],
+                "both_metrics_win_vs_best": w["both_metrics_win_vs_best"],
+            },
+        }
+
+    orules = {sid: _orule(sid) for sid in osr["rules"]}
+    olb_rows = []
+    for row in osr["lowband"]["results"]:
+        olb_rows.append({
+            "cutoff_hz": row["cutoff_hz"], "n": row["n_tracks"],
+            "n_groups": row.get("n_groups"),
+            "delta_snr_db_mean": r(row["delta_snr_db_mean"], 3),
+            "delta_snr_ci95": [r(x, 3) for x in row["delta_snr_ci95_track_clustered"]],
+            "delta_snr_ci95_group": [r(x, 3) for x in row.get("delta_snr_ci95_group_clustered", [])] or None,
+            "delta_lsd_db_mean": r(row["delta_lsd_db_mean"], 4),
+            "delta_lsd_ci95": [r(x, 4) for x in row["delta_lsd_ci95_track_clustered"]],
+            "delta_lsd_ci95_group": [r(x, 4) for x in row.get("delta_lsd_ci95_group_clustered", [])] or None,
+            "snr_wins": row["snr_wins_vs_base"], "lsd_wins": row["lsd_wins_vs_base"],
+            "both_wins": row["both_beat_base"],
+            "max_true_peak_dbfs": r(row["max_true_peak_dbfs"], 3),
+            "tracks_clipped": row["tracks_with_clipped_samples_gt_099"],
+        })
+    olb_primary = next(x for x in olb_rows if x["cutoff_hz"] == 1000)
+    olb_base = osr["lowband"]["baseline"]
+    _cats = {}
+    _otracks = []
+    for t in osr_tracks:
+        m = t["rules"]["rule_all_128"]["methods"]["spectral-weighted"]
+        lv = next(x for x in t["lowband"]["variants"] if x["cutoff_hz"] == 1000.0)
+        c = _cats.setdefault(t["category"], {"n": 0, "snr": [], "lsd": [], "both": 0, "lb_snr": [], "lb_lsd": [], "lb_both": 0})
+        c["n"] += 1
+        c["snr"].append(m["delta_snr_vs_best"])
+        c["lsd"].append(m["delta_lsd_vs_best"])
+        c["both"] += 1 if (m["beats_best_single_snr"] and m["beats_best_single_lsd"]) else 0
+        c["lb_snr"].append(lv["delta_snr_db"])
+        c["lb_lsd"].append(lv["delta_lsd_db"])
+        c["lb_both"] += 1 if lv["both_beat_base"] else 0
+        _otracks.append({
+            "id": t["track_id"], "category": t["category"],
+            "rule_all_128": {
+                "delta_snr_vs_best": r(m["delta_snr_vs_best"], 3),
+                "delta_lsd_vs_best": r(m["delta_lsd_vs_best"], 4),
+                "both_metrics_win_vs_best": bool(m["beats_best_single_snr"] and m["beats_best_single_lsd"]),
+            },
+            "lowband_1000": {
+                "delta_snr_db": r(lv["delta_snr_db"], 3),
+                "delta_lsd_db": r(lv["delta_lsd_db"], 4),
+                "both_beat_base": bool(lv["both_beat_base"]),
+            },
+        })
+    ocats = [
+        {"category": cat, "n": c["n"],
+         "delta_snr_vs_best_mean": r(mean(c["snr"]), 3),
+         "delta_lsd_vs_best_mean": r(mean(c["lsd"]), 4),
+         "both_wins": c["both"],
+         "lowband_1000_delta_snr_mean": r(mean(c["lb_snr"]), 3),
+         "lowband_1000_delta_lsd_mean": r(mean(c["lb_lsd"]), 4),
+         "lowband_1000_both_wins": c["lb_both"]}
+        for cat, c in sorted(_cats.items())
+    ]
+    lic_counts = {}
+    for t in open_corpus["tracks"]:
+        lic_counts[t["license"]] = lic_counts.get(t["license"], 0) + 1
+    open_set_data = {
+        "source": "research/experiments/open-set-results.json",
+        "corpus_source": "research/open/open-corpus.json",
+        "corpus": open_set_results.get("corpus"),
+        "audio_tracked": open_set_results.get("audio_tracked", False),
+        "n_tracks": osr["n_tracks"],
+        "n_groups": osr.get("n_groups"),
+        "recording_groups": open_corpus["corpus"].get("recording_groups", {}),
+        "seconds_per_track": open_set_results.get("seconds_per_track"),
+        "licenses": lic_counts,
+        "sources": open_corpus["corpus"].get("sources", []),
+        "total_bytes": open_corpus["corpus"].get("total_bytes"),
+        "rule_all_128": orules["rule_all_128"],
+        "rules": orules,
+        "variants": {k: {"snr_db_mean": r(v["snr_db_mean"], 3), "lsd_ew20_db_mean": r(v["lsd_ew20_db_mean"], 4), "n": v["n"]} for k, v in osr["variants"].items()},
+        "lowband_baseline": {
+            "label": olb_base.get("label"), "n_tracks": olb_base.get("n_tracks"),
+            "snr_db_mean": r(olb_base.get("snr_db_mean"), 3),
+            "lsd_ew20_db_mean": r(olb_base.get("lsd_ew20_db_mean"), 4),
+            "max_true_peak_dbfs": r(olb_base.get("max_true_peak_dbfs"), 3),
+        },
+        "lowband_primary": olb_primary,
+        "lowband_results": olb_rows,
+        "categories": ocats,
+        "tracks": _otracks,
+        "ci_method": open_set_results.get("ci_method"),
+        "note": "Independent open-license FLAC tracks (10 public domain, 3 CC0, 9 CC BY 4.0, 2 CC BY-SA; 7 recording groups). Audio is not tracked; download from the manifest URLs and verify SHA-256. Track-clustered and recording-group-clustered CIs are both reported.",
+    }
+
     # -------------------------------------------------------- progression
     def lb(vid):
         return next(v for v in lb_variants if v["id"] == vid)
@@ -478,10 +604,10 @@ def main() -> None:
                 "href": "paper.html#real-songs",
             },
             {
-                "kicker": "Held-out low-band test", "value": f"{heldout_primary['all']['delta_snr_db_mean']:+.2f} dB",
-                "unit": "Δ SNR at predeclared 1000 Hz, 30 tracks",
-                "detail": f"Raw AAC below 1000 Hz lost on both metrics vs the frozen rule: Δ EW-LSD {heldout_primary['all']['delta_lsd_db_mean']:+.3f} dB, {heldout_primary['all']['both_beats_base']}/30 both-metric wins; test split Δ SNR {heldout_primary['test']['delta_snr_db_mean']:+.2f} dB. Not promoted.",
-                "href": "experiments.html#low-band-heldout",
+                "kicker": "Open-set low-band test", "value": f"{olb_primary['delta_snr_db_mean']:+.2f} dB",
+                "unit": f"Δ SNR at 1000 Hz, {osr['n_tracks']} open-license tracks",
+                "detail": f"Raw AAC below 1000 Hz lost again: Δ EW-LSD {olb_primary['delta_lsd_db_mean']:+.3f} dB (CI {olb_primary['delta_lsd_ci95'][0]:+.3f} to {olb_primary['delta_lsd_ci95'][1]:+.3f}; group CI {olb_primary['delta_lsd_ci95_group'][0]:+.3f} to {olb_primary['delta_lsd_ci95_group'][1]:+.3f}), {olb_primary['both_wins']}/{osr['n_tracks']} both-metric wins. Controlled 30-track test also failed (Δ SNR {heldout_primary['all']['delta_snr_db_mean']:+.2f} dB, {heldout_primary['all']['both_beats_base']}/30 both). Not promoted.",
+                "href": "experiments.html#open-set",
             },
             {
                 "kicker": "Neural model (shelved)", "value": "+0.149 dB",
@@ -490,9 +616,9 @@ def main() -> None:
                 "href": "experiments.html#uncodec",
             },
             {
-                "kicker": "Evidence base", "value": "6 + 30",
-                "unit": "real songs | controlled tracks",
-                "detail": "Plus one 12 s synthetic sample. 570 lossy + 300 FLAC anchor rows in the controlled matrix. 0 real-song audio files published.",
+                "kicker": "Evidence base", "value": f"6 + 30 + {osr['n_tracks']}",
+                "unit": "real songs | controlled | open tracks",
+                "detail": f"Plus one 12 s synthetic sample. {osr['n_tracks']} open-license FLAC tracks (10 public domain, 3 CC0, 9 CC BY 4.0, 2 CC BY-SA) tested on 20 s clips; audio is not tracked. 0 real-song audio files published.",
                 "href": "data.html",
             },
         ],
@@ -518,9 +644,16 @@ def main() -> None:
                 "text": f"The six-song sweep looked positive at 1000 Hz (+0.537 dB SNR), but on 30 controlled tracks the same variant lost on both metrics: ΔSNR {heldout_primary['all']['delta_snr_db_mean']:+.3f} dB (95% CI [{heldout_primary['all']['delta_snr_ci95_track_clustered'][0]:+.3f}, {heldout_primary['all']['delta_snr_ci95_track_clustered'][1]:+.3f}]), ΔEW-LSD {heldout_primary['all']['delta_lsd_db_mean']:+.4f} dB, {heldout_primary['all']['both_beats_base']}/30 both-metric wins. Frozen rule stays in production.",
                 "href": "experiments.html#low-band-heldout",
             },
+            {
+                "title": "Open-license test: tone gain tentative, SNR gain mixed, low band fails",
+                "text": f"On {osr['n_tracks']} independent open-license tracks (7 recording groups), fixed profiles picked MP3+Opus on {osr['n_tracks']}/{osr['n_tracks']}. The rule beat the best member per metric on {orules['rule_all_128']['both_metrics_win_vs_best']}/{osr['n_tracks']} tracks and lowered mean tone error (ΔEW-LSD {orules['rule_all_128']['delta_lsd_vs_best_mean']:+.3f} dB; track CI {orules['rule_all_128']['delta_lsd_ci95'][0]:+.3f} to {orules['rule_all_128']['delta_lsd_ci95'][1]:+.3f}, recording-group CI {orules['rule_all_128']['delta_lsd_ci95_group'][0]:+.3f} to {orules['rule_all_128']['delta_lsd_ci95_group'][1]:+.3f}, includes zero), but mean ΔSNR was {orules['rule_all_128']['delta_snr_vs_best_mean']:+.2f} dB (CI {orules['rule_all_128']['delta_snr_ci95'][0]:+.2f} to {orules['rule_all_128']['delta_snr_ci95'][1]:+.2f}; group CI {orules['rule_all_128']['delta_snr_ci95_group'][0]:+.2f} to {orules['rule_all_128']['delta_snr_ci95_group'][1]:+.2f}). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both metrics on {orules['rule_aac_ff_opus_128']['both_metrics_win_vs_best']}/{osr['n_tracks']} tracks (ΔSNR {orules['rule_aac_ff_opus_128']['delta_snr_vs_best_mean']:+.2f} dB; group CI {orules['rule_aac_ff_opus_128']['delta_snr_ci95_group'][0]:+.2f} to {orules['rule_aac_ff_opus_128']['delta_snr_ci95_group'][1]:+.2f}; ΔEW-LSD {orules['rule_aac_ff_opus_128']['delta_lsd_vs_best_mean']:+.3f} dB). Raw AAC below 1000 Hz lost again: ΔSNR {olb_primary['delta_snr_db_mean']:+.2f} dB (group CI {olb_primary['delta_snr_ci95_group'][0]:+.2f} to {olb_primary['delta_snr_ci95_group'][1]:+.2f}), ΔEW-LSD {olb_primary['delta_lsd_db_mean']:+.3f} dB, {olb_primary['both_wins']}/{osr['n_tracks']} both wins.",
+                "href": "experiments.html#open-set",
+            },
         ],
         "datasets": {
             "real_songs": 6, "real_rejected": 1, "controlled_tracks": 30,
+            "open_tracks": osr["n_tracks"], "open_bytes": open_corpus["corpus"].get("total_bytes"),
+            "open_licenses": lic_counts,
             "controlled_lossy_rows": sum(1 for e in profiles["all_entries"] if e["source"] == "controlled_validation_lossy"),
             "controlled_lossy_rows_reported": 570, "controlled_anchor_rows": 300,
             "profile_tracks": profiles.get("n_tracks"), "profile_entries": profiles.get("n_entries"),
@@ -553,6 +686,7 @@ def main() -> None:
             "max_true_peak_dbfs": heldout_data["max_true_peak_dbfs"],
             "split_source": "MUSDB18-CC30 controlled tracks, 15 dev / 15 test",
         },
+        "open_set": open_set_data,
         "sources": {
             "real": "docs/data/real.json",
             "lowband": "docs/data/lowband.json",
@@ -904,6 +1038,7 @@ def main() -> None:
             "rule_by_split": mix.get("rule_by_split"),
             "synthetic_paired": mix.get("synthetic", {}).get("paired_spectral_minus_waveform", {}).get("overall"),
         },
+        "open_set": open_set_data,
         "visqol": {
             "note": visqol.get("note"),
             "entries": visqol_rows,
@@ -962,8 +1097,8 @@ def main() -> None:
         "DI-06": ("Addressed", "Profiles are described as 36 tracks / 600 entries; refblend as 66 cases / 36 unique tracks."),
     }
     mb_status = {
-        "MB-01": ("Addressed for direct leakage and locked split", "Rule choices replayed with leave-one-track-out profiles: 150/150 rows match and family order is unchanged in 30/30 folds. Dev-only profiles (15 tracks, 285 entries) reproduce 75/75 locked test-track choices. The same 30 tracks remain the only controlled corpus, so external confirmation is still open."),
-        "MB-02": ("Addressed - held-out test negative", "Predeclared 1000 Hz raw-AAC low band tested on 30 controlled tracks (15 dev / 15 test): ΔSNR -0.95 dB (CI -1.26 to -0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins. Not promoted."),
+        "MB-01": ("Addressed - mixed external result", "Rule choices replayed with leave-one-track-out profiles (150/150 rows; family order stable in 30/30 folds) and dev-only profiles (75/75 locked test-track choices). External check on 24 independent open-license tracks (7 recording groups): fixed profiles picked MP3+Opus on 24/24, but the rule's mean SNR gain did not hold (ΔSNR -0.22 dB, track CI -1.39 to +0.85; both-metric wins 15/24) and tone was lower on average only at track level (ΔEW-LSD -0.033 dB, track CI -0.059 to -0.010; recording-group CI -0.074 to +0.005 includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both metrics on 21/24 (ΔSNR +1.24 dB, track CI +0.71 to +1.69, group CI -0.01 to +1.73; ΔEW-LSD -0.045 dB, group CI -0.056 to -0.024). Fixed family ordering from the 30 controlled tracks did not fully transfer; open corpus is small and skewed."),
+        "MB-02": ("Addressed - controlled held-out and open tests negative", "Predeclared 1000 Hz raw-AAC low band failed on 30 controlled tracks (15 dev / 15 test): ΔSNR -0.95 dB (CI -1.26 to -0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins. It also failed on 24 independent open-license tracks: ΔSNR -1.21 dB (track CI -1.63 to -0.69, recording-group CI -1.71 to -0.09), ΔEW-LSD +0.057 dB (track CI 0.039 to 0.077, group CI 0.028 to 0.082), 2/24 both-metric wins (SNR 3/24, tone 2/24); every cutoff hurt mean tone error. Not promoted."),
         "MB-03": ("Addressed", "Track-clustered bootstrap added and used as the primary CI: ΔSNR -0.31 dB (CI -0.35 to -0.27), ΔEW-LSD -0.040 dB (CI -0.056 to -0.026), with 750 pairs from 30 tracks. Row-level CIs stay in JSON, labelled."),
         "MB-04": ("Addressed in wording", "Refblend counts 66 dataset-song cases across 36 unique tracks."),
         "MB-05": ("Acknowledged", "Every claim states six single-platform real songs and 20 s controlled clips."),
@@ -981,7 +1116,7 @@ def main() -> None:
         "ARCH-005": ("Partly addressed (documented)", "presets/README.md states the policy: band-weighted inputs are gain-matched to source 0, while whole-file fusion (including rule-v1) is fused as decoded and has no gain_match option yet."),
         "ARCH-008": ("Partly addressed", "The WAV writer rejects audio above the 4 GB RIFF limit. ffmpeg/ffprobe/yt-dlp/node and 48 kHz stereo assumptions remain."),
         "ARCH-009": ("Partly addressed", "Product WAV and FLAC writes go through temp files renamed on success; the CLI parses options before use without expect(); default output is documented in --help. Some research writers are unchanged."),
-        "ARCH-010": ("Addressed", "34 tests pass with no compiler warnings: 25 library unit tests (fusion methods, weights, short/silent inputs, metrics, config, LOTO selection, atomic WAV writing), 3 production CLI parser tests and 6 CLI/audio integration tests under tests/cli.rs (WAV/FLAC I/O, peak guard, CLI errors, full-report guard and flags)."),
+        "ARCH-010": ("Addressed", "38 tests pass with no compiler warnings: 28 library unit tests (fusion methods, weights, short/silent inputs, metrics, config, LOTO selection, atomic WAV writing, open-set manifest/profile checks), 3 production CLI parser tests and 7 CLI/audio integration tests under tests/cli.rs (WAV/FLAC I/O, peak guard, CLI errors, full-report guard and flags, open-study guard)."),
         "ARCH-011": ("Partly addressed", "All 8 compiler warnings cleared. CI runs cargo test --locked, release build and site checks. No rustfmt or clippy gate yet."),
         "ARCH-012": ("Addressed in docs", "presets/rule-v1.json and presets/README.md document the frozen preset, weight semantics and the gain-matching policy."),
     }
@@ -1033,7 +1168,7 @@ def main() -> None:
         },
         {
             "id": "R2", "name": "Methods and bias", "report": "research/reviews/methods-bias.md",
-            "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Follow-ups: rule replay with leave-one-track-out profiles matches 150/150 rows and dev-only profiles reproduce 75/75 locked test-track choices; track-clustered CIs replace row-level inference; the predeclared 1000 Hz low-band test lost on 30 held-out controlled tracks. External held-out audio and listening responses remain open.",
+            "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Follow-ups: rule replay with leave-one-track-out profiles matches 150/150 rows and dev-only profiles reproduce 75/75 locked test-track choices; CIs now cluster by track (and by recording group for the open set); the predeclared 1000 Hz low-band test lost on 30 controlled held-out tracks and on 24 independent open-license tracks. On the open set fixed-profile MP3+Opus wins both metrics on 15/24 with a mean SNR loss and only a track-level tone gain (group CI includes zero); the AAC+Opus pair wins both on 21/24; larger open audio sets and listening responses remain open.",
             "issues": norm_issues(mb, mb_status),
         },
         {
@@ -1053,7 +1188,7 @@ def main() -> None:
         },
         {
             "id": "R4", "name": "Architecture and tests", "report": "research/reviews/architecture.md",
-            "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests now cover audio I/O, CLI errors, config and fusion edges, and the full-report guard (34 tests: 25 lib unit, 3 CLI parser, 6 integration); compiler warnings are cleared and CI runs tests, release build and site checks.",
+            "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests now cover audio I/O, CLI errors, config and fusion edges, the full-report guard and the open-study guard (38 tests: 28 lib unit, 3 CLI parser, 7 integration); compiler warnings are cleared and CI runs tests, release build and site checks.",
             "issues": norm_issues(arch, arch_status),
         },
         {
@@ -1194,9 +1329,19 @@ def main() -> None:
             "question": "How wide are the uncertainty intervals once tracks are the resampling unit, and can the report silently use bad inputs?",
             "change": "Added a track-clustered bootstrap and used it as the primary CI; added mix-study --from-rows, a leave-one-track-out rule replay and a dev-only profile replay on locked test rows; added SNR <=20 kHz, sample/4x true peak and clipped-share metrics; full-report now validates inputs, honors --out-md/--out-html and writes temp+rename; WAV/FLAC product writes use temp+rename and the WAV writer guards the 4 GB limit; unified the CLI parser; cleared compiler warnings; added CLI/audio integration tests.",
             "result": f"Overall paired CIs widened to ΔSNR {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['mean']:+.2f} dB (95% CI [{mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][0]:+.2f}, {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][1]:+.2f}]) and ΔEW-LSD {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['mean']:+.3f} dB (CI [{mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][0]:+.3f}, {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][1]:+.3f}]). Rule replay matches 150/150 rows, and dev-only profiles reproduce 75/75 locked test-track choices. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; Orh is flagged in the report.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "34 tests pass (25 lib unit + 3 CLI parser + 6 CLI/audio integration); no compiler warnings"},
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "38 tests pass (28 lib unit + 3 CLI parser + 7 CLI/audio integration); no compiler warnings"},
             "links": [{"label": "Paper review fixes", "href": "paper.html#reviews"}, {"label": "Review status", "href": "reviews.html"}],
-            "source": "src/study.rs; src/metrics.rs; src/full_report.rs; tests/cli.rs",
+            "source": "src/study.rs; src/metrics.rs; src/full_report.rs; src/open_study.rs; tests/cli.rs",
+        },
+        {
+            "id": "open-set", "stage": "Stage 11", "title": "Open-license external test: tentative tone gain, mixed SNR, low band fails",
+            "status": "shipped", "when": "Open-set follow-up",
+            "question": "Do the frozen rule and the rejected low-band candidate hold on independent, openly licensed music?",
+            "change": "Added audio-lab open-study and a tracked corpus manifest (research/open/open-corpus.json: 24 FLAC tracks in 7 recording groups, 10 public domain, 3 CC0, 9 CC BY 4.0, 2 CC BY-SA; audio not tracked). Fixed 30-track profiles pick the rule pair; 20 s clips are encoded to 128k AAC (ffmpeg and FDK), Opus, MP3 and Vorbis in a temp folder and scored. Track- and recording-group-clustered CIs are computed.",
+            "result": f"Rule selection chooses MP3+Opus on {osr['n_tracks']}/{osr['n_tracks']} tracks. Against the best member per metric, the rule wins both metrics on {orules['rule_all_128']['both_metrics_win_vs_best']}/{osr['n_tracks']}: mean ΔSNR {orules['rule_all_128']['delta_snr_vs_best_mean']:+.2f} dB (track CI {orules['rule_all_128']['delta_snr_ci95'][0]:+.2f} to {orules['rule_all_128']['delta_snr_ci95'][1]:+.2f}; group CI {orules['rule_all_128']['delta_snr_ci95_group'][0]:+.2f} to {orules['rule_all_128']['delta_snr_ci95_group'][1]:+.2f}), mean ΔEW-LSD {orules['rule_all_128']['delta_lsd_vs_best_mean']:+.3f} dB (track CI {orules['rule_all_128']['delta_lsd_ci95'][0]:+.3f} to {orules['rule_all_128']['delta_lsd_ci95'][1]:+.3f}; group CI {orules['rule_all_128']['delta_lsd_ci95_group'][0]:+.3f} to {orules['rule_all_128']['delta_lsd_ci95_group'][1]:+.3f}, includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, 128k proxies) wins both on {orules['rule_aac_ff_opus_128']['both_metrics_win_vs_best']}/{osr['n_tracks']} (ΔSNR {orules['rule_aac_ff_opus_128']['delta_snr_vs_best_mean']:+.2f} dB, track CI {orules['rule_aac_ff_opus_128']['delta_snr_ci95'][0]:+.2f} to {orules['rule_aac_ff_opus_128']['delta_snr_ci95'][1]:+.2f}, group CI {orules['rule_aac_ff_opus_128']['delta_snr_ci95_group'][0]:+.2f} to {orules['rule_aac_ff_opus_128']['delta_snr_ci95_group'][1]:+.2f}; ΔEW-LSD {orules['rule_aac_ff_opus_128']['delta_lsd_vs_best_mean']:+.3f} dB, group CI {orules['rule_aac_ff_opus_128']['delta_lsd_ci95_group'][0]:+.3f} to {orules['rule_aac_ff_opus_128']['delta_lsd_ci95_group'][1]:+.3f}). Raw AAC below 1000 Hz fails: ΔSNR {olb_primary['delta_snr_db_mean']:+.2f} dB (track CI {olb_primary['delta_snr_ci95'][0]:+.2f} to {olb_primary['delta_snr_ci95'][1]:+.2f}; group CI {olb_primary['delta_snr_ci95_group'][0]:+.2f} to {olb_primary['delta_snr_ci95_group'][1]:+.2f}), ΔEW-LSD {olb_primary['delta_lsd_db_mean']:+.3f} dB, {olb_primary['both_wins']}/{osr['n_tracks']} both wins.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": f"{osr['n_tracks']} open-license tracks, {osr.get('n_groups')} recording groups; MP3+Opus rule both {orules['rule_all_128']['both_metrics_win_vs_best']}/{osr['n_tracks']}, AAC+Opus both {orules['rule_aac_ff_opus_128']['both_metrics_win_vs_best']}/{osr['n_tracks']}; low-band 1000 Hz both {olb_primary['both_wins']}/{osr['n_tracks']}"},
+            "links": [{"label": "Paper open-set section", "href": "paper.html#open-set"}, {"label": "Experiments", "href": "experiments.html#open-set"}],
+            "source": "src/open_study.rs; research/open/open-corpus.json; research/experiments/open-set-results.json",
         },
         {
             "id": "product-split", "stage": "Fix", "title": "Product and research split",
@@ -1204,17 +1349,17 @@ def main() -> None:
             "question": "Can the production tool stay small and free of model code?",
             "change": "Added src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and the frozen preset. Removed tracked HTML reports from the index. Sanitized local paths.",
             "result": "The production path has no model dependency. The products are two binaries built from one package; unit and integration tests cover metrics, blending, config parsing, gain matching, audio I/O and CLI guards.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "cargo test --offline passing (34 tests)"},
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "cargo test --offline passing (38 tests)"},
             "links": [{"label": "Code", "href": "../src/bin/audio-reconstruct.rs"}],
             "source": "src/blend.rs; src/bin/audio-reconstruct.rs; src/bin/audio-lab.rs",
         },
         {
-            "id": "open-retest", "stage": "Next", "title": "Open audio retest and listening",
+            "id": "open-retest", "stage": "Next", "title": "Larger open corpus and listening",
             "status": "planned", "when": "Planned",
-            "question": "Do rule gains and any alternative hold on clearly licensed music with independent copies and listener responses?",
-            "change": "Add a small cleared/open lossless test set and independent real copies; collect blind listening responses; measure residual correlation (H2-H4).",
-            "result": "Not started. The predeclared low-band held-out test ran on controlled tracks and failed (Stage 10). Production stays on the frozen rule until a replacement wins a fair held-out test on both metrics.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "held-out low-band done (negative); independent audio and listening pending"},
+            "question": "Do rule gains and any alternative hold on a larger, more diverse open corpus with independent copies and listener responses?",
+            "change": "Expand the open-license corpus beyond 24 tracks (add jazz, electronic and more vocal works); collect blind listening responses; measure residual correlation (H2-H4).",
+            "result": "Initial open-license check done (Stage 11): fixed-profile MP3+Opus rule wins both metrics on 15/24 tracks with no mean SNR gain and only a track-level tone gain (group CI includes zero); AAC+Opus pair wins both on 21/24; low band wins both on 2/24 at 1000 Hz. The sample is small and skewed (7 recording groups, most tracks from three groups); production stays on the frozen rule until a replacement wins a fair held-out test on both metrics.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "initial open set done; larger corpus and listening pending"},
             "links": [{"label": "Open questions", "href": "open-questions.html"}],
             "source": "PLAN.md",
         },

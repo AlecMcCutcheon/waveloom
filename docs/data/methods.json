@@ -277,7 +277,7 @@
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "34 tests pass (25 lib unit + 3 CLI parser + 6 CLI/audio integration); no compiler warnings"
+    "note": "38 tests pass (28 lib unit + 3 CLI parser + 7 CLI/audio integration); no compiler warnings"
    },
    "links": [
     {
@@ -289,7 +289,33 @@
      "href": "reviews.html"
     }
    ],
-   "source": "src/study.rs; src/metrics.rs; src/full_report.rs; tests/cli.rs"
+   "source": "src/study.rs; src/metrics.rs; src/full_report.rs; src/open_study.rs; tests/cli.rs"
+  },
+  {
+   "id": "open-set",
+   "stage": "Stage 11",
+   "title": "Open-license external test: tentative tone gain, mixed SNR, low band fails",
+   "status": "shipped",
+   "when": "Open-set follow-up",
+   "question": "Do the frozen rule and the rejected low-band candidate hold on independent, openly licensed music?",
+   "change": "Added audio-lab open-study and a tracked corpus manifest (research/open/open-corpus.json: 24 FLAC tracks in 7 recording groups, 10 public domain, 3 CC0, 9 CC BY 4.0, 2 CC BY-SA; audio not tracked). Fixed 30-track profiles pick the rule pair; 20 s clips are encoded to 128k AAC (ffmpeg and FDK), Opus, MP3 and Vorbis in a temp folder and scored. Track- and recording-group-clustered CIs are computed.",
+   "result": "Rule selection chooses MP3+Opus on 24/24 tracks. Against the best member per metric, the rule wins both metrics on 15/24: mean ΔSNR -0.21 dB (track CI -1.39 to +0.85; group CI -2.79 to +1.13), mean ΔEW-LSD -0.033 dB (track CI -0.059 to -0.010; group CI -0.074 to +0.005, includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, 128k proxies) wins both on 21/24 (ΔSNR +1.24 dB, track CI +0.71 to +1.69, group CI -0.01 to +1.73; ΔEW-LSD -0.045 dB, group CI -0.056 to -0.024). Raw AAC below 1000 Hz fails: ΔSNR -1.21 dB (track CI -1.63 to -0.69; group CI -1.71 to -0.09), ΔEW-LSD +0.057 dB, 2/24 both wins.",
+   "metrics": {
+    "snr_db": null,
+    "lsd_ew20_db": null,
+    "note": "24 open-license tracks, 7 recording groups; MP3+Opus rule both 15/24, AAC+Opus both 21/24; low-band 1000 Hz both 2/24"
+   },
+   "links": [
+    {
+     "label": "Paper open-set section",
+     "href": "paper.html#open-set"
+    },
+    {
+     "label": "Experiments",
+     "href": "experiments.html#open-set"
+    }
+   ],
+   "source": "src/open_study.rs; research/open/open-corpus.json; research/experiments/open-set-results.json"
   },
   {
    "id": "product-split",
@@ -303,7 +329,7 @@
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "cargo test --offline passing (34 tests)"
+    "note": "cargo test --offline passing (38 tests)"
    },
    "links": [
     {
@@ -316,16 +342,16 @@
   {
    "id": "open-retest",
    "stage": "Next",
-   "title": "Open audio retest and listening",
+   "title": "Larger open corpus and listening",
    "status": "planned",
    "when": "Planned",
-   "question": "Do rule gains and any alternative hold on clearly licensed music with independent copies and listener responses?",
-   "change": "Add a small cleared/open lossless test set and independent real copies; collect blind listening responses; measure residual correlation (H2-H4).",
-   "result": "Not started. The predeclared low-band held-out test ran on controlled tracks and failed (Stage 10). Production stays on the frozen rule until a replacement wins a fair held-out test on both metrics.",
+   "question": "Do rule gains and any alternative hold on a larger, more diverse open corpus with independent copies and listener responses?",
+   "change": "Expand the open-license corpus beyond 24 tracks (add jazz, electronic and more vocal works); collect blind listening responses; measure residual correlation (H2-H4).",
+   "result": "Initial open-license check done (Stage 11): fixed-profile MP3+Opus rule wins both metrics on 15/24 tracks with no mean SNR gain and only a track-level tone gain (group CI includes zero); AAC+Opus pair wins both on 21/24; low band wins both on 2/24 at 1000 Hz. The sample is small and skewed (7 recording groups, most tracks from three groups); production stays on the frozen rule until a replacement wins a fair held-out test on both metrics.",
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "held-out low-band done (negative); independent audio and listening pending"
+    "note": "initial open set done; larger corpus and listening pending"
    },
    "links": [
     {
