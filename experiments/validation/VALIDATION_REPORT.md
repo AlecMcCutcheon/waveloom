@@ -1,18 +1,20 @@
 # Audio reconstruction validation and real-copy report
 
-Generated: 2026-12-25T00:25:50Z (Rust pipeline, `audio-reconstruct full-report`)
+Generated: 2026-12-26T17:39:44Z (Rust pipeline, `audio-reconstruct full-report`)
 
 This report is generated in Rust from the controlled 30-track matrix, the Rust codec profiles, 6 valid real platform songs (1 rejected reference(s)), and the mixed-encoding studies. AudioSR is removed from the active pipeline.
 
 ## Executive summary
 
-- **Rule verified end to end.** The rule picks from the encodings that are available. With all five 128k family copies available, it chose **mp3_128+opus_128 x30**; with only AAC + Opus, it chose **aac_ff_128+opus_128 x30**. The highest low-band-SNR family gets the low role. A different family with the lowest EW-LSD ≤20k (tone error) gets the high role.
+- **Rule choices replayed with leave-one-track-out profiles.** Stored rule rows match replayed `select_copies` choices on 150/150 rows (30 folds, all matched: true). Each track is excluded from its own matched-128 family statistics (MB-01).
+- **Rule picks from the encodings that are available.** With all five 128k family copies available, it chose **mp3_128+opus_128 x30**; with only AAC + Opus, it chose **aac_ff_128+opus_128 x30**. The highest low-band-SNR family gets the low role. A different family with the lowest EW-LSD ≤20k (tone error) gets the high role.
 - **Controlled MP3 + Opus test (30 tracks, 20 s clips):** spectral-weighted SNR 25.92 dB (Δ +1.13 dB vs best single), EW-LSD 0.27 dB (Δ -0.10 dB), SNR beats best single on 25/30 tracks.
 - **Controlled YouTube-like pool (AAC ffmpeg + Opus):** SNR 25.20 dB (Δ +1.76 dB), EW-LSD 0.30 dB (Δ -0.08 dB), SNR wins 30/30. This explains the old report: AAC + Opus was the only pair supplied to that test, not a failure of the rule.
-- **Spectral-weighted is not a clear win over a simple average.** Across all paired set/track tests, spectral-weighted minus waveform-average is ΔSNR -0.31 dB (95% CI [-0.32, -0.29]) and ΔEW-LSD -0.04 dB (95% CI [-0.04, -0.04]; negative is better). Use the tradeoff, not a single “better” label.
+- **Spectral-weighted is not a clear win over a simple average.** Across 750 paired set/track tests (30 tracks), spectral-weighted minus waveform-average is ΔSNR -0.31 dB (track-clustered 95% CI [-0.35, -0.27]) and ΔEW-LSD -0.04 dB (track-clustered 95% CI [-0.06, -0.03]; negative is better). Row-level CIs are kept in the JSON; use the track-clustered CIs for inference. Use the tradeoff, not a single “better” label.
 - **ViSQOL (30 s window, external measurement):** spectral-weighted minus simple average is +0.02 MOS on 15 controlled test tracks (MP3+Opus rule pair; wins 7/15 (ties 0)) and +0.05 MOS on 4 valid real songs in the ViSQOL subset (AAC+Opus; wins 4/4 (ties 0)). Positive means spectral-weighted scored higher.
 - **Blind listening test is ready, but no one has taken it yet.** `experiments/listening/index.html` has 6 tracks × 15 s A/B blind clips plus reference and a separate answer key.
 - **Real platform copies (6 songs):** the rule pair (AAC + Opus, highest bitrate in each family) beats the best single copy on SNR for 6/6 songs and EW-LSD for 6/6 songs. Simple average beats the best single on SNR for 6/6 and EW-LSD for 5/6.
+- **Raw rule-blend outputs exceed full scale on 6/6 real songs.** Worst raw true peak 2.92 dBFS; highest share of samples above 0.99 is 0.2874%. Production `audio-reconstruct` scales peaks above 0.99 to 0.98 before writing; SNR and EW-LSD are gain-invariant, so the table is unchanged by that scalar guard.
 - **Rejected bad reference(s), not used:** `zbcwKVOpeKM` (The Recipe (Bonus Track)): Compressed copy fmt251 matches the reference at SNR 50.34 dB and EW-LSD 0.02 dB. The FLAC is likely derived from this stream, not an independent lossless master. These folders are moved to `experiments/real_rejected/` and are excluded from real-song counts, profiles, and fusions.
 - **Caveats kept visible:** the controlled test is a best-case direct-encode setup. Real streams from the same YouTube video may be re-encodes of one master, and one valid song differs in start offset and length. A FLAC that matches a stream too closely is rejected as a leaked/bad reference. Cutoff is a bandwidth indicator, not a quality score. No listener responses have been collected yet; a blind A/B page is generated and ready.
 
@@ -151,12 +153,14 @@ A negative ΔSNR or ΔLSD means fusion is worse than the best single copy in tha
 
 ### Spectral-weighted versus simple average
 
-| metric | mean spectral − avg | bootstrap 95% CI | spectral wins | avg wins | pairs |
-|---|---|---|---|---|---|
-| SNR dB (positive = spectral better) | -0.31 | [-0.32, -0.29] | 16 | 734 | 750 |
-| EW-LSD ≤20k (negative = spectral better) | -0.04 | [-0.04, -0.04] | 713 | 37 | 750 |
+| metric | mean spectral − avg | row-level 95% CI | track-clustered 95% CI | spectral wins | avg wins | pairs |
+|---|---|---|---|---|---|---|
+| SNR dB (positive = spectral better) | -0.31 | [-0.32, -0.29] | [-0.35, -0.27] | 16 | 734 | 750 |
+| EW-LSD ≤20k (negative = spectral better) | -0.04 | [-0.04, -0.04] | [-0.06, -0.03] | 713 | 37 | 750 |
 
-| set | pairs | ΔSNR spectral−avg | SNR wins spec/avg | ΔLSD spectral−avg | LSD 95% CI | LSD wins spec/avg |
+Row-level CIs treat the correlated set/track rows as independent; the track-clustered CI resamples the 30 tracks and is the one to trust (MB-03).
+
+| set | pairs | ΔSNR spectral−avg | SNR wins spec/avg | ΔLSD spectral−avg | LSD row-level 95% CI | LSD wins spec/avg |
 |---|---|---|---|---|---|---|
 | all_five_128 | 30 | -0.38 | 0/30 | -0.06 | [-0.08, -0.03] | 30/0 |
 | mix_aacfdk128_opus64 | 30 | -0.52 | 0/30 | -0.04 | [-0.06, -0.02] | 27/3 |
@@ -246,11 +250,26 @@ Each song is in its own folder under `experiments/real/<id>/` with a copied `ref
 | song | rule-selected copies | best single SNR (fmt) | best single EW-LSD (fmt) | rule spectral SNR (Δbest) | rule spectral EW-LSD (Δbest) | rule avg SNR (Δbest) | rule avg EW-LSD (Δbest) | all-5 spectral SNR (Δbest) |
 |---|---|---|---|---|---|---|---|---|
 | 9f0iRfOBb6A | copies/9f0iRfOBb6A.fmt140.m4a + copies/9f0iRfOBb6A.fmt251.webm | fmt140 25.56 | fmt251 0.34 | 26.04 (+0.48) | 0.22 (-0.12) | 26.28 (+0.73) | 0.24 (-0.10) | 22.14 / -3.42 |
-| OrhLn2XjMa8 | copies/OrhLn2XjMa8.fmt140.m4a + copies/OrhLn2XjMa8.fmt251.webm | fmt140 17.47 | fmt251 0.81 | 19.48 (+2.01) | 0.56 (-0.25) | 19.73 (+2.26) | 0.59 (-0.22) | 16.30 / -1.16 |
+| OrhLn2XjMa8 † | copies/OrhLn2XjMa8.fmt140.m4a + copies/OrhLn2XjMa8.fmt251.webm | fmt140 17.47 | fmt251 0.81 | 19.48 (+2.01) | 0.56 (-0.25) | 19.73 (+2.26) | 0.59 (-0.22) | 16.30 / -1.16 |
 | RJzS9DuzalA | copies/RJzS9DuzalA.fmt140.m4a + copies/RJzS9DuzalA.fmt251.webm | fmt140 17.91 | fmt251 1.01 | 18.39 (+0.47) | 0.95 (-0.06) | 18.43 (+0.52) | 0.99 (-0.02) | 17.35 / -0.56 |
 | U0jcdVHbgcM | copies/U0jcdVHbgcM.fmt140.m4a + copies/U0jcdVHbgcM.fmt251.webm | fmt140 13.48 | fmt251 1.02 | 13.87 (+0.40) | 0.90 (-0.12) | 14.60 (+1.13) | 1.34 (+0.32) | 12.32 / -1.16 |
 | V2uscv1zIds | copies/V2uscv1zIds.fmt140.m4a + copies/V2uscv1zIds.fmt251.webm | fmt140 23.07 | fmt251 0.42 | 23.94 (+0.87) | 0.28 (-0.13) | 24.21 (+1.14) | 0.32 (-0.10) | 20.27 / -2.80 |
 | Y9CSY2Yu94Q | copies/Y9CSY2Yu94Q.fmt140.m4a + copies/Y9CSY2Yu94Q.fmt251.webm | fmt140 17.93 | fmt251 0.67 | 20.06 (+2.13) | 0.47 (-0.21) | 20.21 (+2.28) | 0.48 (-0.19) | 16.89 / -1.04 |
+
+† `OrhLn2XjMa8` (Bully): the reference FLAC has a known decode glitch around 71.9 s. The row covers the aligned overlap and is reported with that caveat (MB-06).
+
+### Rule-fusion output headroom and ≤20 kHz SNR (MB-06)
+
+| song | full-band SNR dB | SNR ≤20 kHz dB | EW-LSD ≤20 kHz | sample peak dBFS | true peak dBFS | samples >0.99 | flag |
+|---|---|---|---|---|---|---|---|
+| 9f0iRfOBb6A | 26.04 | 28.10 | 0.22 | 0.76 | 0.86 | 0.0650% |  |
+| OrhLn2XjMa8 | 19.48 | 20.89 | 0.56 | 1.61 | 1.80 | 0.2013% | reference decode glitch † |
+| RJzS9DuzalA | 18.39 | 19.46 | 0.95 | 0.75 | 1.19 | 0.0343% |  |
+| U0jcdVHbgcM | 13.87 | 15.40 | 0.90 | 2.92 | 2.92 | 0.0053% |  |
+| V2uscv1zIds | 23.94 | 26.06 | 0.28 | 1.90 | 1.91 | 0.2874% |  |
+| Y9CSY2Yu94Q | 20.06 | 21.87 | 0.47 | 1.32 | 1.32 | 0.0537% |  |
+
+Peak values describe the raw fusion output before the production peak guard. SNR and EW-LSD are computed after optimal gain matching. `SNR ≤20 kHz` uses the same 2048-bin f32 STFT as EW-LSD, so it shares the EW-LSD band limit and f32 roundoff floor; the 20–24 kHz band is listed separately in each song's JSON bands.
 
 Mean rule-spectral delta vs best single: ΔSNR +1.06 dB, ΔEW-LSD -0.15 dB. Mean rule-average delta: ΔSNR +1.34 dB, ΔEW-LSD -0.05 dB. Positive SNR is better; negative EW-LSD is better. All songs in this table passed the reference-leak check. Real streams from one platform video can still share one master, so this is not an estimate of independent internet copies.
 
@@ -312,6 +331,7 @@ These neural results are historical; they are not part of the active pipeline.
 - **One real song has an edit/offset mismatch.** `RJzS9DuzalA` (Kaancepts 2) reference is 12.8 s longer and starts 2.34 s after the streams (reference has trailing silence and a different start edit). The Rust aligner searches ±6 s and crops to the overlap; its metrics are valid for that overlap but the edit difference remains a real-world caveat.
 - **Cutoff is not a quality measure.** Opus at low bitrate can show a wider measured cutoff than at high bitrate. Selection uses EW-LSD for the high role; cutoff is shown only as a bandwidth check.
 - **Format ranks are matched.** Controlled tables compare at 128k and 160k separately, with AAC ffmpeg and AAC FDK split out.
+- **Metric scope (MB-06).** Full-band SNR is now reported beside SNR ≤20 kHz and EW-LSD ≤20 kHz in the JSON; sample peak, 4x true peak and share of samples above 0.99 are recorded for every evaluated output. Raw real-song rule blends exceed full scale and rely on the production peak guard. The Orh row carries a reference-glitch flag.
 - **No listening responses yet.** A 6-track blind A/B page is ready at `experiments/listening/index.html`; collect responses before trusting small ViSQOL or LSD differences. A simple average is a strong baseline, so compare against it in every new test.
 - **Next data to collect:** blind listening responses, independent copies (different uploads, CD rips, remasters), and more genres. Rerun `audio-reconstruct full-report` after each study.
 
@@ -321,8 +341,9 @@ These neural results are historical; they are not part of the active pipeline.
 |---|---|---|---|
 | Controlled metrics | `experiments/validation/results/metrics.jsonl` | 3200275 | 6be2e27bfb078ffa |
 | Active profiles | `experiments/profiles/profiles.json` | 1736613 | e05a21448ade8940 |
-| Real results | `experiments/real/results.json` | 243080 | 2ab4f5a8279f1e25 |
-| Mix study | `experiments/studies/mix_study.json` | 106195 | 3faaa1e9f2c2ef8e |
+| Real results | `experiments/real/results.json` | 253395 | 69493f6c208692f3 |
+| Mix study | `experiments/studies/mix_study.json` | 116353 | 08f57398e33b1a61 |
+| Low-band held-out test | `research/experiments/lowband-heldout-results.json` | 108062 | b8ecfe1e59f0e8a7 |
 | Real song folders | `experiments/real/` | – | – |
 | Rejected reference folders | `experiments/real_rejected/` | – | – |
 | Synthetic sample | `experiments/studies/synthetic/` | – | – |
@@ -330,13 +351,15 @@ These neural results are historical; they are not part of the active pipeline.
 | Blind listening page | `experiments/listening/index.html` | 4846 | 192531cb8270a225 |
 | Blind listening manifest | `experiments/listening/manifest.json` | 1287 | 9a619306bed12793 |
 
-Reproduce with the Rust binary:
+Reproduce with the research binary (`audio-lab`):
 
 ```bash
-./target/release/audio-reconstruct ingest --id SONG_ID --url URL --reference FILE.flac
-audio-reconstruct real-study
-audio-reconstruct mix-study --seconds 20 --threads 8
-audio-reconstruct profiles
-audio-reconstruct full-report
+audio-lab ingest --id SONG_ID --url URL --reference FILE.flac
+audio-lab real-study
+audio-lab mix-study --seconds 20 --threads 8
+audio-lab mix-study --from-rows
+audio-lab lowband-heldout
+audio-lab profiles
+audio-lab full-report
 ```
 

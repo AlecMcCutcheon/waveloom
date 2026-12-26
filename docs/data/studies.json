@@ -776,7 +776,7 @@
   "decision": "Keep the simple rule for real songs; keep refblend as a reference-free study tool."
  },
  "mix": {
-  "note": "Controlled 30 tracks, 20 s clips, 25 encoding-availability sets x 2 fusion methods. In-sample for family ordering (MB-01).",
+  "note": "Controlled 30 tracks, 20 s clips, 25 encoding-availability sets x 2 fusion methods. Rule rows use leave-one-track-out family profiles (150/150 replayed; family order stable in 30/30 folds).",
   "n_tracks": 30,
   "seconds_per_track": 20.0,
   "sets": [
@@ -1515,8 +1515,71 @@
     }
    }
   ],
-  "paired_spectral_minus_waveform": {},
-  "synthetic_paired": null
+  "paired_spectral_minus_waveform": {
+   "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
+   "delta_lsd_spectral_minus_avg": {
+    "avg_wins": 37,
+    "ci95": [
+     -0.0437,
+     -0.0364
+    ],
+    "ci95_track_clustered": [
+     -0.0561,
+     -0.0264
+    ],
+    "mean": -0.04,
+    "spectral_wins": 713
+   },
+   "delta_snr_spectral_minus_avg": {
+    "avg_wins": 734,
+    "ci95": [
+     -0.3227,
+     -0.2945
+    ],
+    "ci95_track_clustered": [
+     -0.3509,
+     -0.2706
+    ],
+    "mean": -0.3087,
+    "spectral_wins": 16
+   },
+   "n_pairs": 750,
+   "n_tracks": 30
+  },
+  "rule_loto_audit": {
+   "rule_rows_checked": 150,
+   "rule_rows_matched": 150,
+   "folds": 30,
+   "all_matched": true,
+   "low_band_order_counts": {
+    "mp3 > aac > vorbis > opus": 30
+   },
+   "tone_order_counts": {
+    "opus > vorbis > mp3 > aac": 30
+   },
+   "method": "For each controlled track, matched-128 family profiles are rebuilt with that track excluded, then profiles::select_copies replays the rule on each availability set. Replayed choices are compared with mix_rows.jsonl."
+  },
+  "synthetic_paired": {
+   "delta_lsd_spectral_minus_avg": {
+    "avg_wins": 0,
+    "ci95": [
+     -0.08896,
+     -0.064081
+    ],
+    "mean": -0.076503,
+    "spectral_wins": 25
+   },
+   "delta_snr_spectral_minus_avg": {
+    "avg_wins": 23,
+    "ci95": [
+     -0.428268,
+     -0.266683
+    ],
+    "mean": -0.348087,
+    "spectral_wins": 2
+   },
+   "n_pairs": 25
+  }
  },
  "visqol": {
   "note": "ViSQOL is a perceptual estimate, not a listening test. Positive delta means the first-named method scored higher. Real ViSQOL subset updated after reference check: 4 valid songs, zbcwKVOpeKM excluded as bad reference; Y9CSY2Yu94Q and 9f0iRfOBb6A were restored after the external ViSQOL run and are not in this subset.",

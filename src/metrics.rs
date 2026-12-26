@@ -65,6 +65,18 @@ pub struct EvalMetrics {
     pub lag_samples: i64,
     pub active_frames: u64,
     pub total_frames: u64,
+    /// Gain-matched SNR limited to STFT bins up to 20 kHz (pairs with EW-LSD <=20 kHz).
+    #[serde(default)]
+    pub snr_20k_db: f64,
+    /// Sample peak of the estimate before any output peak guard (dBFS).
+    #[serde(default)]
+    pub peak_dbfs: f64,
+    /// 4x oversampled true-peak estimate of the estimate signal (dBFS).
+    #[serde(default)]
+    pub true_peak_dbfs: f64,
+    /// Share of estimate samples whose absolute value is above 0.99.
+    #[serde(default)]
+    pub clipped_share_gt_099: f64,
 }
 
 /// Full evaluation of an estimate against a reference. The estimate is aligned
@@ -164,6 +176,8 @@ pub fn evaluate(reference: &Audio, estimate: &Audio, _cutoff_ref: Option<f64>) -
     let mut ew16_num = 0.0f64;
     let mut ew16_den = 0.0f64;
     let mut active_frames = 0u64;
+    let mut spec_r2_20k = 0.0f64;
+    let mut spec_err_20k = 0.0f64;
 
     let mut planner = FftPlanner::<f32>::new();
     let fft = planner.plan_fft_forward(WIN_N);
@@ -207,6 +221,8 @@ pub fn evaluate(reference: &Audio, estimate: &Audio, _cutoff_ref: Option<f64>) -
             if f <= 20000.0 {
                 ew20_num += w * d2;
                 ew20_den += w;
+                spec_r2_20k += br[j].norm_sqr() as f64;
+                spec_err_20k += (br[j] - be[j]).norm_sqr() as f64;
             }
             if f <= 16000.0 {
                 ew16_num += w * d2;
@@ -282,6 +298,30 @@ pub fn evaluate(reference: &Audio, estimate: &Audio, _cutoff_ref: Option<f64>) -
             high_sum += band_snr;
         }
     }
+    let n_out = e.frames().min(r.frames());
+    let mut peak_lin = 0.0f64;
+    let mut clipped = 0u64;
+    for i in 0..n_out * 2 {
+        let a = (e.samples[i] as f64).abs();
+        if a > peak_lin {
+            peak_lin = a;
+        }
+        if a > 0.99 {
+            clipped += 1;
+        }
+    }
+    let db_from_lin = |v: f64| -> f64 {
+        if v > 1e-9 {
+            20.0 * v.log10()
+        } else {
+            -180.0
+        }
+    };
+    let clipped_share = if n_out > 0 {
+        clipped as f64 / (n_out * 2) as f64
+    } else {
+        0.0
+    };
     Ok(EvalMetrics {
         snr_gain_db: r6(snr(sum_ref, sum_err)),
         snr_left_db: r6(snr(l_ref, l_err)),
@@ -298,7 +338,62 @@ pub fn evaluate(reference: &Audio, estimate: &Audio, _cutoff_ref: Option<f64>) -
         lag_samples: lag,
         active_frames,
         total_frames,
+        snr_20k_db: r6(snr(spec_r2_20k, spec_err_20k)),
+        peak_dbfs: r6(db_from_lin(peak_lin)),
+        true_peak_dbfs: r6(true_peak_dbfs(&e)),
+        clipped_share_gt_099: r6(clipped_share),
     })
+}
+
+/// Estimate true peak with 4x sinc (Lanczos-8) interpolation at offset 0.25,
+/// 0.5 and 0.75 around samples that are close to the sample peak. Only samples
+/// above 70% of the sample peak are scanned, which keeps long files cheap.
+fn true_peak_dbfs(audio: &Audio) -> f64 {
+    let frames = audio.frames();
+    let mut sample_peak = 0.0f64;
+    for &s in &audio.samples {
+        let a = (s as f64).abs();
+        if a > sample_peak {
+            sample_peak = a;
+        }
+    }
+    if sample_peak <= 1e-9 {
+        return -180.0;
+    }
+    let threshold = 0.7 * sample_peak;
+    let mut peak = sample_peak;
+    for ch in 0..2 {
+        let get = |i: isize| -> f64 {
+            if i < 0 || i >= frames as isize {
+                0.0
+            } else {
+                audio.samples[i as usize * 2 + ch] as f64
+            }
+        };
+        for n in 0..frames {
+            if (audio.samples[n * 2 + ch] as f64).abs() < threshold {
+                continue;
+            }
+            for off in [0.25f64, 0.5, 0.75] {
+                let mut acc = 0.0f64;
+                for k in -7..=8isize {
+                    let x = off - k as f64;
+                    if x.abs() >= 8.0 {
+                        continue;
+                    }
+                    let px = std::f64::consts::PI * x;
+                    let sinc = if x.abs() < 1e-9 { 1.0 } else { px.sin() / px };
+                    let lx = px / 8.0;
+                    let window = lx.sin() / lx;
+                    acc += get(n as isize + k) * sinc * window;
+                }
+                if acc.abs() > peak {
+                    peak = acc.abs();
+                }
+            }
+        }
+    }
+    20.0 * peak.log10()
 }
 
 /// Thresholds for a reference that is not independent of the platform streams.
@@ -384,5 +479,64 @@ mod tests {
     fn accepts_independent_reference() {
         let got = check_reference_leak(&[("140".into(), 23.07, 1.17), ("251".into(), 20.26, 0.42)]);
         assert!(got.valid);
+    }
+
+    fn tone(freq: f64, amp: f64, frames: usize, phase: f64) -> Audio {
+        let mut samples = Vec::with_capacity(frames * 2);
+        for n in 0..frames {
+            let v = (amp
+                * (2.0 * std::f64::consts::PI * freq * n as f64 / SAMPLE_RATE as f64 + phase).sin())
+                as f32;
+            samples.push(v);
+            samples.push(v);
+        }
+        Audio { samples }
+    }
+
+    #[test]
+    fn true_peak_catches_intersample_overshoot() {
+        // fs/4 sine at 45 degrees: sample peak is 0.8/sqrt(2), true peak is 0.8.
+        let a = tone(12000.0, 0.8, 2400, std::f64::consts::PI / 4.0);
+        let sample_peak = a.samples.iter().fold(0.0f64, |m, &s| m.max((s as f64).abs()));
+        let expected = 20.0 * 0.8f64.log10();
+        let sample_db = 20.0 * sample_peak.log10();
+        let tp = true_peak_dbfs(&a);
+        assert!(sample_db < expected - 2.5, "sample peak {} dB should miss 0.8", sample_db);
+        assert!((tp - expected).abs() < 0.25, "true peak {} dB vs expected {} dB", tp, expected);
+    }
+
+    #[test]
+    fn metrics_report_band_limited_snr_peak_and_clipping() {
+        let frames = SAMPLE_RATE;
+        let base = tone(440.0, 0.4, frames, 0.0);
+        let audible_hf = tone(22000.0, 0.05, frames, 0.0);
+        let mut reference = base.clone();
+        for (i, v) in reference.samples.iter_mut().enumerate() {
+            *v += audible_hf.samples[i];
+        }
+        let error_hf = tone(22500.0, 0.05, frames, 0.0);
+        let mut estimate = reference.clone();
+        for (i, v) in estimate.samples.iter_mut().enumerate() {
+            *v += error_hf.samples[i];
+        }
+        let m = evaluate(&reference, &estimate, None).unwrap();
+        // f32 STFT roundoff from the loud >20 kHz error tone spreads a small
+        // noise floor into lower bins, so the gap is large (~18 dB) but not
+        // the full-band 100+ dB that f64 arithmetic would give.
+        assert!(
+            m.snr_20k_db > m.snr_gain_db + 15.0,
+            "snr_20k {} dB should ignore the >20 kHz error that lowers full SNR {} dB",
+            m.snr_20k_db, m.snr_gain_db
+        );
+        assert!(m.peak_dbfs < 0.0);
+        assert_eq!(m.clipped_share_gt_099, 0.0);
+        assert!(m.true_peak_dbfs >= m.peak_dbfs - 0.2);
+
+        let hot = tone(440.0, 1.2, frames, 0.0);
+        let hm = evaluate(&hot, &hot, None).unwrap();
+        assert!(hm.peak_dbfs > 1.5, "peak {} dB", hm.peak_dbfs);
+        assert!(hm.clipped_share_gt_099 > 0.3, "clip share {}", hm.clipped_share_gt_099);
+        assert!(hm.snr_gain_db > 140.0);
+        assert!((hm.true_peak_dbfs - hm.peak_dbfs).abs() < 0.1);
     }
 }

@@ -17,7 +17,8 @@ USAGE:
   audio-lab report --reference REF --out report.html [options] <source files...>
   audio-lab ingest --url URL --reference REF [--id ID] [--out-root DIR]
   audio-lab real-study [--out-root DIR] [--out results.json]
-  audio-lab mix-study [--seconds N] [--threads N] [--out mix.json]
+  audio-lab mix-study [--seconds N] [--threads N] [--out mix.json] [--from-rows]
+  audio-lab lowband-heldout [--seconds N] [--threads N] [--cutoffs LIST] [--out FILE]
   audio-lab profiles
   audio-lab profile-reconstruct --profiles FILE --out-dir DIR copies...
   audio-lab full-report [--out-md FILE] [--out-html FILE]
@@ -568,6 +569,7 @@ fn main() {
         "ingest" => ingest::run_ingest(&args[1..]),
         "real-study" => study::run_real_study(&args[1..]),
         "mix-study" => study::run_mix_study(&args[1..]),
+        "lowband-heldout" => study::run_lowband_heldout(&args[1..]),
         "profiles" => profiles::run_profiles(&args[1..]),
         "profile-reconstruct" => profiles::run_profile_reconstruct(&args[1..]),
         "full-report" => full_report::run_full_report(&args[1..]),

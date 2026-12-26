@@ -450,7 +450,7 @@ def build_index():
       <span><i class="dot" aria-hidden="true"></i>6 real songs · 30 controlled tracks</span>
       <span><i class="dot blue" aria-hidden="true"></i>Frozen rule blend in production</span>
       <span><i class="dot violet" aria-hidden="true"></i>Neural model shelved</span>
-      <span><i class="dot amber" aria-hidden="true"></i>Raw-AAC low band: promising, unproven</span>
+      <span><i class="dot amber" aria-hidden="true"></i>Raw-AAC low band: failed held-out test</span>
     </div>
   </div>
 </section>
@@ -491,9 +491,9 @@ def build_index():
 <section class="section" aria-labelledby="latest">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Latest finding · exploratory</p>
-      <h2 id="latest">Raw AAC lows: the best lead, not a production result</h2>
-      <p>Replacing the rule blend below a cutoff with the raw AAC copy improved both mean metrics for every cutoff from 100 to 1500 Hz. 2000 Hz lost tone quality. The peak is near 1000 Hz: mean SNR +{fmt(s["low_band"]["delta_snr_db"], 3)} dB, mean EW-LSD {fmt(s["low_band"]["delta_lsd_db"], 4)} dB, {s["low_band"]["wins_both"]}/6 songs winning both. Leave-one-song-out selection picks 1000 Hz in every fold.</p>
+      <p class="eyebrow">Latest finding · held-out test</p>
+      <h2 id="latest">Raw AAC lows failed the held-out test</h2>
+      <p>On the six real songs, replacing the rule blend below 1000 Hz with raw AAC gave +{fmt(s["low_band"]["delta_snr_db"], 3)} dB SNR and {fmt(s["low_band"]["delta_lsd_db"], 4)} dB EW-LSD, with {s["low_band"]["wins_both"]}/6 songs winning both. That cutoff was tuned on the same six songs. On 30 controlled tracks the predeclared 1000 Hz variant lost on both metrics: ΔSNR {fmt(s["low_band_heldout"]["delta_snr_db"], 2)} dB (track-clustered 95% CI {fmt(s["low_band_heldout"]["delta_snr_ci95"][0], 2)} to {fmt(s["low_band_heldout"]["delta_snr_ci95"][1], 2)}), ΔEW-LSD +{fmt(s["low_band_heldout"]["delta_lsd_db"], 3)} dB, {s["low_band_heldout"]["wins_both"]}/30 both-metric wins. The frozen rule stays in production.</p>
     </div>
     <figure class="figure">
       <div class="figure-head">
@@ -503,12 +503,12 @@ def build_index():
       <div class="chart" data-chart="sweep" data-src="data/lowband.json">
         <p class="chart-fallback">Chart needs JavaScript. The full cutoff table is on the <a href="experiments.html#low-band">experiments page</a>.</p>
       </div>
-      <figcaption><strong>Caveats:</strong> the cutoff was chosen on the same six songs; <code>RJzS9DuzalA</code> loses SNR at every cutoff (−0.27 to −0.32 dB); all songs come from one platform. Bottom panel flips the sign so that up is better in both panels (tone improvement = −Δ EW-LSD).</figcaption>
+      <figcaption><strong>Caveats:</strong> the cutoff was chosen on the same six songs; <code>RJzS9DuzalA</code> loses SNR at every cutoff (−0.27 to −0.32 dB); all songs come from one platform. The held-out test on 30 controlled tracks then lost on both metrics at 1000 Hz (ΔSNR −0.95 dB, 0/30 both-metric wins). Bottom panel flips the sign so that up is better in both panels (tone improvement = −Δ EW-LSD).</figcaption>
     </figure>
     <div class="grid grid-3">
       <article class="card"><h3>What changed in the pipeline</h3><p>Band-weighted mixing did not gain-match its inputs. After the fix in <code>src/blend.rs</code>, inputs are matched to source 0 with one least-squares gain, and a unit test covers it. That fix is what made direct low-band mixing score above the rule.</p></article>
       <article class="card"><h3>Why raw AAC, not the model</h3><p>UnCodec's AAC checkpoint made the low band worse on tone error. The raw AAC copy carries the useful low-frequency waveform. Model output was only mildly useful in the 16–20 kHz air band.</p></article>
-      <article class="card"><h3>What would prove it</h3><p>A held-out, clearly licensed lossless test set with a predeclared cutoff rule, song-level uncertainty, and blind listening. Production stays on the frozen rule until then.</p></article>
+      <article class="card"><h3>What the held-out test showed</h3><p>At the predeclared 1000 Hz cutoff, 30 controlled tracks (15 dev / 15 test) got worse on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split ΔSNR −1.01 dB. Every cutoff hurt tone error. No promotion; the low-band branch stays exploratory.</p></article>
     </div>
     <p class="mt-1"><a class="btn btn-ghost" href="experiments.html#low-band">Full low-band tables and per-song results</a></p>
   </div>
@@ -518,7 +518,7 @@ def build_index():
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow violet">What we learned</p>
-      <h2 id="learned">Four findings, including the failures</h2>
+      <h2 id="learned">Five findings, including the failures</h2>
     </div>
     <div class="grid grid-2">{findings}</div>
   </div>
@@ -532,7 +532,7 @@ def build_index():
     </div>
     <div class="grid grid-3">
       <a class="card card-link" href="paper.html"><h3>Research paper</h3><p class="muted">The full narrative: datasets, methods, progression of findings, tables, threats to validity and open questions.</p></a>
-      <a class="card card-link" href="experiments.html"><h3>Experiments and timeline</h3><p class="muted">Twelve stages with questions, changes and results. Deep dives on the low-band sweep, band heatmaps, UnCodec, refblend, null tests and ViSQOL.</p></a>
+      <a class="card card-link" href="experiments.html"><h3>Experiments and timeline</h3><p class="muted">Every stage with question, change and result. Deep dives on the low-band sweep and its failed held-out test, band heatmaps, UnCodec, refblend, null tests and ViSQOL.</p></a>
       <a class="card card-link" href="spectrograms.html"><h3>Spectrogram gallery</h3><p class="muted">Reference, raw AAC, raw Opus and rule blend images for each song. Same scale and color map. Images only; no real-song audio.</p></a>
       <a class="card card-link" href="data.html"><h3>Data and definitions</h3><p class="muted">Sanitized JSON downloads, metric definitions, codec matrices and every per-song table. No raw audio paths.</p></a>
       <a class="card card-link" href="audio.html"><h3>Cleared audio only</h3><p class="muted">Listen to the 12 s synthetic reference, four lossy copies and two blends. CC0. Real songs are never playable here.</p></a>
@@ -646,7 +646,43 @@ def build_experiments():
         caption="Selection uses the other five songs only; the cutoff choice is still drawn from the same six-song pool. Objective: highest mean SNR delta with mean EW-LSD delta ≤ 0.",
     )
     findings_lb = "".join(f"<li>{esc(x)}</li>" for x in lb["findings"])
-    lowband_json = '<a href="data/lowband.json">data/lowband.json</a> · <a href="' + GH + 'research/experiments/low-band-results.json">source JSON</a> · <a href="' + GH + 'research/reviews/low-band-experiments.md">R3 report</a>'
+    lowband_json = '<a href="data/lowband.json">data/lowband.json</a> · <a href="' + GH + 'research/experiments/low-band-results.json">sweep JSON</a> · <a href="' + GH + 'research/experiments/lowband-heldout-results.json">held-out JSON</a> · <a href="' + GH + 'research/reviews/low-band-experiments.md">R3 report</a>'
+
+    ho = lb.get("heldout") or {}
+    ho_primary = ho.get("primary") or {}
+    ho_rows = []
+    for row in ho.get("results", []):
+        a, t = row["all"], row["test"]
+        def ci(pair, nd=3):
+            return f"[{signed(pair[0], nd)}, {signed(pair[1], nd)}]" if pair else "–"
+        ho_rows.append([
+            f'<strong>{row["cutoff_hz"]:.0f} Hz</strong>' + (' · predeclared' if row["cutoff_hz"] == ho.get("predeclared_primary_cutoff_hz") else ""),
+            fmt(a["snr_db_mean"], 2), fmt(a["lsd_ew20_db_mean"], 3), fmt(a.get("snr_20k_db_mean"), 2),
+            signed(a["delta_snr_db_mean"], 3), ci(a.get("delta_snr_ci95_track_clustered")),
+            signed(a["delta_lsd_db_mean"], 4), ci(a.get("delta_lsd_ci95_track_clustered"), 4),
+            f'{a["snr_wins_vs_base"]} · {a["lsd_wins_vs_base"]}',
+            f'{a["both_beats_base"]}/{a["n_tracks"]}',
+            f'{signed(t["delta_snr_db_mean"], 3)} / {t["both_beats_base"]}/{t["n_tracks"]}',
+        ])
+    heldout_tbl = table(
+        [("Cutoff", False), ("Variant SNR", True), ("Variant EW-LSD", True), ("SNR ≤20k", True),
+         ("ΔSNR", True), ("ΔSNR 95% CI (track-clustered)", True), ("ΔEW-LSD", True), ("ΔEW-LSD 95% CI", True),
+         ("Wins SNR · LSD /30", True), ("Both wins", True), ("Test ΔSNR / both wins", True)],
+        ho_rows, cls="table-compact",
+        caption="Raw AAC below cutoff vs frozen rule baseline; 30 controlled tracks (15 dev / 15 test), first 20 s. Positive ΔSNR is better; negative ΔEW-LSD is better. CIs resample tracks (2000 resamples).",
+    )
+    if ho_primary:
+        pa, pt = ho_primary["all"], ho_primary["test"]
+        heldout_html = f'''
+    <div class="callout warn">
+      <span class="label">Negative held-out result</span>
+      <p>At the predeclared 1000 Hz cutoff the raw-AAC low band lost on both metrics against the frozen rule: ΔSNR {fmt(pa["delta_snr_db_mean"], 3)} dB (track-clustered 95% CI {fmt(pa["delta_snr_ci95_track_clustered"][0], 3)} to {fmt(pa["delta_snr_ci95_track_clustered"][1], 3)}), ΔEW-LSD {signed(pa["delta_lsd_db_mean"], 4)} dB (positive is worse; CI {fmt(pa["delta_lsd_ci95_track_clustered"][0], 3)} to {fmt(pa["delta_lsd_ci95_track_clustered"][1], 3)}), {pa["both_beats_base"]}/{pa["n_tracks"]} both-metric wins. Test split: ΔSNR {fmt(pt["delta_snr_db_mean"], 3)} dB, {pt["both_beats_base"]}/{pt["n_tracks"]} both wins. Every cutoff hurt tone error; 250 Hz was near-neutral on SNR but still worse on EW-LSD. Not promoted.</p>
+    </div>
+    {heldout_tbl}
+    <p class="table-note">Source: <a href="{GH}research/experiments/lowband-heldout-results.json">lowband-heldout-results.json</a> · data: <a href="data/lowband.json">data/lowband.json</a>. The rule baseline matched the mix-study rule set (25.201 dB SNR / 0.297 dB EW-LSD) to three decimals. Raw outputs peaked at {fmt(ho.get("max_true_peak_dbfs"), 2)} dBFS true peak with no samples above 0.99. <code>SNR ≤20k</code> is the STFT SNR limited to 20 kHz, paired with EW-LSD ≤20 kHz; it shares the f32 STFT roundoff floor.</p>
+'''
+    else:
+        heldout_html = ""
 
     # band heatmap fallback tables
     def band_table(group_key, label):
@@ -766,14 +802,23 @@ def build_experiments():
     if "delta_snr_spectral_minus_avg" in paired:
         p = paired["delta_snr_spectral_minus_avg"]
         ci = p.get("ci95", [None, None])
+        tci = p.get("ci95_track_clustered", ci)
         paired_bits.append(f'<li><strong>SNR:</strong> spectral minus average = {fmt(p.get("mean"), 2)} dB '
-                           f'(reported 95% CI {fmt(ci[0], 2)} to {fmt(ci[1], 2)}); average wins {p.get("avg_wins")}, spectral wins {p.get("spectral_wins")} of {p.get("n_pairs") or 750} pairs.</li>')
+                           f'(track-clustered 95% CI {fmt(tci[0], 2)} to {fmt(tci[1], 2)}; row-level CI {fmt(ci[0], 2)} to {fmt(ci[1], 2)}); average wins {p.get("avg_wins")}, spectral wins {p.get("spectral_wins")} of {p.get("n_pairs") or 750} pairs.</li>')
     if "delta_lsd_spectral_minus_avg" in paired:
         p = paired["delta_lsd_spectral_minus_avg"]
         ci = p.get("ci95", [None, None])
+        tci = p.get("ci95_track_clustered", ci)
         paired_bits.append(f'<li><strong>EW-LSD ≤20 kHz:</strong> spectral minus average = {fmt(p.get("mean"), 3)} dB '
-                           f'(reported 95% CI {fmt(ci[0], 3)} to {fmt(ci[1], 3)}); spectral wins {p.get("spectral_wins")}, average wins {p.get("avg_wins")} of {p.get("n_pairs") or 750} pairs.</li>')
+                           f'(track-clustered 95% CI {fmt(tci[0], 3)} to {fmt(tci[1], 3)}; row-level CI {fmt(ci[0], 3)} to {fmt(ci[1], 3)}); spectral wins {p.get("spectral_wins")}, average wins {p.get("avg_wins")} of {p.get("n_pairs") or 750} pairs.</li>')
     paired_html = "<ul>" + "".join(paired_bits) + "</ul>"
+    loto = studies["mix"].get("rule_loto_audit") or {}
+    loto_html = ""
+    if loto.get("rule_rows_checked"):
+        low_orders = ", ".join(f"{k} ({v}/30 folds)" for k, v in (loto.get("low_band_order_counts") or {}).items())
+        loto_html = (f'<p class="small muted mt-1">Leave-one-track-out replay: {loto.get("rule_rows_matched")}/{loto.get("rule_rows_checked")} rule rows match '
+                     f'<code>select_copies</code> with the target track removed from family profiles ({loto.get("folds")} folds). '
+                     f'Low-band family order: {esc(low_orders)}.</p>')
 
     # validation tables
     nt = studies["null_tests"]
@@ -852,7 +897,7 @@ def build_experiments():
     </div>
     <div class="callout warn">
       <span class="label">Read this first</span>
-      <p>This is exploratory evidence from the same six single-platform songs. Cutoffs were tuned on them. The frozen rule stays in production. Leave-one-song-out selection picks 1000 Hz in every fold, but that is not a new dataset. See <a href="open-questions.html">open questions</a>.</p>
+      <p>The sweep below is exploratory evidence from the same six single-platform songs, and its cutoffs were tuned on them. A follow-up held-out test on 30 controlled tracks at the predeclared 1000 Hz cutoff lost on both metrics (<a href="#low-band-heldout">jump to result</a>). The frozen rule stays in production. See <a href="open-questions.html">open questions</a>.</p>
     </div>
     <figure class="figure">
       <div class="figure-head">
@@ -877,6 +922,8 @@ def build_experiments():
     <h3>Leave-one-song-out selection</h3>
     <p class="muted">For each held-out song, pick the cutoff with the best mean SNR delta on the other five songs, subject to mean EW-LSD delta ≤ 0. Partial weights are excluded.</p>
     {loso_tbl}
+    <h3 id="low-band-heldout">Held-out test on 30 controlled tracks: the cutoff did not transfer</h3>
+{heldout_html}
     <div class="callout good">
       <span class="label">Gain-matching fix</span>
       <p>{esc(lb['gain_match_note'])}</p>
@@ -958,11 +1005,12 @@ def build_experiments():
     <p>The controlled gains are large; the real gain is tiny (+0.032 dB SNR, −0.005 dB EW-LSD, 3/6 both-metric wins on 30 s clips). Decision: keep the simple rule for real songs and keep <code>refblend</code> as a study tool.</p>
     {details("Per-song refblend results on real songs (30 s clips)", rb_song_tbl, open_=True)}
     <h3 class="mt-2">Controlled 30-track mix study</h3>
-    <p>Twenty-five availability sets × two fusion methods on 30 controlled tracks (first 20 s). <strong>In-sample for family ordering:</strong> the profiles used by the rule were built from the same 30 tracks (MB-01).</p>
+          <p>Twenty-five availability sets × two fusion methods on 30 controlled tracks (first 20 s). Rule rows now use leave-one-track-out family profiles (MB-01); the 30 tracks remain the same corpus.</p>
     <div class="callout">
-      <span class="label">Spectral-weighted vs plain average across 750 set/track pairs</span>
+      <span class="label">Spectral-weighted vs plain average across 750 set/track pairs (30 tracks)</span>
       {paired_html}
-      <p class="small muted">The reported CIs treat 750 correlated rows as independent; there are only 30 tracks (MB-03). Trust the direction, not the width.</p>
+      {loto_html}
+      <p class="small muted">The track-clustered 95% CI resamples the 30 tracks and is the primary interval (MB-03). The row-level CI treats 750 correlated rows as independent and is kept for comparison.</p>
     </div>
     {mix_tbl}
     {details("All 25 controlled availability sets, both methods", mix_all_tbl)}
@@ -1107,7 +1155,7 @@ def build_data():
     sizes = {
         "summary.json": ("Headline numbers, dataset counts, progression points and findings", "charts and cards"),
         "real.json": ("Six real songs: raw copies, fusions, per-song wins, rejected reference, caveats", "full-song real results"),
-        "lowband.json": ("Raw AAC cutoff sweep: 12 variants, per-song values, bands, leave-one-song-out selection", "low-band experiment"),
+        "lowband.json": ("Raw AAC cutoff sweep: 12 variants, per-song values, bands, leave-one-song-out selection, plus the 30-track held-out test", "low-band experiment"),
         "methods.json": ("Experiment timeline: questions, changes, statuses, links", "experiments page"),
         "bands.json": ("Per-band SNR and EW-LSD means: real songs and controlled 128 kbps codecs", "heatmaps"),
         "codec-profiles.json": ("Controlled codec matrix (19 lossy variants + 10 FLAC anchors) and family profiles", "codec charts and tables"),
@@ -1481,13 +1529,13 @@ def build_reviews():
 def build_open_questions():
     limits = [
         ("Six real songs from one platform", "Every real-song mean is over six songs from one platform and often derived from the same platform master. Do not treat it as a population estimate. Soft limits: one genre mix, one master chain, one source of copies."),
-        ("The low-band cutoff was tuned on the test songs", "Cutoffs 100–2000 Hz were swept and scored on the same six songs. Leave-one-song-out helps, but every fold still draws from the same six songs. The raw-AAC low-band gain is exploratory."),
+        ("The low-band cutoff failed held-out transfer", "The six-song sweep picked 1000 Hz (+0.537 dB SNR), tuned on the same six songs. On 30 controlled tracks the predeclared 1000 Hz variant lost on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split −1.01 dB. The frozen rule stays in production."),
         ("No listening test", "No listener responses exist. ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR and EW-LSD are not audibility scores. A metric gain can be inaudible or unpleasant."),
-        ("Metric mismatch: full-band SNR vs ≤20 kHz tone error", "The rule baseline uses full-band SNR but EW-LSD only to 20 kHz. Model outputs added content above 20 kHz, which SNR can reward and EW-LSD ignores. Most main result files do not record clipping or true peak."),
+        ("Metric scope and headroom (MB-06)", "Rerunnable result files now record SNR ≤20 kHz beside EW-LSD ≤20 kHz, sample peak, 4x true peak and share of samples above 0.99. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; SNR/EW-LSD are gain-invariant. Orh carries a reference-glitch flag. Archived model rows cannot be rerun and still lack these fields; SNR ≤20 kHz shares the f32 STFT floor."),
         ("Alignment is sample-level only", "The aligner crops to overlap after integer/FFT lag search. Small clock drift, resampling differences and edits inside a song are not modelled. <code>RJzS9DuzalA</code> has a 2.34 s start offset."),
         ("Reference quality varies", "<code>OrhLn2XjMa8</code> has a FLAC decode error near 71.9 s. One song (<code>zbcwKVOpeKM</code>) was rejected because its reference looked derived from fmt251. Other references are assumed independent but not proven masters."),
-        ("Controlled family ordering is in-sample", "The rule's family profiles and the controlled evaluation reuse the same 30 MUSDB18-HQ tracks (first 20 s). Controlled rule tables are labelled in-sample until a leave-one-track-out rerun."),
-        ("Uncertainty is understated", "A reported 95% CI treated 750 correlated set/track rows as independent while only 30 tracks are independent. Track-clustered uncertainty is not done yet."),
+        ("Controlled family ordering uses leave-one-track-out profiles, but the same 30 tracks", "Rule choices replay with the target track removed from matched-128 family profiles: 150/150 rows match and family order is unchanged in 30/30 folds. The 30 MUSDB18-HQ tracks are still one corpus, not a fresh dataset; external confirmation remains open."),
+        ("Confidence intervals cluster by track", "Overall paired CIs now resample the 30 tracks: ΔSNR −0.31 dB (CI −0.35 to −0.27) and ΔEW-LSD −0.040 dB (CI −0.056 to −0.026) over 750 correlated pairs. Row-level CIs stay in JSON, labelled; per-set CIs are descriptive."),
         ("refblend windows differ from the main results", "The reference-free selector was evaluated on 30 s clips from 30 s (rule clip baseline 20.986 / 0.465 dB), not full songs. Keep those rows separate."),
         ("UnCodec evidence is archive-only", "One seed, an external model, four-second chunks, and no way to regenerate from this repo. No model code or checkpoints are part of the product, so the archived numbers can only be audited, not rerun, here."),
     ]
@@ -1505,14 +1553,13 @@ def build_open_questions():
         "refblend's real-song gain was tiny (+0.032 dB SNR, −0.005 dB EW-LSD, 3/6 both).",
         "ViSQOL differences between spectral and average were +0.02 MOS (controlled) and +0.05 MOS (real subset) — close to noise for 4–15 tracks.",
         "Plain average beats spectral weighting on SNR in 734/750 controlled pairs; spectral only wins tone error. There is no single metric winner.",
+        "Raw AAC below the predeclared 1000 Hz cutoff failed on 30 controlled tracks: ΔSNR −0.95 dB, ΔEW-LSD +0.059 dB, 0/30 both-metric wins (test split −1.01 dB). The six-song gain did not transfer.",
     ]
     neg_items = "".join(f"<li>{esc(x)}</li>" for x in negative)
     retests = [
         ("Open / cleared lossless test set", "Add clearly licensed lossless music or voice recordings, hashed and attributed, kept separate from the six real songs. Run the frozen rule and the low-band candidate unchanged.", "planned"),
-        ("Predeclared low-band cutoff rule + held-out test", "Decide the cutoff from an explicit rule or dev split before scoring. Report mean, median, per-song wins and every losing song.", "planned"),
-        ("Track-clustered uncertainty", "Replace the flat-row bootstrap with a song/track-clustered bootstrap or mixed model; report intervals for the low-band and rule claims.", "planned"),
-        ("Blind listening study", "Collect responses for rule vs average vs raw-AAC low band on cleared audio. Metrics alone do not show audible benefit.", "planned"),
-        ("Metric repairs", "Add clipping share, true peak and SNR ≤20 kHz to all future result rows; rerun the controlled profiles leave-one-track-out.", "planned"),
+        ("Held-out rule confirmation on new tracks", "Replay the rule on a fresh cleared/open lossless set with leave-one-out or fixed profiles; the current leave-one-track-out replay only covers the same 30 controlled tracks.", "planned"),
+        ("Blind listening study", "Collect responses for rule vs average vs blends on cleared audio. Metrics alone do not show audible benefit.", "planned"),
         ("Residual correlation and phase", "Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC errors; test H2–H4 (3 dB bound, frequency-dependent weights, transients) and H5 (Mid/Side blending).", "planned"),
         ("Independent real copies", "Test CD rips, different uploads, remasters and genres; check start-offset and clip-window sensitivity.", "planned"),
         ("Promotion rule", "Promote a config to production only if it beats the frozen rule on both metrics on held-out data with no song losing badly on tone or waveform. Otherwise keep it as a study result.", "open"),
@@ -1540,7 +1587,7 @@ def build_open_questions():
     <p class="lead">This page is not marketing. It lists what the evidence cannot support yet, what lost, and what would change our mind.</p>
     <div class="callout good">
       <span class="label">Current decision</span>
-      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band result is exploratory until it wins a held-out test on new, clearly licensed audio. A clear “no” with numbers is still a result.</p>
+      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band branch failed its held-out test on 30 controlled tracks and stays exploratory. A clear “no” with numbers is still a result.</p>
     </div>
   </div>
 </section>

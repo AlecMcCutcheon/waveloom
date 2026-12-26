@@ -33,7 +33,7 @@ The production baseline remains the **frozen simple rule blend**: spectral-weigh
 
 | Dataset | Size | What it is | Main limitation |
 |---|---:|---|---|
-| Controlled matrix | 30 MUSDB18-HQ tracks, first 20 s | Direct encodes across AAC (ffmpeg/FDK), Opus, MP3, Vorbis at 64–160 kbps plus lossless FLAC anchors; 570 lossy rows and 300 anchor rows | In-sample for the rule-family profiles; short clips; academic/non-commercial source audio |
+| Controlled matrix | 30 MUSDB18-HQ tracks, first 20 s | Direct encodes across AAC (ffmpeg/FDK), Opus, MP3, Vorbis at 64–160 kbps plus lossless FLAC anchors; 570 lossy rows and 300 anchor rows; locked 15 dev / 15 test split | Rule rows use leave-one-track-out family profiles, but this is still one 30-track corpus; short clips; academic/non-commercial source audio |
 | Real songs | 6 valid songs (1 rejected) | Full-song YouTube copies, rule pair fmt140 AAC + fmt251 Opus, with FLAC references | Single platform/master, six songs, known edit/decode caveats |
 | Synthetic sample | 1 track, 12 s | Project-generated chords/noise/drums with lossy copies | Very small; useful as a playable demo, not as population evidence |
 | Null-test clips | 6 songs, 30 s from 30–60 s | Aligned residuals and dense spectrograms against FLAC | Spectral magnitude only; no listening responses |
@@ -46,7 +46,7 @@ Known song caveats:
 - `OrhLn2XjMa8` (Bully): the reference FLAC has a decode error around 71.9 s. Null-test clips at 30–60 s avoid it; full-song metrics need a warning.
 - `U0jcdVHbgcM`: several mixing variants, especially model air-band injection and simple average, hurt tone error here.
 
-Snapshot note (2026-12-26): the public site lives in `docs/` and serves only these numbers, derived charts and rendered spectrograms. The low-band sweep and gain-matching fix in Sections 3.9–3.10 were added after the first public snapshot; the sanitized site data files are under `docs/data/`.
+Snapshot note (2026-12-26): the public site lives in `docs/` and serves only these numbers, derived charts and rendered spectrograms. Follow-up work after the first public snapshot added the low-band sweep and gain-matching fix (Sections 3.9–3.10), the held-out low-band test (Section 3.11), leave-one-track-out rule replay, track-clustered confidence intervals, additional peak/SNR fields, and report/CLI guards. The sanitized site data files are under `docs/data/`.
 
 ### 2.2 Metrics and alignment {#metrics}
 
@@ -56,7 +56,7 @@ Snapshot note (2026-12-26): the public site lives in `docs/` and serves only the
 - **Per-band metrics:** nine bands from Sub <60 Hz through Air 20–24 kHz.
 - **Alignment:** FFT cross-correlation on a high-energy probe (12 s, search up to ±8 s), then crop to overlap and gain-match. Known real lags: `9f0iRfOBb6A` −13, `OrhLn2XjMa8` 0, `RJzS9DuzalA` −112114, `U0jcdVHbgcM` +544, `V2uscv1zIds` 0, `Y9CSY2Yu94Q` +503 samples.
 - **Gain matching in blends:** band-weighted blending matches every input to source 0 with one least-squares gain (`dsp::optimal_gain`) before mixing. A bug found by reviewer R3 skipped this step; it is fixed in `src/blend.rs` and covered by a unit test (Section 3.10).
-- **Not in the main result files:** clipped-sample share, true peak, and SNR restricted to ≤20 kHz. Reviewers flagged this as a gap (MB-06). The low-band sweep records peak and clipped-sample share for every output; all rows peak near 0.98, with zero samples above 0.99.
+- **Headroom and ≤20 kHz SNR (MB-06, added after review):** `snr_20k_db` (STFT SNR limited to 20 kHz), sample peak dBFS, 4x oversampled true-peak dBFS and share of samples above 0.99 are now recorded for every evaluated copy and fusion in `experiments/real/results.json`, the held-out low-band JSON and the controlled mix study. They describe the raw estimate before the production peak guard; `audio-reconstruct` scales peaks above 0.99 to 0.98 before writing. `snr_20k_db` uses the same 2048-bin f32 STFT as EW-LSD, so it shares that band limit and a numerical roundoff floor (about 35–40 dB when loud >20 kHz error content is present). Archived UnCodec/filtered study rows predate these fields and cannot be rerun here. The six-song low-band sweep outputs peak near 0.98 with zero samples above 0.99.
 
 ### 2.3 Evaluation caution {#caution}
 
@@ -86,10 +86,10 @@ The rule blend beat the best single copy on both metrics for 6/6 songs. Its mean
 
 The project initially treated spectral-weighted blending as the better method because it targets tone error. The larger controlled matrix showed the tradeoff clearly. Across 750 set/track pairs:
 
-- Spectral-weighted minus simple average SNR: **−0.31 dB** (reported 95% CI [−0.32, −0.29]); spectral wins 16/750, average wins 734/750.
-- Spectral-weighted minus simple average EW-LSD: **−0.04 dB** (reported 95% CI [−0.04, −0.04], negative is better); spectral wins 713/750.
+- Spectral-weighted minus simple average SNR: **−0.31 dB** (track-clustered 95% CI [−0.35, −0.27]; row-level CI [−0.32, −0.29]); spectral wins 16/750, average wins 734/750.
+- Spectral-weighted minus simple average EW-LSD: **−0.040 dB** (track-clustered 95% CI [−0.056, −0.026], negative is better; row-level CI [−0.044, −0.036]); spectral wins 713/750, average wins 37/750.
 
-So simple average is a strong waveform baseline, while spectral fusion is better on tone error. Calling either one the winner depends on the target metric. Reviewer R2 later flagged that the overall CI bootstraps 750 correlated rows as independent while there are only 30 tracks (MB-03); the direction is likely real, but the interval is too narrow.
+So simple average is a strong waveform baseline, while spectral fusion is better on tone error. Calling either one the winner depends on the target metric. Reviewer R2 flagged that the overall CI bootstrapped 750 correlated rows as independent while there are only 30 tracks (MB-03). The fix in `src/study.rs` adds a track-clustered percentile bootstrap (2000 resamples over the 30 tracks, so each track's 25 set rows move together). Overall and per-set JSON now contain `ci95_track_clustered` beside the row-level `ci95`; the report uses the clustered interval as primary. The direction is unchanged and the intervals widen by about 0.03 dB SNR and 0.013 dB EW-LSD. Per-set CIs remain descriptive.
 
 The null-test residual run gave another view on 30 s clips. Relative to raw Opus, spectral blending was closer on mean absolute spectral error for 6/6 songs (+8.87% to +27.61% recovered) and on outside-±3 dB cell share for 6/6 (+14.46% to +39.45%). Simple average was closer on mean error for 5/6 (+18.55% to +27.79%), but worse on `RJzS9DuzalA` (−6.07%). Spectral had lower mean |Δ| on 4/6 songs; simple average had lower mean |Δ| on `U0jcdVHbgcM` and `Y9CSY2Yu94Q`.
 
@@ -129,7 +129,7 @@ Controlled rule results (20 s clips, 30 tracks):
 | rule_no_opus | mp3_128 + vorbis_128 | 25.62 | +0.87 | 23/30 | 0.44 | −0.11 | 27/30 |
 | rule_mp3_opus | mp3_128 + opus_128 | 25.92 | +1.13 | 25/30 | 0.27 | −0.10 | 30/30 |
 
-The FDK row is important: when FDK AAC is available, the rule improves tone error on 28/30 tracks but loses waveform SNR on 21/30. The rule is a tradeoff, not a promise to win every metric. The numbers also have a selection-leakage problem: the family profiles used to build the rule were trained on the same 30 tracks that evaluate it (MB-01). Until a leave-one-track-out or held-out profile test is run, the controlled table should be labelled **in-sample for family ordering**.
+The FDK row is important: when FDK AAC is available, the rule improves tone error on 28/30 tracks but loses waveform SNR on 21/30. The rule is a tradeoff, not a promise to win every metric. For MB-01, every rule row is now chosen with leave-one-track-out family profiles: the target track is excluded from matched-128 family statistics. Replaying `profiles::select_copies` reproduces all 150/150 stored rule rows across 30 folds; the low-band family order (mp3 > aac > vorbis > opus) and tone order (opus > vorbis > mp3 > aac) are identical in 30/30 folds (`rule_loto_audit` in `mix_study.json`; `audio-lab mix-study --from-rows` regenerates the summaries from tracked rows). Audio scoring never used family stats, so this removes direct selection leakage. It does not make these 30 tracks a fresh corpus: family ordering was still developed on them, so external confirmation on new tracks remains open.
 
 Other controlled mix sets showed that combining more codecs helps when the members are strong and carry different errors. For example, at 128 kbps:
 
@@ -151,6 +151,8 @@ Full-song real results (`experiments/real/results.json`) for the six valid songs
 | `Y9CSY2Yu94Q` | 17.17 | 0.673 | 20.06 (+2.89) | 0.467 (+30.68%) |
 
 Rule vs raw Opus: SNR +0.75 to +3.95 dB on 6/6; EW-LSD error reduced 5.69–34.81% on 6/6. The gains are real on these files, but this is six songs from one platform, and the Orh reference caveat applies.
+
+**Headroom and ≤20 kHz SNR (MB-06).** Rerunning the real-song study with the new metric fields left every SNR and EW-LSD value unchanged and added peak, true-peak, clipped-share and `SNR ≤20 kHz` fields to every copy and fusion. Raw rule-blend outputs exceed 0 dBFS on 6/6 songs: sample peaks 0.76–2.92 dBFS, 4x true peaks 0.86–2.92 dBFS, and shares of samples above 0.99 from 0.005% to 0.287%. Production `audio-reconstruct` scales peaks above 0.99 to 0.98 before writing; because SNR and EW-LSD are computed after optimal gain matching, that scalar guard does not change the table above. `SNR ≤20 kHz` is 1.1–2.1 dB above full-band SNR. The full report flags `OrhLn2XjMa8` in the real tables and prints a per-song headroom/≤20 kHz table.
 
 ### 3.6 Reference-free selection (`refblend`) {#refblend}
 
@@ -247,7 +249,22 @@ The gain is not uniform across songs:
 
 **The gain bug.** The band-weighted production pipeline did not gain-normalize inputs. Mixing the baseline directly with the raw AAC copy produced a much worse result on `9f0iRfOBb6A`: SNR 23.752 dB / EW-LSD 0.477 dB versus the 26.039 / 0.225 baseline. Pre-scaling the raw AAC copy to the baseline with one least-squares gain fixed it (27.108 / 0.211). The sweep above uses that gain-match workaround. After the review, `src/blend.rs` was changed to apply `dsp::optimal_gain` to every input against source 0 before band-weighted mixing, and a unit test now covers the case. `presets/rule-v1.json` is unchanged (whole-file spectral-weighted fusion). Archived filtered rows (Section 3.9) predate the sweep and agree with it within 0.01 dB for raw AAC below 1000 Hz (20.836 vs 20.832 dB SNR).
 
-**Decision: do not auto-promote.** The low-band result is strong enough to justify a candidate config near 750–1000 Hz once gain matching is in place, but not to replace the frozen rule. Cutoffs were tuned on the same six single-platform songs, there is no held-out open set, there is no listening evidence, and one song loses SNR at every cutoff. Model air add-ons and the 2000 Hz upper end stay out. Section 8 lists the held-out test.
+**Initial decision: do not auto-promote.** The six-song sweep made the low-band branch worth a predeclared held-out test, but cutoffs were tuned on the same six single-platform songs, there was no listening evidence, and one song lost SNR at every cutoff. Model air add-ons and the 2000 Hz upper end stayed out. Section 3.11 reports that held-out test: it failed.
+
+### 3.11 Held-out low-band test: the six-song gain did not transfer {#low-band-heldout}
+
+`audio-lab lowband-heldout` tests the predeclared cutoff from Section 3.10 on the locked 15 dev / 15 test split of the 30 controlled tracks (MUSDB18-CC30, first 20 s, non-commercial research subset). The baseline is `presets/rule-v1.json` on `aac_ff_128` + `opus_128`; it matches the mix-study `rule_aac_ff_opus_128` set exactly (25.201 dB SNR / 0.297 dB EW-LSD). Each variant starts from that rule blend, aligns the raw `aac_ff_128` copy to it, and uses band-weighted fusion (60 Hz crossover): raw AAC below the cutoff, the rule above it. Both inputs are gain-matched before band fusion. The full results, per-track rows and headroom fields are in `research/experiments/lowband-heldout-results.json`. Confidence intervals are track-clustered bootstraps (2000 resamples); each track contributes one pair per cutoff.
+
+| Cutoff | ΔSNR dB | 95% CI | ΔEW-LSD dB | 95% CI | SNR wins | LSD wins | Both wins | Test ΔSNR dB | Test both |
+|---|---:|---|---:|---|---:|---:|---:|---:|---:|
+| 250 Hz | −0.004 | [−0.155, +0.147] | +0.0155 | [+0.0107, +0.0208] | 14/30 | 1/30 | 1/30 | −0.129 | 0/15 |
+| 500 Hz | −0.420 | [−0.654, −0.191] | +0.0345 | [+0.0265, +0.0432] | 8/30 | 0/30 | 0/30 | −0.503 | 0/15 |
+| 750 Hz | −0.780 | [−1.087, −0.487] | +0.0501 | [+0.0401, +0.0613] | 7/30 | 0/30 | 0/30 | −0.821 | 0/15 |
+| **1000 Hz (predeclared)** | **−0.949** | **[−1.259, −0.655]** | **+0.0594** | **[+0.0483, +0.0724]** | **4/30** | **0/30** | **0/30** | **−1.011** | **0/15** |
+| 1500 Hz | −1.176 | [−1.481, −0.876] | +0.0729 | [+0.0594, +0.0877] | 3/30 | 0/30 | 0/30 | −1.240 | 0/15 |
+| 2000 Hz | −1.358 | [−1.670, −1.053] | +0.0843 | [+0.0688, +0.1015] | 3/30 | 0/30 | 0/30 | −1.427 | 0/15 |
+
+At the predeclared 1000 Hz cutoff, the raw-AAC low band was worse than the frozen rule on both metrics: ΔSNR −0.949 dB (CI [−1.259, −0.655]), ΔEW-LSD +0.0594 dB (CI [0.0483, 0.0724]), SNR wins 4/30, EW-LSD wins 0/30, both-metric wins 0/30. The test split was slightly worse than dev (test ΔSNR −1.011 dB, both 0/15; dev ΔSNR −0.887 dB). Every cutoff from 250 to 2000 Hz made tone error worse (LSD wins 0–1/30) and every cutoff above 250 Hz made SNR worse; at 250 Hz SNR was near neutral (−0.004 dB, CI crosses zero) but EW-LSD still worsened (+0.0155 dB, CI [0.0107, 0.0208]). The direction agrees across dev and test splits for both metrics at every cutoff. Raw outputs on these clips stayed below full scale (max true peak −0.24 dBFS, zero samples above 0.99). **Decision:** the low-band branch is not promoted; the frozen rule stays in production. This is a negative transfer result: a cutoff tuned on six full real songs did not help on 30 other clips from a different dataset.
 
 ---
 
@@ -257,8 +274,8 @@ The gain is not uniform across songs:
 2. **There is no single metric winner.** Simple waveform averaging wins SNR often (734/750 controlled pairs; 4.19 dB mean gain over Opus on `9f0iRfOBb6A`), while spectral blending wins EW-LSD (713/750). The rule is a tone-weighted compromise, not a universal best.
 3. **Codec behavior is structured and repeatable in the matrix.** At 128 kbps, band SNR profiles differ substantially by codec family and encoder: low frequencies favor AAC (especially FDK in this matrix), high frequencies favor Opus for EW-LSD and Vorbis/AAC for 16–20 kHz SNR. This is not random per-song noise; it follows the codecs’ design choices. How far that generalizes beyond these 30 MUSDB18-HQ tracks and six real songs is still open.
 4. **Neural restoration is not a drop-in win.** UnCodec improved raw AAC tone error but did not beat the rule on either average metric; blending before or after the model did not beat the rule on both means. Model outputs also add synthetic >20 kHz content that the tone metric ignores.
-5. **The raw-AAC-low effect is the strongest lead but still unproven.** Across the full sweep every cutoff from 100 to 1500 Hz improved both mean metrics; 2000 Hz lost tone quality. At 1000 Hz the mean gain is +0.537 dB SNR / −0.0140 dB EW-LSD (median +0.440 / −0.0158, 5/6 both-metric wins), and leave-one-song-out selection picks 1000 Hz in every fold. But the same six songs were used to choose and score it, `RJzS9DuzalA` loses SNR at every cutoff, and there is no held-out open test set yet. The gain-matching bug found along the way is fixed.
-6. **Small sample and missing controls.** Six real songs, one platform, one seed for the model, no listening responses, no true-peak or clipping fields in most result files (the low-band sweep does record them), a reported CI that ignores track clustering, and an Orh reference decode error. These limit public claims.
+5. **The raw-AAC-low lead failed held-out validation.** On the six real songs every cutoff from 100 to 1500 Hz improved both mean metrics, and at 1000 Hz the mean gain was +0.537 dB SNR / −0.0140 dB EW-LSD (5/6 both wins). But that cutoff was tuned on the same six songs. On 30 controlled tracks the predeclared 1000 Hz variant lost on both metrics: ΔSNR −0.949 dB (CI [−1.259, −0.655]), ΔEW-LSD +0.0594 dB (CI [0.0483, 0.0724]), 0/30 both-metric wins; the test split lost by −1.011 dB. Every cutoff hurt tone error. The low-band branch is not promoted; the gain-matching bug found along the way remains fixed.
+6. **Small sample and remaining gaps.** Six real songs from one platform, one seed for the archived model, no listening responses, no cleared/open-license lossless held-out audio (the held-out low-band test used controlled MUSDB18 clips), and an Orh reference decode glitch. Track-clustered CIs, leave-one-track-out rule replay, and peak/≤20 kHz fields for rerunnable results are now in place; archived model rows still lack the new fields, and the 30 controlled tracks remain one corpus.
 
 ---
 
@@ -294,27 +311,27 @@ Six reviewers audited the public snapshot: R1 data integrity, R2 methods and bia
 
 - **Data integrity (R1):** numbers and baselines are internally consistent: the six-song rule baseline matches `experiments/real/results.json` to six decimals and lags match; UnCodec/filtered tables recompute exactly; mix/refblend/validation counts agree. High issue **DI-01**: `.gitignore` hid core result and manifest JSON files (`experiments/real/results.json`, listening manifests/answer keys, MUSDB manifests) from the public checkout. Fix: track the JSON/Markdown while keeping audio ignored. Also **DI-02** untracked profile results; **DI-03** listening pages are local-only but not labelled; **DI-04** UnCodec sections need “shelved” wording (this paper and site add it); **DI-05** two study schemas use `song` vs `id`; **DI-06** README profile count wording.
 - **Methods and bias (R2):** **MB-01** rule family profiles and evaluation reuse the same 30 tracks (selection leakage); controlled rule tables should be marked in-sample until a leave-one-track-out/held-out rerun. **MB-02** filtered band cutoffs were tuned on the same six songs and only selected variants were archived; mark exploratory and run a full sweep with held-out selection. **MB-03** the overall 95% CI treats 750 correlated rows as independent; rescore with trust in the direction, but use a track-clustered bootstrap. **MB-04** “66 songs” in refblend is 66 dataset-song cases across 36 unique tracks. **MB-05** six real songs from one platform, 20 s controlled clips, no listening responses; soften population claims. **MB-06** full-band SNR versus ≤20 kHz EW-LSD mismatch, missing clipping/true-peak fields, and Orh reference error need explicit reporting. **MB-07** the old Python-era `AUDIT_AND_VALIDATION_PLAN.md` is stale and should be marked historical.
-- **Architecture (R4):** the original code was one 10.8k-line binary with no library target; the blend pipeline was duplicated in `profiles.rs`; there was no config/band-weighted fusion. The merged CLI split adds `src/lib.rs`, production `audio-reconstruct` (`average`, `blend --config` with band-weighted configs), research `audio-lab`, and `presets/rule-v1.json` (PR #2; the suite now has 12 passing unit tests). Remaining test gaps: audio I/O end-to-end, clipping, CLI errors, shared STFT/band tables.
+- **Architecture (R4):** the original code was one 10.8k-line binary with no library target; the blend pipeline was duplicated in `profiles.rs`; there was no config/band-weighted fusion. The merged CLI split adds `src/lib.rs`, production `audio-reconstruct` (`average`, `blend --config` with band-weighted configs), research `audio-lab`, and `presets/rule-v1.json` (PR #2). The suite now has **30 passing tests**: 24 unit tests (fusion methods, weights, short/silent inputs, metrics, config parsing, gain matching, leave-one-track-out selection) and 6 CLI/audio integration tests under `tests/cli.rs` (WAV I/O, peak guard, missing files, invalid configs, analyze arguments, full-report guards and flags; ffmpeg-dependent cases skip cleanly when ffmpeg is absent). Remaining: STFT/band tables are still repeated in a few modules.
 - **Publication and audio (R5):** no audio bytes or model weights are tracked; 1,346 local audio files (~18.9 GB) are untracked. Risks: 46 tracked files contain local paths and four tracked HTML reports contain `<audio>` elements pointing to local files; do not publish them. `.gitignore` should ignore model weights and restrict `docs/audio` to cleared lossless audio plus manifest. Public site: no real-song playback; charts/spectrograms only; synthetic audio is generated from the project and can be used with CC0 license.
-- **Reproducibility (R6):** clean-checkout `cargo test --offline` and `cargo build --release --offline` passed at the initial snapshot; key numbers trace to JSON. **R6-001** missing tracked source JSON (same as DI-01); **R6-002** `full-report` exited 0 with missing inputs and overwrote the tracked report with “0 valid real platform songs”; fix needed before public docs; **R6-003** local-data commands fail on clean checkout without audio/datasets/yt-dlp; **R6-006** small wording drift: UnCodec raw Opus gain is +0.302 dB (not +0.303), and cutoff range is 19.94–21.63 kHz (not only 20.6–21.6); **R6-007** model results are archive-only and not offline-regenerable. Old local zips are stale snapshots and should not be released untreated.
+- **Reproducibility (R6):** clean-checkout `cargo test --offline` and `cargo build --release --offline` passed at the initial snapshot; key numbers trace to JSON. **R6-001** missing tracked source JSON (same as DI-01); **R6-002** `full-report` exited 0 with missing inputs and overwrote the tracked report with “0 valid real platform songs” (now fixed: required-input validation, working `--out-md`/`--out-html`, atomic temp+rename writes); **R6-003** local-data commands fail on clean checkout without audio/datasets/yt-dlp; **R6-006** small wording drift: UnCodec raw Opus gain is +0.302 dB (not +0.303), and cutoff range is 19.94–21.63 kHz (not only 20.6–21.6); **R6-007** model results are archive-only and not offline-regenerable. Old local zips are stale snapshots and should not be released untreated.
 
 **What was fixed for the public snapshot and site**
 
 - **Tracked source JSON (DI-01, DI-02, R6-001, MB-09):** result JSON, manifests, provenance and profile metadata are now tracked; audio, model weights and local-only HTML reports stay ignored. Profile count wording is corrected to 36 tracks / 600 entries (DI-06); refblend is 66 dataset-song cases across 36 unique tracks (MB-04); the raw Opus model gain is +0.302 dB, not +0.303 (R6-006).
 - **Publication hygiene (PA-01 to PA-04, R6-004):** local filesystem paths were sanitized in tracked files (`git grep` now finds none); the four tracked HTML profile reports with `<audio>` controls were removed from the index and ignored; model weight extensions and model folders are ignored. The site emits `<audio>` elements only on `audio.html`, hosts only the synthetic CC0 files under `docs/audio/synthetic/`, lists every file with SHA-256 in `docs/audio/manifest.json`, and runs a CI audio gate. Listening-test pages are local-only and labelled that way (DI-03).
 - **Shelved model status (DI-04, R6-007):** UnCodec is labelled shelved in README, paper and site. Its results stay as archived evidence; no model code, checkpoints or runtime are part of the product.
-- **Product/research split (ARCH-001 to 003):** PR #2 added `src/lib.rs`, production `audio-reconstruct` (`average`, `blend --config`), research `audio-lab` and `presets/rule-v1.json`. Unit tests grew from 5 to 12, including band gain matching.
+- **Product/research split and tests (ARCH-001 to 003, ARCH-010):** PR #2 added `src/lib.rs`, production `audio-reconstruct` (`average`, `blend --config`), research `audio-lab` and `presets/rule-v1.json`. Unit tests grew from 5 to 12, including band gain matching, and then to 24 unit + 6 integration tests (30 total) with `tests/cli.rs`.
 - **Gain matching and low-band sweep (MB-02, R3):** `src/blend.rs` now matches every band-weighted input to source 0. The full cutoff sweep, partial-weight check and leave-one-song-out selection are archived in `research/experiments/low-band-results.json`.
 - **Claim wording (MB-05, MB-08, MB-10, R6-003, R6-008):** the paper and site say “beats the best single copy on the tested songs”, separate full-song and 30 s clip baselines, state the six-song/one-platform limit near each claim, mark the old Python-era audit plan as historical (MB-07), and document which data is local-only.
+- **Review follow-ups (MB-01, MB-02, MB-03, MB-06, MB-08, ARCH-010, R6-002):** added leave-one-track-out rule replay (150/150 rows matched across 30 folds, family order stable) and `mix-study --from-rows`; added a track-clustered bootstrap and made clustered CIs primary in the report; added `snr_20k_db`, sample peak, 4x true peak and clipped-share fields, reran the real-song study without changing SNR/EW-LSD, and flagged Orh; ran the predeclared held-out low-band test (failed on both metrics, not promoted); changed report wording from “verified end to end” to replayed rule choices; made `full-report` validate required inputs, honour `--out-md`/`--out-html`, write temp+rename and skip side files for custom outputs; added 6 CLI/audio integration tests.
 
 **What remains open**
 
-- **MB-01:** controlled family profiles and rule evaluation reuse the same 30 tracks. Controlled rule tables are labelled in-sample until a leave-one-track-out or held-out rerun.
-- **MB-02 (held-out part):** the sweep is complete, but cutoffs were chosen on the same six songs. A predeclared cutoff rule and a held-out cleared/open audio set are still needed before promotion.
-- **MB-03:** the reported 95% CIs treat 750 correlated rows as independent; use a track-clustered bootstrap.
-- **MB-06:** general result files still lack clipping/true-peak fields and SNR ≤20 kHz; the low-band sweep records peak and clipped share.
-- **R6-002:** `full-report` still needs an input guard and implemented output flags before it is safe on an incomplete checkout.
-- **ARCH-010:** audio I/O, CLI and pipeline integration tests are still thin; there is no end-to-end audio test in CI.
+- **MB-01 (external part):** leave-one-track-out replay covers the same 30 controlled tracks; a fresh cleared/open corpus is still needed to test family ordering independently.
+- **MB-02 (open audio):** the held-out test used controlled MUSDB18 clips (non-commercial), not a cleared/open-license set; no listening test exists.
+- **MB-05:** six single-platform real songs and 20 s controlled clips remain a small sample; no listener responses.
+- **MB-06 (archived rows):** UnCodec/filtered study rows cannot be rerun here and still lack peak/≤20 kHz fields; the Orh full-song row stays flagged.
+- **ARCH-009 / R6-003:** data-rebuild commands still require local audio, datasets and yt-dlp; report generation is guarded now, but other writers are not all atomic.
 
 Audit trail: review PRs #1, #3, #4, #5, #6 and #8, paper PR #7, CLI split PR #2, and the follow-up fix commit `494a1c9`. Reviewer R3 also confirmed the low-band gain bug and supplied the sweep; R1 confirmed the arithmetic of the six-song tables; R6 confirmed a clean-checkout build and test pass.
 
@@ -325,7 +342,7 @@ Audit trail: review PRs #1, #3, #4, #5, #6 and #8, paper PR #7, CLI split PR #2,
 Code uses Rust; audio decode/encode uses `ffmpeg`/`ffprobe`; platform ingest uses local `bin/yt-dlp` (not tracked).
 
 ```bash
-# Build and test the crate (12 unit tests)
+# Build and test the crate (24 unit tests + 6 CLI integration tests; ffmpeg cases skip if absent)
 cargo test --offline
 cargo build --release --offline
 
@@ -339,6 +356,8 @@ cargo build --release --offline
 ./target/release/audio-lab reconstruct --method spectral-weighted \
   --reference reference.flac --out blend.wav song.fmt140.m4a song.fmt251.webm
 ./target/release/audio-lab real-study
+./target/release/audio-lab mix-study --from-rows
+./target/release/audio-lab lowband-heldout   # needs local controlled dataset audio
 ./target/release/audio-lab refblend --threads 8
 ./target/release/audio-lab full-report
 
@@ -362,10 +381,10 @@ Data reproduction limits:
 
 ## 8. Open questions and planned tests {#open-questions}
 
-1. **Low-band held-out validation (sweep complete; held-out test open).** The full cutoff sweep, partial-weight check, leave-one-song-out selection and gain-matching fix are done (Section 3.10). Next: predeclare a cutoff rule (750–1000 Hz candidate; 2000 Hz and model air add-ons excluded), test the frozen rule against raw AAC below the cutoff on a held-out clearly licensed lossless set, report per-song losses (`RJzS9DuzalA` loses SNR at every cutoff), add song-level uncertainty, and check clipping/true peak and full-band versus ≤20 kHz SNR.
+1. **Low-band branch closed on controlled data; open on cleared audio.** The six-song sweep stays archived as exploratory evidence, and the predeclared 1000 Hz test on 30 controlled tracks failed on both metrics (Section 3.11). Keep raw-AAC low band out of production. Revisit only on a fresh cleared/open-license lossless set with predeclared rules and blind listening.
 2. **Residual correlation.** Compute per-band and per-frame ρ between AAC−FLAC and Opus−FLAC; test H2–H4 (the 3 dB bound, frequency-dependent weights, transients).
 3. **Mid/Side test.** Compare L/R and M/S blending for H5; check whether side-channel gains are real and phase-safe.
-4. **Metric repairs.** Add clipping/peak fields, SNR≤20 kHz, and a note on Orh’s reference error; rerun controlled profiles with leave-one-track-out and cluster bootstrap by track.
+4. **Independent rule confirmation.** Replay the frozen rule and rule selection on a fresh cleared/open lossless set with fixed profiles; the current leave-one-track-out replay (150/150 rows) only covers the same 30 controlled tracks.
 5. **Cleared/open audio.** Add a small set of clearly licensed lossless music/voice recordings plus the project synthetic sample, kept separate from real-song results, so claims can be tested beyond six songs and the public site can offer lawful audio demos.
 6. **Listening tests.** Collect blind responses for rule versus average versus band hybrid; metrics alone are not proof of audible benefit.
 7. **Independent real copies.** Different uploads, CD rips, remasters and genres; test start-offset and clip-window sensitivity.

@@ -81,7 +81,7 @@
    "when": "Milestone",
    "question": "Can a small reference-free rule pick the low-band and high-band sources?",
    "change": "Pick the family with the best matched-128 low-band SNR for the low role, and a different family with the lowest EW-LSD <=20 kHz for the high role; take the highest-bitrate copy in each family; fuse with spectral-weighted. Shipped as presets/rule-v1.json.",
-   "result": "On six real songs the rule beats raw Opus on both metrics 6/6 and beats the best single copy on both metrics 6/6 (+1.06 dB SNR, -0.15 dB EW-LSD). Controlled family ordering is in-sample (MB-01).",
+   "result": "On six real songs the rule beats raw Opus on both metrics 6/6 and beats the best single copy on both metrics 6/6 (+1.06 dB SNR, -0.15 dB EW-LSD). Controlled rule choices replay with leave-one-track-out profiles (150/150 rows; family order stable in 30/30 folds, MB-01), on the same 30-track corpus.",
    "metrics": {
     "snr_db": 20.2953,
     "lsd_ew20_db": 0.5645,
@@ -196,10 +196,10 @@
    "stage": "Stage 9",
    "title": "Raw AAC low-band sweep",
    "status": "exploratory",
-   "when": "Latest experiment",
+   "when": "Earlier experiment",
    "question": "Where should the raw AAC low band stop, and does the gain survive held-out song selection?",
    "change": "Swept cutoffs 100-2000 Hz using a gain-matched raw AAC input, tested partial weights at 500 Hz, ran leave-one-song-out selection, and fixed the band-weighted CLI gain bug afterwards. Archived all 12 variants.",
-   "result": "All cutoffs 100-1500 Hz improve both mean metrics; 2000 Hz harms tone error. Best at 1000 Hz: 20.832 dB SNR, 0.550 dB EW-LSD (+0.537 / -0.0140), median +0.440 / -0.0158, 5/6 both-metric wins. Leave-one-song-out picks 1000 Hz in every fold. RJzS9DuzalA loses SNR at every cutoff (-0.27 to -0.32 dB).",
+   "result": "All cutoffs 100-1500 Hz improve both mean metrics; 2000 Hz harms tone error. Best at 1000 Hz: 20.832 dB SNR, 0.550 dB EW-LSD (+0.537 / -0.0140), median +0.440 / -0.0158, 5/6 both-metric wins. Leave-one-song-out picks 1000 Hz in every fold. RJzS9DuzalA loses SNR at every cutoff (-0.27 to -0.32 dB). The held-out test on 30 controlled tracks later failed on both metrics (Stage 10).",
    "metrics": {
     "snr_db": 20.8322,
     "lsd_ew20_db": 0.5505,
@@ -240,6 +240,58 @@
    "source": "src/blend.rs"
   },
   {
+   "id": "low-band-heldout",
+   "stage": "Stage 10",
+   "title": "Held-out low-band test: no transfer",
+   "status": "negative",
+   "when": "Follow-up test",
+   "question": "Does the six-song raw-AAC low-band gain hold on other tracks at the predeclared 1000 Hz cutoff?",
+   "change": "Ran the rule baseline and raw-AAC low-band variants (250-2000 Hz; predeclared primary 1000 Hz; 60 Hz crossover) on 30 controlled tracks, 15 dev / 15 test, first 20 s, AAC ffmpeg 128k + Opus 128k. Added SNR <=20 kHz, sample/4x true peak and clipped-share fields.",
+   "result": "At 1000 Hz both metrics got worse than the rule: ΔSNR -0.949 dB (track-clustered 95% CI [-1.259, -0.655]), ΔEW-LSD +0.0594 dB (CI [+0.0483, +0.0724]), 0/30 both-metric wins; test split ΔSNR -1.011 dB. Every cutoff hurt EW-LSD; 250 Hz was near-neutral on SNR but still worse on EW-LSD. Raw outputs stayed below full scale (max true peak -0.24 dBFS; no samples above 0.99).",
+   "metrics": {
+    "snr_db": null,
+    "lsd_ew20_db": null,
+    "note": "held-out delta at 1000 Hz: SNR -0.95 dB, EW-LSD +0.059 dB"
+   },
+   "links": [
+    {
+     "label": "Paper section",
+     "href": "paper.html#low-band-heldout"
+    },
+    {
+     "label": "Open questions",
+     "href": "open-questions.html"
+    }
+   ],
+   "source": "research/experiments/lowband-heldout-results.json"
+  },
+  {
+   "id": "review-fixes",
+   "stage": "Fix",
+   "title": "Clustered CIs, rule replay, metrics and report guard",
+   "status": "shipped",
+   "when": "Review follow-up",
+   "question": "How wide are the uncertainty intervals once tracks are the resampling unit, and can the report silently use bad inputs?",
+   "change": "Added a track-clustered bootstrap and used it as the primary CI; added mix-study --from-rows and a leave-one-track-out rule replay; added SNR <=20 kHz, sample/4x true peak and clipped-share metrics; full-report now validates inputs, honors --out-md/--out-html and writes temp+rename; added CLI/audio integration tests.",
+   "result": "Overall paired CIs widened to ΔSNR -0.31 dB (95% CI [-0.35, -0.27]) and ΔEW-LSD -0.040 dB (CI [-0.056, -0.026]). Rule replay matches 150/150 rows. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; Orh is flagged in the report.",
+   "metrics": {
+    "snr_db": null,
+    "lsd_ew20_db": null,
+    "note": "30 tests pass (24 unit + 6 CLI/audio integration)"
+   },
+   "links": [
+    {
+     "label": "Paper review fixes",
+     "href": "paper.html#reviews"
+    },
+    {
+     "label": "Review status",
+     "href": "reviews.html"
+    }
+   ],
+   "source": "src/study.rs; src/metrics.rs; src/full_report.rs; tests/cli.rs"
+  },
+  {
    "id": "product-split",
    "stage": "Fix",
    "title": "Product and research split",
@@ -247,11 +299,11 @@
    "when": "PR #2",
    "question": "Can the production tool stay small and free of model code?",
    "change": "Added src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and the frozen preset. Removed tracked HTML reports from the index. Sanitized local paths.",
-   "result": "The production path has no model dependency. The products are two binaries built from one package; unit tests cover metrics, blending, config parsing and gain matching.",
+   "result": "The production path has no model dependency. The products are two binaries built from one package; unit and integration tests cover metrics, blending, config parsing, gain matching, audio I/O and CLI guards.",
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "cargo test --offline passing (12 tests)"
+    "note": "cargo test --offline passing (30 tests)"
    },
    "links": [
     {
@@ -264,16 +316,16 @@
   {
    "id": "open-retest",
    "stage": "Next",
-   "title": "Open audio retest and uncertainty",
+   "title": "Open audio retest and listening",
    "status": "planned",
    "when": "Planned",
-   "question": "Does the raw-AAC low-band gain hold on new music with a predeclared cutoff?",
-   "change": "Add a small cleared/open lossless test set, predeclare the cutoff rule, report song-level clustered uncertainty and add blind listening responses.",
-   "result": "Not started. Production stays on the frozen rule until a replacement wins a fair held-out test.",
+   "question": "Do rule gains and any alternative hold on clearly licensed music with independent copies and listener responses?",
+   "change": "Add a small cleared/open lossless test set and independent real copies; collect blind listening responses; measure residual correlation (H2-H4).",
+   "result": "Not started. The predeclared low-band held-out test ran on controlled tracks and failed (Stage 10). Production stays on the frozen rule until a replacement wins a fair held-out test on both metrics.",
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "held-out test pending"
+    "note": "held-out low-band done (negative); independent audio and listening pending"
    },
    "links": [
     {

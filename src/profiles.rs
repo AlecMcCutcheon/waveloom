@@ -731,3 +731,66 @@ pub fn run_profile_reconstruct(args: &[String]) -> Result<(), String> {
     println!("wrote {} and {}", flac.display(), dir.join(format!("{}.json", out_name)).display());
     Ok(())
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn entry(song: &str, family: &str, low: f64, lsd: f64) -> Value {
+        json!({
+            "category": "codec",
+            "source": "controlled_validation_lossy",
+            "song": song,
+            "lineage": song,
+            "family": family,
+            "target_kbps": 128,
+            "lsd_ew20_db": lsd,
+            "cutoff_hz": 18000.0,
+            "snr_db": 30.0,
+            "bitrate_kbps": 128.0,
+            "bands": [{"snr_db": low}, {"snr_db": low}, {"snr_db": low}],
+        })
+    }
+
+    fn option(index: usize, family: &str) -> CopyOption {
+        CopyOption {
+            index,
+            label: format!("{}_128", family),
+            family: family.to_string(),
+            encoder_id: format!("{}|test", family),
+            bitrate_kbps: 128.0,
+            target_kbps: Some(128),
+        }
+    }
+
+    #[test]
+    fn select_copies_excludes_target_track_from_family_stats() {
+        // Track t1 has an unusually high mp3 low-band score. With t1 included,
+        // mp3 wins the low role; with t1 excluded (as for the target itself),
+        // mp3 drops below opus and opus takes the low role.
+        let profiles = json!({"all_entries": [
+            entry("t1", "mp3", 100.0, 2.0),
+            entry("t1", "opus", 20.0, 0.5),
+            entry("t2", "mp3", 10.0, 2.0),
+            entry("t2", "opus", 20.0, 0.5),
+            entry("t3", "mp3", 10.0, 2.0),
+            entry("t3", "opus", 20.0, 0.5),
+        ]});
+        let copies = vec![option(0, "mp3"), option(1, "opus")];
+
+        let global = select_copies(&profiles, &copies, None, None, "tone");
+        assert_eq!(global.low_family.as_deref(), Some("mp3"));
+        assert_eq!(global.high_family.as_deref(), Some("opus"));
+        assert_eq!(global.stats["mp3"].n, 3);
+
+        let loto = select_copies(&profiles, &copies, Some("t1"), Some("t1"), "tone");
+        assert_eq!(loto.low_family.as_deref(), Some("opus"));
+        assert_eq!(loto.high_family.as_deref(), Some("mp3"));
+        assert_eq!(loto.stats["mp3"].n, 2, "target track must not contribute to its own family stats");
+        assert_eq!(loto.stats["opus"].n, 2);
+        assert!((loto.stats["mp3"].low_band_snr_db - 10.0).abs() < 1e-9);
+        assert_eq!(loto.low_index, Some(1));
+        assert_eq!(loto.high_index, Some(0));
+    }
+}

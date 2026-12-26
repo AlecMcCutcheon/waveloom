@@ -102,6 +102,7 @@ def main() -> None:
     filtered = load("experiments/studies/uncodec_filtered.json")
     mix = load("experiments/studies/mix_study.json")
     lowband = load("research/experiments/low-band-results.json")
+    lowband_heldout = load("research/experiments/lowband-heldout-results.json")
     null = load("experiments/listening_real/null/manifest.json")
     visqol = load("experiments/validation/results/visqol_fusion.json")
     syn_rows = jloadl("experiments/studies/synthetic_rows.jsonl")
@@ -253,6 +254,66 @@ def main() -> None:
             "per_song": per_song,
         })
     lb_best = next(v for v in lb_variants if v["id"] == "rawlow_1000")
+
+    def rnd(obj, nd=5):
+        if isinstance(obj, bool) or obj is None or isinstance(obj, str):
+            return obj
+        if isinstance(obj, (int, float)):
+            return round(obj, nd)
+        if isinstance(obj, list):
+            return [rnd(x, nd) for x in obj]
+        if isinstance(obj, dict):
+            return {k: rnd(v, nd) for k, v in obj.items()}
+        return obj
+
+    AG_KEYS = [
+        "n_tracks", "base_snr_db_mean", "base_lsd_ew20_db_mean", "base_snr_20k_db_mean",
+        "base_max_true_peak_dbfs", "base_max_clipped_share_gt_099",
+        "snr_db_mean", "lsd_ew20_db_mean", "snr_20k_db_mean",
+        "delta_snr_db_mean", "delta_snr_ci95_track_clustered",
+        "delta_lsd_db_mean", "delta_lsd_ci95_track_clustered",
+        "snr_wins_vs_base", "lsd_wins_vs_base", "both_beats_base",
+        "max_peak_dbfs", "max_true_peak_dbfs", "tracks_with_clipped_samples_gt_099",
+        "max_clipped_share_gt_099",
+    ]
+
+    def heldout_agg(a):
+        return {k: rnd(a.get(k)) for k in AG_KEYS if k in a}
+
+    heldout_results = []
+    for _, v in sorted(lowband_heldout["results"].items(), key=lambda kv: kv[1]["cutoff_hz"]):
+        heldout_results.append({
+            "cutoff_hz": v["cutoff_hz"],
+            "all": heldout_agg(v["all"]),
+            "dev": heldout_agg(v["dev"]),
+            "test": heldout_agg(v["test"]),
+            "delta_snr_sign_agrees_dev_test": v.get("delta_snr_sign_agrees_dev_test"),
+            "delta_lsd_sign_agrees_dev_test": v.get("delta_lsd_sign_agrees_dev_test"),
+        })
+    heldout_primary = next(v for v in heldout_results if v["cutoff_hz"] == 1000)
+    heldout_max_tp = max(
+        [t["base"]["true_peak_dbfs"] for t in lowband_heldout["tracks"]]
+        + [v["true_peak_dbfs"] for t in lowband_heldout["tracks"] for v in t["variants"]]
+    )
+    heldout_data = {
+        "source": "research/experiments/lowband-heldout-results.json",
+        "status": "negative - not promoted",
+        "dataset": lowband_heldout.get("dataset"),
+        "n_tracks": lowband_heldout.get("n_tracks"),
+        "n_dev": lowband_heldout.get("n_dev"),
+        "n_test": lowband_heldout.get("n_test"),
+        "seconds_per_track": lowband_heldout.get("seconds_per_track"),
+        "copies": lowband_heldout.get("copies"),
+        "baseline": lowband_heldout.get("baseline"),
+        "variant": lowband_heldout.get("variant"),
+        "predeclared_primary_cutoff_hz": lowband_heldout.get("predeclared_primary_cutoff_hz"),
+        "predeclared_note": lowband_heldout.get("predeclared_note"),
+        "aggregation": lowband_heldout.get("aggregation"),
+        "primary": heldout_primary,
+        "results": heldout_results,
+        "max_true_peak_dbfs": r(heldout_max_tp, 4),
+        "tracks_with_clipped_samples_gt_099": sum(1 for t in lowband_heldout["tracks"] if t["base"]["clipped_share_gt_099"] > 0),
+    }
     lowband_data = {
         "schema_version": 1,
         "generated": generated,
@@ -283,6 +344,7 @@ def main() -> None:
         },
         "leave_one_song_out": lowband.get("leave_one_song_out"),
         "findings": lowband.get("findings"),
+        "heldout": heldout_data,
     }
     write("docs/data/lowband.json", lowband_data)
 
@@ -416,10 +478,10 @@ def main() -> None:
                 "href": "paper.html#real-songs",
             },
             {
-                "kicker": "Best low-band follow-up", "value": "+0.54 dB",
-                "unit": "SNR, raw AAC below 1000 Hz",
-                "detail": f"EW-LSD -0.014 dB; 5/6 songs win both metrics; median +0.440 dB. Exploratory: cutoff tuned on the same six songs. {next(x for x in lowband['findings'] if 'RJzS9DuzalA loses SNR' in x)}",
-                "href": "experiments.html#low-band",
+                "kicker": "Held-out low-band test", "value": f"{heldout_primary['all']['delta_snr_db_mean']:+.2f} dB",
+                "unit": "Δ SNR at predeclared 1000 Hz, 30 tracks",
+                "detail": f"Raw AAC below 1000 Hz lost on both metrics vs the frozen rule: Δ EW-LSD {heldout_primary['all']['delta_lsd_db_mean']:+.3f} dB, {heldout_primary['all']['both_beats_base']}/30 both-metric wins; test split Δ SNR {heldout_primary['test']['delta_snr_db_mean']:+.2f} dB. Not promoted.",
+                "href": "experiments.html#low-band-heldout",
             },
             {
                 "kicker": "Neural model (shelved)", "value": "+0.149 dB",
@@ -452,9 +514,9 @@ def main() -> None:
                 "href": "experiments.html#uncodec",
             },
             {
-                "title": "Raw AAC lows are the strongest lead, still unproven",
-                "text": "Below 1000 Hz, raw AAC gives +0.537 dB SNR and -0.0140 dB EW-LSD on average (5/6 both). Leave-one-song-out picks 1000 Hz in every fold, but all six songs are from the same platform and the cutoff was tuned on them. It needs a held-out cleared/open test set.",
-                "href": "open-questions.html",
+                "title": "Raw AAC lows failed the held-out test",
+                "text": f"The six-song sweep looked positive at 1000 Hz (+0.537 dB SNR), but on 30 controlled tracks the same variant lost on both metrics: ΔSNR {heldout_primary['all']['delta_snr_db_mean']:+.3f} dB (95% CI [{heldout_primary['all']['delta_snr_ci95_track_clustered'][0]:+.3f}, {heldout_primary['all']['delta_snr_ci95_track_clustered'][1]:+.3f}]), ΔEW-LSD {heldout_primary['all']['delta_lsd_db_mean']:+.4f} dB, {heldout_primary['all']['both_beats_base']}/30 both-metric wins. Frozen rule stays in production.",
+                "href": "experiments.html#low-band-heldout",
             },
         ],
         "datasets": {
@@ -471,6 +533,25 @@ def main() -> None:
             "median_delta_snr_db": lb_best["median_delta_snr_db"], "median_delta_lsd_db": lb_best["median_delta_lsd_db"],
             "wins_both": lb_best["both_metric_wins"], "n": 6,
             "loso_cutoff_every_fold_hz": 1000,
+        },
+        "low_band_heldout": {
+            "cutoff_hz": 1000,
+            "n_tracks": lowband_heldout.get("n_tracks"),
+            "n_dev": lowband_heldout.get("n_dev"),
+            "n_test": lowband_heldout.get("n_test"),
+            "delta_snr_db": heldout_primary["all"]["delta_snr_db_mean"],
+            "delta_snr_ci95": heldout_primary["all"]["delta_snr_ci95_track_clustered"],
+            "delta_lsd_db": heldout_primary["all"]["delta_lsd_db_mean"],
+            "delta_lsd_ci95": heldout_primary["all"]["delta_lsd_ci95_track_clustered"],
+            "wins_both": heldout_primary["all"]["both_beats_base"],
+            "snr_wins": heldout_primary["all"]["snr_wins_vs_base"],
+            "lsd_wins": heldout_primary["all"]["lsd_wins_vs_base"],
+            "test_delta_snr_db": heldout_primary["test"]["delta_snr_db_mean"],
+            "test_delta_snr_ci95": heldout_primary["test"]["delta_snr_ci95_track_clustered"],
+            "test_delta_lsd_db": heldout_primary["test"]["delta_lsd_db_mean"],
+            "test_both_wins": heldout_primary["test"]["both_beats_base"],
+            "max_true_peak_dbfs": heldout_data["max_true_peak_dbfs"],
+            "split_source": "MUSDB18-CC30 controlled tracks, 15 dev / 15 test",
         },
         "sources": {
             "real": "docs/data/real.json",
@@ -575,7 +656,7 @@ def main() -> None:
         "note": "Mean per-band SNR and EW-LSD. Real rows are full-song means over six songs; controlled rows are 20 s clips over 30 tracks. Band energy weighting differs by song, so compare rows within a group.",
         "real": real_bands,
         "controlled_128": ctrl_bands,
-        "controlled_128_note": "In-sample for family ordering: the rule profiles were built from the same 30 tracks (MB-01).",
+        "controlled_128_note": "Rule rows use leave-one-track-out family profiles (150/150 replayed). The 30 controlled tracks are still one corpus; see MB-01.",
     })
 
     # -------------------------------------------------------- codec profiles
@@ -727,11 +808,23 @@ def main() -> None:
             }
         mix_sets.append(entry)
 
-    paired_all = mix.get("paired_spectral_minus_waveform", {}).get("all", {})
+    paired_all = mix.get("paired_spectral_minus_waveform", {}).get("overall", {})
     paired = {}
     for key, val in paired_all.items():
         if isinstance(val, dict):
-            paired[key] = {k: (r(v, 3) if isinstance(v, (int, float)) else v) for k, v in val.items()}
+            entry = {}
+            for k, v in val.items():
+                if isinstance(v, list):
+                    entry[k] = [r(x, 4) if isinstance(x, float) else x for x in v]
+                elif isinstance(v, float):
+                    entry[k] = r(v, 4)
+                else:
+                    entry[k] = v
+            paired[key] = entry
+        elif isinstance(val, float):
+            paired[key] = r(val, 4)
+        else:
+            paired[key] = val
 
     null_rows = []
     for t in null.get("tracks", []):
@@ -794,11 +887,20 @@ def main() -> None:
             "decision": "Keep the simple rule for real songs; keep refblend as a reference-free study tool.",
         },
         "mix": {
-            "note": "Controlled 30 tracks, 20 s clips, 25 encoding-availability sets x 2 fusion methods. In-sample for family ordering (MB-01).",
+            "note": "Controlled 30 tracks, 20 s clips, 25 encoding-availability sets x 2 fusion methods. Rule rows use leave-one-track-out family profiles (150/150 replayed; family order stable in 30/30 folds).",
             "n_tracks": mix.get("n_tracks"), "seconds_per_track": mix.get("seconds_per_track"),
             "sets": mix_sets,
             "paired_spectral_minus_waveform": paired,
-            "synthetic_paired": mix.get("synthetic", {}).get("paired_spectral_minus_waveform", {}).get("all"),
+            "rule_loto_audit": {
+                "rule_rows_checked": mix.get("rule_loto_audit", {}).get("rule_rows_checked"),
+                "rule_rows_matched": mix.get("rule_loto_audit", {}).get("rule_rows_matched"),
+                "folds": mix.get("rule_loto_audit", {}).get("folds"),
+                "all_matched": mix.get("rule_loto_audit", {}).get("all_matched"),
+                "low_band_order_counts": mix.get("rule_loto_audit", {}).get("low_band_order_counts"),
+                "tone_order_counts": mix.get("rule_loto_audit", {}).get("tone_order_counts"),
+                "method": mix.get("rule_loto_audit", {}).get("method"),
+            },
+            "synthetic_paired": mix.get("synthetic", {}).get("paired_spectral_minus_waveform", {}).get("overall"),
         },
         "visqol": {
             "note": visqol.get("note"),
@@ -858,14 +960,14 @@ def main() -> None:
         "DI-06": ("Addressed", "Profiles are described as 36 tracks / 600 entries; refblend as 66 cases / 36 unique tracks."),
     }
     mb_status = {
-        "MB-01": ("Open - labelled in-sample", "Controlled rule tables and family profiles are marked in-sample. A leave-one-track-out or held-out rerun is still needed."),
-        "MB-02": ("Partly addressed", "The full cutoff sweep and leave-one-song-out selection are archived. Cutoffs were still chosen on the same six songs; label exploratory."),
-        "MB-03": ("Open", "Intervals remain descriptive; replace with a track-clustered bootstrap."),
+        "MB-01": ("Addressed for direct leakage", "Rule choices replayed with leave-one-track-out profiles: 150/150 rows match and family order is unchanged in 30/30 folds. The same 30 tracks remain the only controlled corpus, so external confirmation is still open."),
+        "MB-02": ("Addressed - held-out test negative", "Predeclared 1000 Hz raw-AAC low band tested on 30 controlled tracks (15 dev / 15 test): ΔSNR -0.95 dB (CI -1.26 to -0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins. Not promoted."),
+        "MB-03": ("Addressed", "Track-clustered bootstrap added and used as the primary CI: ΔSNR -0.31 dB (CI -0.35 to -0.27), ΔEW-LSD -0.040 dB (CI -0.056 to -0.026), with 750 pairs from 30 tracks. Row-level CIs stay in JSON, labelled."),
         "MB-04": ("Addressed in wording", "Refblend counts 66 dataset-song cases across 36 unique tracks."),
         "MB-05": ("Acknowledged", "Every claim states six single-platform real songs and 20 s controlled clips."),
-        "MB-06": ("Partly addressed", "Low-band sweep reports peak and clipped-sample share; general results still pair full-band SNR with <=20 kHz EW-LSD."),
+        "MB-06": ("Mostly addressed", "Rerunnable JSON now records SNR <=20 kHz, sample peak, 4x true peak and clipped share >0.99; report adds headroom table and flags Orh. Raw real rule blends exceed full scale and rely on the production 0.98 guard. Archived model rows cannot be rerun and still lack these fields."),
         "MB-07": ("Addressed", "The old Python-era audit plan is marked historical."),
-        "MB-08": ("Addressed in wording", "Site says 'beats the best single copy on the tested songs', not 'verified'."),
+        "MB-08": ("Addressed in wording", "Full report now says 'Rule choices replayed with leave-one-track-out profiles'; site keeps 'beats the best single copy on the tested songs'."),
         "MB-09": ("Addressed", "Real results and null-test manifests are tracked."),
         "MB-10": ("Addressed", "Full-song and 30 s clip baselines are labelled separately."),
     }
@@ -873,13 +975,13 @@ def main() -> None:
         "ARCH-001": ("Addressed (PR #2)", "Added src/lib.rs and separate audio-reconstruct and audio-lab binaries."),
         "ARCH-002": ("Addressed (PR #2)", "Production and profile paths share the pipeline; inputs are gain-matched."),
         "ARCH-003": ("Addressed (PR #2)", "Added band-weighted config v1 and presets/rule-v1.json."),
-        "ARCH-010": ("Partly addressed", "Unit tests grew to 12 (including band gain matching); audio I/O and CLI integration tests are still open."),
+        "ARCH-010": ("Addressed", "30 tests pass: 24 unit tests (fusion methods, weights, short/silent inputs, metrics, config, LOTO selection) and 6 CLI/audio integration tests under tests/cli.rs (ffmpeg-gated audio I/O, peak guard, CLI errors, full-report guard and flags)."),
         "ARCH-012": ("Partly addressed", "presets/rule-v1.json and presets/README.md document the frozen preset."),
     }
     r6_status = {
         "R6-001": ("Addressed", "Result JSON and manifests are tracked; audio remains ignored."),
-        "R6-002": ("Open", "full-report still needs an input guard and working output flags."),
-        "R6-003": ("Partly addressed", "README explains local-only data; rebuild commands still need local audio."),
+        "R6-002": ("Addressed", "full-report validates required inputs, exits non-zero with a clear message when they are missing, honours --out-md/--out-html, writes temp+rename, and skips profile HTML/manifest for custom outputs. Covered by unit and CLI tests."),
+        "R6-003": ("Partly addressed", "Report rebuild commands now use audio-lab; data commands still need local audio."),
         "R6-004": ("Addressed", "Local paths and stale localhost URLs removed from docs."),
         "R6-005": ("Addressed", "Zip snapshots are ignored and not released."),
         "R6-006": ("Addressed", "Corrected to +0.302 dB raw Opus gain and 19.94-21.63 kHz mean cutoff range."),
@@ -924,12 +1026,12 @@ def main() -> None:
         },
         {
             "id": "R2", "name": "Methods and bias", "report": "research/reviews/methods-bias.md",
-            "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Confirmed the arithmetic; flagged that controlled family profiles reuse the 30 evaluation tracks, filtered cutoffs were tuned on the same six songs, and 750 correlated rows were bootstrapped as independent.",
+            "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Follow-ups: rule replay with leave-one-track-out profiles matches 150/150 rows; track-clustered CIs replace row-level inference; the predeclared 1000 Hz low-band test lost on 30 held-out controlled tracks. External held-out audio and listening responses remain open.",
             "issues": norm_issues(mb, mb_status),
         },
         {
             "id": "R3", "name": "Low-band experiment", "report": "research/reviews/low-band-experiments.md",
-            "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gives +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). RJzS9DuzalA loses SNR at every cutoff.",
+            "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gave +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). The cutoff did not transfer: on 30 held-out controlled tracks the predeclared 1000 Hz variant lost on both metrics (ΔSNR -0.95 dB; 0/30 both wins), so raw AAC low band stays exploratory.",
             "issues": [
                 {"id": "R3-1", "severity": "high", "title": "Band-weighted mix did not gain-match inputs",
                  "status": "Addressed", "note": "src/blend.rs now applies dsp::optimal_gain to every input against source 0; unit test added.",
@@ -944,7 +1046,7 @@ def main() -> None:
         },
         {
             "id": "R4", "name": "Architecture and tests", "report": "research/reviews/architecture.md",
-            "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests and CI remain thin.",
+            "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests now cover audio I/O, CLI errors, config and fusion edges, and the full-report guard (30 tests); CI runs tests, release build and site checks.",
             "issues": norm_issues(arch, arch_status),
         },
         {
@@ -954,7 +1056,7 @@ def main() -> None:
         },
         {
             "id": "R6", "name": "Reproducibility and claims", "report": "research/reviews/reproducibility.md",
-            "summary": "Clean-checkout build and tests passed; key numbers trace to JSON. Flagged untracked source JSON, full-report overwriting results on incomplete checkouts, local-data rebuild commands, stale docs and small claim drift (+0.302 dB, cutoff range).",
+            "summary": "Clean-checkout build and tests passed; key numbers trace to JSON. Flagged untracked source JSON, full-report overwriting results on incomplete checkouts, local-data rebuild commands, stale docs and small claim drift (+0.302 dB, cutoff range). Follow-up: full-report now guards inputs, honours output flags and writes atomically; report commands use audio-lab. Local audio is still required for data regeneration.",
             "issues": norm_issues(r6, r6_status),
         },
     ]
@@ -1003,7 +1105,7 @@ def main() -> None:
             "status": "kept baseline", "when": "Milestone",
             "question": "Can a small reference-free rule pick the low-band and high-band sources?",
             "change": "Pick the family with the best matched-128 low-band SNR for the low role, and a different family with the lowest EW-LSD <=20 kHz for the high role; take the highest-bitrate copy in each family; fuse with spectral-weighted. Shipped as presets/rule-v1.json.",
-            "result": "On six real songs the rule beats raw Opus on both metrics 6/6 and beats the best single copy on both metrics 6/6 (+1.06 dB SNR, -0.15 dB EW-LSD). Controlled family ordering is in-sample (MB-01).",
+            "result": "On six real songs the rule beats raw Opus on both metrics 6/6 and beats the best single copy on both metrics 6/6 (+1.06 dB SNR, -0.15 dB EW-LSD). Controlled rule choices replay with leave-one-track-out profiles (150/150 rows; family order stable in 30/30 folds, MB-01), on the same 30-track corpus.",
             "metrics": {"snr_db": rule_snr, "lsd_ew20_db": rule_lsd, "note": "six real songs, full song"},
             "links": [{"label": "Preset", "href": "../presets/rule-v1.json"}, {"label": "Paper section", "href": "paper.html#real-songs"}],
             "source": "experiments/real/results.json; presets/rule-v1.json",
@@ -1050,10 +1152,10 @@ def main() -> None:
         },
         {
             "id": "low-band", "stage": "Stage 9", "title": "Raw AAC low-band sweep",
-            "status": "exploratory", "when": "Latest experiment",
+            "status": "exploratory", "when": "Earlier experiment",
             "question": "Where should the raw AAC low band stop, and does the gain survive held-out song selection?",
             "change": "Swept cutoffs 100-2000 Hz using a gain-matched raw AAC input, tested partial weights at 500 Hz, ran leave-one-song-out selection, and fixed the band-weighted CLI gain bug afterwards. Archived all 12 variants.",
-            "result": f"All cutoffs 100-1500 Hz improve both mean metrics; 2000 Hz harms tone error. Best at 1000 Hz: {lb_best['mean_snr_gain_db']:.3f} dB SNR, {lb_best['mean_lsd_ew20_db']:.3f} dB EW-LSD ({lb_best['delta_snr_db']:+.3f} / {lb_best['delta_lsd_db']:+.4f}), median +0.440 / -0.0158, 5/6 both-metric wins. Leave-one-song-out picks 1000 Hz in every fold. RJzS9DuzalA loses SNR at every cutoff (-0.27 to -0.32 dB).",
+            "result": f"All cutoffs 100-1500 Hz improve both mean metrics; 2000 Hz harms tone error. Best at 1000 Hz: {lb_best['mean_snr_gain_db']:.3f} dB SNR, {lb_best['mean_lsd_ew20_db']:.3f} dB EW-LSD ({lb_best['delta_snr_db']:+.3f} / {lb_best['delta_lsd_db']:+.4f}), median +0.440 / -0.0158, 5/6 both-metric wins. Leave-one-song-out picks 1000 Hz in every fold. RJzS9DuzalA loses SNR at every cutoff (-0.27 to -0.32 dB). The held-out test on 30 controlled tracks later failed on both metrics (Stage 10).",
             "metrics": {"snr_db": lb_best["mean_snr_gain_db"], "lsd_ew20_db": lb_best["mean_lsd_ew20_db"], "note": "raw AAC <1000 Hz"},
             "links": [{"label": "Low-band report", "href": "../research/reviews/low-band-experiments.md"},
                       {"label": "Paper section", "href": "paper.html#low-band"}],
@@ -1070,22 +1172,42 @@ def main() -> None:
             "source": "src/blend.rs",
         },
         {
+            "id": "low-band-heldout", "stage": "Stage 10", "title": "Held-out low-band test: no transfer",
+            "status": "negative", "when": "Follow-up test",
+            "question": "Does the six-song raw-AAC low-band gain hold on other tracks at the predeclared 1000 Hz cutoff?",
+            "change": "Ran the rule baseline and raw-AAC low-band variants (250-2000 Hz; predeclared primary 1000 Hz; 60 Hz crossover) on 30 controlled tracks, 15 dev / 15 test, first 20 s, AAC ffmpeg 128k + Opus 128k. Added SNR <=20 kHz, sample/4x true peak and clipped-share fields.",
+            "result": f"At 1000 Hz both metrics got worse than the rule: ΔSNR {heldout_primary['all']['delta_snr_db_mean']:+.3f} dB (track-clustered 95% CI [{heldout_primary['all']['delta_snr_ci95_track_clustered'][0]:+.3f}, {heldout_primary['all']['delta_snr_ci95_track_clustered'][1]:+.3f}]), ΔEW-LSD {heldout_primary['all']['delta_lsd_db_mean']:+.4f} dB (CI [{heldout_primary['all']['delta_lsd_ci95_track_clustered'][0]:+.4f}, {heldout_primary['all']['delta_lsd_ci95_track_clustered'][1]:+.4f}]), {heldout_primary['all']['both_beats_base']}/30 both-metric wins; test split ΔSNR {heldout_primary['test']['delta_snr_db_mean']:+.3f} dB. Every cutoff hurt EW-LSD; 250 Hz was near-neutral on SNR but still worse on EW-LSD. Raw outputs stayed below full scale (max true peak {heldout_max_tp:+.2f} dBFS; no samples above 0.99).",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": f"held-out delta at 1000 Hz: SNR {heldout_primary['all']['delta_snr_db_mean']:+.2f} dB, EW-LSD {heldout_primary['all']['delta_lsd_db_mean']:+.3f} dB"},
+            "links": [{"label": "Paper section", "href": "paper.html#low-band-heldout"}, {"label": "Open questions", "href": "open-questions.html"}],
+            "source": "research/experiments/lowband-heldout-results.json",
+        },
+        {
+            "id": "review-fixes", "stage": "Fix", "title": "Clustered CIs, rule replay, metrics and report guard",
+            "status": "shipped", "when": "Review follow-up",
+            "question": "How wide are the uncertainty intervals once tracks are the resampling unit, and can the report silently use bad inputs?",
+            "change": "Added a track-clustered bootstrap and used it as the primary CI; added mix-study --from-rows and a leave-one-track-out rule replay; added SNR <=20 kHz, sample/4x true peak and clipped-share metrics; full-report now validates inputs, honors --out-md/--out-html and writes temp+rename; added CLI/audio integration tests.",
+            "result": f"Overall paired CIs widened to ΔSNR {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['mean']:+.2f} dB (95% CI [{mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][0]:+.2f}, {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][1]:+.2f}]) and ΔEW-LSD {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['mean']:+.3f} dB (CI [{mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][0]:+.3f}, {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][1]:+.3f}]). Rule replay matches 150/150 rows. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; Orh is flagged in the report.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "30 tests pass (24 unit + 6 CLI/audio integration)"},
+            "links": [{"label": "Paper review fixes", "href": "paper.html#reviews"}, {"label": "Review status", "href": "reviews.html"}],
+            "source": "src/study.rs; src/metrics.rs; src/full_report.rs; tests/cli.rs",
+        },
+        {
             "id": "product-split", "stage": "Fix", "title": "Product and research split",
             "status": "shipped", "when": "PR #2",
             "question": "Can the production tool stay small and free of model code?",
             "change": "Added src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and the frozen preset. Removed tracked HTML reports from the index. Sanitized local paths.",
-            "result": "The production path has no model dependency. The products are two binaries built from one package; unit tests cover metrics, blending, config parsing and gain matching.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "cargo test --offline passing (12 tests)"},
+            "result": "The production path has no model dependency. The products are two binaries built from one package; unit and integration tests cover metrics, blending, config parsing, gain matching, audio I/O and CLI guards.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "cargo test --offline passing (30 tests)"},
             "links": [{"label": "Code", "href": "../src/bin/audio-reconstruct.rs"}],
             "source": "src/blend.rs; src/bin/audio-reconstruct.rs; src/bin/audio-lab.rs",
         },
         {
-            "id": "open-retest", "stage": "Next", "title": "Open audio retest and uncertainty",
+            "id": "open-retest", "stage": "Next", "title": "Open audio retest and listening",
             "status": "planned", "when": "Planned",
-            "question": "Does the raw-AAC low-band gain hold on new music with a predeclared cutoff?",
-            "change": "Add a small cleared/open lossless test set, predeclare the cutoff rule, report song-level clustered uncertainty and add blind listening responses.",
-            "result": "Not started. Production stays on the frozen rule until a replacement wins a fair held-out test.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "held-out test pending"},
+            "question": "Do rule gains and any alternative hold on clearly licensed music with independent copies and listener responses?",
+            "change": "Add a small cleared/open lossless test set and independent real copies; collect blind listening responses; measure residual correlation (H2-H4).",
+            "result": "Not started. The predeclared low-band held-out test ran on controlled tracks and failed (Stage 10). Production stays on the frozen rule until a replacement wins a fair held-out test on both metrics.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "held-out low-band done (negative); independent audio and listening pending"},
             "links": [{"label": "Open questions", "href": "open-questions.html"}],
             "source": "PLAN.md",
         },

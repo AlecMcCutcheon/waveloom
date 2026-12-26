@@ -63,30 +63,30 @@
    "id": "R2",
    "name": "Methods and bias",
    "report": "research/reviews/methods-bias.md",
-   "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Confirmed the arithmetic; flagged that controlled family profiles reuse the 30 evaluation tracks, filtered cutoffs were tuned on the same six songs, and 750 correlated rows were bootstrapped as independent.",
+   "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Follow-ups: rule replay with leave-one-track-out profiles matches 150/150 rows; track-clustered CIs replace row-level inference; the predeclared 1000 Hz low-band test lost on 30 held-out controlled tracks. External held-out audio and listening responses remain open.",
    "issues": [
     {
      "id": "MB-01",
      "severity": "high",
      "title": "Rule profiles and controlled evaluation reuse the same 30 tracks",
-     "status": "Open - labelled in-sample",
-     "note": "Controlled rule tables and family profiles are marked in-sample. A leave-one-track-out or held-out rerun is still needed.",
+     "status": "Addressed for direct leakage",
+     "note": "Rule choices replayed with leave-one-track-out profiles: 150/150 rows match and family order is unchanged in 30/30 folds. The same 30 tracks remain the only controlled corpus, so external confirmation is still open.",
      "detail": "Controlled rule performance and family ordering are not independently validated; results can be optimistic and 'verified' wording is too strong for performance."
     },
     {
      "id": "MB-02",
      "severity": "high",
      "title": "Filtered band-hybrid cutoffs were selected on the same six songs and only selected variants are archived",
-     "status": "Partly addressed",
-     "note": "The full cutoff sweep and leave-one-song-out selection are archived. Cutoffs were still chosen on the same six songs; label exploratory.",
+     "status": "Addressed - held-out test negative",
+     "note": "Predeclared 1000 Hz raw-AAC low band tested on 30 controlled tracks (15 dev / 15 test): ΔSNR -0.95 dB (CI -1.26 to -0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins. Not promoted.",
      "detail": "Multiple cutoffs tested on six songs can produce optimistic means; bootstrap CIs over six songs do not account for cutoff search. Six songs cannot establish a population regularity claim."
     },
     {
      "id": "MB-03",
      "severity": "high",
      "title": "Overall 95% CIs bootstrap 750 correlated set/track rows as independent",
-     "status": "Open",
-     "note": "Intervals remain descriptive; replace with a track-clustered bootstrap.",
+     "status": "Addressed",
+     "note": "Track-clustered bootstrap added and used as the primary CI: ΔSNR -0.31 dB (CI -0.35 to -0.27), ΔEW-LSD -0.040 dB (CI -0.056 to -0.026), with 750 pairs from 30 tracks. Row-level CIs stay in JSON, labelled.",
      "detail": "CIs are too narrow because only 30 tracks are independent and each track repeats across 25 overlapping sets; uncertainty of the spectral-vs-average tradeoff is understated."
     },
     {
@@ -109,8 +109,8 @@
      "id": "MB-06",
      "severity": "medium",
      "title": "Full-band SNR is paired with <=20 kHz EW-LSD; clipping/true peak is absent from main results and Orh has a known reference decode error",
-     "status": "Partly addressed",
-     "note": "Low-band sweep reports peak and clipped-sample share; general results still pair full-band SNR with <=20 kHz EW-LSD.",
+     "status": "Mostly addressed",
+     "note": "Rerunnable JSON now records SNR <=20 kHz, sample peak, 4x true peak and clipped share >0.99; report adds headroom table and flags Orh. Raw real rule blends exceed full scale and rely on the production 0.98 guard. Archived model rows cannot be rerun and still lack these fields.",
      "detail": "Adding >20 kHz content can move SNR without changing EW-LSD<=20k; clipping or distortion could be hidden; full-song Orh numbers are affected by a known reference error."
     },
     {
@@ -126,7 +126,7 @@
      "severity": "medium",
      "title": "'Verified end to end' overstates replay of deterministic selection as performance validation",
      "status": "Addressed in wording",
-     "note": "Site says 'beats the best single copy on the tested songs', not 'verified'.",
+     "note": "Full report now says 'Rule choices replayed with leave-one-track-out profiles'; site keeps 'beats the best single copy on the tested songs'.",
      "detail": "Implementation replay is correct but is not independent evidence of rule superiority on new data."
     },
     {
@@ -151,7 +151,7 @@
    "id": "R3",
    "name": "Low-band experiment",
    "report": "research/reviews/low-band-experiments.md",
-   "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gives +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). RJzS9DuzalA loses SNR at every cutoff.",
+   "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gave +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). The cutoff did not transfer: on 30 held-out controlled tracks the predeclared 1000 Hz variant lost on both metrics (ΔSNR -0.95 dB; 0/30 both wins), so raw AAC low band stays exploratory.",
    "issues": [
     {
      "id": "R3-1",
@@ -183,7 +183,7 @@
    "id": "R4",
    "name": "Architecture and tests",
    "report": "research/reviews/architecture.md",
-   "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests and CI remain thin.",
+   "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests now cover audio I/O, CLI errors, config and fusion edges, and the full-report guard (30 tests); CI runs tests, release build and site checks.",
    "issues": [
     {
      "id": "ARCH-001",
@@ -261,8 +261,8 @@
      "id": "ARCH-010",
      "severity": "high",
      "title": "Only 5 unit tests; no audio, CLI, config or pipeline integration tests",
-     "status": "Partly addressed",
-     "note": "Unit tests grew to 12 (including band gain matching); audio I/O and CLI integration tests are still open.",
+     "status": "Addressed",
+     "note": "30 tests pass: 24 unit tests (fusion methods, weights, short/silent inputs, metrics, config, LOTO selection) and 6 CLI/audio integration tests under tests/cli.rs (ffmpeg-gated audio I/O, peak guard, CLI errors, full-report guard and flags).",
      "detail": "Tested: one lag case, two reference-leak cases, identity for spectral-fuse and waveform-avg. Untested: spectral-avg/weighted/median, weighted fusion, short/silent inputs, decode/write, config parsing, CLI parsing, output clipping, pipeline lags."
     },
     {
@@ -359,7 +359,7 @@
    "id": "R6",
    "name": "Reproducibility and claims",
    "report": "research/reviews/reproducibility.md",
-   "summary": "Clean-checkout build and tests passed; key numbers trace to JSON. Flagged untracked source JSON, full-report overwriting results on incomplete checkouts, local-data rebuild commands, stale docs and small claim drift (+0.302 dB, cutoff range).",
+   "summary": "Clean-checkout build and tests passed; key numbers trace to JSON. Flagged untracked source JSON, full-report overwriting results on incomplete checkouts, local-data rebuild commands, stale docs and small claim drift (+0.302 dB, cutoff range). Follow-up: full-report now guards inputs, honours output flags and writes atomically; report commands use audio-lab. Local audio is still required for data regeneration.",
    "issues": [
     {
      "id": "R6-001",
@@ -373,8 +373,8 @@
      "id": "R6-002",
      "severity": "high",
      "title": "full-report exits 0 on missing real results and overwrites tracked report; output flags are ignored",
-     "status": "Open",
-     "note": "full-report still needs an input guard and working output flags.",
+     "status": "Addressed",
+     "note": "full-report validates required inputs, exits non-zero with a clear message when they are missing, honours --out-md/--out-html, writes temp+rename, and skips profile HTML/manifest for custom outputs. Covered by unit and CLI tests.",
      "detail": "A user running the documented command on an incomplete checkout silently corrupts the tracked report and produces misleading public numbers."
     },
     {
@@ -382,7 +382,7 @@
      "severity": "high",
      "title": "Documented rebuild commands fail on a clean checkout without local audio, datasets and yt-dlp",
      "status": "Partly addressed",
-     "note": "README explains local-only data; rebuild commands still need local audio.",
+     "note": "Report rebuild commands now use audio-lab; data commands still need local audio.",
      "detail": "A reader cannot run the documented rebuild chain from the repo alone. Some of this is intentional (copyrighted audio must stay local), but the docs present the commands without a setup/prerequisite section."
     },
     {

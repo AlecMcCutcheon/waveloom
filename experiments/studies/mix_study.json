@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-25T00:00:18Z",
+  "generated_at": "2026-12-26T17:36:12Z",
   "methods": [
     "spectral-weighted",
     "waveform-avg"
@@ -9,11 +9,16 @@
   "paired_spectral_minus_waveform": {
     "by_set": {
       "all_five_128": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.084412,
             -0.032113
+          ],
+          "ci95_track_clustered": [
+            -0.084516,
+            -0.032672
           ],
           "mean": -0.055746,
           "spectral_wins": 30
@@ -24,17 +29,27 @@
             -0.456906,
             -0.30327
           ],
+          "ci95_track_clustered": [
+            -0.457795,
+            -0.30794
+          ],
           "mean": -0.37624,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "mix_aacfdk128_opus64": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 3,
           "ci95": [
             -0.058444,
             -0.020524
+          ],
+          "ci95_track_clustered": [
+            -0.057971,
+            -0.02001
           ],
           "mean": -0.037453,
           "spectral_wins": 27
@@ -45,17 +60,27 @@
             -0.602499,
             -0.448392
           ],
+          "ci95_track_clustered": [
+            -0.61198,
+            -0.452164
+          ],
           "mean": -0.522496,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "mix_aacff128_opus160": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 2,
           "ci95": [
             -0.039988,
             -0.017818
+          ],
+          "ci95_track_clustered": [
+            -0.040209,
+            -0.017673
           ],
           "mean": -0.028202,
           "spectral_wins": 28
@@ -66,17 +91,27 @@
             -0.256881,
             -0.142028
           ],
+          "ci95_track_clustered": [
+            -0.250843,
+            -0.143338
+          ],
           "mean": -0.194959,
           "spectral_wins": 2
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "mix_aacff128_opus64": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 3,
           "ci95": [
             -0.052947,
             -0.020603
+          ],
+          "ci95_track_clustered": [
+            -0.052979,
+            -0.020083
           ],
           "mean": -0.035246,
           "spectral_wins": 27
@@ -87,17 +122,27 @@
             -0.574435,
             -0.441391
           ],
+          "ci95_track_clustered": [
+            -0.579455,
+            -0.445239
+          ],
           "mean": -0.50405,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "mix_aacff64_opus128": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.139309,
             -0.078033
+          ],
+          "ci95_track_clustered": [
+            -0.137684,
+            -0.075829
           ],
           "mean": -0.106343,
           "spectral_wins": 30
@@ -108,17 +153,27 @@
             -0.31679,
             -0.242804
           ],
+          "ci95_track_clustered": [
+            -0.316198,
+            -0.242363
+          ],
           "mean": -0.281046,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "pair_aacfdk_mp3": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.065867,
             -0.033851
+          ],
+          "ci95_track_clustered": [
+            -0.066242,
+            -0.033586
           ],
           "mean": -0.048946,
           "spectral_wins": 30
@@ -129,17 +184,27 @@
             -0.163016,
             -0.093026
           ],
+          "ci95_track_clustered": [
+            -0.160944,
+            -0.095624
+          ],
           "mean": -0.128077,
           "spectral_wins": 4
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "pair_aacfdk_vorbis": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.047815,
             -0.026992
+          ],
+          "ci95_track_clustered": [
+            -0.047653,
+            -0.026789
           ],
           "mean": -0.036434,
           "spectral_wins": 30
@@ -150,17 +215,27 @@
             -0.18359,
             -0.052683
           ],
+          "ci95_track_clustered": [
+            -0.177787,
+            -0.048555
+          ],
           "mean": -0.11329,
           "spectral_wins": 6
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "pair_aacff_mp3": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.060393,
             -0.030335
+          ],
+          "ci95_track_clustered": [
+            -0.060663,
+            -0.030301
           ],
           "mean": -0.044258,
           "spectral_wins": 30
@@ -171,17 +246,27 @@
             -0.374525,
             -0.266259
           ],
+          "ci95_track_clustered": [
+            -0.368647,
+            -0.265898
+          ],
           "mean": -0.314424,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "pair_aacff_vorbis": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.046888,
             -0.028555
+          ],
+          "ci95_track_clustered": [
+            -0.047222,
+            -0.028259
           ],
           "mean": -0.037138,
           "spectral_wins": 30
@@ -192,17 +277,27 @@
             -0.292004,
             -0.180828
           ],
+          "ci95_track_clustered": [
+            -0.289161,
+            -0.178229
+          ],
           "mean": -0.232879,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "pair_mp3_vorbis": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.041077,
             -0.022737
+          ],
+          "ci95_track_clustered": [
+            -0.041017,
+            -0.02267
           ],
           "mean": -0.031125,
           "spectral_wins": 30
@@ -213,17 +308,27 @@
             -0.321724,
             -0.2255
           ],
+          "ci95_track_clustered": [
+            -0.318875,
+            -0.222694
+          ],
           "mean": -0.267981,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "pair_opus_vorbis": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.030097,
             -0.014775
+          ],
+          "ci95_track_clustered": [
+            -0.02977,
+            -0.014684
           ],
           "mean": -0.021563,
           "spectral_wins": 30
@@ -234,17 +339,27 @@
             -0.294788,
             -0.184044
           ],
+          "ci95_track_clustered": [
+            -0.289623,
+            -0.185029
+          ],
           "mean": -0.235553,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "quad_aacfdk_opus_mp3_vorbis": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.072929,
             -0.027265
+          ],
+          "ci95_track_clustered": [
+            -0.072421,
+            -0.02754
           ],
           "mean": -0.047733,
           "spectral_wins": 30
@@ -255,17 +370,27 @@
             -0.450469,
             -0.307929
           ],
+          "ci95_track_clustered": [
+            -0.451419,
+            -0.305797
+          ],
           "mean": -0.372021,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "quad_aacff_opus_mp3_vorbis": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.062707,
             -0.024287
+          ],
+          "ci95_track_clustered": [
+            -0.062793,
+            -0.024673
           ],
           "mean": -0.04176,
           "spectral_wins": 30
@@ -276,17 +401,27 @@
             -0.499996,
             -0.357082
           ],
+          "ci95_track_clustered": [
+            -0.495047,
+            -0.355851
+          ],
           "mean": -0.423228,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "rule_aac_fdk_opus_128": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 1,
           "ci95": [
             -0.051529,
             -0.018017
+          ],
+          "ci95_track_clustered": [
+            -0.050885,
+            -0.017977
           ],
           "mean": -0.032954,
           "spectral_wins": 29
@@ -297,17 +432,27 @@
             -0.358266,
             -0.214241
           ],
+          "ci95_track_clustered": [
+            -0.359217,
+            -0.211919
+          ],
           "mean": -0.281074,
           "spectral_wins": 1
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "rule_aac_ff_opus_128": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 2,
           "ci95": [
             -0.04561,
             -0.019726
+          ],
+          "ci95_track_clustered": [
+            -0.045936,
+            -0.019604
           ],
           "mean": -0.031628,
           "spectral_wins": 28
@@ -318,17 +463,27 @@
             -0.359997,
             -0.242372
           ],
+          "ci95_track_clustered": [
+            -0.356935,
+            -0.244198
+          ],
           "mean": -0.29722,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "rule_all_128": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 3,
           "ci95": [
             -0.03879,
             -0.013497
+          ],
+          "ci95_track_clustered": [
+            -0.038425,
+            -0.013285
           ],
           "mean": -0.024848,
           "spectral_wins": 27
@@ -339,17 +494,27 @@
             -0.403438,
             -0.287565
           ],
+          "ci95_track_clustered": [
+            -0.403194,
+            -0.287242
+          ],
           "mean": -0.342073,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "rule_mp3_opus": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 3,
           "ci95": [
             -0.03879,
             -0.013497
+          ],
+          "ci95_track_clustered": [
+            -0.038425,
+            -0.013285
           ],
           "mean": -0.024848,
           "spectral_wins": 27
@@ -360,17 +525,27 @@
             -0.403438,
             -0.287565
           ],
+          "ci95_track_clustered": [
+            -0.403194,
+            -0.287242
+          ],
           "mean": -0.342073,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "rule_no_opus": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.041077,
             -0.022737
+          ],
+          "ci95_track_clustered": [
+            -0.041017,
+            -0.02267
           ],
           "mean": -0.031125,
           "spectral_wins": 30
@@ -381,17 +556,27 @@
             -0.321724,
             -0.2255
           ],
+          "ci95_track_clustered": [
+            -0.318875,
+            -0.222694
+          ],
           "mean": -0.267981,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "same_aac_ff_fdk": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 1,
           "ci95": [
             -0.043608,
             -0.021353
+          ],
+          "ci95_track_clustered": [
+            -0.043908,
+            -0.020814
           ],
           "mean": -0.031634,
           "spectral_wins": 29
@@ -402,17 +587,27 @@
             -0.253624,
             -0.119868
           ],
+          "ci95_track_clustered": [
+            -0.249995,
+            -0.120724
+          ],
           "mean": -0.180625,
           "spectral_wins": 2
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "same_aacff_64_128": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.110778,
             -0.066569
+          ],
+          "ci95_track_clustered": [
+            -0.110879,
+            -0.064529
           ],
           "mean": -0.087437,
           "spectral_wins": 30
@@ -423,17 +618,27 @@
             -0.359661,
             -0.269047
           ],
+          "ci95_track_clustered": [
+            -0.357326,
+            -0.269132
+          ],
           "mean": -0.31516,
           "spectral_wins": 1
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "same_opus_128_160": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 7,
           "ci95": [
             -0.015871,
             -0.00344
+          ],
+          "ci95_track_clustered": [
+            -0.015585,
+            -0.003441
           ],
           "mean": -0.008957,
           "spectral_wins": 23
@@ -444,17 +649,27 @@
             -0.181497,
             -0.11842
           ],
+          "ci95_track_clustered": [
+            -0.181104,
+            -0.118245
+          ],
           "mean": -0.147109,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "same_opus_64_128": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 6,
           "ci95": [
             -0.036337,
             -0.011306
+          ],
+          "ci95_track_clustered": [
+            -0.035858,
+            -0.011022
           ],
           "mean": -0.022444,
           "spectral_wins": 24
@@ -465,17 +680,27 @@
             -0.436533,
             -0.324333
           ],
+          "ci95_track_clustered": [
+            -0.440218,
+            -0.326134
+          ],
           "mean": -0.377741,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "triple_aacfdk_opus_mp3": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 3,
           "ci95": [
             -0.080536,
             -0.029551
+          ],
+          "ci95_track_clustered": [
+            -0.079115,
+            -0.029771
           ],
           "mean": -0.0524,
           "spectral_wins": 27
@@ -486,17 +711,27 @@
             -0.500619,
             -0.332748
           ],
+          "ci95_track_clustered": [
+            -0.501622,
+            -0.335139
+          ],
           "mean": -0.411967,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "triple_aacff_opus_mp3": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 3,
           "ci95": [
             -0.066794,
             -0.025039
+          ],
+          "ci95_track_clustered": [
+            -0.066962,
+            -0.02527
           ],
           "mean": -0.043971,
           "spectral_wins": 27
@@ -507,17 +742,27 @@
             -0.530423,
             -0.383259
           ],
+          "ci95_track_clustered": [
+            -0.52439,
+            -0.383114
+          ],
           "mean": -0.450528,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       },
       "triple_aacff_opus_vorbis": {
+        "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
         "delta_lsd_spectral_minus_avg": {
           "avg_wins": 0,
           "ci95": [
             -0.049454,
             -0.02286
+          ],
+          "ci95_track_clustered": [
+            -0.049621,
+            -0.022686
           ],
           "mean": -0.034844,
           "spectral_wins": 30
@@ -528,18 +773,28 @@
             -0.414629,
             -0.273637
           ],
+          "ci95_track_clustered": [
+            -0.408776,
+            -0.271038
+          ],
           "mean": -0.338365,
           "spectral_wins": 0
         },
-        "n_pairs": 30
+        "n_pairs": 30,
+        "n_tracks": 30
       }
     },
     "overall": {
+      "ci_method": "percentile bootstrap, 2000 resamples; ci95 resamples rows, ci95_track_clustered resamples tracks",
       "delta_lsd_spectral_minus_avg": {
         "avg_wins": 37,
         "ci95": [
           -0.043743,
           -0.036392
+        ],
+        "ci95_track_clustered": [
+          -0.056099,
+          -0.026394
         ],
         "mean": -0.039961,
         "spectral_wins": 713
@@ -550,15 +805,64 @@
           -0.322686,
           -0.294463
         ],
+        "ci95_track_clustered": [
+          -0.350906,
+          -0.270634
+        ],
         "mean": -0.308726,
         "spectral_wins": 16
       },
-      "n_pairs": 750
+      "n_pairs": 750,
+      "n_tracks": 30
     }
   },
+  "regenerated_from_rows": "experiments/studies/mix_rows.jsonl",
   "rule_explanations": {
     "high_role_note": "The legacy cutoff rule is kept only as a comparison. Cutoff measures bandwidth, not perceived sound quality.",
     "selection": "Exact rule: among available families, use matched-128 controlled profiles to pick the highest low-band SNR family, then a different available family with lowest EW-LSD <=20k; take highest-bitrate copy in each family."
+  },
+  "rule_loto_audit": {
+    "all_matched": true,
+    "family_stats_mean_loto": {
+      "aac": {
+        "low_band_snr_db_mean": 30.199877,
+        "lsd_ew20_db_mean": 1.063963,
+        "n_folds": 30
+      },
+      "mp3": {
+        "low_band_snr_db_mean": 30.518113,
+        "lsd_ew20_db_mean": 1.007223,
+        "n_folds": 30
+      },
+      "opus": {
+        "low_band_snr_db_mean": 23.875883,
+        "lsd_ew20_db_mean": 0.449693,
+        "n_folds": 30
+      },
+      "vorbis": {
+        "low_band_snr_db_mean": 27.0427,
+        "lsd_ew20_db_mean": 0.630083,
+        "n_folds": 30
+      }
+    },
+    "folds": 30,
+    "low_band_order_counts": {
+      "mp3 > aac > vorbis > opus": 30
+    },
+    "low_band_top_family_counts": {
+      "mp3": 30
+    },
+    "method": "For each controlled track, matched-128 family profiles are rebuilt with that track excluded, then profiles::select_copies replays the rule on each availability set. Replayed choices are compared with mix_rows.jsonl.",
+    "mismatches": [],
+    "note": "The rows are replayed selections, not re-decoded audio: mix_rows.jsonl was produced with the same leave-one-track-out profiles, and this audit verifies the stored choices match. Audio fusion and scoring were already independent of family-profile counts.",
+    "rule_rows_checked": 150,
+    "rule_rows_matched": 150,
+    "tone_order_counts": {
+      "opus > vorbis > mp3 > aac": 30
+    },
+    "tone_top_family_counts": {
+      "opus": 30
+    }
   },
   "seconds_per_track": 20.0,
   "sets": [

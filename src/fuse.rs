@@ -452,4 +452,56 @@ mod tests {
         let out = fuse_sources(&[a.clone(), a.clone()], Method::WaveformAvg).unwrap();
         assert_eq!(out.samples, a.samples);
     }
+
+    fn max_abs_diff(a: &Audio, b: &Audio) -> f32 {
+        a.samples
+            .iter()
+            .zip(b.samples.iter())
+            .map(|(x, y)| (x - y).abs())
+            .fold(0.0f32, f32::max)
+    }
+
+    #[test]
+    fn all_spectral_methods_preserve_identical_sources_and_length() {
+        let a = signal(4800);
+        for method in [Method::SpectralAvg, Method::SpectralWeighted, Method::SpectralMedian] {
+            let out = fuse_sources(&[a.clone(), a.clone()], method).unwrap();
+            assert_eq!(out.frames(), a.frames(), "{:?} changed length", method);
+            let err = max_abs_diff(&a, &out);
+            assert!(err < 5e-3, "{:?} max_err={} ", method, err);
+        }
+    }
+
+    #[test]
+    fn weights_select_sources_and_are_validated() {
+        let a = signal(4800);
+        let mut b = signal(4800);
+        for s in &mut b.samples {
+            *s = -*s + 0.05;
+        }
+        let wavg = fuse_sources_weighted(&[a.clone(), b.clone()], Method::WaveformAvg, &[1.0, 0.0]).unwrap();
+        assert_eq!(wavg.samples, a.samples);
+        for method in [Method::SpectralWeighted, Method::SpectralAvg] {
+            let out = fuse_sources_weighted(&[a.clone(), b.clone()], method, &[1.0, 0.0]).unwrap();
+            let err = max_abs_diff(&a, &out);
+            assert!(err < 5e-3, "{:?} with zero weight on b: max_err={}", method, err);
+        }
+        assert!(fuse_sources_weighted(&[a.clone(), b.clone()], Method::WaveformAvg, &[1.0]).is_err());
+        assert!(fuse_sources_weighted(&[a.clone(), b.clone()], Method::SpectralAvg, &[0.0, 0.0]).is_err());
+        assert!(fuse_sources(&[], Method::WaveformAvg).is_err());
+    }
+
+    #[test]
+    fn short_and_silent_inputs_finish_with_finite_output() {
+        let short = signal(300);
+        let silent = Audio { samples: vec![0.0; 300 * 2] };
+        for method in [Method::WaveformAvg, Method::SpectralAvg, Method::SpectralWeighted, Method::SpectralMedian, Method::SpectralFuse] {
+            let out = fuse_sources(&[short.clone(), short.clone()], method).unwrap();
+            assert_eq!(out.frames(), 300, "{:?} changed short length", method);
+            assert!(out.samples.iter().all(|s| s.is_finite()));
+            let quiet = fuse_sources(&[silent.clone(), silent.clone()], method).unwrap();
+            assert_eq!(quiet.frames(), 300, "{:?} changed silent length", method);
+            assert!(quiet.samples.iter().all(|s| s.is_finite() && s.abs() < 1e-4), "{:?} produced {}", method, quiet.samples.iter().fold(0.0f32, |m, s| m.max(s.abs())));
+        }
+    }
 }

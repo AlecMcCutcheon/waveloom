@@ -2,7 +2,7 @@ use crate::ingest::{now_iso, sha256_file_pub};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 const METRICS_PATH: &str = "experiments/validation/results/metrics.jsonl";
 const PROFILES_PATH: &str = "experiments/profiles/profiles.json";
@@ -13,6 +13,113 @@ const REPORT_MD: &str = "experiments/validation/VALIDATION_REPORT.md";
 const REPORT_HTML: &str = "experiments/validation/report.html";
 const PROFILE_HTML: &str = "experiments/profiles/report-profiles.html";
 const MANIFEST_PATH: &str = "experiments/validation/report_manifest.json";
+/// Reference FLAC for this song has a known decode glitch around 71.9 s (MB-06).
+const ORH_SONG_ID: &str = "OrhLn2XjMa8";
+
+#[derive(Clone, Debug, PartialEq)]
+struct ReportOutputs {
+    out_md: PathBuf,
+    out_html: PathBuf,
+    /// True only when both outputs use the tracked report paths. Custom
+    /// outputs never touch the profile HTML copy or the report manifest.
+    repo_artifacts: bool,
+}
+
+fn parse_report_outputs(args: &[String]) -> Result<ReportOutputs, String> {
+    let mut out_md: Option<PathBuf> = None;
+    let mut out_html: Option<PathBuf> = None;
+    let mut i = 0usize;
+    while i < args.len() {
+        let a = &args[i];
+        let next = |i: &mut usize, flag: &str| -> Result<String, String> {
+            *i += 1;
+            args.get(*i).cloned().ok_or_else(|| format!("{} needs a value", flag))
+        };
+        if a == "-h" || a == "--help" {
+            return Err("usage: audio-lab full-report [--out-md FILE] [--out-html FILE]".into());
+        } else if a == "--out-md" {
+            out_md = Some(PathBuf::from(next(&mut i, "--out-md")?));
+        } else if let Some(v) = a.strip_prefix("--out-md=") {
+            if v.is_empty() { return Err("--out-md needs a value".into()); }
+            out_md = Some(PathBuf::from(v));
+        } else if a == "--out-html" {
+            out_html = Some(PathBuf::from(next(&mut i, "--out-html")?));
+        } else if let Some(v) = a.strip_prefix("--out-html=") {
+            if v.is_empty() { return Err("--out-html needs a value".into()); }
+            out_html = Some(PathBuf::from(v));
+        } else {
+            return Err(format!("unknown full-report option '{}'", a));
+        }
+        i += 1;
+    }
+    let md = out_md.unwrap_or_else(|| PathBuf::from(REPORT_MD));
+    let html = out_html.unwrap_or_else(|| PathBuf::from(REPORT_HTML));
+    let repo_artifacts = md == Path::new(REPORT_MD) && html == Path::new(REPORT_HTML);
+    Ok(ReportOutputs { out_md: md, out_html: html, repo_artifacts })
+}
+
+fn read_required_json(path: &str) -> Result<Value, String> {
+    let text = fs::read_to_string(path)
+        .map_err(|e| format!("required input {} could not be read: {}", path, e))?;
+    serde_json::from_str(&text)
+        .map_err(|e| format!("required input {} is not valid JSON: {}", path, e))
+}
+
+fn validate_required_inputs(
+    metrics_rows: &[Value],
+    profiles: &Value,
+    real: &Value,
+    mix: &Value,
+    visqol: &Value,
+) -> Result<(), String> {
+    let mut problems = Vec::new();
+    if metrics_rows.is_empty() {
+        problems.push(format!("{}: no metric rows (run audio-lab profiles)", METRICS_PATH));
+    }
+    let entries = profiles.get("all_entries").and_then(Value::as_array).map(|a| a.len()).unwrap_or(0);
+    if entries == 0 {
+        problems.push(format!("{}: missing or empty all_entries (run audio-lab profiles)", PROFILES_PATH));
+    }
+    let valid_songs = real
+        .get("songs")
+        .and_then(Value::as_array)
+        .map(|a| a.iter().filter(|s| s.get("status").and_then(Value::as_str) != Some("rejected_bad_reference")).count())
+        .unwrap_or(0);
+    if valid_songs == 0 {
+        problems.push(format!("{}: no valid real songs (run audio-lab real-study)", REAL_RESULTS_PATH));
+    }
+    let sets = mix.get("sets").and_then(Value::as_array).map(|a| a.len()).unwrap_or(0);
+    let paired = mix.pointer("/paired_spectral_minus_waveform/overall").is_some();
+    if sets == 0 || !paired {
+        problems.push(format!("{}: missing sets or paired overall results (run audio-lab mix-study)", MIX_PATH));
+    }
+    let vq = visqol.get("entries").and_then(Value::as_array).map(|a| a.len()).unwrap_or(0);
+    if vq == 0 {
+        problems.push(format!("{}: missing or empty entries (ViSQOL fusion output)", VISQOL_FUSION_PATH));
+    }
+    if problems.is_empty() {
+        Ok(())
+    } else {
+        Err(format!("full-report cannot run; required inputs are missing or invalid:\n  - {}", problems.join("\n  - ")))
+    }
+}
+
+/// Write through a temp file in the target directory, then rename into place.
+/// A failed run never leaves a half-written report at the destination.
+fn write_atomic(path: &Path, content: &[u8]) -> Result<(), String> {
+    let parent = path.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or_else(|| Path::new("."));
+    fs::create_dir_all(parent).map_err(|e| format!("create {}: {}", parent.display(), e))?;
+    let name = path.file_name().and_then(|s| s.to_str()).ok_or_else(|| format!("invalid output path {}", path.display()))?;
+    let tmp = parent.join(format!(".{}.tmp-{}", name, std::process::id()));
+    let res = (|| -> Result<(), String> {
+        fs::write(&tmp, content).map_err(|e| format!("write {}: {}", tmp.display(), e))?;
+        fs::rename(&tmp, path).map_err(|e| format!("rename {} to {}: {}", tmp.display(), path.display(), e))
+    })();
+    if res.is_err() {
+        let _ = fs::remove_file(&tmp);
+    }
+    res
+}
 
 #[derive(Default, Clone)]
 struct Agg {
@@ -64,12 +171,14 @@ fn md_table(headers: &[&str], rows: &[Vec<String>]) -> String {
 }
 
 fn parse_metrics() -> Result<Vec<Value>, String> {
-    let text = fs::read_to_string(METRICS_PATH).map_err(|e| format!("read {}: {}", METRICS_PATH, e))?;
+    let text = fs::read_to_string(METRICS_PATH)
+        .map_err(|e| format!("required input {} could not be read: {}", METRICS_PATH, e))?;
     let mut out = Vec::new();
     for line in text.lines() {
         let l = line.trim();
         if l.is_empty() { continue; }
-        let v: Value = serde_json::from_str(l).map_err(|e| format!("metrics json: {}", e))?;
+        let v: Value = serde_json::from_str(l)
+            .map_err(|e| format!("required input {} is not valid JSONL: {}", METRICS_PATH, e))?;
         out.push(v);
     }
     Ok(out)
@@ -260,14 +369,16 @@ fn find_by_name<'a>(fusions: &'a [Value], name: &str) -> Option<&'a Value> {
     fusions.iter().find(|f| f.get("base_name").and_then(Value::as_str) == Some(name))
 }
 
-fn run() -> Result<(), String> {
+fn run(args: &[String]) -> Result<(), String> {
+    let outputs = parse_report_outputs(args)?;
     let rows = parse_metrics()?;
     let lossy = aggregate_variants(&rows, false);
     let anchors = aggregate_variants(&rows, true);
-    let profiles: Value = fs::read_to_string(PROFILES_PATH).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
-    let real: Value = fs::read_to_string(REAL_RESULTS_PATH).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
-    let mix: Value = fs::read_to_string(MIX_PATH).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
-    let visqol: Value = fs::read_to_string(VISQOL_FUSION_PATH).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
+    let profiles = read_required_json(PROFILES_PATH)?;
+    let real = read_required_json(REAL_RESULTS_PATH)?;
+    let mix = read_required_json(MIX_PATH)?;
+    let visqol = read_required_json(VISQOL_FUSION_PATH)?;
+    validate_required_inputs(&rows, &profiles, &real, &mix, &visqol)?;
     let hybrid: Value = fs::read_to_string("experiments/validation/results/hybrid_summary.json").ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
     let neural: Value = fs::read_to_string("experiments/validation/results/neural_summary.json").ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
     let neural_visqol: Value = fs::read_to_string("experiments/validation/results/neural_visqol_summary.json").ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or(Value::Null);
@@ -294,7 +405,14 @@ fn run() -> Result<(), String> {
               format!("{}/{}", sw.get("snr_wins_vs_best").and_then(Value::as_u64).unwrap_or(0), sw.get("n").and_then(Value::as_u64).unwrap_or(0))))
     };
     if !mix.is_null() {
-        md.push_str(&format!("- **Rule verified end to end.** The rule picks from the encodings that are available. With all five 128k family copies available, it chose **{}**; with only AAC + Opus, it chose **{}**. The highest low-band-SNR family gets the low role. A different family with the lowest EW-LSD ≤20k (tone error) gets the high role.\n",
+        if let Some(a) = mix.get("rule_loto_audit") {
+            md.push_str(&format!("- **Rule choices replayed with leave-one-track-out profiles.** Stored rule rows match replayed `select_copies` choices on {}/{} rows ({} folds, all matched: {}). Each track is excluded from its own matched-128 family statistics (MB-01).\n",
+                a.get("rule_rows_matched").and_then(Value::as_u64).unwrap_or(0),
+                a.get("rule_rows_checked").and_then(Value::as_u64).unwrap_or(0),
+                a.get("folds").and_then(Value::as_u64).unwrap_or(0),
+                a.get("all_matched").and_then(Value::as_bool).unwrap_or(false)));
+        }
+        md.push_str(&format!("- **Rule picks from the encodings that are available.** With all five 128k family copies available, it chose **{}**; with only AAC + Opus, it chose **{}**. The highest low-band-SNR family gets the low role. A different family with the lowest EW-LSD ≤20k (tone error) gets the high role.\n",
             rule_summary("rule_all_128").map(|x| x.0).unwrap_or_else(|| "–".into()),
             rule_summary("rule_aac_ff_opus_128").map(|x| x.0).unwrap_or_else(|| "–".into())));
         if let Some((_, snr, dsnr, lsd, dlsd, wins)) = rule_summary("rule_all_128") {
@@ -305,10 +423,11 @@ fn run() -> Result<(), String> {
         }
         if let Some(ov) = mix.pointer("/paired_spectral_minus_waveform/overall") {
             let ds = ov.pointer("/delta_snr_spectral_minus_avg/mean").and_then(Value::as_f64);
-            let ds_ci = ov.pointer("/delta_snr_spectral_minus_avg/ci95").and_then(Value::as_array).map(|a| format!("[{}, {}]", f2(a.first().and_then(Value::as_f64)), f2(a.get(1).and_then(Value::as_f64)))).unwrap_or_default();
+            let ds_ci = ov.pointer("/delta_snr_spectral_minus_avg/ci95_track_clustered").and_then(Value::as_array).map(|a| format!("[{}, {}]", f2(a.first().and_then(Value::as_f64)), f2(a.get(1).and_then(Value::as_f64)))).unwrap_or_default();
             let dl = ov.pointer("/delta_lsd_spectral_minus_avg/mean").and_then(Value::as_f64);
-            let dl_ci = ov.pointer("/delta_lsd_spectral_minus_avg/ci95").and_then(Value::as_array).map(|a| format!("[{}, {}]", f2(a.first().and_then(Value::as_f64)), f2(a.get(1).and_then(Value::as_f64)))).unwrap_or_default();
-            md.push_str(&format!("- **Spectral-weighted is not a clear win over a simple average.** Across all paired set/track tests, spectral-weighted minus waveform-average is ΔSNR {} dB (95% CI {}) and ΔEW-LSD {} dB (95% CI {}; negative is better). Use the tradeoff, not a single “better” label.\n", signed2(ds), ds_ci, signed2(dl), dl_ci));
+            let dl_ci = ov.pointer("/delta_lsd_spectral_minus_avg/ci95_track_clustered").and_then(Value::as_array).map(|a| format!("[{}, {}]", f2(a.first().and_then(Value::as_f64)), f2(a.get(1).and_then(Value::as_f64)))).unwrap_or_default();
+            let n_tr = ov.get("n_tracks").and_then(Value::as_u64).unwrap_or(30);
+            md.push_str(&format!("- **Spectral-weighted is not a clear win over a simple average.** Across {} paired set/track tests ({} tracks), spectral-weighted minus waveform-average is ΔSNR {} dB (track-clustered 95% CI {}) and ΔEW-LSD {} dB (track-clustered 95% CI {}; negative is better). Row-level CIs are kept in the JSON; use the track-clustered CIs for inference. Use the tradeoff, not a single “better” label.\n", ov.get("n_pairs").and_then(Value::as_u64).unwrap_or(0), n_tr, signed2(ds), ds_ci, signed2(dl), dl_ci));
         }
     }
     if !visqol.is_null() {
@@ -342,6 +461,19 @@ fn run() -> Result<(), String> {
             }
         }
         md.push_str(&format!("- **Real platform copies ({} songs):** the rule pair (AAC + Opus, highest bitrate in each family) beats the best single copy on SNR for {}/{} songs and EW-LSD for {}/{} songs. Simple average beats the best single on SNR for {}/{} and EW-LSD for {}/{}.\n", n, spec_snr_wins, n, spec_lsd_wins, n, avg_snr_wins, n, avg_lsd_wins, n));
+        let mut over_peak = 0usize;
+        let mut worst_true_peak = f64::NEG_INFINITY;
+        let mut worst_clip = 0.0f64;
+        for s in &songs {
+            if let Some(m) = get_fusion(s, "rule_spectral_weighted").and_then(|f| f.get("metrics")) {
+                if vnum(m, "/peak_dbfs").unwrap_or(f64::NEG_INFINITY) > 0.0 { over_peak += 1; }
+                worst_true_peak = worst_true_peak.max(vnum(m, "/true_peak_dbfs").unwrap_or(f64::NEG_INFINITY));
+                worst_clip = worst_clip.max(vnum(m, "/clipped_share_gt_099").unwrap_or(0.0));
+            }
+        }
+        if n > 0 {
+            md.push_str(&format!("- **Raw rule-blend outputs exceed full scale on {}/{} real songs.** Worst raw true peak {:.2} dBFS; highest share of samples above 0.99 is {:.4}%. Production `audio-reconstruct` scales peaks above 0.99 to 0.98 before writing; SNR and EW-LSD are gain-invariant, so the table is unchanged by that scalar guard.\n", over_peak, n, worst_true_peak, worst_clip * 100.0));
+        }
         if !real_rejected.is_empty() {
             let notes: Vec<String> = real_rejected.iter().map(|r| format!("`{}` ({}): {}", r.get("song").and_then(Value::as_str).unwrap_or(""), r.get("title").and_then(Value::as_str).unwrap_or(""), r.pointer("/reference_check/reason").and_then(Value::as_str).unwrap_or("bad reference").trim_end_matches('.'))).collect();
             md.push_str(&format!("- **Rejected bad reference(s), not used:** {}. These folders are moved to `experiments/real_rejected/` and are excluded from real-song counts, profiles, and fusions.\n", notes.join("; ")));
@@ -451,10 +583,11 @@ fn run() -> Result<(), String> {
             let mut tbl = Vec::new();
             for (name, ptr) in [("SNR dB (positive = spectral better)", "/delta_snr_spectral_minus_avg"), ("EW-LSD ≤20k (negative = spectral better)", "/delta_lsd_spectral_minus_avg")] {
                 let ci = ov.pointer(&format!("{}/ci95", ptr)).and_then(Value::as_array).map(|a| format!("[{}, {}]", f2(a.first().and_then(Value::as_f64)), f2(a.get(1).and_then(Value::as_f64)))).unwrap_or_default();
-                tbl.push(vec![name.to_string(), signed2(vnum(ov, &format!("{}/mean", ptr))), ci, format!("{}", ov.pointer(&format!("{}/spectral_wins", ptr)).and_then(Value::as_u64).unwrap_or(0)), format!("{}", ov.pointer(&format!("{}/avg_wins", ptr)).and_then(Value::as_u64).unwrap_or(0)), format!("{}", ov.get("n_pairs").and_then(Value::as_u64).unwrap_or(0))]);
+                let tr_ci = ov.pointer(&format!("{}/ci95_track_clustered", ptr)).and_then(Value::as_array).map(|a| format!("[{}, {}]", f2(a.first().and_then(Value::as_f64)), f2(a.get(1).and_then(Value::as_f64)))).unwrap_or_default();
+                tbl.push(vec![name.to_string(), signed2(vnum(ov, &format!("{}/mean", ptr))), ci, tr_ci, format!("{}", ov.pointer(&format!("{}/spectral_wins", ptr)).and_then(Value::as_u64).unwrap_or(0)), format!("{}", ov.pointer(&format!("{}/avg_wins", ptr)).and_then(Value::as_u64).unwrap_or(0)), format!("{}", ov.get("n_pairs").and_then(Value::as_u64).unwrap_or(0))]);
             }
-            md.push_str(&md_table(&["metric", "mean spectral − avg", "bootstrap 95% CI", "spectral wins", "avg wins", "pairs"], &tbl));
-            md.push('\n');
+            md.push_str(&md_table(&["metric", "mean spectral − avg", "row-level 95% CI", "track-clustered 95% CI", "spectral wins", "avg wins", "pairs"], &tbl));
+            md.push_str("\nRow-level CIs treat the correlated set/track rows as independent; the track-clustered CI resamples the 30 tracks and is the one to trust (MB-03).\n\n");
         }
         if let Some(by) = mix.pointer("/paired_spectral_minus_waveform/by_set").and_then(Value::as_object) {
             let mut tbl = Vec::new();
@@ -464,7 +597,7 @@ fn run() -> Result<(), String> {
                 let sci = v.pointer("/delta_lsd_spectral_minus_avg/ci95").and_then(Value::as_array).map(|a| format!("[{}, {}]", f2(a.first().and_then(Value::as_f64)), f2(a.get(1).and_then(Value::as_f64)))).unwrap_or_default();
                 tbl.push(vec![sid.clone(), format!("{}", v.get("n_pairs").and_then(Value::as_u64).unwrap_or(0)), signed2(ds), format!("{}/{}", v.pointer("/delta_snr_spectral_minus_avg/spectral_wins").and_then(Value::as_u64).unwrap_or(0), v.pointer("/delta_snr_spectral_minus_avg/avg_wins").and_then(Value::as_u64).unwrap_or(0)), signed2(dl), sci, format!("{}/{}", v.pointer("/delta_lsd_spectral_minus_avg/spectral_wins").and_then(Value::as_u64).unwrap_or(0), v.pointer("/delta_lsd_spectral_minus_avg/avg_wins").and_then(Value::as_u64).unwrap_or(0))]);
             }
-            md.push_str(&md_table(&["set", "pairs", "ΔSNR spectral−avg", "SNR wins spec/avg", "ΔLSD spectral−avg", "LSD 95% CI", "LSD wins spec/avg"], &tbl));
+            md.push_str(&md_table(&["set", "pairs", "ΔSNR spectral−avg", "SNR wins spec/avg", "ΔLSD spectral−avg", "LSD row-level 95% CI", "LSD wins spec/avg"], &tbl));
             md.push('\n');
         }
         if let Some(syn) = mix.get("synthetic") {
@@ -543,8 +676,9 @@ fn run() -> Result<(), String> {
                 avg_ds.push(vnum(f, "/delta_snr_vs_best_single").unwrap_or(0.0));
                 avg_dl.push(vnum(f, "/delta_lsd_vs_best_single").unwrap_or(0.0));
             }
+            let sid_cell = if sid == ORH_SONG_ID { format!("{} †", sid) } else { sid.to_string() };
             ftbl.push(vec![
-                sid.to_string(),
+                sid_cell,
                 chosen,
                 format!("fmt{} {}", best_snr_fmt, f2(best_snr)),
                 format!("fmt{} {}", best_lsd_fmt, f2(best_lsd)),
@@ -556,7 +690,27 @@ fn run() -> Result<(), String> {
             ]);
         }
         md.push_str(&md_table(&["song", "rule-selected copies", "best single SNR (fmt)", "best single EW-LSD (fmt)", "rule spectral SNR (Δbest)", "rule spectral EW-LSD (Δbest)", "rule avg SNR (Δbest)", "rule avg EW-LSD (Δbest)", "all-5 spectral SNR (Δbest)"], &ftbl));
-        md.push('\n');
+        md.push_str("\n† `OrhLn2XjMa8` (Bully): the reference FLAC has a known decode glitch around 71.9 s. The row covers the aligned overlap and is reported with that caveat (MB-06).\n\n");
+        md.push_str("### Rule-fusion output headroom and ≤20 kHz SNR (MB-06)\n\n");
+        let mut stbl = Vec::new();
+        for s in &songs {
+            let sid = s.get("song").and_then(Value::as_str).unwrap_or("");
+            let m = get_fusion(s, "rule_spectral_weighted").and_then(|f| f.get("metrics"));
+            let flag = if sid == ORH_SONG_ID { "reference decode glitch †".to_string() } else { String::new() };
+            let pct = vnum(m.unwrap_or(&Value::Null), "/clipped_share_gt_099").map(|v| format!("{:.4}%", v * 100.0));
+            stbl.push(vec![
+                sid.to_string(),
+                f2(m.and_then(|x| vnum(x, "/snr_gain_db"))),
+                f2(m.and_then(|x| vnum(x, "/snr_20k_db"))),
+                f2(m.and_then(|x| vnum(x, "/lsd_ew20_db"))),
+                f2(m.and_then(|x| vnum(x, "/peak_dbfs"))),
+                f2(m.and_then(|x| vnum(x, "/true_peak_dbfs"))),
+                pct.unwrap_or_else(|| "–".into()),
+                flag,
+            ]);
+        }
+        md.push_str(&md_table(&["song", "full-band SNR dB", "SNR ≤20 kHz dB", "EW-LSD ≤20 kHz", "sample peak dBFS", "true peak dBFS", "samples >0.99", "flag"], &stbl));
+        md.push_str("\nPeak values describe the raw fusion output before the production peak guard. SNR and EW-LSD are computed after optimal gain matching. `SNR ≤20 kHz` uses the same 2048-bin f32 STFT as EW-LSD, so it shares the EW-LSD band limit and f32 roundoff floor; the 20–24 kHz band is listed separately in each song's JSON bands.\n\n");
         md.push_str(&format!("Mean rule-spectral delta vs best single: ΔSNR {} dB, ΔEW-LSD {} dB. Mean rule-average delta: ΔSNR {} dB, ΔEW-LSD {} dB. Positive SNR is better; negative EW-LSD is better. All songs in this table passed the reference-leak check. Real streams from one platform video can still share one master, so this is not an estimate of independent internet copies.\n\n", signed2(mean(&sum_ds)), signed2(mean(&sum_dl)), signed2(mean(&avg_ds)), signed2(mean(&avg_dl))));
         let mut special = Vec::new();
         for s in &songs {
@@ -656,6 +810,7 @@ fn run() -> Result<(), String> {
     md.push_str("- **One real song has an edit/offset mismatch.** `RJzS9DuzalA` (Kaancepts 2) reference is 12.8 s longer and starts 2.34 s after the streams (reference has trailing silence and a different start edit). The Rust aligner searches ±6 s and crops to the overlap; its metrics are valid for that overlap but the edit difference remains a real-world caveat.\n");
     md.push_str("- **Cutoff is not a quality measure.** Opus at low bitrate can show a wider measured cutoff than at high bitrate. Selection uses EW-LSD for the high role; cutoff is shown only as a bandwidth check.\n");
     md.push_str("- **Format ranks are matched.** Controlled tables compare at 128k and 160k separately, with AAC ffmpeg and AAC FDK split out.\n");
+    md.push_str("- **Metric scope (MB-06).** Full-band SNR is now reported beside SNR ≤20 kHz and EW-LSD ≤20 kHz in the JSON; sample peak, 4x true peak and share of samples above 0.99 are recorded for every evaluated output. Raw real-song rule blends exceed full scale and rely on the production peak guard. The Orh row carries a reference-glitch flag.\n");
     md.push_str("- **No listening responses yet.** A 6-track blind A/B page is ready at `experiments/listening/index.html`; collect responses before trusting small ViSQOL or LSD differences. A simple average is a strong baseline, so compare against it in every new test.\n");
     md.push_str("- **Next data to collect:** blind listening responses, independent copies (different uploads, CD rips, remasters), and more genres. Rerun `audio-reconstruct full-report` after each study.\n\n");
 
@@ -667,6 +822,7 @@ fn run() -> Result<(), String> {
         ("Active profiles", PROFILES_PATH),
         ("Real results", REAL_RESULTS_PATH),
         ("Mix study", MIX_PATH),
+        ("Low-band held-out test", "research/experiments/lowband-heldout-results.json"),
         ("Real song folders", "experiments/real/"),
         ("Rejected reference folders", "experiments/real_rejected/"),
         ("Synthetic sample", "experiments/studies/synthetic/"),
@@ -684,30 +840,99 @@ fn run() -> Result<(), String> {
         atbl.push(vec![name.to_string(), format!("`{}`", path), bytes, hash]);
     }
     md.push_str(&md_table(&["artifact", "path", "bytes", "sha256 prefix"], &atbl));
-    md.push_str("\nReproduce with the Rust binary:\n\n```bash\n./target/release/audio-reconstruct ingest --id SONG_ID --url URL --reference FILE.flac\naudio-reconstruct real-study\naudio-reconstruct mix-study --seconds 20 --threads 8\naudio-reconstruct profiles\naudio-reconstruct full-report\n```\n\n");
+    md.push_str("\nReproduce with the research binary (`audio-lab`):\n\n```bash\naudio-lab ingest --id SONG_ID --url URL --reference FILE.flac\naudio-lab real-study\naudio-lab mix-study --seconds 20 --threads 8\naudio-lab mix-study --from-rows\naudio-lab lowband-heldout\naudio-lab profiles\naudio-lab full-report\n```\n\n");
 
-    fs::write(REPORT_MD, &md).map_err(|e| format!("write {}: {}", REPORT_MD, e))?;
+    write_atomic(&outputs.out_md, md.as_bytes())?;
     let html = html_page("Audio reconstruction validation and real-copy report", &md_to_html(&md));
-    fs::write(REPORT_HTML, &html).map_err(|e| format!("write {}: {}", REPORT_HTML, e))?;
-    fs::write(PROFILE_HTML, &html).map_err(|e| format!("write {}: {}", PROFILE_HTML, e))?;
-    let manifest = serde_json::json!({
-        "generated_at": now,
-        "tool": "audio-reconstruct full-report (Rust)",
-        "reports": {"markdown": REPORT_MD, "html": REPORT_HTML, "profiles_html": PROFILE_HTML},
-        "inputs": {
-            "metrics_sha256": sha256_file_pub(Path::new(METRICS_PATH)).ok(),
-            "profiles_sha256": sha256_file_pub(Path::new(PROFILES_PATH)).ok(),
-            "real_results_sha256": sha256_file_pub(Path::new(REAL_RESULTS_PATH)).ok(),
-            "mix_study_sha256": sha256_file_pub(Path::new(MIX_PATH)).ok(),
-        },
-        "markdown_bytes": md.len(),
-        "html_bytes": html.len(),
-    });
-    fs::write(MANIFEST_PATH, serde_json::to_string_pretty(&manifest).unwrap() + "\n").map_err(|e| format!("write {}: {}", MANIFEST_PATH, e))?;
-    println!("wrote {} ({} bytes), {} ({} bytes), {}", REPORT_MD, md.len(), REPORT_HTML, html.len(), PROFILE_HTML);
+    write_atomic(&outputs.out_html, html.as_bytes())?;
+    if outputs.repo_artifacts {
+        write_atomic(Path::new(PROFILE_HTML), html.as_bytes())?;
+        let manifest = serde_json::json!({
+            "generated_at": now,
+            "tool": "audio-lab full-report (Rust)",
+            "reports": {"markdown": REPORT_MD, "html": REPORT_HTML, "profiles_html": PROFILE_HTML},
+            "inputs": {
+                "metrics_sha256": sha256_file_pub(Path::new(METRICS_PATH)).ok(),
+                "profiles_sha256": sha256_file_pub(Path::new(PROFILES_PATH)).ok(),
+                "real_results_sha256": sha256_file_pub(Path::new(REAL_RESULTS_PATH)).ok(),
+                "mix_study_sha256": sha256_file_pub(Path::new(MIX_PATH)).ok(),
+                "visqol_fusion_sha256": sha256_file_pub(Path::new(VISQOL_FUSION_PATH)).ok(),
+            },
+            "markdown_bytes": md.len(),
+            "html_bytes": html.len(),
+        });
+        write_atomic(Path::new(MANIFEST_PATH), (serde_json::to_string_pretty(&manifest).unwrap() + "\n").as_bytes())?;
+        println!("wrote {} ({} bytes), {} ({} bytes), {}", outputs.out_md.display(), md.len(), outputs.out_html.display(), html.len(), PROFILE_HTML);
+    } else {
+        println!("wrote {} ({} bytes), {} ({} bytes); custom outputs only (profile HTML and manifest not touched)", outputs.out_md.display(), md.len(), outputs.out_html.display(), html.len());
+    }
     Ok(())
 }
 
-pub fn run_full_report(_args: &[String]) -> Result<(), String> {
-    run()
+pub fn run_full_report(args: &[String]) -> Result<(), String> {
+    run(args)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    fn sargs(items: &[&str]) -> Vec<String> {
+        items.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn parse_outputs_defaults_to_repo_artifacts() {
+        let o = parse_report_outputs(&[]).unwrap();
+        assert_eq!(o.out_md, Path::new(REPORT_MD));
+        assert_eq!(o.out_html, Path::new(REPORT_HTML));
+        assert!(o.repo_artifacts);
+    }
+
+    #[test]
+    fn parse_outputs_honors_custom_flags() {
+        let o = parse_report_outputs(&sargs(&["--out-md", "/tmp/a.md", "--out-html=/tmp/a.html"])).unwrap();
+        assert_eq!(o.out_md, Path::new("/tmp/a.md"));
+        assert_eq!(o.out_html, Path::new("/tmp/a.html"));
+        assert!(!o.repo_artifacts);
+        let one = parse_report_outputs(&sargs(&["--out-md=/tmp/only.md"])).unwrap();
+        assert_eq!(one.out_html, Path::new(REPORT_HTML));
+        assert!(!one.repo_artifacts);
+        assert!(parse_report_outputs(&sargs(&["--bogus"])).is_err());
+        assert!(parse_report_outputs(&sargs(&["--out-md"])).is_err());
+    }
+
+    #[test]
+    fn guard_rejects_missing_or_empty_inputs() {
+        let err = validate_required_inputs(&[], &Value::Null, &Value::Null, &Value::Null, &Value::Null).unwrap_err();
+        for needle in [METRICS_PATH, PROFILES_PATH, REAL_RESULTS_PATH, MIX_PATH, VISQOL_FUSION_PATH] {
+            assert!(err.contains(needle), "missing {} in error: {}", needle, err);
+        }
+        let ok_metrics = vec![json!({})];
+        let ok_profiles = json!({"all_entries": [{"category": "codec"}]});
+        let ok_real = json!({"songs": [{"song": "x"}]});
+        let ok_mix = json!({"sets": [{"id": "rule_all_128"}], "paired_spectral_minus_waveform": {"overall": {}}});
+        let ok_vq = json!({"entries": [{"group": "g"}]});
+        assert!(validate_required_inputs(&ok_metrics, &ok_profiles, &ok_real, &ok_mix, &ok_vq).is_ok());
+        let bad_real = json!({"songs": [{"song": "x", "status": "rejected_bad_reference"}]});
+        assert!(validate_required_inputs(&ok_metrics, &ok_profiles, &bad_real, &ok_mix, &ok_vq).is_err());
+    }
+
+    #[test]
+    fn atomic_write_replaces_file_without_leftover_tmp() {
+        let dir = std::env::temp_dir().join(format!("waveloom-fullreport-test-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&dir);
+        let target = dir.join("nested").join("out.md");
+        write_atomic(&target, b"first").unwrap();
+        assert_eq!(fs::read_to_string(&target).unwrap(), "first");
+        write_atomic(&target, b"second").unwrap();
+        assert_eq!(fs::read_to_string(&target).unwrap(), "second");
+        let leftovers: Vec<String> = fs::read_dir(target.parent().unwrap()).unwrap()
+            .filter_map(|e| e.ok().map(|e| e.file_name().to_string_lossy().to_string()))
+            .filter(|n| n != "out.md")
+            .collect();
+        assert!(leftovers.is_empty(), "leftover files: {:?}", leftovers);
+        let _ = fs::remove_dir_all(&dir);
+    }
 }
