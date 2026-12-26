@@ -1,12 +1,13 @@
 # Audio reconstruction validation and real-copy report
 
-Generated: 2026-12-26T17:39:44Z (Rust pipeline, `audio-reconstruct full-report`)
+Generated: 2026-12-26T18:04:31Z (Rust pipeline, `audio-reconstruct full-report`)
 
 This report is generated in Rust from the controlled 30-track matrix, the Rust codec profiles, 6 valid real platform songs (1 rejected reference(s)), and the mixed-encoding studies. AudioSR is removed from the active pipeline.
 
 ## Executive summary
 
 - **Rule choices replayed with leave-one-track-out profiles.** Stored rule rows match replayed `select_copies` choices on 150/150 rows (30 folds, all matched: true). Each track is excluded from its own matched-128 family statistics (MB-01).
+- **Dev-only profiles pick the same test-track choices.** With matched-128 family stats built from the 15 dev tracks only (285 entries, no test-track data), the rule replay matches 75/75 locked test-track rule rows. Dev-only family order: low band `mp3 > aac > vorbis > opus`; tone `opus > vorbis > mp3 > aac` (MB-01 follow-up).
 - **Rule picks from the encodings that are available.** With all five 128k family copies available, it chose **mp3_128+opus_128 x30**; with only AAC + Opus, it chose **aac_ff_128+opus_128 x30**. The highest low-band-SNR family gets the low role. A different family with the lowest EW-LSD ≤20k (tone error) gets the high role.
 - **Controlled MP3 + Opus test (30 tracks, 20 s clips):** spectral-weighted SNR 25.92 dB (Δ +1.13 dB vs best single), EW-LSD 0.27 dB (Δ -0.10 dB), SNR beats best single on 25/30 tracks.
 - **Controlled YouTube-like pool (AAC ffmpeg + Opus):** SNR 25.20 dB (Δ +1.76 dB), EW-LSD 0.30 dB (Δ -0.08 dB), SNR wins 30/30. This explains the old report: AAC + Opus was the only pair supplied to that test, not a failure of the rule.
@@ -118,6 +119,23 @@ Controlled matrix test: 30 tracks, first 20 s per track, 25 sets × 2 fusion met
 | rule_mp3_opus | MP3 + Opus available | mp3_128+opus_128 ×30 | 25.92 | +1.13 | 25/30 | 0.27 | -0.10 | 30/30 |
 
 This verifies the end-to-end selection. The old report's `aac: 30` came from a test that supplied only AAC and Opus copies, so the rule could not choose MP3. When FDK AAC is one of the two available families, the rule still improves tone (28/30) but not SNR (9/30): FDK's single-copy waveform SNR is already high, so the rule is a tone/band split, not a promise to win every metric.
+
+### Rule sets by locked split (spectral-weighted)
+
+| set | split | tracks | SNR | ΔSNR vs best | SNR wins | EW-LSD | ΔLSD vs best | LSD wins |
+|---|---|---|---|---|---|---|---|---|
+| rule_all_128 | dev | 15 | 25.86 | +1.17 | 12/15 | 0.28 | -0.09 | 15/15 |
+| rule_all_128 | test | 15 | 25.98 | +1.10 | 13/15 | 0.27 | -0.10 | 15/15 |
+| rule_aac_ff_opus_128 | dev | 15 | 25.13 | +1.60 | 15/15 | 0.30 | -0.08 | 15/15 |
+| rule_aac_ff_opus_128 | test | 15 | 25.27 | +1.92 | 15/15 | 0.30 | -0.08 | 15/15 |
+| rule_aac_fdk_opus_128 | dev | 15 | 26.75 | -0.67 | 6/15 | 0.25 | -0.12 | 14/15 |
+| rule_aac_fdk_opus_128 | test | 15 | 27.02 | -1.02 | 3/15 | 0.24 | -0.12 | 14/15 |
+| rule_no_opus | dev | 15 | 25.43 | +0.74 | 11/15 | 0.49 | -0.11 | 13/15 |
+| rule_no_opus | test | 15 | 25.80 | +1.00 | 12/15 | 0.39 | -0.11 | 14/15 |
+| rule_mp3_opus | dev | 15 | 25.86 | +1.17 | 12/15 | 0.28 | -0.09 | 15/15 |
+| rule_mp3_opus | test | 15 | 25.98 | +1.10 | 13/15 | 0.27 | -0.10 | 15/15 |
+
+Dev and test splits each hold 15 tracks. Test rows are the locked test split; family profiles never use the target track, and the dev-only replay above checks that dev-track profiles alone select the same test-track pairs. The split is internal to the same 30-track corpus, so it is not external confirmation.
 
 ### When mixing helps: all controlled sets (spectral-weighted)
 
@@ -342,7 +360,7 @@ These neural results are historical; they are not part of the active pipeline.
 | Controlled metrics | `experiments/validation/results/metrics.jsonl` | 3200275 | 6be2e27bfb078ffa |
 | Active profiles | `experiments/profiles/profiles.json` | 1736613 | e05a21448ade8940 |
 | Real results | `experiments/real/results.json` | 253395 | 69493f6c208692f3 |
-| Mix study | `experiments/studies/mix_study.json` | 116353 | 08f57398e33b1a61 |
+| Mix study | `experiments/studies/mix_study.json` | 121043 | 4a5dbda820f3081e |
 | Low-band held-out test | `research/experiments/lowband-heldout-results.json` | 108062 | b8ecfe1e59f0e8a7 |
 | Real song folders | `experiments/real/` | – | – |
 | Rejected reference folders | `experiments/real_rejected/` | – | – |

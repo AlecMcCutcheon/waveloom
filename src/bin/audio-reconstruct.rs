@@ -21,6 +21,7 @@ OPTIONS:
   --out FILE           Output WAV path (default: reconstructed.wav)
   --flac               Also write a FLAC copy next to the WAV
   --seconds N          Only process the first N seconds of each input
+  --                    Treat every later argument as an input file
   -h, --help           Show this help
 
 Inputs are decoded to 48 kHz stereo through ffmpeg. For blend configs, the input
@@ -35,7 +36,24 @@ struct Opts {
     files: Vec<PathBuf>,
 }
 
-fn parse_opts(args: &[String], needs_config: bool) -> Result<Opts, String> {
+/// Result of parsing command options. Help is returned, not printed or exited,
+/// so parsing can be tested and callers decide what to do.
+enum Parsed {
+    Help,
+    Opts(Opts),
+}
+
+fn parse_seconds(v: &str) -> Result<f64, String> {
+    let sec: f64 = v
+        .parse()
+        .map_err(|_| format!("invalid --seconds value '{v}'"))?;
+    if !sec.is_finite() || sec <= 0.0 {
+        return Err("--seconds must be greater than zero".into());
+    }
+    Ok(sec)
+}
+
+fn parse_opts(args: &[String], needs_config: bool) -> Result<Parsed, String> {
     let mut opts = Opts {
         out: PathBuf::from("reconstructed.wav"),
         flac: false,
@@ -44,18 +62,29 @@ fn parse_opts(args: &[String], needs_config: bool) -> Result<Opts, String> {
         files: Vec::new(),
     };
     let mut i = 0usize;
+    let mut positional_only = false;
     while i < args.len() {
         let arg = &args[i];
+        if positional_only {
+            opts.files.push(PathBuf::from(arg));
+            i += 1;
+            continue;
+        }
+        if arg == "--" {
+            positional_only = true;
+            i += 1;
+            continue;
+        }
+        if arg == "-h" || arg == "--help" {
+            return Ok(Parsed::Help);
+        }
         let mut value = |flag: &str| -> Result<String, String> {
             i += 1;
             args.get(i)
                 .cloned()
                 .ok_or_else(|| format!("{flag} needs a value"))
         };
-        if arg == "-h" || arg == "--help" {
-            println!("{USAGE}");
-            std::process::exit(0);
-        } else if arg == "--out" {
+        if arg == "--out" {
             opts.out = PathBuf::from(value("--out")?);
         } else if let Some(v) = arg.strip_prefix("--out=") {
             opts.out = PathBuf::from(v);
@@ -67,21 +96,9 @@ fn parse_opts(args: &[String], needs_config: bool) -> Result<Opts, String> {
             opts.config = Some(PathBuf::from(v));
         } else if arg == "--seconds" {
             let v = value("--seconds")?;
-            let sec: f64 = v
-                .parse()
-                .map_err(|_| format!("invalid --seconds value '{v}'"))?;
-            if !sec.is_finite() || sec <= 0.0 {
-                return Err("--seconds must be greater than zero".into());
-            }
-            opts.seconds = Some(sec);
+            opts.seconds = Some(parse_seconds(&v)?);
         } else if let Some(v) = arg.strip_prefix("--seconds=") {
-            let sec: f64 = v
-                .parse()
-                .map_err(|_| format!("invalid --seconds value '{v}'"))?;
-            if !sec.is_finite() || sec <= 0.0 {
-                return Err("--seconds must be greater than zero".into());
-            }
-            opts.seconds = Some(sec);
+            opts.seconds = Some(parse_seconds(v)?);
         } else if arg.starts_with('-') {
             return Err(format!("unknown option '{arg}'"));
         } else {
@@ -95,7 +112,7 @@ fn parse_opts(args: &[String], needs_config: bool) -> Result<Opts, String> {
     if opts.files.len() < 2 {
         return Err("at least two input files are needed".into());
     }
-    Ok(opts)
+    Ok(Parsed::Opts(opts))
 }
 
 fn write_output(opts: &Opts, output: &audio_reconstruct::audio::Audio) -> Result<(), String> {
@@ -141,7 +158,13 @@ fn label_for(path: &Path) -> String {
 }
 
 fn run_average(args: &[String]) -> Result<(), String> {
-    let opts = parse_opts(args, false)?;
+    let opts = match parse_opts(args, false)? {
+        Parsed::Help => {
+            println!("{USAGE}");
+            return Ok(());
+        }
+        Parsed::Opts(o) => o,
+    };
     if opts.config.is_some() {
         return Err("average does not take --config".into());
     }
@@ -170,8 +193,17 @@ fn run_average(args: &[String]) -> Result<(), String> {
 }
 
 fn run_blend(args: &[String]) -> Result<(), String> {
-    let opts = parse_opts(args, true)?;
-    let config_path = opts.config.as_ref().expect("checked by parser");
+    let opts = match parse_opts(args, true)? {
+        Parsed::Help => {
+            println!("{USAGE}");
+            return Ok(());
+        }
+        Parsed::Opts(o) => o,
+    };
+    let config_path = opts
+        .config
+        .as_ref()
+        .ok_or("blend needs --config FILE (try presets/rule-v1.json)")?;
     let config = BlendConfig::load(config_path)?;
     let mut audios = Vec::with_capacity(opts.files.len());
     for path in &opts.files {
@@ -217,5 +249,76 @@ fn main() {
     if let Err(err) = result {
         eprintln!("error: {err}");
         std::process::exit(1);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn args(list: &[&str]) -> Vec<String> {
+        list.iter().map(|s| s.to_string()).collect()
+    }
+
+    #[test]
+    fn parse_opts_returns_help_instead_of_exiting() {
+        assert!(matches!(parse_opts(&args(&["--help"]), false), Ok(Parsed::Help)));
+        assert!(matches!(parse_opts(&args(&["a.wav", "-h"]), true), Ok(Parsed::Help)));
+    }
+
+    #[test]
+    fn parse_opts_accepts_both_flag_forms_and_separator() {
+        let opts = match parse_opts(
+            &args(&[
+                "--out=out.wav",
+                "--seconds=1.5",
+                "--config=rule.json",
+                "--flac",
+                "a.wav",
+                "b.wav",
+            ]),
+            true,
+        )
+        .unwrap()
+        {
+            Parsed::Opts(o) => o,
+            Parsed::Help => panic!("expected options"),
+        };
+        assert_eq!(opts.out, PathBuf::from("out.wav"));
+        assert_eq!(opts.seconds, Some(1.5));
+        assert_eq!(opts.config, Some(PathBuf::from("rule.json")));
+        assert!(opts.flac);
+        assert_eq!(
+            opts.files,
+            vec![PathBuf::from("a.wav"), PathBuf::from("b.wav")]
+        );
+
+        let opts = match parse_opts(&args(&["--", "--odd-name.wav", "b.wav"]), false).unwrap() {
+            Parsed::Opts(o) => o,
+            Parsed::Help => panic!("expected options"),
+        };
+        assert_eq!(
+            opts.files,
+            vec![PathBuf::from("--odd-name.wav"), PathBuf::from("b.wav")]
+        );
+        assert_eq!(opts.out, PathBuf::from("reconstructed.wav"));
+    }
+
+    #[test]
+    fn parse_opts_reports_missing_and_invalid_values() {
+        assert!(parse_opts(&args(&["--seconds"]), false).is_err());
+        let err = match parse_opts(&args(&["--seconds", ""]), false) {
+            Err(e) => e,
+            _ => panic!("expected error"),
+        };
+        assert!(err.contains("invalid --seconds"));
+        assert!(match parse_opts(&args(&["--seconds", "nope", "a.wav", "b.wav"]), false) {
+            Err(e) => e.contains("invalid --seconds"),
+            _ => false,
+        });
+        assert!(parse_opts(&args(&["--seconds", "0", "a.wav", "b.wav"]), false).is_err());
+        assert!(parse_opts(&args(&["--flac", "a.wav"]), false).is_err());
+        assert!(parse_opts(&args(&["a.wav", "b.wav"]), true).is_err());
+        assert!(parse_opts(&args(&["--bogus", "a.wav", "b.wav"]), false).is_err());
     }
 }

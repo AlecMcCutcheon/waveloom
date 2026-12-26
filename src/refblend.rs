@@ -1174,10 +1174,6 @@ fn run_song(case: &SongCase, eval: bool) -> Result<SongRow, String> {
     for cand in &mut candidates {
         let mut loo_lsd = Vec::with_capacity(n);
         let mut loo_snr = Vec::with_capacity(n);
-        let akey = cand
-            .bitrate_alpha
-            .map(|a| (a * 100.0).round() as i32)
-            .unwrap_or(-1);
         for i in 0..n {
             if !cand.members.contains(&i) {
                 let f = &cand.features[i];
@@ -2257,7 +2253,7 @@ pub fn run_refblend(args: &[String]) -> Result<(), String> {
                 }
             }
         }
-        let (cfg, agg): (Config, BTreeMap<String, Agg>) = if let Some((c, a, _)) = best_dev {
+        let (cfg, _agg): (Config, BTreeMap<String, Agg>) = if let Some((c, a, _)) = best_dev {
             (c.clone(), BTreeMap::clone(a))
         } else {
             let c = default_config();

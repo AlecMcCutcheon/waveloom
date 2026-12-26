@@ -734,6 +734,42 @@ fn summarize_mix(rows: &[MixRow], sets: &[MixSet], seconds: f64, n_tracks: usize
     for (sid, pairs) in &by_set_ids {
         paired_by_set.insert(sid.to_string(), delta_summary(pairs));
     }
+
+    // Rule rows by locked dev/test split (MB-01 follow-up).
+    let mut rule_by_split = serde_json::Map::new();
+    for set in sets.iter().filter(|s| s.rule) {
+        let mut per_split = serde_json::Map::new();
+        for split in ["dev", "test"] {
+            let rs: Vec<&MixRow> = rows
+                .iter()
+                .filter(|r| r.set_id == set.id && r.method == "spectral-weighted" && r.split == split)
+                .collect();
+            if rs.is_empty() {
+                continue;
+            }
+            let mean = |f: fn(&MixRow) -> f64| mean_opt(&rs.iter().map(|r| f(r)).collect::<Vec<_>>());
+            let mut chosen_counts: BTreeMap<String, usize> = BTreeMap::new();
+            for r in &rs {
+                *chosen_counts.entry(r.chosen_members.join("+")).or_insert(0) += 1;
+            }
+            per_split.insert(
+                split.to_string(),
+                json!({
+                    "n": rs.len(),
+                    "snr_db_mean": json_f64(mean(|r| r.snr_db)),
+                    "lsd_ew20_db_mean": json_f64(mean(|r| r.lsd_ew20_db)),
+                    "delta_snr_vs_best_mean": json_f64(mean(|r| r.delta_snr_vs_best)),
+                    "delta_lsd_vs_best_mean": json_f64(mean(|r| r.delta_lsd_vs_best)),
+                    "snr_wins_vs_best": rs.iter().filter(|r| r.beats_best_snr).count(),
+                    "lsd_wins_vs_best": rs.iter().filter(|r| r.beats_best_lsd).count(),
+                    "chosen_counts": chosen_counts,
+                }),
+            );
+        }
+        if !per_split.is_empty() {
+            rule_by_split.insert(set.id.to_string(), Value::Object(per_split));
+        }
+    }
     json!({
         "tool": "audio-reconstruct mix-study (Rust)",
         "generated_at": now_iso(),
@@ -748,7 +784,8 @@ fn summarize_mix(rows: &[MixRow], sets: &[MixSet], seconds: f64, n_tracks: usize
         "rule_explanations": {
             "selection": "Exact rule: among available families, use matched-128 controlled profiles to pick the highest low-band SNR family, then a different available family with lowest EW-LSD <=20k; take highest-bitrate copy in each family.",
             "high_role_note": "The legacy cutoff rule is kept only as a comparison. Cutoff measures bandwidth, not perceived sound quality."
-        }
+        },
+        "rule_by_split": rule_by_split,
     })
 }
 
@@ -919,6 +956,110 @@ fn run_rule_loto_audit(profiles: &Value, rows: &[MixRow], sets: &[MixSet]) -> Va
             "lsd_ew20_db_mean": json_f64(lsd_vals.get(fam).and_then(|v| mean_opt(v))),
         }));
     }
+    // Dev-only profile check (MB-01): family stats come from the dev tracks
+    // only, then the rule is replayed on every locked test-track rule row.
+    let dev_tracks: BTreeSet<String> = rows
+        .iter()
+        .filter(|r| r.split == "dev")
+        .map(|r| r.track_id.clone())
+        .collect();
+    let test_tracks: BTreeSet<String> = rows
+        .iter()
+        .filter(|r| r.split == "test")
+        .map(|r| r.track_id.clone())
+        .collect();
+    let mut dev_profiles = profiles.clone();
+    let mut dev_profile_entries = 0usize;
+    if let Some(entries) = profiles.get("all_entries").and_then(Value::as_array) {
+        let kept: Vec<Value> = entries
+            .iter()
+            .filter(|e| {
+                e.get("song")
+                    .and_then(Value::as_str)
+                    .map(|s| dev_tracks.contains(s))
+                    .unwrap_or(false)
+            })
+            .cloned()
+            .collect();
+        dev_profile_entries = kept.len();
+        if let Some(obj) = dev_profiles.as_object_mut() {
+            obj.insert("all_entries".to_string(), Value::Array(kept));
+            obj.remove("family_profiles_128");
+        }
+    }
+    let mut test_checked = 0usize;
+    let mut test_matched = 0usize;
+    let mut test_mismatches = Vec::new();
+    for r in rows
+        .iter()
+        .filter(|r| r.rule && r.method == "spectral-weighted" && r.split == "test")
+    {
+        let Some(set) = set_by_id.get(r.set_id.as_str()) else { continue };
+        let options = rule_options(set);
+        let sel = profiles::select_copies(&dev_profiles, &options, None, None, "tone");
+        let chosen = chosen_labels(&sel, &options);
+        test_checked += 1;
+        if chosen == r.chosen_members {
+            test_matched += 1;
+        } else {
+            test_mismatches.push(json!({
+                "track_id": r.track_id,
+                "set_id": r.set_id,
+                "row_chosen": r.chosen_members,
+                "replayed_chosen": chosen,
+            }));
+        }
+    }
+    let (dev_low_order, dev_tone_order, dev_family_stats) =
+        if let Some(set) = sets.iter().find(|s| s.id == "rule_all_128") {
+            let options = rule_options(set);
+            let sel = profiles::select_copies(&dev_profiles, &options, None, None, "tone");
+            let mut by_low: Vec<(&String, &profiles::FamilyStat)> = sel.stats.iter().collect();
+            by_low.sort_by(|a, b| {
+                b.1.low_band_snr_db
+                    .partial_cmp(&a.1.low_band_snr_db)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+                    .then_with(|| a.0.cmp(b.0))
+            });
+            let mut by_tone: Vec<(&String, &profiles::FamilyStat)> = sel.stats.iter().collect();
+            by_tone.sort_by(|a, b| {
+                a.1.lsd_ew20_db
+                    .partial_cmp(&b.1.lsd_ew20_db)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+                    .then_with(|| a.0.cmp(b.0))
+            });
+            let mut stats = serde_json::Map::new();
+            for (fam, st) in &sel.stats {
+                stats.insert(
+                    fam.clone(),
+                    json!({
+                        "n_entries": st.n,
+                        "low_band_snr_db": json_f64(Some(st.low_band_snr_db)),
+                        "lsd_ew20_db": json_f64(Some(st.lsd_ew20_db)),
+                    }),
+                );
+            }
+            (
+                Some(by_low.iter().map(|(f, _)| f.as_str()).collect::<Vec<_>>().join(" > ")),
+                Some(by_tone.iter().map(|(f, _)| f.as_str()).collect::<Vec<_>>().join(" > ")),
+                Value::Object(stats),
+            )
+        } else {
+            (None, None, Value::Null)
+        };
+    let dev_replay = json!({
+        "method": "Matched-128 family stats are computed from controlled entries of the dev tracks only, then profiles::select_copies replays the rule for every rule row in the locked test split. No test-track entry is in the dev profile.",
+        "dev_tracks": dev_tracks.len(),
+        "test_tracks": test_tracks.len(),
+        "dev_profile_entries": dev_profile_entries,
+        "family_stats": dev_family_stats,
+        "low_band_order": dev_low_order,
+        "tone_order": dev_tone_order,
+        "test_rule_rows_checked": test_checked,
+        "test_rule_rows_matched": test_matched,
+        "all_matched": test_checked > 0 && test_matched == test_checked,
+        "mismatches": test_mismatches,
+    });
     json!({
         "method": "For each controlled track, matched-128 family profiles are rebuilt with that track excluded, then profiles::select_copies replays the rule on each availability set. Replayed choices are compared with mix_rows.jsonl.",
         "rule_rows_checked": checked,
@@ -931,6 +1072,7 @@ fn run_rule_loto_audit(profiles: &Value, rows: &[MixRow], sets: &[MixSet]) -> Va
         "tone_top_family_counts": tone_top,
         "low_band_order_counts": low_orders,
         "tone_order_counts": tone_orders,
+        "dev_only_profile_test_replay": dev_replay,
         "note": "The rows are replayed selections, not re-decoded audio: mix_rows.jsonl was produced with the same leave-one-track-out profiles, and this audit verifies the stored choices match. Audio fusion and scoring were already independent of family-profile counts.",
     })
 }
@@ -957,6 +1099,10 @@ fn print_mix_summary(doc: &Value) {
     if let Some(a) = doc.get("rule_loto_audit") {
         println!("  rule LOTO replay: {}/{} rows matched over {} folds; low order {:?}",
             a["rule_rows_matched"], a["rule_rows_checked"], a["folds"], a["low_band_order_counts"]);
+        if let Some(d) = a.get("dev_only_profile_test_replay") {
+            println!("  dev-only profile replay on test rows: {}/{} matched ({} dev entries, low order {:?})",
+                d["test_rule_rows_matched"], d["test_rule_rows_checked"], d["dev_profile_entries"], d["low_band_order"]);
+        }
     }
 }
 
@@ -1006,6 +1152,7 @@ pub fn run_mix_study(args: &[String]) -> Result<(), String> {
             "methods": summary["methods"], "sets": summary["sets"],
             "paired_spectral_minus_waveform": summary["paired_spectral_minus_waveform"],
             "rule_explanations": summary["rule_explanations"],
+            "rule_by_split": summary["rule_by_split"],
             "rule_loto_audit": audit,
             "synthetic": synthetic,
             "errors": errors,
@@ -1071,6 +1218,7 @@ pub fn run_mix_study(args: &[String]) -> Result<(), String> {
         "methods": summary["methods"], "sets": summary["sets"],
         "paired_spectral_minus_waveform": summary["paired_spectral_minus_waveform"],
         "rule_explanations": summary["rule_explanations"],
+        "rule_by_split": summary["rule_by_split"],
         "rule_loto_audit": audit,
         "synthetic": synthetic_value,
         "errors": errors,

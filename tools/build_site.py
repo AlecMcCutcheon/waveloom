@@ -816,9 +816,15 @@ def build_experiments():
     loto_html = ""
     if loto.get("rule_rows_checked"):
         low_orders = ", ".join(f"{k} ({v}/30 folds)" for k, v in (loto.get("low_band_order_counts") or {}).items())
+        dev_rep = loto.get("dev_only_profile_test_replay") or {}
+        dev_txt = ""
+        if dev_rep.get("test_rule_rows_checked"):
+            dev_txt = (f' Dev-only profiles ({dev_rep.get("dev_tracks")} tracks, {dev_rep.get("dev_profile_entries")} entries) '
+                       f'reproduce {dev_rep.get("test_rule_rows_matched")}/{dev_rep.get("test_rule_rows_checked")} locked test-track choices '
+                       f'(dev-only low-band order: {esc(str(dev_rep.get("low_band_order") or "-"))}).')
         loto_html = (f'<p class="small muted mt-1">Leave-one-track-out replay: {loto.get("rule_rows_matched")}/{loto.get("rule_rows_checked")} rule rows match '
                      f'<code>select_copies</code> with the target track removed from family profiles ({loto.get("folds")} folds). '
-                     f'Low-band family order: {esc(low_orders)}.</p>')
+                     f'Low-band family order: {esc(low_orders)}.{dev_txt}</p>')
 
     # validation tables
     nt = studies["null_tests"]
@@ -954,7 +960,7 @@ def build_experiments():
     <figure class="figure">
       <div class="figure-head">
         <p class="figure-title">30 controlled tracks at nominal 128 kbps, mean per-band SNR (dB)</p>
-        <p class="figure-sub">First 20 s · direct encodes · in-sample for family ordering (MB-01)</p>
+        <p class="figure-sub">First 20 s · direct encodes · rule rows use leave-one-track-out profiles (MB-01)</p>
       </div>
       <div class="chart" data-chart="heatmap" data-group="controlled" data-metric="snr" data-src="data/bands.json">
         <p class="chart-fallback">Chart needs JavaScript. Full SNR and EW-LSD tables are below.</p>
@@ -1005,7 +1011,7 @@ def build_experiments():
     <p>The controlled gains are large; the real gain is tiny (+0.032 dB SNR, −0.005 dB EW-LSD, 3/6 both-metric wins on 30 s clips). Decision: keep the simple rule for real songs and keep <code>refblend</code> as a study tool.</p>
     {details("Per-song refblend results on real songs (30 s clips)", rb_song_tbl, open_=True)}
     <h3 class="mt-2">Controlled 30-track mix study</h3>
-          <p>Twenty-five availability sets × two fusion methods on 30 controlled tracks (first 20 s). Rule rows now use leave-one-track-out family profiles (MB-01); the 30 tracks remain the same corpus.</p>
+          <p>Twenty-five availability sets × two fusion methods on 30 controlled tracks (first 20 s). Rule rows now use leave-one-track-out family profiles and dev-only profiles reproduce 75/75 locked test-track choices (MB-01); the 30 tracks remain the same corpus.</p>
     <div class="callout">
       <span class="label">Spectral-weighted vs plain average across 750 set/track pairs (30 tracks)</span>
       {paired_html}
@@ -1534,7 +1540,7 @@ def build_open_questions():
         ("Metric scope and headroom (MB-06)", "Rerunnable result files now record SNR ≤20 kHz beside EW-LSD ≤20 kHz, sample peak, 4x true peak and share of samples above 0.99. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; SNR/EW-LSD are gain-invariant. Orh carries a reference-glitch flag. Archived model rows cannot be rerun and still lack these fields; SNR ≤20 kHz shares the f32 STFT floor."),
         ("Alignment is sample-level only", "The aligner crops to overlap after integer/FFT lag search. Small clock drift, resampling differences and edits inside a song are not modelled. <code>RJzS9DuzalA</code> has a 2.34 s start offset."),
         ("Reference quality varies", "<code>OrhLn2XjMa8</code> has a FLAC decode error near 71.9 s. One song (<code>zbcwKVOpeKM</code>) was rejected because its reference looked derived from fmt251. Other references are assumed independent but not proven masters."),
-        ("Controlled family ordering uses leave-one-track-out profiles, but the same 30 tracks", "Rule choices replay with the target track removed from matched-128 family profiles: 150/150 rows match and family order is unchanged in 30/30 folds. The 30 MUSDB18-HQ tracks are still one corpus, not a fresh dataset; external confirmation remains open."),
+        ("Controlled family ordering uses leave-one-track-out profiles, but the same 30 tracks", "Rule choices replay with the target track removed from matched-128 family profiles: 150/150 rows match, family order is unchanged in 30/30 folds, and dev-only profiles (15 tracks, 285 entries) reproduce 75/75 locked test-track choices. The 30 MUSDB18-HQ tracks are still one corpus, not a fresh dataset; external confirmation remains open."),
         ("Confidence intervals cluster by track", "Overall paired CIs now resample the 30 tracks: ΔSNR −0.31 dB (CI −0.35 to −0.27) and ΔEW-LSD −0.040 dB (CI −0.056 to −0.026) over 750 correlated pairs. Row-level CIs stay in JSON, labelled; per-set CIs are descriptive."),
         ("refblend windows differ from the main results", "The reference-free selector was evaluated on 30 s clips from 30 s (rule clip baseline 20.986 / 0.465 dB), not full songs. Keep those rows separate."),
         ("UnCodec evidence is archive-only", "One seed, an external model, four-second chunks, and no way to regenerate from this repo. No model code or checkpoints are part of the product, so the archived numbers can only be audited, not rerun, here."),
@@ -1558,7 +1564,7 @@ def build_open_questions():
     neg_items = "".join(f"<li>{esc(x)}</li>" for x in negative)
     retests = [
         ("Open / cleared lossless test set", "Add clearly licensed lossless music or voice recordings, hashed and attributed, kept separate from the six real songs. Run the frozen rule and the low-band candidate unchanged.", "planned"),
-        ("Held-out rule confirmation on new tracks", "Replay the rule on a fresh cleared/open lossless set with leave-one-out or fixed profiles; the current leave-one-track-out replay only covers the same 30 controlled tracks.", "planned"),
+        ("Held-out rule confirmation on new tracks", "Replay the rule on a fresh cleared/open lossless set with leave-one-out or fixed profiles; the current leave-one-track-out replay (150/150 rows) and dev-only profile replay (75/75 test choices) only cover the same 30 controlled tracks.", "planned"),
         ("Blind listening study", "Collect responses for rule vs average vs blends on cleared audio. Metrics alone do not show audible benefit.", "planned"),
         ("Residual correlation and phase", "Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC errors; test H2–H4 (3 dB bound, frequency-dependent weights, transients) and H5 (Mid/Side blending).", "planned"),
         ("Independent real copies", "Test CD rips, different uploads, remasters and genres; check start-offset and clip-window sensitivity.", "planned"),

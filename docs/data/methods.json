@@ -272,12 +272,12 @@
    "status": "shipped",
    "when": "Review follow-up",
    "question": "How wide are the uncertainty intervals once tracks are the resampling unit, and can the report silently use bad inputs?",
-   "change": "Added a track-clustered bootstrap and used it as the primary CI; added mix-study --from-rows and a leave-one-track-out rule replay; added SNR <=20 kHz, sample/4x true peak and clipped-share metrics; full-report now validates inputs, honors --out-md/--out-html and writes temp+rename; added CLI/audio integration tests.",
-   "result": "Overall paired CIs widened to ΔSNR -0.31 dB (95% CI [-0.35, -0.27]) and ΔEW-LSD -0.040 dB (CI [-0.056, -0.026]). Rule replay matches 150/150 rows. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; Orh is flagged in the report.",
+   "change": "Added a track-clustered bootstrap and used it as the primary CI; added mix-study --from-rows, a leave-one-track-out rule replay and a dev-only profile replay on locked test rows; added SNR <=20 kHz, sample/4x true peak and clipped-share metrics; full-report now validates inputs, honors --out-md/--out-html and writes temp+rename; WAV/FLAC product writes use temp+rename and the WAV writer guards the 4 GB limit; unified the CLI parser; cleared compiler warnings; added CLI/audio integration tests.",
+   "result": "Overall paired CIs widened to ΔSNR -0.31 dB (95% CI [-0.35, -0.27]) and ΔEW-LSD -0.040 dB (CI [-0.056, -0.026]). Rule replay matches 150/150 rows, and dev-only profiles reproduce 75/75 locked test-track choices. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; Orh is flagged in the report.",
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "30 tests pass (24 unit + 6 CLI/audio integration)"
+    "note": "34 tests pass (25 lib unit + 3 CLI parser + 6 CLI/audio integration); no compiler warnings"
    },
    "links": [
     {
@@ -303,7 +303,7 @@
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "cargo test --offline passing (30 tests)"
+    "note": "cargo test --offline passing (34 tests)"
    },
    "links": [
     {

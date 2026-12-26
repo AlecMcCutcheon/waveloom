@@ -18,7 +18,7 @@ License split: code [MIT](LICENSE) · research text, charts and data [CC BY 4.0]
 - **Production baseline:** the frozen simple rule blend — spectral-weighted fusion of fmt140 AAC and fmt251 Opus, in that order, via [`presets/rule-v1.json`](presets/rule-v1.json). It beats the best single copy on both metrics on 6/6 real songs (+1.06 dB SNR, −0.15 dB EW-LSD). Mean over six songs: **20.295 dB SNR / 0.565 dB EW-LSD**.
 - **UnCodec (neural restoration): shelved.** Results are kept as archived evidence in `experiments/studies/uncodec.json`; no model code, checkpoints or runtime are in the product.
 - **Raw AAC low band: failed held-out test, exploratory only.** The six-song sweep gave **+0.537 dB SNR / −0.0140 dB EW-LSD** at 1000 Hz (5/6 both), but the cutoff was tuned on those songs. On 30 controlled tracks (15 dev / 15 test) the predeclared 1000 Hz variant was **worse on both metrics**: ΔSNR **−0.949 dB** (track-clustered 95% CI −1.259 to −0.655), ΔEW-LSD **+0.0594 dB** (CI 0.0483 to 0.0724), 0/30 both-metric wins; test split ΔSNR −1.011 dB. Every cutoff hurt tone error. It is not promoted; the frozen rule stays in production. Sources: `research/experiments/low-band-results.json`, `research/experiments/lowband-heldout-results.json`.
-- **Review follow-ups:** rule choices replay with leave-one-track-out profiles (150/150 rows; family order stable in 30/30 folds); track-clustered CIs are primary (ΔSNR −0.31 dB, CI −0.35 to −0.27; ΔEW-LSD −0.040 dB, CI −0.056 to −0.026); rerunnable results record SNR ≤20 kHz, sample/4x true peak and clipped share >0.99; `full-report` validates inputs, honours `--out-md`/`--out-html` and writes atomically; 30 tests pass (24 unit + 6 CLI integration).
+- **Review follow-ups:** rule choices replay with leave-one-track-out profiles (150/150 rows; family order stable in 30/30 folds); dev-only profiles (15 tracks, 285 entries) reproduce 75/75 locked test-track choices (test split SNR 25.98 dB, EW-LSD 0.270); track-clustered CIs are primary (ΔSNR −0.31 dB, CI −0.35 to −0.27; ΔEW-LSD −0.040 dB, CI −0.056 to −0.026); rerunnable results record SNR ≤20 kHz, sample/4x true peak and clipped share >0.99; `full-report` validates inputs, honours `--out-md`/`--out-html` and writes atomically; WAV and FLAC outputs write through temp files; 34 tests pass (25 library unit + 3 production CLI parser + 6 CLI/audio integration) with no compiler warnings.
 - **Gain-matching fix:** band-weighted blending now matches every input to source 0 with one least-squares gain in `src/blend.rs`; a unit test covers it. `presets/rule-v1.json` is unchanged.
 - **No listening responses yet.** ViSQOL is an external estimate, not a listening test. Raw real rule-blend outputs exceed full scale on 6/6 songs (worst true peak 2.92 dBFS); the production CLI scales peaks above 0.99 to 0.98.
 
@@ -90,7 +90,7 @@ Research, validation and reporting live in the second binary:
 ## Datasets and what they can prove
 
 - **Real songs:** six valid full songs (`9f0iRfOBb6A`, `OrhLn2XjMa8`, `RJzS9DuzalA`, `U0jcdVHbgcM`, `V2uscv1zIds`, `Y9CSY2Yu94Q`) from one platform, each with a FLAC reference and up to five copies. `zbcwKVOpeKM` was rejected because its reference matched fmt251 at 50.34 dB SNR. Six songs is a small sample. `OrhLn2XjMa8` has a reference decode error near 71.9 s; `RJzS9DuzalA` streams start 2.34 s before the reference.
-- **Controlled matrix:** 30 MUSDB18-HQ tracks, first 20 s, 19 lossy variants at 64–160 kbps (570 rows) plus 10 downsampled FLAC anchors (300 rows). Source audio is academic/non-commercial and never hosted. Rule rows use leave-one-track-out family profiles (150/150 replayed; family order stable in 30/30 folds), but this is still one 30-track corpus (MB-01).
+- **Controlled matrix:** 30 MUSDB18-HQ tracks, first 20 s, 19 lossy variants at 64–160 kbps (570 rows) plus 10 downsampled FLAC anchors (300 rows). Source audio is academic/non-commercial and never hosted. Rule rows use leave-one-track-out family profiles (150/150 replayed; family order stable in 30/30 folds); dev-only profiles from the 15 dev tracks reproduce 75/75 locked test-split choices. This is still one 30-track corpus (MB-01).
 - **Synthetic sample:** one 12 s project-generated track with five lossy copies and blends. Playable on the site's audio page; demo only.
 - **Listening:** no responses collected. The blind listening pages (`experiments/listening/`, `experiments/listening_real/`) are local-only and not in git; their manifests and null-test tables are tracked.
 
@@ -98,13 +98,13 @@ Research, validation and reporting live in the second binary:
 
 Six reviewers audited the public snapshot; see [`research/reviews/`](research/reviews/) and the site's reviews page for issue-by-issue status. Fixed for the public site: tracked result JSON/manifests, sanitized local paths, removed tracked HTML reports with audio controls, audio gate and manifest, shelved wording for UnCodec, corrected counts (`36 tracks / 600 entries`, `66 dataset-song cases across 36 unique tracks`, `+0.302 dB` raw Opus model gain), and the band-weighted gain bug.
 
-Addressed in the review follow-up: MB-01 direct leakage (leave-one-track-out replay, 150/150 rows), MB-02 held-out test (predeclared 1000 Hz failed on 30 controlled tracks; not promoted), MB-03 (track-clustered bootstrap is primary), MB-06 for rerunnable results (SNR ≤20 kHz, peak/true peak/clipped share; Orh flagged), MB-08 wording, ARCH-010 (30 tests), R6-002 (`full-report` guard, flags, atomic writes).
+Addressed in the review follow-up: MB-01 direct leakage and locked-split replay (leave-one-track-out 150/150 rows; dev-only profiles 75/75 on test rows), MB-02 held-out test (predeclared 1000 Hz failed on 30 controlled tracks; not promoted), MB-03 (track-clustered bootstrap is primary), MB-06 for rerunnable results (SNR ≤20 kHz, peak/true peak/clipped share; Orh flagged), MB-08 wording, ARCH-004 (one testable CLI parser, help no longer exits, `--` supported), ARCH-008 WAV 4 GB guard, ARCH-009 product WAV/FLAC writes via temp+rename, ARCH-010 (34 tests), ARCH-011 (warnings cleared; CI runs tests, build and site checks), ARCH-012/R6-002 preset docs and report guard, R6-003 local-data setup section.
 
 Still open:
 - **MB-01 external part:** the 30 controlled tracks remain the only corpus for family ordering; a fresh cleared/open set is needed.
 - **MB-02 open audio:** held-out low-band audio was controlled MUSDB18 (non-commercial), not cleared/open-license; no listening test exists.
 - **MB-06 archived rows:** UnCodec/filtered study rows predate the new fields and cannot be rerun here.
-- **ARCH-009 / R6-003:** data-rebuild commands still need local audio, datasets and yt-dlp; not every writer is atomic.
+- **Other architecture items:** STFT and band tables are still repeated (ARCH-006); whole-file methods have no gain-match option (ARCH-005, policy documented); research commands still use repo-relative paths (ARCH-007); ingest needs yt-dlp/node/ffmpeg and audio stays 48 kHz stereo (ARCH-008); some research writers are not atomic and rustfmt/clippy are not gated (ARCH-009, ARCH-011).
 - **No listening test** and **six songs from one platform** remain the largest evidence limits.
 
 Production stays on the frozen rule until a replacement wins a fair held-out test on both metrics with no song losing badly.
@@ -121,14 +121,24 @@ python3 tools/check_site.py        # audio gate, manifest hashes, links, no loca
 
 `tools/check_site.py` enforces: only manifest-listed audio under `docs/audio/`; hashes match; `<audio>` appears only on `audio.html`; no local path patterns or external asset URLs; internal links and data files resolve; every page has the license and no-copyright-audio notice. CI (`.github/workflows/ci.yml`) runs `cargo test`, `cargo build --release` and the site checks.
 
-## Local data notes
+## Local data setup
 
-Real-song copies, MUSDB18 source audio, `bin/yt-dlp`, listening pages and model checkpoints are not tracked. Commands in `audio-lab` that read them need a local data setup:
+These commands work from a clean clone with tracked JSON only (no audio):
 
-- `ingest` downloads platform copies from one URL with local `bin/yt-dlp` and a local reference FLAC.
-- `real-study`, `mix-study`, `profiles`, `refblend`, `listening-test-real` and `null-test` read local audio under `experiments/` and write ignored or tracked result files.
-- `full-report` regenerates `experiments/validation/VALIDATION_REPORT.md` from local results; do not run it on an incomplete checkout.
-- Archived UnCodec results cannot be regenerated from this repo; they are evidence only.
+- `cargo test --offline` and `cargo build --release --offline` — ffmpeg audio tests skip when ffmpeg is absent.
+- `./target/release/audio-lab mix-study --from-rows` — rebuilds the mix study summary and rule audit from tracked JSON.
+- `./target/release/audio-lab profiles` — rebuilds codec profiles from tracked metrics, splits, manifests and real-song results.
+- `./target/release/audio-lab full-report` — rewrites the tracked validation report from tracked results.
+- `python3 tools/build_site_data.py`, `python3 tools/build_site.py` and `python3 tools/check_site.py` — rebuild and check the site.
+
+Commands that need local-only data (not tracked):
+
+- `ffmpeg` and `ffprobe` on `PATH` for decoding, encoding and audio tests.
+- Controlled MUSDB18 audio under `experiments/validation/dataset/` for `mix-study` (without `--from-rows`), `lowband-heldout`, `refblend` and matrix encoding.
+- Real-song copies and reference FLACs under `experiments/real/` for `real-study`, `listening-test-real` and real listening pages.
+- Local `bin/yt-dlp`, node and ffmpeg for `ingest`. Audio is limited to 48 kHz stereo.
+
+Real-song copies, MUSDB18 source audio, local listening pages and model weights never enter git. Archived UnCodec results cannot be regenerated from this repo; they are evidence only.
 
 ## Citing and license
 

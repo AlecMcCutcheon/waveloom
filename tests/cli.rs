@@ -98,6 +98,10 @@ fn help_lists_commands() {
     assert!(out.contains("lowband-heldout"));
     assert!(out.contains("full-report"));
 
+    let o = run(product_bin(), &["average", "--help"], Path::new("."));
+    assert!(o.status.success());
+    assert!(String::from_utf8_lossy(&o.stdout).contains("average"));
+
     let o = run(lab_bin(), &["definitely-not-a-command"], Path::new("."));
     assert!(!o.status.success());
     assert!(String::from_utf8_lossy(&o.stderr).contains("unknown command"));
@@ -117,6 +121,7 @@ fn average_cli_guards_peak_and_writes_decodable_wav() {
         product_bin(),
         &[
             "average",
+            "--flac",
             "--out",
             out.to_str().unwrap(),
             a.to_str().unwrap(),
@@ -133,6 +138,16 @@ fn average_cli_guards_peak_and_writes_decodable_wav() {
     assert!((secs - 1.0).abs() < 0.02, "duration {} s", secs);
     let p = peak(&got);
     assert!(p > 0.97 && p < 0.985, "guarded peak should be near 0.98, got {}", p);
+    let flac = dir.join("out.flac");
+    assert!(flac.is_file(), "--flac must write a FLAC file");
+    let flac_got = decode(&flac, None).expect("decode averaged flac");
+    assert!(flac_got.frames() > 0);
+    assert!(
+        fs::read_dir(dir.path())
+            .unwrap()
+            .all(|e| !e.unwrap().file_name().to_string_lossy().contains(".tmp-")),
+        "temporary output files must not remain"
+    );
 }
 
 #[test]

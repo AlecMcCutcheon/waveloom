@@ -1,6 +1,6 @@
 {
   "errors": [],
-  "generated_at": "2026-12-26T17:36:12Z",
+  "generated_at": "2026-12-26T18:01:28Z",
   "methods": [
     "spectral-weighted",
     "waveform-avg"
@@ -817,12 +817,178 @@
     }
   },
   "regenerated_from_rows": "experiments/studies/mix_rows.jsonl",
+  "rule_by_split": {
+    "rule_aac_fdk_opus_128": {
+      "dev": {
+        "chosen_counts": {
+          "aac_fdk_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.115576,
+        "delta_snr_vs_best_mean": -0.668015,
+        "lsd_ew20_db_mean": 0.249779,
+        "lsd_wins_vs_best": 14,
+        "n": 15,
+        "snr_db_mean": 26.748448,
+        "snr_wins_vs_best": 6
+      },
+      "test": {
+        "chosen_counts": {
+          "aac_fdk_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.122211,
+        "delta_snr_vs_best_mean": -1.021418,
+        "lsd_ew20_db_mean": 0.23525,
+        "lsd_wins_vs_best": 14,
+        "n": 15,
+        "snr_db_mean": 27.023512,
+        "snr_wins_vs_best": 3
+      }
+    },
+    "rule_aac_ff_opus_128": {
+      "dev": {
+        "chosen_counts": {
+          "aac_ff_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.075164,
+        "delta_snr_vs_best_mean": 1.595084,
+        "lsd_ew20_db_mean": 0.297916,
+        "lsd_wins_vs_best": 15,
+        "n": 15,
+        "snr_db_mean": 25.134305,
+        "snr_wins_vs_best": 15
+      },
+      "test": {
+        "chosen_counts": {
+          "aac_ff_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.084745,
+        "delta_snr_vs_best_mean": 1.916505,
+        "lsd_ew20_db_mean": 0.295697,
+        "lsd_wins_vs_best": 15,
+        "n": 15,
+        "snr_db_mean": 25.268015,
+        "snr_wins_vs_best": 15
+      }
+    },
+    "rule_all_128": {
+      "dev": {
+        "chosen_counts": {
+          "mp3_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.093055,
+        "delta_snr_vs_best_mean": 1.169998,
+        "lsd_ew20_db_mean": 0.275772,
+        "lsd_wins_vs_best": 15,
+        "n": 15,
+        "snr_db_mean": 25.859373,
+        "snr_wins_vs_best": 12
+      },
+      "test": {
+        "chosen_counts": {
+          "mp3_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.104955,
+        "delta_snr_vs_best_mean": 1.099928,
+        "lsd_ew20_db_mean": 0.269464,
+        "lsd_wins_vs_best": 15,
+        "n": 15,
+        "snr_db_mean": 25.982498,
+        "snr_wins_vs_best": 13
+      }
+    },
+    "rule_mp3_opus": {
+      "dev": {
+        "chosen_counts": {
+          "mp3_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.093055,
+        "delta_snr_vs_best_mean": 1.169998,
+        "lsd_ew20_db_mean": 0.275772,
+        "lsd_wins_vs_best": 15,
+        "n": 15,
+        "snr_db_mean": 25.859373,
+        "snr_wins_vs_best": 12
+      },
+      "test": {
+        "chosen_counts": {
+          "mp3_128+opus_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.104955,
+        "delta_snr_vs_best_mean": 1.099928,
+        "lsd_ew20_db_mean": 0.269464,
+        "lsd_wins_vs_best": 15,
+        "n": 15,
+        "snr_db_mean": 25.982498,
+        "snr_wins_vs_best": 13
+      }
+    },
+    "rule_no_opus": {
+      "dev": {
+        "chosen_counts": {
+          "mp3_128+vorbis_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.112219,
+        "delta_snr_vs_best_mean": 0.736749,
+        "lsd_ew20_db_mean": 0.491581,
+        "lsd_wins_vs_best": 13,
+        "n": 15,
+        "snr_db_mean": 25.427938,
+        "snr_wins_vs_best": 11
+      },
+      "test": {
+        "chosen_counts": {
+          "mp3_128+vorbis_128": 15
+        },
+        "delta_lsd_vs_best_mean": -0.114573,
+        "delta_snr_vs_best_mean": 0.998229,
+        "lsd_ew20_db_mean": 0.394935,
+        "lsd_wins_vs_best": 14,
+        "n": 15,
+        "snr_db_mean": 25.802886,
+        "snr_wins_vs_best": 12
+      }
+    }
+  },
   "rule_explanations": {
     "high_role_note": "The legacy cutoff rule is kept only as a comparison. Cutoff measures bandwidth, not perceived sound quality.",
     "selection": "Exact rule: among available families, use matched-128 controlled profiles to pick the highest low-band SNR family, then a different available family with lowest EW-LSD <=20k; take highest-bitrate copy in each family."
   },
   "rule_loto_audit": {
     "all_matched": true,
+    "dev_only_profile_test_replay": {
+      "all_matched": true,
+      "dev_profile_entries": 285,
+      "dev_tracks": 15,
+      "family_stats": {
+        "aac": {
+          "low_band_snr_db": 30.5585,
+          "lsd_ew20_db": 1.2129,
+          "n_entries": 30
+        },
+        "mp3": {
+          "low_band_snr_db": 30.6061,
+          "lsd_ew20_db": 1.1512,
+          "n_entries": 15
+        },
+        "opus": {
+          "low_band_snr_db": 23.9301,
+          "lsd_ew20_db": 0.4287,
+          "n_entries": 15
+        },
+        "vorbis": {
+          "low_band_snr_db": 27.3721,
+          "lsd_ew20_db": 0.66,
+          "n_entries": 15
+        }
+      },
+      "low_band_order": "mp3 > aac > vorbis > opus",
+      "method": "Matched-128 family stats are computed from controlled entries of the dev tracks only, then profiles::select_copies replays the rule for every rule row in the locked test split. No test-track entry is in the dev profile.",
+      "mismatches": [],
+      "test_rule_rows_checked": 75,
+      "test_rule_rows_matched": 75,
+      "test_tracks": 15,
+      "tone_order": "opus > vorbis > mp3 > aac"
+    },
     "family_stats_mean_loto": {
       "aac": {
         "low_band_snr_db_mean": 30.199877,

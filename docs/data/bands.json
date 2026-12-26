@@ -686,5 +686,5 @@
    ]
   }
  },
- "controlled_128_note": "Rule rows use leave-one-track-out family profiles (150/150 replayed). The 30 controlled tracks are still one corpus; see MB-01."
+ "controlled_128_note": "Rule rows use leave-one-track-out family profiles (150/150 replayed); dev-only profiles reproduce 75/75 locked test-track choices. The 30 controlled tracks are still one corpus; see MB-01."
 }

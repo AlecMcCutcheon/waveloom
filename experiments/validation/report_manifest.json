@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-12-26T17:39:44Z",
-  "html_bytes": 44550,
+  "generated_at": "2026-12-26T18:04:31Z",
+  "html_bytes": 46952,
   "inputs": {
     "metrics_sha256": "6be2e27bfb078ffaf8ae714e70f3d5098228867278ef295d2ab2cc81d3e283e6",
-    "mix_study_sha256": "08f57398e33b1a61062959be1072a9fac4b84b57acfb6d55975492817865f7c7",
+    "mix_study_sha256": "4a5dbda820f3081e1b1254595d0aa5543a52eaddcb80270b53bc5c497c03b796",
     "profiles_sha256": "e05a21448ade89409861f93423cfa7afe3f31b0c1c655edef0db9dd9280c70aa",
     "real_results_sha256": "69493f6c208692f308c0ac7a130aeb8e33ff157def23ece51149524c43329ef6",
     "visqol_fusion_sha256": "5be4c7e1c697716a9ab5db031d1bddccbbae83906dc53770d80d64e9dd966282"
   },
-  "markdown_bytes": 30588,
+  "markdown_bytes": 32201,
   "reports": {
     "html": "experiments/validation/report.html",
     "markdown": "experiments/validation/VALIDATION_REPORT.md",

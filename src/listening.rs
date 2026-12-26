@@ -19,21 +19,6 @@ const NOMINAL_128: [(&str, &str, &str); 5] = [
     ("vorbis_128", "vorbis", "vorbis|libvorbis"),
 ];
 
-fn esc(s: &str) -> String {
-    let mut out = String::new();
-    for c in s.chars() {
-        match c {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            '\'' => out.push_str("&#39;"),
-            _ => out.push(c),
-        }
-    }
-    out
-}
-
 fn write_excerpt_flac(audio: &Audio, out_flac: &Path) -> Result<(), String> {
     if let Some(parent) = out_flac.parent() {
         fs::create_dir_all(parent).map_err(|e| format!("mkdir {}: {}", parent.display(), e))?;

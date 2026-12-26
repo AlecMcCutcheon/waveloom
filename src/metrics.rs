@@ -169,8 +169,6 @@ pub fn evaluate(reference: &Audio, estimate: &Audio, _cutoff_ref: Option<f64>) -
     let mut pow_e = vec![0.0f64; bins];
     let mut legacy_sum = 0.0f64;
     let mut legacy_count = 0u64;
-    let mut ew_all_num = 0.0f64;
-    let mut ew_all_den = 0.0f64;
     let mut ew20_num = 0.0f64;
     let mut ew20_den = 0.0f64;
     let mut ew16_num = 0.0f64;
@@ -216,8 +214,6 @@ pub fn evaluate(reference: &Audio, estimate: &Audio, _cutoff_ref: Option<f64>) -
             let f = j as f64 * SAMPLE_RATE as f64 / WIN_N as f64;
             frame_d2_sum += d2;
             frame_d2_n += 1;
-            ew_all_num += w * d2;
-            ew_all_den += w;
             if f <= 20000.0 {
                 ew20_num += w * d2;
                 ew20_den += w;

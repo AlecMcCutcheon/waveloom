@@ -411,6 +411,17 @@ fn run(args: &[String]) -> Result<(), String> {
                 a.get("rule_rows_checked").and_then(Value::as_u64).unwrap_or(0),
                 a.get("folds").and_then(Value::as_u64).unwrap_or(0),
                 a.get("all_matched").and_then(Value::as_bool).unwrap_or(false)));
+            if let Some(d) = a.get("dev_only_profile_test_replay") {
+                if d.get("test_rule_rows_checked").and_then(Value::as_u64).unwrap_or(0) > 0 {
+                    md.push_str(&format!("- **Dev-only profiles pick the same test-track choices.** With matched-128 family stats built from the {} dev tracks only ({} entries, no test-track data), the rule replay matches {}/{} locked test-track rule rows. Dev-only family order: low band `{}`; tone `{}` (MB-01 follow-up).\n",
+                        d.get("dev_tracks").and_then(Value::as_u64).unwrap_or(0),
+                        d.get("dev_profile_entries").and_then(Value::as_u64).unwrap_or(0),
+                        d.get("test_rule_rows_matched").and_then(Value::as_u64).unwrap_or(0),
+                        d.get("test_rule_rows_checked").and_then(Value::as_u64).unwrap_or(0),
+                        d.get("low_band_order").and_then(Value::as_str).unwrap_or("-"),
+                        d.get("tone_order").and_then(Value::as_str).unwrap_or("-")));
+                }
+            }
         }
         md.push_str(&format!("- **Rule picks from the encodings that are available.** With all five 128k family copies available, it chose **{}**; with only AAC + Opus, it chose **{}**. The highest low-band-SNR family gets the low role. A different family with the lowest EW-LSD ≤20k (tone error) gets the high role.\n",
             rule_summary("rule_all_128").map(|x| x.0).unwrap_or_else(|| "–".into()),
@@ -566,6 +577,24 @@ fn run(args: &[String]) -> Result<(), String> {
         }
         md.push_str(&md_table(&["set", "availability", "chosen pair ×tracks", "SNR", "ΔSNR vs best", "SNR wins", "EW-LSD", "ΔLSD vs best", "LSD wins"], &rtbl));
         md.push_str("\nThis verifies the end-to-end selection. The old report's `aac: 30` came from a test that supplied only AAC and Opus copies, so the rule could not choose MP3. When FDK AAC is one of the two available families, the rule still improves tone (28/30) but not SNR (9/30): FDK's single-copy waveform SNR is already high, so the rule is a tone/band split, not a promise to win every metric.\n\n");
+
+        if let Some(by_split) = mix.get("rule_by_split").and_then(Value::as_object) {
+            let mut tbl = Vec::new();
+            for s in rule_sets.iter().filter(|s| s.get("rule").and_then(Value::as_bool).unwrap_or(false)) {
+                let sid = s.get("id").and_then(Value::as_str).unwrap_or("");
+                let Some(per) = by_split.get(sid).and_then(Value::as_object) else { continue };
+                for split in ["dev", "test"] {
+                    let Some(v) = per.get(split) else { continue };
+                    let n = v.get("n").and_then(Value::as_u64).unwrap_or(0);
+                    tbl.push(vec![sid.to_string(), split.to_string(), format!("{}", n), f2(vnum(v, "/snr_db_mean")), signed2(vnum(v, "/delta_snr_vs_best_mean")), format!("{}/{}", v.get("snr_wins_vs_best").and_then(Value::as_u64).unwrap_or(0), n), f2(vnum(v, "/lsd_ew20_db_mean")), signed2(vnum(v, "/delta_lsd_vs_best_mean")), format!("{}/{}", v.get("lsd_wins_vs_best").and_then(Value::as_u64).unwrap_or(0), n)]);
+                }
+            }
+            if !tbl.is_empty() {
+                md.push_str("### Rule sets by locked split (spectral-weighted)\n\n");
+                md.push_str(&md_table(&["set", "split", "tracks", "SNR", "ΔSNR vs best", "SNR wins", "EW-LSD", "ΔLSD vs best", "LSD wins"], &tbl));
+                md.push_str("\nDev and test splits each hold 15 tracks. Test rows are the locked test split; family profiles never use the target track, and the dev-only replay above checks that dev-track profiles alone select the same test-track pairs. The split is internal to the same 30-track corpus, so it is not external confirmation.\n\n");
+            }
+        }
 
         md.push_str("### When mixing helps: all controlled sets (spectral-weighted)\n\n");
         let mut atbl = Vec::new();

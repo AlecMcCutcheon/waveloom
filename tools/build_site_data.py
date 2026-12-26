@@ -656,7 +656,7 @@ def main() -> None:
         "note": "Mean per-band SNR and EW-LSD. Real rows are full-song means over six songs; controlled rows are 20 s clips over 30 tracks. Band energy weighting differs by song, so compare rows within a group.",
         "real": real_bands,
         "controlled_128": ctrl_bands,
-        "controlled_128_note": "Rule rows use leave-one-track-out family profiles (150/150 replayed). The 30 controlled tracks are still one corpus; see MB-01.",
+        "controlled_128_note": "Rule rows use leave-one-track-out family profiles (150/150 replayed); dev-only profiles reproduce 75/75 locked test-track choices. The 30 controlled tracks are still one corpus; see MB-01.",
     })
 
     # -------------------------------------------------------- codec profiles
@@ -887,7 +887,7 @@ def main() -> None:
             "decision": "Keep the simple rule for real songs; keep refblend as a reference-free study tool.",
         },
         "mix": {
-            "note": "Controlled 30 tracks, 20 s clips, 25 encoding-availability sets x 2 fusion methods. Rule rows use leave-one-track-out family profiles (150/150 replayed; family order stable in 30/30 folds).",
+            "note": "Controlled 30 tracks, 20 s clips, 25 encoding-availability sets x 2 fusion methods. Rule rows use leave-one-track-out family profiles (150/150 replayed; family order stable in 30/30 folds); dev-only profiles reproduce 75/75 locked test-track choices.",
             "n_tracks": mix.get("n_tracks"), "seconds_per_track": mix.get("seconds_per_track"),
             "sets": mix_sets,
             "paired_spectral_minus_waveform": paired,
@@ -899,7 +899,9 @@ def main() -> None:
                 "low_band_order_counts": mix.get("rule_loto_audit", {}).get("low_band_order_counts"),
                 "tone_order_counts": mix.get("rule_loto_audit", {}).get("tone_order_counts"),
                 "method": mix.get("rule_loto_audit", {}).get("method"),
+                "dev_only_profile_test_replay": mix.get("rule_loto_audit", {}).get("dev_only_profile_test_replay"),
             },
+            "rule_by_split": mix.get("rule_by_split"),
             "synthetic_paired": mix.get("synthetic", {}).get("paired_spectral_minus_waveform", {}).get("overall"),
         },
         "visqol": {
@@ -960,7 +962,7 @@ def main() -> None:
         "DI-06": ("Addressed", "Profiles are described as 36 tracks / 600 entries; refblend as 66 cases / 36 unique tracks."),
     }
     mb_status = {
-        "MB-01": ("Addressed for direct leakage", "Rule choices replayed with leave-one-track-out profiles: 150/150 rows match and family order is unchanged in 30/30 folds. The same 30 tracks remain the only controlled corpus, so external confirmation is still open."),
+        "MB-01": ("Addressed for direct leakage and locked split", "Rule choices replayed with leave-one-track-out profiles: 150/150 rows match and family order is unchanged in 30/30 folds. Dev-only profiles (15 tracks, 285 entries) reproduce 75/75 locked test-track choices. The same 30 tracks remain the only controlled corpus, so external confirmation is still open."),
         "MB-02": ("Addressed - held-out test negative", "Predeclared 1000 Hz raw-AAC low band tested on 30 controlled tracks (15 dev / 15 test): ΔSNR -0.95 dB (CI -1.26 to -0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins. Not promoted."),
         "MB-03": ("Addressed", "Track-clustered bootstrap added and used as the primary CI: ΔSNR -0.31 dB (CI -0.35 to -0.27), ΔEW-LSD -0.040 dB (CI -0.056 to -0.026), with 750 pairs from 30 tracks. Row-level CIs stay in JSON, labelled."),
         "MB-04": ("Addressed in wording", "Refblend counts 66 dataset-song cases across 36 unique tracks."),
@@ -975,13 +977,18 @@ def main() -> None:
         "ARCH-001": ("Addressed (PR #2)", "Added src/lib.rs and separate audio-reconstruct and audio-lab binaries."),
         "ARCH-002": ("Addressed (PR #2)", "Production and profile paths share the pipeline; inputs are gain-matched."),
         "ARCH-003": ("Addressed (PR #2)", "Added band-weighted config v1 and presets/rule-v1.json."),
-        "ARCH-010": ("Addressed", "30 tests pass: 24 unit tests (fusion methods, weights, short/silent inputs, metrics, config, LOTO selection) and 6 CLI/audio integration tests under tests/cli.rs (ffmpeg-gated audio I/O, peak guard, CLI errors, full-report guard and flags)."),
-        "ARCH-012": ("Partly addressed", "presets/rule-v1.json and presets/README.md document the frozen preset."),
+        "ARCH-004": ("Addressed", "One production parser returns help instead of exiting the process, supports --flag=value and --, and has 3 unit tests for help, both flag forms, separator, missing and invalid values."),
+        "ARCH-005": ("Partly addressed (documented)", "presets/README.md states the policy: band-weighted inputs are gain-matched to source 0, while whole-file fusion (including rule-v1) is fused as decoded and has no gain_match option yet."),
+        "ARCH-008": ("Partly addressed", "The WAV writer rejects audio above the 4 GB RIFF limit. ffmpeg/ffprobe/yt-dlp/node and 48 kHz stereo assumptions remain."),
+        "ARCH-009": ("Partly addressed", "Product WAV and FLAC writes go through temp files renamed on success; the CLI parses options before use without expect(); default output is documented in --help. Some research writers are unchanged."),
+        "ARCH-010": ("Addressed", "34 tests pass with no compiler warnings: 25 library unit tests (fusion methods, weights, short/silent inputs, metrics, config, LOTO selection, atomic WAV writing), 3 production CLI parser tests and 6 CLI/audio integration tests under tests/cli.rs (WAV/FLAC I/O, peak guard, CLI errors, full-report guard and flags)."),
+        "ARCH-011": ("Partly addressed", "All 8 compiler warnings cleared. CI runs cargo test --locked, release build and site checks. No rustfmt or clippy gate yet."),
+        "ARCH-012": ("Addressed in docs", "presets/rule-v1.json and presets/README.md document the frozen preset, weight semantics and the gain-matching policy."),
     }
     r6_status = {
         "R6-001": ("Addressed", "Result JSON and manifests are tracked; audio remains ignored."),
         "R6-002": ("Addressed", "full-report validates required inputs, exits non-zero with a clear message when they are missing, honours --out-md/--out-html, writes temp+rename, and skips profile HTML/manifest for custom outputs. Covered by unit and CLI tests."),
-        "R6-003": ("Partly addressed", "Report rebuild commands now use audio-lab; data commands still need local audio."),
+        "R6-003": ("Addressed in docs", "README 'Local data setup' lists clean-clone commands (tests, mix-study --from-rows, profiles, full-report, site build) and the local-only audio, datasets and ingest tools needed by decoding commands; report commands use audio-lab."),
         "R6-004": ("Addressed", "Local paths and stale localhost URLs removed from docs."),
         "R6-005": ("Addressed", "Zip snapshots are ignored and not released."),
         "R6-006": ("Addressed", "Corrected to +0.302 dB raw Opus gain and 19.94-21.63 kHz mean cutoff range."),
@@ -1026,7 +1033,7 @@ def main() -> None:
         },
         {
             "id": "R2", "name": "Methods and bias", "report": "research/reviews/methods-bias.md",
-            "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Follow-ups: rule replay with leave-one-track-out profiles matches 150/150 rows; track-clustered CIs replace row-level inference; the predeclared 1000 Hz low-band test lost on 30 held-out controlled tracks. External held-out audio and listening responses remain open.",
+            "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Follow-ups: rule replay with leave-one-track-out profiles matches 150/150 rows and dev-only profiles reproduce 75/75 locked test-track choices; track-clustered CIs replace row-level inference; the predeclared 1000 Hz low-band test lost on 30 held-out controlled tracks. External held-out audio and listening responses remain open.",
             "issues": norm_issues(mb, mb_status),
         },
         {
@@ -1046,7 +1053,7 @@ def main() -> None:
         },
         {
             "id": "R4", "name": "Architecture and tests", "report": "research/reviews/architecture.md",
-            "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests now cover audio I/O, CLI errors, config and fusion edges, and the full-report guard (30 tests); CI runs tests, release build and site checks.",
+            "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests now cover audio I/O, CLI errors, config and fusion edges, and the full-report guard (34 tests: 25 lib unit, 3 CLI parser, 6 integration); compiler warnings are cleared and CI runs tests, release build and site checks.",
             "issues": norm_issues(arch, arch_status),
         },
         {
@@ -1185,9 +1192,9 @@ def main() -> None:
             "id": "review-fixes", "stage": "Fix", "title": "Clustered CIs, rule replay, metrics and report guard",
             "status": "shipped", "when": "Review follow-up",
             "question": "How wide are the uncertainty intervals once tracks are the resampling unit, and can the report silently use bad inputs?",
-            "change": "Added a track-clustered bootstrap and used it as the primary CI; added mix-study --from-rows and a leave-one-track-out rule replay; added SNR <=20 kHz, sample/4x true peak and clipped-share metrics; full-report now validates inputs, honors --out-md/--out-html and writes temp+rename; added CLI/audio integration tests.",
-            "result": f"Overall paired CIs widened to ΔSNR {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['mean']:+.2f} dB (95% CI [{mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][0]:+.2f}, {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][1]:+.2f}]) and ΔEW-LSD {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['mean']:+.3f} dB (CI [{mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][0]:+.3f}, {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][1]:+.3f}]). Rule replay matches 150/150 rows. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; Orh is flagged in the report.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "30 tests pass (24 unit + 6 CLI/audio integration)"},
+            "change": "Added a track-clustered bootstrap and used it as the primary CI; added mix-study --from-rows, a leave-one-track-out rule replay and a dev-only profile replay on locked test rows; added SNR <=20 kHz, sample/4x true peak and clipped-share metrics; full-report now validates inputs, honors --out-md/--out-html and writes temp+rename; WAV/FLAC product writes use temp+rename and the WAV writer guards the 4 GB limit; unified the CLI parser; cleared compiler warnings; added CLI/audio integration tests.",
+            "result": f"Overall paired CIs widened to ΔSNR {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['mean']:+.2f} dB (95% CI [{mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][0]:+.2f}, {mix['paired_spectral_minus_waveform']['overall']['delta_snr_spectral_minus_avg']['ci95_track_clustered'][1]:+.2f}]) and ΔEW-LSD {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['mean']:+.3f} dB (CI [{mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][0]:+.3f}, {mix['paired_spectral_minus_waveform']['overall']['delta_lsd_spectral_minus_avg']['ci95_track_clustered'][1]:+.3f}]). Rule replay matches 150/150 rows, and dev-only profiles reproduce 75/75 locked test-track choices. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; Orh is flagged in the report.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "34 tests pass (25 lib unit + 3 CLI parser + 6 CLI/audio integration); no compiler warnings"},
             "links": [{"label": "Paper review fixes", "href": "paper.html#reviews"}, {"label": "Review status", "href": "reviews.html"}],
             "source": "src/study.rs; src/metrics.rs; src/full_report.rs; tests/cli.rs",
         },
@@ -1197,7 +1204,7 @@ def main() -> None:
             "question": "Can the production tool stay small and free of model code?",
             "change": "Added src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and the frozen preset. Removed tracked HTML reports from the index. Sanitized local paths.",
             "result": "The production path has no model dependency. The products are two binaries built from one package; unit and integration tests cover metrics, blending, config parsing, gain matching, audio I/O and CLI guards.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "cargo test --offline passing (30 tests)"},
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "cargo test --offline passing (34 tests)"},
             "links": [{"label": "Code", "href": "../src/bin/audio-reconstruct.rs"}],
             "source": "src/blend.rs; src/bin/audio-reconstruct.rs; src/bin/audio-lab.rs",
         },

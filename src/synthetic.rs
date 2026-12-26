@@ -47,7 +47,6 @@ fn write_reference_wav(path: &Path) -> Result<(), String> {
     let scale = [440.0, 493.88, 523.25, 587.33, 659.25, 783.99, 880.0, 987.77];
     let mut rng = Rng(1234);
     let mut prev_noise_l = 0.0f64;
-    let mut prev_noise_r = 0.0f64;
     for i in 0..frames {
         let t = i as f64 / SR as f64;
         let chord_idx = ((t / 1.5).floor() as usize) % chords.len();
@@ -109,8 +108,6 @@ fn write_reference_wav(path: &Path) -> Result<(), String> {
             let amp = if hstep % 2 == 0 { 0.11 } else { 0.075 };
             left += amp * env * hp * 0.8;
             right += amp * env * (rng.next() * 2.0 - 1.0) * 0.7;
-            prev_noise_r = n;
-            let _ = prev_noise_r;
         }
         // Snare-ish noise bursts.
         let sstep = t.floor() as usize;
