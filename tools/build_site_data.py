@@ -584,6 +584,118 @@ def main() -> None:
         },
     ]
 
+    # ---------------------------------------------------- plain-language digest
+    def waveform_pct(delta_snr_db: float) -> dict:
+        if abs(delta_snr_db) < 1e-12:
+            return {"pct": 0.0, "direction": "same", "ratio": 1.0}
+        ratio = 10.0 ** (-delta_snr_db / 10.0)
+        if ratio > 1.0:
+            return {"pct": round((ratio - 1.0) * 100.0, 1), "direction": "more", "ratio": round(ratio, 3)}
+        return {"pct": round((1.0 - ratio) * 100.0, 1), "direction": "less", "ratio": round(ratio, 3)}
+
+    def tone_pct(delta_lsd_db: float) -> dict:
+        if abs(delta_lsd_db) < 1e-12:
+            return {"pct": 0.0, "direction": "same", "ratio": 1.0}
+        ratio = 10.0 ** (delta_lsd_db / 20.0)
+        if ratio > 1.0:
+            return {"pct": round((ratio - 1.0) * 100.0, 2), "direction": "more", "ratio": round(ratio, 3)}
+        return {"pct": round((1.0 - ratio) * 100.0, 2), "direction": "less", "ratio": round(ratio, 3)}
+
+    def win_rate(wins: int, n: int) -> dict:
+        if not n:
+            return {"wins": wins, "n": n, "pct": None, "text": "—"}
+        pct = int(100.0 * wins / n + 0.5)
+        return {"wins": wins, "n": n, "pct": pct, "text": f"{wins}/{n} ({pct}%)"}
+
+    def comparison_row(dataset: str, comparison: str, delta_snr_db: float, delta_lsd_db: float, wins: int, n: int) -> dict:
+        return {
+            "dataset": dataset, "comparison": comparison,
+            "waveform": waveform_pct(delta_snr_db), "tone": tone_pct(delta_lsd_db),
+            "wins_both": win_rate(wins, n),
+        }
+
+    real_rule_fusions = [s["fusions"]["rule_spectral_weighted"] for s in real_songs]
+    real_rule_dsnr = mean([f["delta_snr_vs_best_single"] for f in real_rule_fusions])
+    real_rule_dlsd = mean([f["delta_lsd_vs_best_single"] for f in real_rule_fusions])
+    real_rule_both = sum(1 for f in real_rule_fusions if f["beats_best_single_snr"] and f["beats_best_single_lsd"])
+
+    mix_sets = {x["id"]: x for x in mix["sets"]}
+    m_all = mix_sets["rule_all_128"]["methods"]["spectral-weighted"]
+    m_aac = mix_sets["rule_aac_ff_opus_128"]["methods"]["spectral-weighted"]
+    mix_both = {}
+    for line in jloadl("experiments/studies/mix_rows.jsonl"):
+        if line.get("method") != "spectral-weighted" or not line.get("rule"):
+            continue
+        sid = line.get("set_id")
+        if sid in ("rule_all_128", "rule_aac_ff_opus_128"):
+            mix_both.setdefault(sid, 0)
+            if line.get("beats_best_snr") and line.get("beats_best_lsd"):
+                mix_both[sid] += 1
+    n_ctrl = mix.get("n_tracks", 30)
+    open_pair = osr["rules"]["rule_aac_ff_opus_128"]["methods"]["spectral-weighted"]
+    open_all = osr["rules"]["rule_all_128"]["methods"]["spectral-weighted"]
+
+    digest_comparisons = [
+        comparison_row("Six real songs", "Frozen rule (AAC + Opus) vs best single copy", real_rule_dsnr, real_rule_dlsd, real_rule_both, len(real_songs)),
+        comparison_row("30 controlled tracks", "Fixed-profile rule (MP3 + Opus, 128k) vs best member", m_all["delta_snr_vs_best_mean"], m_all["delta_lsd_vs_best_mean"], mix_both.get("rule_all_128", 0), n_ctrl),
+        comparison_row("30 controlled tracks", "AAC (ffmpeg) + Opus pair vs best member", m_aac["delta_snr_vs_best_mean"], m_aac["delta_lsd_vs_best_mean"], mix_both.get("rule_aac_ff_opus_128", 0), n_ctrl),
+        comparison_row("24 open-license tracks", "AAC (ffmpeg) + Opus pair vs best member", open_pair["delta_snr_vs_best_mean"], open_pair["delta_lsd_vs_best_mean"], open_pair["both_metrics_win_vs_best"], osr["n_tracks"]),
+        comparison_row("24 open-license tracks", "Generic rule (MP3 + Opus, fixed profile) vs best member", open_all["delta_snr_vs_best_mean"], open_all["delta_lsd_vs_best_mean"], open_all["both_metrics_win_vs_best"], osr["n_tracks"]),
+        comparison_row("30 controlled tracks", "Raw-AAC low band (<1000 Hz) vs frozen rule", heldout_primary["all"]["delta_snr_db_mean"], heldout_primary["all"]["delta_lsd_db_mean"], heldout_primary["all"]["both_beats_base"], n_ctrl),
+        comparison_row("24 open-license tracks", "Raw-AAC low band (<1000 Hz) vs AAC + Opus rule", olb_primary["delta_snr_db_mean"], olb_primary["delta_lsd_db_mean"], olb_primary["both_wins"], osr["n_tracks"]),
+    ]
+
+    def codec_summary(means: dict, labels: dict) -> dict:
+        best_wf = max(means, key=lambda k: means[k][0])
+        best_tone = min(means, key=lambda k: means[k][1])
+        rows_out = []
+        for k in sorted(means, key=lambda k: -means[k][0]):
+            snr_v, lsd_v = means[k]
+            rows_out.append({
+                "key": k, "label": labels.get(k, k),
+                "snr_db": r(snr_v, 3), "lsd_ew20_db": r(lsd_v, 4),
+                "waveform_vs_best": waveform_pct(snr_v - means[best_wf][0]),
+                "tone_vs_best": tone_pct(lsd_v - means[best_tone][1]),
+                "best_waveform": k == best_wf, "best_tone": k == best_tone,
+            })
+        return {"best_waveform": labels.get(best_wf, best_wf), "best_tone": labels.get(best_tone, best_tone), "rows": rows_out}
+
+    codec_labels = {
+        "aac_fdk_128": "AAC (FDK encoder)", "mp3_128": "MP3",
+        "aac_ff_128": "AAC (ffmpeg encoder)", "vorbis_128": "Vorbis", "opus_128": "Opus",
+    }
+    open_codec_means = {k: (v["snr_db_mean"], v["lsd_ew20_db_mean"]) for k, v in osr["variants"].items()}
+    ctrl_acc = {}
+    for e in profiles["all_entries"]:
+        if e.get("source") == "controlled_validation_lossy" and e.get("target_kbps") == 128:
+            key = str(e.get("label", "")).split()[-1]
+            a = ctrl_acc.setdefault(key, {"n": 0, "snr": 0.0, "lsd": 0.0})
+            a["n"] += 1
+            a["snr"] += e["snr_db"]
+            a["lsd"] += e["lsd_ew20_db"]
+    ctrl_codec_means = {k: (v["snr"] / v["n"], v["lsd"] / v["n"]) for k, v in ctrl_acc.items() if k in codec_labels}
+    real_codec_means = {
+        "AAC (fmt140)": (real_summary["mean_over_six_songs"]["raw_aac_fmt140"]["snr_db"], real_summary["mean_over_six_songs"]["raw_aac_fmt140"]["lsd_ew20_db"]),
+        "Opus (fmt251)": (real_summary["mean_over_six_songs"]["raw_opus_fmt251"]["snr_db"], real_summary["mean_over_six_songs"]["raw_opus_fmt251"]["lsd_ew20_db"]),
+    }
+    all5_prog = next(p for p in progression if p["id"] == "all5-spectral")
+    avg_prog = next(p for p in progression if p["id"] == "avg-rule-pair")
+    unc_prog = next(p for p in progression if p["id"] == "uncodec-model-opus-raw-aac")
+    digest_extras = {
+        "all_five_vs_rule": {"waveform": waveform_pct(all5_prog["snr_db"] - rule_snr), "tone": tone_pct(all5_prog["lsd_ew20_db"] - rule_lsd)},
+        "plain_average_vs_rule": {"waveform": waveform_pct(avg_prog["snr_db"] - rule_snr), "tone": tone_pct(avg_prog["lsd_ew20_db"] - rule_lsd)},
+        "uncodec_best_vs_rule": {"waveform": waveform_pct(unc_prog["snr_db"] - rule_snr), "tone": tone_pct(unc_prog["lsd_ew20_db"] - rule_lsd)},
+    }
+    digest = {
+        "comparisons": digest_comparisons,
+        "codecs": {
+            "real": codec_summary(real_codec_means, {}),
+            "controlled": codec_summary(ctrl_codec_means, codec_labels),
+            "open": codec_summary(open_codec_means, codec_labels),
+        },
+        "extras": digest_extras,
+    }
+
     summary = {
         "schema_version": 1,
         "generated": generated,
@@ -623,6 +735,7 @@ def main() -> None:
             },
         ],
         "progression": progression,
+        "digest": digest,
         "findings": [
             {
                 "title": "More copies are not automatically better",

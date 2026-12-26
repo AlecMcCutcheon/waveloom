@@ -59,6 +59,28 @@ def signed(value, digits=3, dash="—") -> str:
     return f"{v:+.{digits}f}"
 
 
+def pct_num(p: float) -> str:
+    return f"{p:.0f}" if p >= 10 else f"{p:.1f}"
+
+
+def pct_phrase(change) -> str:
+    if not change or change.get("pct") is None:
+        return "—"
+    p = float(change["pct"])
+    direction = change.get("direction", "")
+    if p < 0.05 or direction == "same":
+        return "about the same"
+    return f"{pct_num(p)}% {direction}"
+
+
+def pct_badge(change) -> str:
+    text = pct_phrase(change)
+    if text in ("—", "about the same"):
+        return f'<span class="muted">{esc(text)}</span>'
+    cls = "kept" if change.get("direction") == "less" else "negative"
+    return f'<span class="badge {cls} no-dot">{esc(text)}</span>'
+
+
 def badge(text: str, cls: str | None = None) -> str:
     c = cls if cls is not None else status_class(text)
     return f'<span class="badge {esc(c)}">{esc(text)}</span>'
@@ -435,6 +457,111 @@ def build_index():
         '<span><i class="swatch hollow" style="border-radius:1px;transform:rotate(45deg)"></i>Hollow diamond: 30 s clips, not full songs</span>'
         '</div>'
     )
+    dg = s.get("digest") or {}
+    digest_html = ""
+    if dg:
+        comp = dg["comparisons"]
+        c_real, c_ctrl_rule, c_ctrl_pair, c_open_pair, c_open_rule, c_ctrl_lb, c_open_lb = comp
+
+        comparison_rows = []
+        for row in comp:
+            comparison_rows.append([
+                f'<strong>{esc(row["dataset"])}</strong>',
+                esc(row["comparison"]),
+                pct_badge(row["waveform"]),
+                pct_badge(row["tone"]),
+                f'<strong>{esc(row["wins_both"]["text"])}</strong>',
+            ])
+        comparison_tbl = table(
+            [("Test set", False), ("Comparison", False), ("Waveform error", True), ("Tone error", True), ("Won both metrics", True)],
+            comparison_rows, cls="table-compact",
+            caption="Average change from the stated baseline. Green = less error (better); red = more error (worse). Percentages are converted from mean dB differences; see the method note below.",
+        )
+
+        codec_rows = []
+        for key, ds_label in [("real", "6 real songs"), ("controlled", "30 controlled tracks"), ("open", "24 open-license tracks")]:
+            c = dg["codecs"][key]
+            for row in c["rows"]:
+                wf = '<span class="badge kept no-dot">best (baseline)</span>' if row["best_waveform"] else f'{pct_badge(row["waveform_vs_best"])} <span class="small muted">than {esc(c["best_waveform"])}</span>'
+                tone = '<span class="badge kept no-dot">best (baseline)</span>' if row["best_tone"] else f'{pct_badge(row["tone_vs_best"])} <span class="small muted">than {esc(c["best_tone"])}</span>'
+                codec_rows.append([f'<strong>{esc(ds_label)}</strong> · {esc(row["label"])}', wf, tone])
+        codec_tbl = table(
+            [("Raw copy", False), ("Waveform error vs best raw copy", False), ("Tone error vs best raw copy", False)],
+            codec_rows, cls="table-compact",
+            caption="Compare raw copies within each test set, not across rows. Green = lower error than the best raw copy; red = higher error. Real-song copies are platform AAC and Opus streams; controlled and open copies are direct 128k encodes.",
+        )
+
+        ex = dg["extras"]
+        wf_vals = [c_real["waveform"]["pct"], c_ctrl_pair["waveform"]["pct"], c_open_pair["waveform"]["pct"]]
+        tone_vals = [c_real["tone"]["pct"], c_ctrl_pair["tone"]["pct"], c_open_pair["tone"]["pct"]]
+        wf_range = f"{pct_num(min(wf_vals))}–{pct_num(max(wf_vals))}%"
+        tone_range = f"{pct_num(min(tone_vals))}–{pct_num(max(tone_vals))}%"
+        top3_groups = sum(sorted(s["open_set"].get("recording_groups", {}).values(), reverse=True)[:3])
+        extras_html = f'''<div class="card"><ul class="mb-0">
+      <li><strong>All five copies vs the frozen pair (six real songs):</strong> {pct_phrase(ex["all_five_vs_rule"]["waveform"])} waveform error and {pct_phrase(ex["all_five_vs_rule"]["tone"])} tone error. More copies pulled the blend down.</li>
+      <li><strong>Plain average vs the frozen rule (six real songs):</strong> {pct_phrase(ex["plain_average_vs_rule"]["waveform"])} waveform error but {pct_phrase(ex["plain_average_vs_rule"]["tone"])} tone error. Average favors waveform; the rule favors tone.</li>
+      <li><strong>UnCodec best mean variant vs the frozen rule (six real songs):</strong> {pct_phrase(ex["uncodec_best_vs_rule"]["waveform"])} waveform error but {pct_phrase(ex["uncodec_best_vs_rule"]["tone"])} tone error. It did not beat the rule on both metrics and is shelved.</li>
+    </ul></div>'''
+
+        digest_html = f'''
+<section class="section" id="digest" aria-labelledby="digest-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Plain-language digest</p>
+      <h2 id="digest-h">What this is, what we found, and whether it helps</h2>
+      <p>Most people read dB slowly, so this section uses percentages. Waveform error measures sample-by-sample closeness to the original; tone error measures closeness of the frequency balance up to 20 kHz. Lower is better for both. Percentages show how each error changes against a named baseline; the full dB tables, confidence intervals and per-track data are linked below.</p>
+    </div>
+    <div class="callout good">
+      <span class="label">Short answer: is it worth using?</span>
+      <p><strong>Yes, as a modest improvement, when you have an AAC copy and an Opus copy of the same recording.</strong> The frozen rule beat the best single copy on {c_real["wins_both"]["text"]} real songs: {pct_phrase(c_real["waveform"])} waveform error and {pct_phrase(c_real["tone"])} tone error. An AAC + Opus pair like the frozen rule won on {c_ctrl_pair["wins_both"]["text"]} controlled tracks and {c_open_pair["wins_both"]["text"]} open-license tracks (tested as matched 128k copies), with {pct_phrase(c_ctrl_pair["waveform"])} and {pct_phrase(c_open_pair["waveform"])} waveform error than the best single member. Do not expect a big jump or a guaranteed win: the generic rule that picks MP3 + Opus did not hold up on open tracks, adding more copies made results worse, and no listening test has checked whether the gain is audible.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card metric-card"><span class="kicker">Frozen rule · six real songs</span><span class="value">{pct_phrase(c_real["waveform"])}</span><span class="unit">waveform error vs best copy</span><p class="detail">Tone error {pct_phrase(c_real["tone"])}; won both metrics on {c_real["wins_both"]["text"]}. Six songs from one platform.</p></article>
+      <article class="card metric-card"><span class="kicker">AAC + Opus pair · open tracks</span><span class="value">{c_open_pair["wins_both"]["pct"]:.0f}%</span><span class="unit">of open tracks won on both metrics</span><p class="detail">{c_open_pair["wins_both"]["wins"]}/{c_open_pair["wins_both"]["n"]} tracks; {pct_phrase(c_open_pair["waveform"])} waveform error and {pct_phrase(c_open_pair["tone"])} tone error vs the best member. The generic MP3 + Opus rule won both on {c_open_rule["wins_both"]["pct"]:.0f}%.</p></article>
+      <article class="card metric-card"><span class="kicker">Raw-AAC low band · failed</span><span class="value">{c_open_lb["wins_both"]["pct"]:.0f}%</span><span class="unit">of open tracks won on both metrics</span><p class="detail">{c_open_lb["wins_both"]["wins"]}/{c_open_lb["wins_both"]["n"]} open tracks and {c_ctrl_lb["wins_both"]["wins"]}/{c_ctrl_lb["wins_both"]["n"]} controlled tracks. On the open set at 1000 Hz it gave {pct_phrase(c_open_lb["waveform"])} waveform error and {pct_phrase(c_open_lb["tone"])} tone error vs the AAC + Opus rule. Not promoted.</p></article>
+    </div>
+
+    <h3 class="mt-2">What it is</h3>
+    <p>Sometimes you have two saved copies of the same song, compressed by different tools such as AAC and Opus. WaveLoom tests a simple idea: line up the copies, use the stronger parts of each, and blend them into one file. It never sees the lossless original while it blends.</p>
+    <p>The production version is the frozen rule: it mixes an AAC copy and an Opus copy. The output is a normal WAV or FLAC file. Everything here is measured against the lossless original; the project does not host copyrighted audio.</p>
+
+    <h3 class="mt-2">What seems true about the reconstruction</h3>
+    <div class="grid grid-3">
+      <article class="card"><div class="pill-row">{badge("Supported", "kept")}</div><h3>AAC + Opus helps modestly</h3><p>The frozen rule won both metrics on {c_real["wins_both"]["text"]} real songs. The AAC + Opus pair won both on {c_ctrl_pair["wins_both"]["text"]} controlled tracks and {c_open_pair["wins_both"]["text"]} open-license tracks. On average they had {wf_range} less waveform error than the best single copy. Tone gains were smaller: {tone_range} on the spectral-error scale.</p></article>
+      <article class="card"><div class="pill-row">{badge("Supported", "kept")}</div><h3>Codecs fail in different ways</h3><p>No raw codec was best at both. AAC-family copies, especially FDK AAC, led on waveform error; Opus led on overall tone error in every test set. Band data from the controlled and real songs shows AAC is strong in low frequencies and Opus in high-frequency tone. That gap is what makes blending useful.</p></article>
+      <article class="card"><div class="pill-row">{badge("Supported", "kept")}</div><h3>More or bigger is not better</h3><p>On the six real songs, blending all five copies gave {pct_phrase(ex["all_five_vs_rule"]["waveform"])} waveform error than the frozen pair. Plain average trades tone for waveform. The neural model did not beat the rule on both metrics and is shelved.</p></article>
+    </div>
+
+    <h3 class="mt-2">Average change in error, across all test sets</h3>
+    {comparison_tbl}
+    <p class="table-note">Green means less error (better); red means more error (worse). For rule rows, “Won both” means beating the best copy on each metric (the best waveform copy and best tone copy can differ). For low-band rows, it means beating the named rule baseline on both metrics. The six-song low-band result is not in this table: its cutoff was tuned on those same six songs, so it is not fair evidence. Source: <code>docs/data/summary.json</code>.</p>
+
+    <h3 class="mt-2">More results in plain numbers</h3>
+    {extras_html}
+    <p>The raw-AAC low-band splice failed its fair tests: {c_ctrl_lb["wins_both"]["text"]} both-metric wins on controlled tracks and {c_open_lb["wins_both"]["text"]} on open-license tracks, with {pct_phrase(c_ctrl_lb["waveform"])} waveform error on controlled tracks and {pct_phrase(c_open_lb["waveform"])} on open tracks. It stays out of production.</p>
+
+    <h3 class="mt-2" id="codec-differences">Encoding differences: no codec is best at both</h3>
+    <p>Different codecs fail in different ways. AAC copies, especially FDK AAC, tend to have lower waveform error; Opus copies tend to have lower tone error. The encoder matters too: FDK AAC and ffmpeg AAC behave differently. That difference is what gives blending something to work with.</p>
+    {codec_tbl}
+    <p class="table-note">Green = best raw copy in that test set; red = more error than the best raw copy. Compare copies within a test set, not across rows. Real-song copies are platform AAC (fmt140) and Opus (fmt251) streams at different bitrates; controlled and open copies are direct 128k encodes. Tone percentages are small because raw copies already sit close to the reference spectrum; for example, EW-LSD near 0.3 dB is about 3.5% spectral-amplitude error, so a 0.06 dB gap is about 0.7%.</p>
+
+    <div class="callout warn">
+      <span class="label">What is not proven</span>
+      <p>These are metric results, not listening results. No blind listening test has run, so we cannot say whether the change is audible. The six real songs come from one platform. The {s["open_set"]["n_tracks"]} open-license tracks form only {s["open_set"].get("n_groups", 0)} recording groups, with {top3_groups} tracks from three groups. On that set, the AAC + Opus tone gain holds under recording-group clustering, but its waveform gain is borderline (the group interval slightly includes zero). The generic rule won both metrics on only {c_open_rule["wins_both"]["text"]} and its small tone gain is not robust once tracks from the same performer are grouped. Treat the gains as modest, and test on your own files before relying on them.</p>
+    </div>
+
+    <details>
+      <summary>How the percentages are calculated</summary>
+      <div class="details-body">
+        <p>Waveform error is the energy left after matching gain, so it tracks sample-level closeness. SNR in dB compares that error energy with the reference. Percent change = 1 − 10^(ΔSNR/10) for a gain, or the ratio minus 1 for a loss. A +1 dB SNR gain is about 21% less waveform error energy.</p>
+        <p>Tone error is EW-LSD up to 20 kHz, an energy-weighted spectral distance. Percent change = 1 − 10^(ΔEW-LSD/20) for a drop, or the ratio minus 1 for a rise. It is the change in the spectral-error scale implied by EW-LSD, not a new ear-based score.</p>
+        <p>All percentages here convert the reported mean dB differences. They are not averages of per-track percentages. dB values, confidence intervals and per-track rows remain in the tables and JSON.</p>
+      </div>
+    </details>
+    <p><a class="btn btn-ghost" href="experiments.html#open-set">Open-set tables</a> <a class="btn btn-ghost" href="experiments.html#low-band">Low-band tables</a> <a class="btn btn-ghost" href="paper.html">Read the paper</a></p>
+  </div>
+</section>'''
+
     body = f"""
 <section class="hero">
   <div class="wrap">
@@ -442,7 +569,8 @@ def build_index():
     <h1>Several lossy copies. <span class="grad">One closer signal.</span></h1>
     <p class="lead">Can copies encoded by different codecs be combined into something closer to the lost original? We test that idea, show where it fails, and publish the data. This site shows metrics, charts and spectrograms for copyrighted test songs; it does not host their audio.</p>
     <div class="hero-actions">
-      <a class="btn btn-primary" href="paper.html">Read the paper</a>
+      <a class="btn btn-primary" href="#digest">Read the short version in %</a>
+      <a class="btn btn-ghost" href="paper.html">Read the paper</a>
       <a class="btn btn-ghost" href="experiments.html">See the experiments</a>
       <a class="btn btn-ghost" href="spectrograms.html">View spectrograms</a>
     </div>
@@ -455,12 +583,14 @@ def build_index():
   </div>
 </section>
 
+{digest_html}
+
 <section class="section" aria-labelledby="numbers">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Headline numbers</p>
+      <p class="eyebrow">Technical headline numbers</p>
       <h2 id="numbers">What the evidence says now</h2>
-      <p>Every number links to its table. Most results are a mean over six real songs from one platform, so treat them as a small sample, not a law.</p>
+      <p>The plain-language digest above uses percentages. These cards keep the raw dB numbers for readers who want them. Every number links to its table. Most results are a mean over six real songs from one platform, so treat them as a small sample, not a law.</p>
     </div>
     <div class="grid grid-4">{cards}</div>
   </div>

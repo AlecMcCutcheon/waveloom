@@ -211,6 +211,424 @@
    "note": "Reference-free selection: rule 20.986 / 0.465 -> selected 21.017 / 0.460, 3/6 both-metric wins. Different clip window; not comparable with full-song rows."
   }
  ],
+ "digest": {
+  "comparisons": [
+   {
+    "dataset": "Six real songs",
+    "comparison": "Frozen rule (AAC + Opus) vs best single copy",
+    "waveform": {
+     "pct": 21.7,
+     "direction": "less",
+     "ratio": 0.783
+    },
+    "tone": {
+     "pct": 1.68,
+     "direction": "less",
+     "ratio": 0.983
+    },
+    "wins_both": {
+     "wins": 6,
+     "n": 6,
+     "pct": 100,
+     "text": "6/6 (100%)"
+    }
+   },
+   {
+    "dataset": "30 controlled tracks",
+    "comparison": "Fixed-profile rule (MP3 + Opus, 128k) vs best member",
+    "waveform": {
+     "pct": 23.0,
+     "direction": "less",
+     "ratio": 0.77
+    },
+    "tone": {
+     "pct": 1.13,
+     "direction": "less",
+     "ratio": 0.989
+    },
+    "wins_both": {
+     "wins": 25,
+     "n": 30,
+     "pct": 83,
+     "text": "25/30 (83%)"
+    }
+   },
+   {
+    "dataset": "30 controlled tracks",
+    "comparison": "AAC (ffmpeg) + Opus pair vs best member",
+    "waveform": {
+     "pct": 33.3,
+     "direction": "less",
+     "ratio": 0.667
+    },
+    "tone": {
+     "pct": 0.92,
+     "direction": "less",
+     "ratio": 0.991
+    },
+    "wins_both": {
+     "wins": 30,
+     "n": 30,
+     "pct": 100,
+     "text": "30/30 (100%)"
+    }
+   },
+   {
+    "dataset": "24 open-license tracks",
+    "comparison": "AAC (ffmpeg) + Opus pair vs best member",
+    "waveform": {
+     "pct": 24.9,
+     "direction": "less",
+     "ratio": 0.751
+    },
+    "tone": {
+     "pct": 0.51,
+     "direction": "less",
+     "ratio": 0.995
+    },
+    "wins_both": {
+     "wins": 21,
+     "n": 24,
+     "pct": 88,
+     "text": "21/24 (88%)"
+    }
+   },
+   {
+    "dataset": "24 open-license tracks",
+    "comparison": "Generic rule (MP3 + Opus, fixed profile) vs best member",
+    "waveform": {
+     "pct": 5.1,
+     "direction": "more",
+     "ratio": 1.051
+    },
+    "tone": {
+     "pct": 0.38,
+     "direction": "less",
+     "ratio": 0.996
+    },
+    "wins_both": {
+     "wins": 15,
+     "n": 24,
+     "pct": 63,
+     "text": "15/24 (63%)"
+    }
+   },
+   {
+    "dataset": "30 controlled tracks",
+    "comparison": "Raw-AAC low band (<1000 Hz) vs frozen rule",
+    "waveform": {
+     "pct": 24.4,
+     "direction": "more",
+     "ratio": 1.244
+    },
+    "tone": {
+     "pct": 0.69,
+     "direction": "more",
+     "ratio": 1.007
+    },
+    "wins_both": {
+     "wins": 0,
+     "n": 30,
+     "pct": 0,
+     "text": "0/30 (0%)"
+    }
+   },
+   {
+    "dataset": "24 open-license tracks",
+    "comparison": "Raw-AAC low band (<1000 Hz) vs AAC + Opus rule",
+    "waveform": {
+     "pct": 32.1,
+     "direction": "more",
+     "ratio": 1.321
+    },
+    "tone": {
+     "pct": 0.66,
+     "direction": "more",
+     "ratio": 1.007
+    },
+    "wins_both": {
+     "wins": 2,
+     "n": 24,
+     "pct": 8,
+     "text": "2/24 (8%)"
+    }
+   }
+  ],
+  "codecs": {
+   "real": {
+    "best_waveform": "AAC (fmt140)",
+    "best_tone": "Opus (fmt251)",
+    "rows": [
+     {
+      "key": "AAC (fmt140)",
+      "label": "AAC (fmt140)",
+      "snr_db": 19.235,
+      "lsd_ew20_db": 2.963,
+      "waveform_vs_best": {
+       "pct": 0.0,
+       "direction": "same",
+       "ratio": 1.0
+      },
+      "tone_vs_best": {
+       "pct": 29.59,
+       "direction": "more",
+       "ratio": 1.296
+      },
+      "best_waveform": true,
+      "best_tone": false
+     },
+     {
+      "key": "Opus (fmt251)",
+      "label": "Opus (fmt251)",
+      "snr_db": 17.765,
+      "lsd_ew20_db": 0.7117,
+      "waveform_vs_best": {
+       "pct": 40.3,
+       "direction": "more",
+       "ratio": 1.403
+      },
+      "tone_vs_best": {
+       "pct": 0.0,
+       "direction": "same",
+       "ratio": 1.0
+      },
+      "best_waveform": false,
+      "best_tone": true
+     }
+    ]
+   },
+   "controlled": {
+    "best_waveform": "AAC (FDK encoder)",
+    "best_tone": "Opus",
+    "rows": [
+     {
+      "key": "aac_fdk_128",
+      "label": "AAC (FDK encoder)",
+      "snr_db": 25.638,
+      "lsd_ew20_db": 1.2222,
+      "waveform_vs_best": {
+       "pct": 0.0,
+       "direction": "same",
+       "ratio": 1.0
+      },
+      "tone_vs_best": {
+       "pct": 9.3,
+       "direction": "more",
+       "ratio": 1.093
+      },
+      "best_waveform": true,
+      "best_tone": false
+     },
+     {
+      "key": "mp3_128",
+      "label": "MP3",
+      "snr_db": 22.968,
+      "lsd_ew20_db": 1.0072,
+      "waveform_vs_best": {
+       "pct": 85.0,
+       "direction": "more",
+       "ratio": 1.85
+      },
+      "tone_vs_best": {
+       "pct": 6.63,
+       "direction": "more",
+       "ratio": 1.066
+      },
+      "best_waveform": false,
+      "best_tone": false
+     },
+     {
+      "key": "aac_ff_128",
+      "label": "AAC (ffmpeg encoder)",
+      "snr_db": 21.204,
+      "lsd_ew20_db": 0.9058,
+      "waveform_vs_best": {
+       "pct": 177.6,
+       "direction": "more",
+       "ratio": 2.776
+      },
+      "tone_vs_best": {
+       "pct": 5.39,
+       "direction": "more",
+       "ratio": 1.054
+      },
+      "best_waveform": false,
+      "best_tone": false
+     },
+     {
+      "key": "opus_128",
+      "label": "Opus",
+      "snr_db": 20.893,
+      "lsd_ew20_db": 0.4497,
+      "waveform_vs_best": {
+       "pct": 198.2,
+       "direction": "more",
+       "ratio": 2.982
+      },
+      "tone_vs_best": {
+       "pct": 0.0,
+       "direction": "same",
+       "ratio": 1.0
+      },
+      "best_waveform": false,
+      "best_tone": true
+     },
+     {
+      "key": "vorbis_128",
+      "label": "Vorbis",
+      "snr_db": 20.655,
+      "lsd_ew20_db": 0.6301,
+      "waveform_vs_best": {
+       "pct": 215.0,
+       "direction": "more",
+       "ratio": 3.15
+      },
+      "tone_vs_best": {
+       "pct": 2.1,
+       "direction": "more",
+       "ratio": 1.021
+      },
+      "best_waveform": false,
+      "best_tone": false
+     }
+    ]
+   },
+   "open": {
+    "best_waveform": "AAC (FDK encoder)",
+    "best_tone": "Opus",
+    "rows": [
+     {
+      "key": "aac_fdk_128",
+      "label": "AAC (FDK encoder)",
+      "snr_db": 32.789,
+      "lsd_ew20_db": 0.346,
+      "waveform_vs_best": {
+       "pct": 0.0,
+       "direction": "same",
+       "ratio": 1.0
+      },
+      "tone_vs_best": {
+       "pct": 0.6,
+       "direction": "more",
+       "ratio": 1.006
+      },
+      "best_waveform": true,
+      "best_tone": false
+     },
+     {
+      "key": "mp3_128",
+      "label": "MP3",
+      "snr_db": 29.101,
+      "lsd_ew20_db": 0.3548,
+      "waveform_vs_best": {
+       "pct": 133.8,
+       "direction": "more",
+       "ratio": 2.338
+      },
+      "tone_vs_best": {
+       "pct": 0.71,
+       "direction": "more",
+       "ratio": 1.007
+      },
+      "best_waveform": false,
+      "best_tone": false
+     },
+     {
+      "key": "aac_ff_128",
+      "label": "AAC (ffmpeg encoder)",
+      "snr_db": 26.358,
+      "lsd_ew20_db": 0.4085,
+      "waveform_vs_best": {
+       "pct": 339.6,
+       "direction": "more",
+       "ratio": 4.396
+      },
+      "tone_vs_best": {
+       "pct": 1.33,
+       "direction": "more",
+       "ratio": 1.013
+      },
+      "best_waveform": false,
+      "best_tone": false
+     },
+     {
+      "key": "vorbis_128",
+      "label": "Vorbis",
+      "snr_db": 25.504,
+      "lsd_ew20_db": 0.3524,
+      "waveform_vs_best": {
+       "pct": 435.1,
+       "direction": "more",
+       "ratio": 5.351
+      },
+      "tone_vs_best": {
+       "pct": 0.68,
+       "direction": "more",
+       "ratio": 1.007
+      },
+      "best_waveform": false,
+      "best_tone": false
+     },
+     {
+      "key": "opus_128",
+      "label": "Opus",
+      "snr_db": 25.492,
+      "lsd_ew20_db": 0.2938,
+      "waveform_vs_best": {
+       "pct": 436.6,
+       "direction": "more",
+       "ratio": 5.366
+      },
+      "tone_vs_best": {
+       "pct": 0.0,
+       "direction": "same",
+       "ratio": 1.0
+      },
+      "best_waveform": false,
+      "best_tone": true
+     }
+    ]
+   }
+  },
+  "extras": {
+   "all_five_vs_rule": {
+    "waveform": {
+     "pct": 88.4,
+     "direction": "more",
+     "ratio": 1.884
+    },
+    "tone": {
+     "pct": 1.46,
+     "direction": "more",
+     "ratio": 1.015
+    }
+   },
+   "plain_average_vs_rule": {
+    "waveform": {
+     "pct": 6.3,
+     "direction": "less",
+     "ratio": 0.937
+    },
+    "tone": {
+     "pct": 1.11,
+     "direction": "more",
+     "ratio": 1.011
+    }
+   },
+   "uncodec_best_vs_rule": {
+    "waveform": {
+     "pct": 3.4,
+     "direction": "less",
+     "ratio": 0.966
+    },
+    "tone": {
+     "pct": 0.16,
+     "direction": "more",
+     "ratio": 1.002
+    }
+   }
+  }
+ },
  "findings": [
   {
    "title": "More copies are not automatically better",
