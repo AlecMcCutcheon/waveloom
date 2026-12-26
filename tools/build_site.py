@@ -636,7 +636,7 @@ audio-reconstruct blend --config presets/rule-v1.json song.fmt140.m4a song.fmt25
 {yt_html}
     <div class="callout warn">
       <span class="label">What is not proven</span>
-      <p>These are metric results, not listening results. No blind listening test has run, so we cannot say whether the change is audible. The six real songs come from one platform. The {s["open_set"]["n_tracks"]} open-license tracks form {s["open_set"].get("n_groups", 0)} recording groups, with {top3_groups} tracks from three groups and {single_groups} groups contributing one track. On that set, the AAC + Opus tone gain holds under recording-group clustering, but its mean waveform gain is not confirmed (the group interval includes zero). The generic MP3 + Opus rule won both metrics on {c_open_rule["wins_both"]["text"]}; its mean SNR gain is not confirmed, and its small mean tone gain is not robust once tracks from the same performer are grouped. A few sparse tracks where one copy had very low SNR pull the mean down; median track SNR still gains. Treat the gains as modest, and test on your own files before relying on them.</p>
+      <p>These are metric results, not listening results. No blind listening test has run, so we cannot say whether the change is audible. The six real songs come from one platform. The {s["open_set"]["n_tracks"]} open-license tracks form {s["open_set"].get("n_groups", 0)} recording groups, with {top3_groups} tracks from three groups and {single_groups} groups contributing one track. On that set, the AAC + Opus tone gain holds under recording-group clustering, but its mean waveform gain is not confirmed (the group interval includes zero). The generic MP3 + Opus rule won both metrics on {c_open_rule["wins_both"]["text"]}; its mean SNR gain is not confirmed, and its small mean tone gain is not robust once tracks from the same performer are grouped. A few sparse tracks where one copy is much weaker than the best copy pull the mean down; median track SNR still gains. Treat the gains as modest, and test on your own files before relying on them.</p>
     </div>
 
     <details>
@@ -727,7 +727,7 @@ audio-reconstruct blend --config presets/rule-v1.json song.fmt140.m4a song.fmt25
     <div class="grid grid-3">
       <article class="card"><h3>What changed in the pipeline</h3><p>Band-weighted mixing did not gain-match its inputs. After the fix in <code>src/blend.rs</code>, inputs are matched to source 0 with one least-squares gain, and a unit test covers it. That fix is what made direct low-band mixing score above the rule.</p></article>
       <article class="card"><h3>Why raw AAC, not the model</h3><p>UnCodec's AAC checkpoint made the low band worse on tone error. The raw AAC copy carries the useful low-frequency waveform. Model output was only mildly useful in the 16–20 kHz air band.</p></article>
-      <article class="card"><h3>What the held-out test showed</h3><p>At the predeclared 1000 Hz cutoff, 30 controlled tracks (15 dev / 15 test) got worse on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split ΔSNR −1.01 dB. Every cutoff hurt tone error. No promotion; the low-band branch stays exploratory.</p></article>
+      <article class="card"><h3>What the held-out test showed</h3><p>At the predeclared 1000 Hz cutoff, 30 controlled tracks (15 dev / 15 test) got worse on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split ΔSNR −1.01 dB. Every cutoff hurt tone error. The 50-track open-license test also failed on tone error (ΔEW-LSD +0.039 dB, 6/50 both wins). No promotion; the low-band branch is closed.</p></article>
     </div>
     <p class="mt-1"><a class="btn btn-ghost" href="experiments.html#low-band">Full low-band tables and per-song results</a></p>
   </div>
@@ -1890,7 +1890,7 @@ def build_open_questions():
     <p class="lead">This page is not marketing. It lists what the evidence cannot support yet, what lost, and what would change our mind.</p>
     <div class="callout good">
       <span class="label">Current decision</span>
-      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band branch failed its held-out test on 30 controlled tracks and stays exploratory. A clear “no” with numbers is still a result.</p>
+      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band branch failed held-out tests on 30 controlled tracks and 50 open-license tracks, and is closed. A clear “no” with numbers is still a result.</p>
     </div>
   </div>
 </section>

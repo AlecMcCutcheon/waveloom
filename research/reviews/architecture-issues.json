@@ -91,7 +91,7 @@
     {
       "id": "ARCH-011",
       "severity": "low",
-      "title": "Ten compiler warnings and no CI/clippy/rustfmt config",
+      "title": "No rustfmt/clippy CI gate (compiler warnings cleared and CI added)",
       "evidence": "cargo check --offline output; src/metrics.rs:160-161,205-206; src/dsp.rs:488; src/listening.rs:22; src/profiles.rs:31; src/refblend.rs:1177,2260; src/synthetic.rs:50",
       "detail": "Unused variables/fields/functions remain. No .github/workflows exists; no MSRV or formatting policy. Cargo.lock exists but offline CI needs a populated cache or network fetch.",
       "action": "Clear warnings; add CI for cargo test/build and a tracked-audio check; add rustfmt/clippy after the split."

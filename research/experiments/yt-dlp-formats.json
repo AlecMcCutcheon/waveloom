@@ -40,13 +40,13 @@
   ],
   "real_song_rows": {
     "source": "experiments/real/results.json",
-    "note": "Six real songs downloaded with yt-dlp native audio-only formats. Observed mean file bitrates across the six songs; AAC 139/140 are stereo, Opus 249/250/251 are stereo.",
+    "note": "Six real songs downloaded with yt-dlp native audio-only formats. Ranges are min-max across the six songs. file_bitrate_kbps is computed from file size and duration; declared_abr_kbps is the approximate bitrate reported by yt-dlp/format metadata and can be slightly higher. AAC 139/140 are stereo, Opus 249/250/251 are stereo. ffprobe on all six local format-139 copies reports HE-AAC (SBR), decoded sample rate 44100 Hz, while yt-dlp lists asr_hz 22000.",
     "ranges": [
-      {"id": "139", "ext": "m4a", "acodec": "mp4a.40.5", "file_bitrate_kbps": [48.01, 48.9], "channels": 2},
-      {"id": "140", "ext": "m4a", "acodec": "mp4a.40.2", "file_bitrate_kbps": [128.01, 129.6], "channels": 2},
-      {"id": "249", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [47.44, 56.52], "channels": 2},
-      {"id": "250", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [63.06, 74.74], "channels": 2},
-      {"id": "251", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [126.92, 146.28], "channels": 2}
+      {"id": "139", "ext": "m4a", "acodec": "mp4a.40.5", "file_bitrate_kbps": [48.01, 48.03], "declared_abr_kbps": [48.8, 48.9], "channels": 2},
+      {"id": "140", "ext": "m4a", "acodec": "mp4a.40.2", "file_bitrate_kbps": [128.01, 128.01], "declared_abr_kbps": [129.5, 129.6], "channels": 2},
+      {"id": "249", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [47.44, 56.52], "declared_abr_kbps": [47.4, 56.5], "channels": 2},
+      {"id": "250", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [63.06, 74.74], "declared_abr_kbps": [63.1, 74.7], "channels": 2},
+      {"id": "251", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [126.92, 146.28], "declared_abr_kbps": [126.9, 146.3], "channels": 2}
     ]
   },
   "formats": [
@@ -62,9 +62,9 @@
       "group": "Lower-bitrate stereo",
       "ids": "139, 249, 250",
       "ext": "m4a (139), webm (249, 250)",
-      "codec": "AAC-LC 22.05 kHz (139); Opus 48 kHz (249, 250)",
-      "bitrate": "about 49 kbps (139); about 47-57 kbps (249); about 60-75 kbps (250)",
-      "note": "Useful only when the higher formats are absent. These are weaker copies and belong to the same two codec families."
+      "codec": "HE-AAC with SBR, 22.05 kHz core / 44.1 kHz decoded (139); Opus 48 kHz (249, 250)",
+      "bitrate": "about 48 kbps file / 49 kbps declared (139); about 47-57 kbps (249); about 60-75 kbps (250)",
+      "note": "Useful only when the higher formats are absent. These are weaker copies and belong to the same two codec families. Format 139 is HE-AAC (mp4a.40.5), not AAC-LC: yt-dlp lists asr_hz 22000, and ffprobe reports HE-AAC decoded at 44.1 kHz. It is outside the frozen rule."
     },
     {
       "group": "DRC copies",

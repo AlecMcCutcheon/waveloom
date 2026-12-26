@@ -1,0 +1,78 @@
+# Follow-up experiments: rule refinement, learned predictors, and direct fusion
+
+Date: 2026-12-26. These are exploratory experiments on the frozen AAC ffmpeg 128k + Opus 128k pair and on the six real platform songs (fmt140 + fmt251). Production stays on `presets/rule-v1.json`. No experiment below beat the frozen rule on both metrics across real songs and held-out 128k proxies.
+
+## Data and leakage rules
+
+- Controlled: 30 MUSDB18-CC30 tracks, locked 15 dev / 15 test split (`experiments/validation/dataset/musdb_cc30/splits.json`), first 20 s.
+- Open license: 50 FLACs, 24 initial + 26 expansion, first 20 s, direct 128k encodes.
+- Real songs: six full songs, platform fmt140 AAC + fmt251 Opus.
+- Any fitting, feature scaling, target selection, or threshold choice used controlled dev only, unless stated. Controlled test, open initial/expansion, and real songs were reported as held-out checks. Python/NumPy implementations reproduced the tracked baselines to six decimals before testing candidates.
+
+## 1. Fixed frequency-weighted rule refinement
+
+A generalized `spectral-weighted` fusion was tested with frequency-dependent AAC/Opus weight ratios. On 128k proxies, two fixed curves improved both metrics on controlled test and both open batches:
+
+| Candidate | Controlled test ΔSNR / ΔLSD (both wins) | Open 50 ΔSNR [track CI] / ΔLSD [track CI] | Open both wins | Open initial / expansion ΔSNR |
+|---|---|---|---:|---|
+| `fc4000`: ratio 1 below ~2.8 kHz, smooth 1-octave step to 0.5 above ~5.7 kHz | +0.135 dB / −0.0068 dB (13/15) | +0.130 dB [+0.07, +0.21] / −0.0057 dB [−0.0089, −0.0030] | 46/50 | +0.057 / +0.197 dB |
+| `fc2000`: same curve centered at 2 kHz | +0.105 dB / −0.0061 dB (12/15) | +0.114 dB / −0.0064 dB | 32/50 | — |
+| `meta5`: fixed 5-band AAC weight curve learned on controlled dev | +0.276 dB / −0.0049 dB (11/15) | +0.429 dB [+0.233, +0.653] / −0.0053 dB [−0.0102, −0.0010] | 43/50 vs best raw copy | +0.106 / +0.728 dB |
+
+The open-set recording-group CIs excluded zero for `fc4000` and `meta5` on both metrics. However, **both failed the independent six-song real check** against the frozen equal-weight rule (full songs, SNR 20.295 dB / EW-LSD 0.5645 dB):
+
+| Candidate | Real mean SNR / EW-LSD | Real ΔSNR | Real ΔLSD | Both wins |
+|---|---:|---:|---:|---:|
+| Frozen rule | 20.295 / 0.5645 | 0 | 0 | — |
+| `fc4000` | 20.202 / 0.5683 | −0.094 dB | +0.0038 dB (worse) | 0/6 |
+| `fc2000` | 20.170 / 0.5686 | −0.125 dB | +0.0041 dB (worse) | 0/6 |
+| `meta5` | 20.375 / 0.5649 | +0.079 dB | +0.0004 dB (worse) | 3/6 |
+
+Linear complex blends and least-squares residual-covariance weights raised 128k-proxy SNR but worsened EW-LSD on held-out tests (for example, open +0.761 dB SNR / +0.0156 dB LSD; 9/50 both wins). They were rejected. Conclusion: the high-frequency Opus weighting helps on direct 128k proxies, but does not transfer to full platform copies; no rule change is promoted.
+
+## 2. Learned per-track rule-set predictor
+
+A 5-band AAC/Opus weight vector was predicted from copy-only features (79 features: per-band energy ratios, copy coherence, spectral distance, phase disagreement, clipping/dynamics, bandwidth, etc.). Targets were reference-informed per-track complex least-squares band weights on the 15 controlled dev tracks. Inference used no reference or track ID.
+
+- Fixed dev curve `meta5`: controlled test +0.276 dB SNR / −0.0049 dB LSD (11/15 both); open 50 +0.429 dB SNR / −0.0053 dB LSD (group CIs exclude zero), 43/50 both-metric wins vs best raw copy (baseline 41/50).
+- Ridge per-track predictor: controlled test +0.383 dB / −0.0078 dB; open 50 +0.622 dB SNR / −0.0084 dB LSD (group CIs exclude zero), 42/50 vs best raw copy. It had larger per-track regressions (worst open SNR −0.89 dB), and extra gain over the fixed curve was concentrated in the expansion batch.
+- Reference-informed per-band oracle upper bound: open 50 +1.148 dB SNR / −0.0202 dB LSD, 47/50 both wins. This shows headroom for a per-track rule, but only 15 dev tracks are available and the predictor was not tested on real platform copies.
+
+## 3. Direct two-copy audio-domain fusion
+
+Every output was a weighted STFT/mask combination of the two input copies; no generative model or invented content.
+
+- Complex least-squares weights optimized for waveform MSE: controlled test +0.709 dB SNR but +0.0067 dB EW-LSD (worse); open expansion +1.315 dB SNR / +0.0263 dB LSD; 9/26 both wins. Rejected.
+- Adaptive cross-spectral Wiener weights failed on every set (negative SNR, worse tone).
+- Best prototype (`phase_ls_frozen_mag`): keep the frozen rule magnitudes and take phase from a linear complex least-squares combination of the copies, trained on controlled dev only. Controlled test +0.383 dB SNR / −0.0071 dB LSD (14/15 both); open 50 +0.583 dB SNR (group CI +0.370 to +0.883) / −0.0077 dB LSD (group CI −0.0128 to −0.0048), 42/50 both wins.
+- **Real-song failure:** on all six full platform songs, the same phase weights gave +0.031 dB SNR (CI −0.144 to +0.202) and +0.0032 dB LSD worse (CI +0.0021 to +0.0044), 0/6 both wins. Copy-copy lag was zero on all controlled and open-initial tracks and nonzero on 2/26 open-expansion tracks.
+
+## 4. Reference-free blend quality gate
+
+Features from the copies were used to choose among frozen blend, plain average, raw AAC, and raw Opus.
+
+- The frozen blend beat both single copies on 30/30 controlled and 41/50 open tracks.
+- A fallback copy beat the blend on both metrics on only 2/30 controlled and 9/50 open tracks; an oracle fallback would add +0.901 dB SNR / −0.0132 dB LSD on open (driven by three outliers).
+- A 94-feature learned gate was unstable: training on controlled dev switched 2 expansion tracks with 1 win / 1 loss and a worst case of −1.61 dB SNR / +0.388 dB LSD; adding open-initial tracks switched 4 expansion tracks for only +0.058 dB / −0.0001 dB (1 win / 0 losses); leave-one-group-out CV gave 0 wins / 1 loss.
+- Simple copy-mismatch thresholds flagged `ia_circulatory_system_0707`, but thresholds were inspected after seeing open data. Conclusion: always-blend remains the default; treat mismatch flags as warnings for manual review, not automatic gating.
+
+## 5. UnCodec and metric-feedback research
+
+The UnCodec repository at commit `da9a43f` was read for reference. It is a single-copy generative restorer (~5.31M-parameter M/S complex U-Net, 2048-point STFT, 3 s crops, 100 epochs on 500+ lossless tracks in its README, GAN/stochastic noise branch). The repository ships no 500-track dataset, no license file, and Hugging Face checkpoints without a license tag; its code and weights should not be copied without permission. Reusable ideas are the M/S complex representation, alignment checks, codec-parameter augmentation, and multi-resolution losses.
+
+For WaveLoom, a no-hallucination design should keep every output inside the span of the input copies:
+
+1. Small reference-free config predictor (copy-only features to band weights/crossover/alignment parameters), applied with the existing blend math. This is the first experiment to scale because it is cheap, interpretable, and has no generation branch.
+2. Bounded linear/mask STFT model whose weights combine only the two input STFTs, trained with a joint loss: waveform SNR, EW-LSD ≤20 kHz, per-band errors, and optionally ViSQOL as a secondary metric. Add blind listening tests before any promotion.
+3. Alignment parameters (sample lags or sub-sample offsets) should be estimated from copy consistency and checked on platform copies with nonzero lag.
+
+Training on the 15 locked controlled dev tracks risks overfitting; multi-track augmentation, synthetic mixes from open-license/CC0 audio, and later more independent data are needed. ViSQOL is not yet installed or validated here, and the archived UnCodec rows cannot be rerun. Any model should stay out of production until it wins a predeclared held-out test on both metrics across real platform copies and open tracks.
+
+## 6. Independent audit and fixes
+
+An audit verified all 50 open-corpus hashes, manifest totals, initial-batch equivalence to the earlier 24-track summary, and site checks. It found and this change fixes: format 139 was mislabeled AAC-LC (it is HE-AAC with SBR, 22.05 kHz core / 44.1 kHz decoded), real-song bitrate ranges mixed computed file bitrate and declared approximate bitrate, stale low-band review status still said “exploratory” after the open test failed, the architecture issue title still mentioned old compiler warnings, and one main-page sentence called outlier copies “very low SNR” instead of weaker than the best copy.
+
+## Bottom line
+
+- Production rule: unchanged (`presets/rule-v1.json`), because every promising 128k-proxy refinement or two-copy model failed to transfer to the six real full songs on tone error.
+- Best next step: collect more independent real platform-copy songs and recording groups, then predeclare a test of a fixed high-frequency Opus weighting and a constrained per-track config predictor. Use SNR, EW-LSD, per-band errors, and ViSQOL or listening tests together; never let a model generate audio outside the two copies.

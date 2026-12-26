@@ -1323,7 +1323,7 @@ def main() -> None:
         "ARCH-008": ("Partly addressed", "The WAV writer rejects audio above the 4 GB RIFF limit. ffmpeg/ffprobe/yt-dlp/node and 48 kHz stereo assumptions remain."),
         "ARCH-009": ("Partly addressed", "Product WAV and FLAC writes go through temp files renamed on success; the CLI parses options before use without expect(); default output is documented in --help. Some research writers are unchanged."),
         "ARCH-010": ("Addressed", "38 tests pass with no compiler warnings: 28 library unit tests (fusion methods, weights, short/silent inputs, metrics, config, LOTO selection, atomic WAV writing, open-set manifest/profile checks), 3 production CLI parser tests and 7 CLI/audio integration tests under tests/cli.rs (WAV/FLAC I/O, peak guard, CLI errors, full-report guard and flags, open-study guard)."),
-        "ARCH-011": ("Partly addressed", "All 8 compiler warnings cleared. CI runs cargo test --locked, release build and site checks. No rustfmt or clippy gate yet."),
+        "ARCH-011": ("Partly addressed", "Compiler warnings are cleared (8 cleared). CI runs cargo test --locked, release build and site checks. No rustfmt or clippy gate yet."),
         "ARCH-012": ("Addressed in docs", "presets/rule-v1.json and presets/README.md document the frozen preset, weight semantics and the gain-matching policy."),
     }
     r6_status = {
@@ -1379,14 +1379,14 @@ def main() -> None:
         },
         {
             "id": "R3", "name": "Low-band experiment", "report": "research/reviews/low-band-experiments.md",
-            "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gave +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). The cutoff did not transfer: on 30 held-out controlled tracks the predeclared 1000 Hz variant lost on both metrics (ΔSNR -0.95 dB; 0/30 both wins), so raw AAC low band stays exploratory.",
+            "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gave +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). The cutoff did not transfer: on 30 held-out controlled tracks the predeclared 1000 Hz variant lost on both metrics (ΔSNR -0.95 dB; 0/30 both wins), and on 50 independent open-license tracks it also failed on tone error (ΔEW-LSD +0.039 dB; 6/50 both wins; mean ΔSNR near zero). The branch is closed; the frozen rule stays in production.",
             "issues": [
                 {"id": "R3-1", "severity": "high", "title": "Band-weighted mix did not gain-match inputs",
                  "status": "Addressed", "note": "src/blend.rs now applies dsp::optimal_gain to every input against source 0; unit test added.",
                  "detail": "Before the fix, raw AAC below 500 Hz scored 23.752 dB SNR on 9f0iRfOBb6A instead of 27.108 dB."},
-                {"id": "R3-2", "severity": "high", "title": "Low-band gain is tuned on the same six songs",
-                 "status": "Open - exploratory", "note": "Keep the frozen rule as production; retest on held-out cleared/open audio.",
-                 "detail": "All cutoffs 100-1500 Hz improve both mean metrics, but selection and scoring share songs."},
+                {"id": "R3-2", "severity": "high", "title": "Low-band gain was tuned on the same six songs; held-out and open tests failed",
+                 "status": "Closed - rejected; not promoted", "note": "Predeclared 1000 Hz lost on both metrics on 30 controlled tracks (ΔSNR -0.95 dB, 0/30 both wins) and failed on tone error on 50 open-license tracks (ΔEW-LSD +0.039 dB, 6/50 both wins). Keep the frozen rule as production.",
+                 "detail": "All cutoffs 100-1500 Hz improve both mean metrics on the six songs, but selection and scoring share songs; the held-out tests do not confirm the gain."},
                 {"id": "R3-3", "severity": "medium", "title": "RJzS9DuzalA regresses in SNR at every cutoff",
                  "status": "Open - documented", "note": "Reported on the site and in the paper; not hidden by the mean.",
                  "detail": "SNR delta is about -0.27 to -0.32 dB across cutoffs; EW-LSD is roughly flat."},

@@ -756,9 +756,9 @@
      "group": "Lower-bitrate stereo",
      "ids": "139, 249, 250",
      "ext": "m4a (139), webm (249, 250)",
-     "codec": "AAC-LC 22.05 kHz (139); Opus 48 kHz (249, 250)",
-     "bitrate": "about 49 kbps (139); about 47-57 kbps (249); about 60-75 kbps (250)",
-     "note": "Useful only when the higher formats are absent. These are weaker copies and belong to the same two codec families."
+     "codec": "HE-AAC with SBR, 22.05 kHz core / 44.1 kHz decoded (139); Opus 48 kHz (249, 250)",
+     "bitrate": "about 48 kbps file / 49 kbps declared (139); about 47-57 kbps (249); about 60-75 kbps (250)",
+     "note": "Useful only when the higher formats are absent. These are weaker copies and belong to the same two codec families. Format 139 is HE-AAC (mp4a.40.5), not AAC-LC: yt-dlp lists asr_hz 22000, and ffprobe reports HE-AAC decoded at 44.1 kHz. It is outside the frozen rule."
     },
     {
      "group": "DRC copies",

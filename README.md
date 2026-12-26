@@ -59,7 +59,7 @@ The production binary takes copies plus a config and writes a WAV (optionally FL
 
 ### What to expect from yt-dlp downloads
 
-Checked live with yt-dlp 2026.12.12 and node v22.14.0 (pass `--js-runtimes node` if YouTube extraction fails or lists few formats). Common native audio-only rows are `139` (AAC-LC 22.05 kHz, ~49k), `249`/`250` (Opus 48 kHz, ~47–57k / 60–75k), `140` (AAC-LC 44.1 kHz, ~128–130k) and `251` (Opus 48 kHz, ~127–146k, varies by song). DRC copies (`139-drc` etc.), 6-channel extras (`256`, `258`, `380`, `328`) and muxed video `18` also appear; DRC and 6-channel are untested, and `18` is low-bitrate video audio. Use plain `140` and `251` as separate native downloads:
+Checked live with yt-dlp 2026.12.12 and node v22.14.0 (pass `--js-runtimes node` if YouTube extraction fails or lists few formats). Common native audio-only rows are `139` (HE-AAC with SBR, 22.05 kHz core / 44.1 kHz decoded, ~48k file, not AAC-LC), `249`/`250` (Opus 48 kHz, ~47–57k / 60–75k), `140` (AAC-LC 44.1 kHz, ~128k file / ~130k declared) and `251` (Opus 48 kHz, ~127–146k file, varies by song). DRC copies (`139-drc` etc.), 6-channel extras (`256`, `258`, `380`, `328`) and muxed video `18` also appear; DRC and 6-channel are untested, and `18` is low-bitrate video audio. Use plain `140` and `251` as separate native downloads:
 
 ```bash
 yt-dlp -f 140 -o "song.fmt140.m4a" "URL"
@@ -103,6 +103,7 @@ Research, validation and reporting live in the second binary:
 | `research/open/open-corpus.json` | 50-track open-license manifest (initial 24 + expansion 26): URLs, creators, licenses, durations, sizes, SHA-256, batches (audio not tracked) |
 | `research/experiments/open-set-results.json` | Independent open-license study: 50 tracks, combined and per-batch rule sets, low-band cutoffs, category aggregates |
 | `research/experiments/yt-dlp-formats.json` | Tracked yt-dlp 2026.12.12 format checks, bitrate ranges and transcode note |
+| `research/experiments/agent-followups.md` | Follow-up experiments: refined frequency-weighted rules, per-track and direct two-copy models, quality gate, UnCodec design notes |
 | `experiments/listening_real/null/manifest.json` | Null-test residual tables (audio pages are local-only) |
 | `research/paper.md` | Central research paper (source for the site's paper page) |
 | `research/codec-literature.md` | AAC/Opus/MP3/Vorbis artifacts, listening evidence, hypotheses H1–H5 |

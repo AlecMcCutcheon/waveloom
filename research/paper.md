@@ -319,13 +319,13 @@ Cluster sensitivity for the three main estimates (95% CI):
 
 ### 3.13 What to expect from yt-dlp downloads {#yt-dlp}
 
-Practical use starts with copies from a downloader. Live format checks with yt-dlp 2026.12.12 and node v22.14.0 (pass `--js-runtimes node` if YouTube extraction fails or lists few formats) on two public videos (`jNQXAC9IVRw`, `aqz-KE-bpKQ`), plus format metadata stored for the six real songs, give the audio-only rows recorded in `research/experiments/yt-dlp-formats.json`. Availability and bitrate vary by upload; run `yt-dlp -F URL` first.
+Practical use starts with copies from a downloader. Live format checks with yt-dlp 2026.12.12 and node v22.14.0 (pass `--js-runtimes node` if YouTube extraction fails or lists few formats) on two public videos (`jNQXAC9IVRw`, `aqz-KE-bpKQ`), plus format metadata stored for the six real songs, give the audio-only rows recorded in `research/experiments/yt-dlp-formats.json`. Availability and bitrate vary by upload; run `yt-dlp -F URL` first. `yt-dlp -F` lists format 139 as `mp4a.40.5` with `asr_hz` 22000; ffprobe reports HE-AAC decoded at 44.1 kHz, so this table calls it HE-AAC, not AAC-LC. File bitrates and declared approximate bitrates are stored separately in the JSON.
 
 | Native yt-dlp rows | Container / codec | Typical bitrate | Use |
 |---|---|---|---|
-| `140` | M4A, AAC-LC 44.1 kHz stereo | 128–130 kbps | First choice; low-band source in `rule-v1` |
+| `140` | M4A, AAC-LC 44.1 kHz stereo | ~128 kbps file (129–130 declared) | First choice; low-band source in `rule-v1` |
 | `251` | WebM, Opus 48 kHz stereo | 106–146 kbps (127–146 in the six real songs) | Second choice; high-band source in `rule-v1` |
-| `139` | M4A, AAC-LC 22.05 kHz stereo | ~48–49 kbps | Fallback only; weaker, lower bandwidth |
+| `139` | M4A, HE-AAC with SBR, 22.05 kHz core / 44.1 kHz decoded, stereo | ~48 kbps file (~49 declared) | Fallback only; weaker, lower bandwidth; not AAC-LC |
 | `249`, `250` | WebM, Opus 48 kHz stereo | 47–57 / 60–75 kbps | Lower-bitrate Opus copies; same codec family as 251 |
 | `139-drc` to `251-drc` | M4A / WebM | same as base | DRC copies; dynamics changed; untested, avoid |
 | `256`, `258`, `380`, `328` | M4A, HE-AAC / AAC-LC / AC-3 / E-AC-3 6-channel | ~195–388 kbps | Extra 6-channel rows on some videos; outside the stereo test setup |
