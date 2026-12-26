@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveLoom · Limits, failed ideas and retests</title>
+<meta name="description" content="WaveLoom limits, negative results and planned retests: six-song sample, tuning risk, no listening test, archived model evidence and held-out validation plans.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="WaveLoom · Limits, failed ideas and retests">
+<meta property="og:description" content="WaveLoom limits, negative results and planned retests: six-song sample, tuning risk, no listening test, archived model evidence and held-out validation plans.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b12'/%3E%3Cpath d='M4 16c3-8 6-8 9 0s6 8 9 0 6-8 6 0' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/charts.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WaveLoom home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 12c2.4-6.2 4.6-6.2 7 0s4.6 6.2 7 0 4.6-6.2 7 0" fill="none" stroke="#7ef0c4" stroke-width="2.1" stroke-linecap="round"/><path d="M1.5 17.2c2.4-3.8 4.6-3.8 7 0s4.6 3.8 7 0 4.6-3.8 7 0" fill="none" stroke="#7fb8ff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/></svg></span>
+      <span>WaveLoom</span><span class="brand-sub">research atlas</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="paper.html">Paper</a><a href="experiments.html">Experiments</a><a href="spectrograms.html">Spectrograms</a><a href="data.html">Data</a><a href="audio.html">Audio</a><a href="reviews.html">Reviews</a><a href="open-questions.html" aria-current="page">Open questions</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Trust page</p>
+    <h1>Limits, failed ideas and retests</h1>
+    <p class="lead">This page is not marketing. It lists what the evidence cannot support yet, what lost, and what would change our mind.</p>
+    <div class="callout good">
+      <span class="label">Current decision</span>
+      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band result is exploratory until it wins a held-out test on new, clearly licensed audio. A clear “no” with numbers is still a result.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="limits">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow amber">Limits</p>
+      <h2 id="limits">What the evidence cannot prove yet</h2>
+    </div>
+    <div class="q-list"><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>Six real songs from one platform</h3><p>Every real-song mean is over six songs from one platform and often derived from the same platform master. Do not treat it as a population estimate. Soft limits: one genre mix, one master chain, one source of copies.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>The low-band cutoff was tuned on the test songs</h3><p>Cutoffs 100–2000 Hz were swept and scored on the same six songs. Leave-one-song-out helps, but every fold still draws from the same six songs. The raw-AAC low-band gain is exploratory.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>No listening test</h3><p>No listener responses exist. ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR and EW-LSD are not audibility scores. A metric gain can be inaudible or unpleasant.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>Metric mismatch: full-band SNR vs ≤20 kHz tone error</h3><p>The rule baseline uses full-band SNR but EW-LSD only to 20 kHz. Model outputs added content above 20 kHz, which SNR can reward and EW-LSD ignores. Most main result files do not record clipping or true peak.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>Alignment is sample-level only</h3><p>The aligner crops to overlap after integer/FFT lag search. Small clock drift, resampling differences and edits inside a song are not modelled. <code>RJzS9DuzalA</code> has a 2.34 s start offset.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>Reference quality varies</h3><p><code>OrhLn2XjMa8</code> has a FLAC decode error near 71.9 s. One song (<code>zbcwKVOpeKM</code>) was rejected because its reference looked derived from fmt251. Other references are assumed independent but not proven masters.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>Controlled family ordering is in-sample</h3><p>The rule's family profiles and the controlled evaluation reuse the same 30 MUSDB18-HQ tracks (first 20 s). Controlled rule tables are labelled in-sample until a leave-one-track-out rerun.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>Uncertainty is understated</h3><p>A reported 95% CI treated 750 correlated set/track rows as independent while only 30 tracks are independent. Track-clustered uncertainty is not done yet.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>refblend windows differ from the main results</h3><p>The reference-free selector was evaluated on 30 s clips from 30 s (rule clip baseline 20.986 / 0.465 dB), not full songs. Keep those rows separate.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">Limit</span></div><h3>UnCodec evidence is archive-only</h3><p>One seed, an external model, four-second chunks, and no way to regenerate from this repo. No model code or checkpoints are part of the product, so the archived numbers can only be audited, not rerun, here.</p></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="negative">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Negative and failed results</p>
+      <h2 id="negative">Things that did not work</h2>
+      <p>Keeping failures is part of the method. These rows are archived in the data files, not removed.</p>
+    </div>
+    <div class="card"><ul class="mb-0"><li>Blending all five real copies was worse than blending the best pair (all-5 spectral 17.54 dB SNR / 0.690 EW-LSD vs rule 20.30 / 0.565).</li><li>Adding a weak low-bitrate copy hurt both metrics on 30/30 controlled tracks (e.g. AAC ffmpeg 64k + 128k: −3.26 dB SNR, +0.13 dB EW-LSD).</li><li>Running UnCodec after the rule blend lost SNR with both checkpoints (Opus −0.127 dB, AAC −0.261 dB) and won both metrics on 0/6 songs.</li><li>UnCodec&#x27;s AAC low band was worse than the base blend on tone error (+0.010 dB EW-LSD, 1/6 both wins).</li><li>Raw AAC below 2000 Hz loses mean tone quality (+0.0071 dB) and only wins both metrics on 2/6 songs; RJzS9DuzalA loses SNR at every cutoff.</li><li>When FDK AAC is available, the controlled rule loses waveform SNR on 21/30 tracks even though tone error improves on 28/30.</li><li>refblend&#x27;s real-song gain was tiny (+0.032 dB SNR, −0.005 dB EW-LSD, 3/6 both).</li><li>ViSQOL differences between spectral and average were +0.02 MOS (controlled) and +0.05 MOS (real subset) — close to noise for 4–15 tracks.</li><li>Plain average beats spectral weighting on SNR in 734/750 controlled pairs; spectral only wins tone error. There is no single metric winner.</li></ul></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="retests">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Next</p>
+      <h2 id="retests">Planned retests</h2>
+      <p>In rough order. None of these has run yet on new data.</p>
+    </div>
+    <div class="q-list"><div class="q-item"><div class="pill-row"><span class="badge no-dot planned">planned</span></div><h3>Open / cleared lossless test set</h3><p>Add clearly licensed lossless music or voice recordings, hashed and attributed, kept separate from the six real songs. Run the frozen rule and the low-band candidate unchanged.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot planned">planned</span></div><h3>Predeclared low-band cutoff rule + held-out test</h3><p>Decide the cutoff from an explicit rule or dev split before scoring. Report mean, median, per-song wins and every losing song.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot planned">planned</span></div><h3>Track-clustered uncertainty</h3><p>Replace the flat-row bootstrap with a song/track-clustered bootstrap or mixed model; report intervals for the low-band and rule claims.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot planned">planned</span></div><h3>Blind listening study</h3><p>Collect responses for rule vs average vs raw-AAC low band on cleared audio. Metrics alone do not show audible benefit.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot planned">planned</span></div><h3>Metric repairs</h3><p>Add clipping share, true peak and SNR ≤20 kHz to all future result rows; rerun the controlled profiles leave-one-track-out.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot planned">planned</span></div><h3>Residual correlation and phase</h3><p>Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC errors; test H2–H4 (3 dB bound, frequency-dependent weights, transients) and H5 (Mid/Side blending).</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot planned">planned</span></div><h3>Independent real copies</h3><p>Test CD rips, different uploads, remasters and genres; check start-offset and clip-window sensitivity.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot open">open</span></div><h3>Promotion rule</h3><p>Promote a config to production only if it beats the frozen rule on both metrics on held-out data with no song losing badly on tone or waveform. Otherwise keep it as a study result.</p></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="hypotheses">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow violet">Codec hypotheses</p>
+      <h2 id="hypotheses">Five testable explanations from the literature</h2>
+      <p>From the companion <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/codec-literature.md">codec literature review</a>. Each has a source and a confidence label there.</p>
+    </div>
+    <div class="q-list"><div class="q-item"><div class="pill-row"><span class="badge no-dot study">Hypothesis</span></div><h3>H1 — Bandwidth complementarity</h3><p>Most gain should appear above the AAC cutoff. Opus 16–20 kHz is largely folded or noise-filled, so lower EW-LSD there may mean plausible content, not exact recovery. Status: untested directly.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot study">Hypothesis</span></div><h3>H2 — Residual correlation sets the SNR bound</h3><p>Averaging equal-power uncorrelated errors can give at most +3 dB. Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC. Status: untested.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot study">Hypothesis</span></div><h3>H3 — Optimal weights depend on frequency</h3><p>ρ should be high where both codecs are transparent (low bands) and lower where AAC makes holes and Opus folds spectra (high bands). Status: direction supported by band profiles; not measured yet.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot study">Hypothesis</span></div><h3>H4 — Transients are the hard case</h3><p>Pre-echo is window-shaped and correlated. Test per-frame weighting and compare steady versus transient frames. Status: untested.</p></div><div class="q-item"><div class="pill-row"><span class="badge no-dot study">Hypothesis</span></div><h3>H5 — Mid/Side domain</h3><p>Stereo side channels are starved differently by AAC and Opus; L/R blending risks phase cancellation. Compare L/R with M/S blending. Status: untested.</p></div></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="refs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Sources and related pages</p>
+      <h2 id="refs">Go deeper</h2>
+    </div>
+    <div class="grid grid-3">
+      <a class="card card-link" href="paper.html#open-questions"><h3>Paper: open questions</h3><p class="muted">The same limits in the paper's own words, with method details.</p></a>
+      <a class="card card-link" href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/reviews/methods-bias.md"><h3>R2 methods and bias report</h3><p class="muted">Selection leakage, tuning bias, CI problems and wording fixes.</p></a>
+      <a class="card card-link" href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/reviews/low-band-experiments.md"><h3>R3 low-band report</h3><p class="muted">The cutoff sweep method, gain bug and leave-one-song-out analysis.</p></a>
+      <a class="card card-link" href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/codec-literature.md"><h3>Codec literature review</h3><p class="muted">AAC, Opus, MP3 and Vorbis artifacts with citations, source quality labels and hypotheses H1–H5.</p></a>
+      <a class="card card-link" href="https://github.com/AlecMcCutcheon/waveloom/blob/main/PLAN.md"><h3>Project plan</h3><p class="muted">Reviewer roles, site rules, licenses and the promotion decision rule.</p></a>
+      <a class="card card-link" href="reviews.html"><h3>All reviewer reports</h3><p class="muted">Six reviews with issue lists, fixes applied and open items.</p></a>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>WaveLoom</h4>
+        <p>Open research on algorithmic audio reconstruction: can several lossy copies of the same audio become closer to the original? We publish the wins, the failures and the data.</p>
+        <p class="no-audio-notice"><span class="dot" aria-hidden="true"></span>No copyrighted audio is hosted on this site.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="paper.html">Research paper</a></li>
+          <li><a href="experiments.html">Experiment timeline</a></li>
+          <li><a href="spectrograms.html">Spectrogram gallery</a></li>
+          <li><a href="data.html">Data and definitions</a></li>
+          <li><a href="audio.html">Synthetic audio only</a></li>
+          <li><a href="reviews.html">Reviewer reports</a></li>
+          <li><a href="open-questions.html">Limits and retests</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Licenses and source</h4>
+        <ul>
+          <li>Code: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE">MIT</a></li>
+          <li>Text, charts, data: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE-CONTENT">CC BY 4.0</a></li>
+          <li>Synthetic audio: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE-AUDIO">CC0 1.0</a></li>
+          <li><a href="https://github.com/AlecMcCutcheon/waveloom">github.com/AlecMcCutcheon/waveloom</a></li>
+          <li><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/paper.md">Paper source (Markdown)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alec McCutcheon · WaveLoom</span>
+      <span>Derived images and numbers only for real songs · synthetic audio only</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

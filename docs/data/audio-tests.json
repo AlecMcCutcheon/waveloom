@@ -1,0 +1,979 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-26",
+ "source": "experiments/studies/synthetic_rows.jsonl",
+ "note": "One project-generated 12 s synthetic track. These rows test the code path and give a playable demo. They are not population evidence and are not pooled with real-song results.",
+ "rows": [
+  {
+   "set_id": "rule_all_128",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "mp3_128",
+    "opus_128"
+   ],
+   "snr_db": 26.216,
+   "lsd_ew20_db": 0.178,
+   "delta_snr_vs_best": -0.603,
+   "delta_lsd_vs_best": -0.023,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 32.8,
+   "high_band_snr_db": 5.844
+  },
+  {
+   "set_id": "rule_all_128",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "mp3_128",
+    "opus_128"
+   ],
+   "snr_db": 26.702,
+   "lsd_ew20_db": 0.25,
+   "delta_snr_vs_best": -0.118,
+   "delta_lsd_vs_best": 0.049,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 33.078,
+   "high_band_snr_db": 6.761
+  },
+  {
+   "set_id": "rule_aac_ff_opus_128",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128"
+   ],
+   "snr_db": 26.44,
+   "lsd_ew20_db": 0.172,
+   "delta_snr_vs_best": -0.598,
+   "delta_lsd_vs_best": -0.03,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 32.754,
+   "high_band_snr_db": 6.492
+  },
+  {
+   "set_id": "rule_aac_ff_opus_128",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128"
+   ],
+   "snr_db": 26.88,
+   "lsd_ew20_db": 0.24,
+   "delta_snr_vs_best": -0.158,
+   "delta_lsd_vs_best": 0.039,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 33.013,
+   "high_band_snr_db": 7.442
+  },
+  {
+   "set_id": "rule_aac_fdk_opus_128",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_128"
+   ],
+   "snr_db": 26.55,
+   "lsd_ew20_db": 0.171,
+   "delta_snr_vs_best": -1.64,
+   "delta_lsd_vs_best": -0.031,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 33.77,
+   "high_band_snr_db": 8.142
+  },
+  {
+   "set_id": "rule_aac_fdk_opus_128",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_128"
+   ],
+   "snr_db": 27.045,
+   "lsd_ew20_db": 0.253,
+   "delta_snr_vs_best": -1.144,
+   "delta_lsd_vs_best": 0.052,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 33.956,
+   "high_band_snr_db": 9.229
+  },
+  {
+   "set_id": "rule_no_opus",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 27.537,
+   "lsd_ew20_db": 0.571,
+   "delta_snr_vs_best": 0.718,
+   "delta_lsd_vs_best": -0.024,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 19312.0,
+   "low_band_snr_db": 37.913,
+   "high_band_snr_db": 5.45
+  },
+  {
+   "set_id": "rule_no_opus",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 27.887,
+   "lsd_ew20_db": 0.625,
+   "delta_snr_vs_best": 1.067,
+   "delta_lsd_vs_best": 0.03,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19172.0,
+   "low_band_snr_db": 38.439,
+   "high_band_snr_db": 6.792
+  },
+  {
+   "set_id": "rule_mp3_opus",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "mp3_128",
+    "opus_128"
+   ],
+   "snr_db": 26.216,
+   "lsd_ew20_db": 0.178,
+   "delta_snr_vs_best": -0.603,
+   "delta_lsd_vs_best": -0.023,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 32.8,
+   "high_band_snr_db": 5.844
+  },
+  {
+   "set_id": "rule_mp3_opus",
+   "kind": "exact_rule",
+   "rule": true,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "mp3_128",
+    "opus_128"
+   ],
+   "snr_db": 26.702,
+   "lsd_ew20_db": 0.25,
+   "delta_snr_vs_best": -0.118,
+   "delta_lsd_vs_best": 0.049,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 33.078,
+   "high_band_snr_db": 6.761
+  },
+  {
+   "set_id": "pair_aacff_mp3",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "mp3_128"
+   ],
+   "snr_db": 27.707,
+   "lsd_ew20_db": 1.129,
+   "delta_snr_vs_best": 0.669,
+   "delta_lsd_vs_best": -0.018,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 17227.0,
+   "low_band_snr_db": 39.045,
+   "high_band_snr_db": 5.759
+  },
+  {
+   "set_id": "pair_aacff_mp3",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "mp3_128"
+   ],
+   "snr_db": 27.84,
+   "lsd_ew20_db": 1.227,
+   "delta_snr_vs_best": 0.802,
+   "delta_lsd_vs_best": 0.079,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 16969.0,
+   "low_band_snr_db": 39.539,
+   "high_band_snr_db": 6.073
+  },
+  {
+   "set_id": "pair_aacff_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "vorbis_128"
+   ],
+   "snr_db": 27.72,
+   "lsd_ew20_db": 0.563,
+   "delta_snr_vs_best": 0.682,
+   "delta_lsd_vs_best": -0.032,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 19312.0,
+   "low_band_snr_db": 37.631,
+   "high_band_snr_db": 6.013
+  },
+  {
+   "set_id": "pair_aacff_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.017,
+   "lsd_ew20_db": 0.613,
+   "delta_snr_vs_best": 0.979,
+   "delta_lsd_vs_best": 0.018,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19148.0,
+   "low_band_snr_db": 38.06,
+   "high_band_snr_db": 7.152
+  },
+  {
+   "set_id": "pair_aacfdk_mp3",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_fdk_128",
+    "mp3_128"
+   ],
+   "snr_db": 28.096,
+   "lsd_ew20_db": 1.338,
+   "delta_snr_vs_best": -0.093,
+   "delta_lsd_vs_best": -0.164,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 16594.0,
+   "low_band_snr_db": 42.327,
+   "high_band_snr_db": 7.189
+  },
+  {
+   "set_id": "pair_aacfdk_mp3",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_fdk_128",
+    "mp3_128"
+   ],
+   "snr_db": 28.086,
+   "lsd_ew20_db": 1.44,
+   "delta_snr_vs_best": -0.103,
+   "delta_lsd_vs_best": -0.062,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 16523.0,
+   "low_band_snr_db": 42.78,
+   "high_band_snr_db": 7.091
+  },
+  {
+   "set_id": "pair_aacfdk_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_fdk_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.138,
+   "lsd_ew20_db": 0.564,
+   "delta_snr_vs_best": -0.052,
+   "delta_lsd_vs_best": -0.03,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 19312.0,
+   "low_band_snr_db": 39.89,
+   "high_band_snr_db": 7.026
+  },
+  {
+   "set_id": "pair_aacfdk_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_fdk_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.335,
+   "lsd_ew20_db": 0.62,
+   "delta_snr_vs_best": 0.145,
+   "delta_lsd_vs_best": 0.025,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19148.0,
+   "low_band_snr_db": 40.194,
+   "high_band_snr_db": 8.247
+  },
+  {
+   "set_id": "pair_opus_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "opus_128",
+    "vorbis_128"
+   ],
+   "snr_db": 26.426,
+   "lsd_ew20_db": 0.149,
+   "delta_snr_vs_best": 0.078,
+   "delta_lsd_vs_best": -0.052,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 33.12,
+   "high_band_snr_db": 6.142
+  },
+  {
+   "set_id": "pair_opus_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "opus_128",
+    "vorbis_128"
+   ],
+   "snr_db": 26.846,
+   "lsd_ew20_db": 0.183,
+   "delta_snr_vs_best": 0.497,
+   "delta_lsd_vs_best": -0.018,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 33.323,
+   "high_band_snr_db": 7.732
+  },
+  {
+   "set_id": "pair_mp3_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 27.537,
+   "lsd_ew20_db": 0.571,
+   "delta_snr_vs_best": 0.718,
+   "delta_lsd_vs_best": -0.024,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 19312.0,
+   "low_band_snr_db": 37.913,
+   "high_band_snr_db": 5.45
+  },
+  {
+   "set_id": "pair_mp3_vorbis",
+   "kind": "cross_pair",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 27.887,
+   "lsd_ew20_db": 0.625,
+   "delta_snr_vs_best": 1.067,
+   "delta_lsd_vs_best": 0.03,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19172.0,
+   "low_band_snr_db": 38.439,
+   "high_band_snr_db": 6.792
+  },
+  {
+   "set_id": "same_aac_ff_fdk",
+   "kind": "same_family",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "aac_fdk_128"
+   ],
+   "snr_db": 28.211,
+   "lsd_ew20_db": 1.151,
+   "delta_snr_vs_best": 0.022,
+   "delta_lsd_vs_best": 0.003,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 17227.0,
+   "low_band_snr_db": 41.348,
+   "high_band_snr_db": 7.767
+  },
+  {
+   "set_id": "same_aac_ff_fdk",
+   "kind": "same_family",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "aac_fdk_128"
+   ],
+   "snr_db": 28.228,
+   "lsd_ew20_db": 1.205,
+   "delta_snr_vs_best": 0.039,
+   "delta_lsd_vs_best": 0.057,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 16945.0,
+   "low_band_snr_db": 41.779,
+   "high_band_snr_db": 7.72
+  },
+  {
+   "set_id": "same_aacff_64_128",
+   "kind": "same_family",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_64",
+    "aac_ff_128"
+   ],
+   "snr_db": 22.546,
+   "lsd_ew20_db": 1.199,
+   "delta_snr_vs_best": -4.492,
+   "delta_lsd_vs_best": 0.052,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 17227.0,
+   "low_band_snr_db": 25.4,
+   "high_band_snr_db": 4.06
+  },
+  {
+   "set_id": "same_aacff_64_128",
+   "kind": "same_family",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_64",
+    "aac_ff_128"
+   ],
+   "snr_db": 22.816,
+   "lsd_ew20_db": 1.27,
+   "delta_snr_vs_best": -4.222,
+   "delta_lsd_vs_best": 0.122,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 16969.0,
+   "low_band_snr_db": 25.667,
+   "high_band_snr_db": 3.743
+  },
+  {
+   "set_id": "same_opus_64_128",
+   "kind": "same_family",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "opus_64",
+    "opus_128"
+   ],
+   "snr_db": 23.399,
+   "lsd_ew20_db": 0.201,
+   "delta_snr_vs_best": -0.337,
+   "delta_lsd_vs_best": 0.0,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 27.871,
+   "high_band_snr_db": 4.702
+  },
+  {
+   "set_id": "same_opus_64_128",
+   "kind": "same_family",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "opus_64",
+    "opus_128"
+   ],
+   "snr_db": 23.708,
+   "lsd_ew20_db": 0.234,
+   "delta_snr_vs_best": -0.028,
+   "delta_lsd_vs_best": 0.033,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 20016.0,
+   "low_band_snr_db": 28.059,
+   "high_band_snr_db": 5.565
+  },
+  {
+   "set_id": "same_opus_128_160",
+   "kind": "same_family",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "opus_128",
+    "opus_160"
+   ],
+   "snr_db": 24.477,
+   "lsd_ew20_db": 0.132,
+   "delta_snr_vs_best": -0.146,
+   "delta_lsd_vs_best": -0.0,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 29.085,
+   "high_band_snr_db": 8.873
+  },
+  {
+   "set_id": "same_opus_128_160",
+   "kind": "same_family",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "opus_128",
+    "opus_160"
+   ],
+   "snr_db": 24.62,
+   "lsd_ew20_db": 0.156,
+   "delta_snr_vs_best": -0.003,
+   "delta_lsd_vs_best": 0.023,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 29.158,
+   "high_band_snr_db": 9.58
+  },
+  {
+   "set_id": "mix_aacff64_opus128",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_64",
+    "opus_128"
+   ],
+   "snr_db": 22.044,
+   "lsd_ew20_db": 0.37,
+   "delta_snr_vs_best": -1.691,
+   "delta_lsd_vs_best": 0.168,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 24.77,
+   "high_band_snr_db": 4.021
+  },
+  {
+   "set_id": "mix_aacff64_opus128",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_64",
+    "opus_128"
+   ],
+   "snr_db": 22.448,
+   "lsd_ew20_db": 0.441,
+   "delta_snr_vs_best": -1.288,
+   "delta_lsd_vs_best": 0.24,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 24.991,
+   "high_band_snr_db": 4.405
+  },
+  {
+   "set_id": "mix_aacff128_opus64",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_64"
+   ],
+   "snr_db": 25.266,
+   "lsd_ew20_db": 0.207,
+   "delta_snr_vs_best": -1.772,
+   "delta_lsd_vs_best": -0.107,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 31.099,
+   "high_band_snr_db": 4.125
+  },
+  {
+   "set_id": "mix_aacff128_opus64",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_64"
+   ],
+   "snr_db": 25.959,
+   "lsd_ew20_db": 0.272,
+   "delta_snr_vs_best": -1.079,
+   "delta_lsd_vs_best": -0.043,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 31.553,
+   "high_band_snr_db": 5.3
+  },
+  {
+   "set_id": "mix_aacfdk128_opus64",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_64"
+   ],
+   "snr_db": 25.292,
+   "lsd_ew20_db": 0.207,
+   "delta_snr_vs_best": -2.897,
+   "delta_lsd_vs_best": -0.108,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 31.585,
+   "high_band_snr_db": 4.73
+  },
+  {
+   "set_id": "mix_aacfdk128_opus64",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_64"
+   ],
+   "snr_db": 26.067,
+   "lsd_ew20_db": 0.281,
+   "delta_snr_vs_best": -2.122,
+   "delta_lsd_vs_best": -0.033,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 32.031,
+   "high_band_snr_db": 6.065
+  },
+  {
+   "set_id": "mix_aacff128_opus160",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_160"
+   ],
+   "snr_db": 27.571,
+   "lsd_ew20_db": 0.114,
+   "delta_snr_vs_best": 0.533,
+   "delta_lsd_vs_best": -0.019,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20062.0,
+   "low_band_snr_db": 33.1,
+   "high_band_snr_db": 9.437
+  },
+  {
+   "set_id": "mix_aacff128_opus160",
+   "kind": "mixed_bitrate",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_160"
+   ],
+   "snr_db": 27.557,
+   "lsd_ew20_db": 0.175,
+   "delta_snr_vs_best": 0.519,
+   "delta_lsd_vs_best": 0.042,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19992.0,
+   "low_band_snr_db": 33.36,
+   "high_band_snr_db": 9.272
+  },
+  {
+   "set_id": "triple_aacff_opus_mp3",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128",
+    "mp3_128"
+   ],
+   "snr_db": 27.286,
+   "lsd_ew20_db": 0.162,
+   "delta_snr_vs_best": 0.248,
+   "delta_lsd_vs_best": -0.039,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 35.24,
+   "high_band_snr_db": 6.966
+  },
+  {
+   "set_id": "triple_aacff_opus_mp3",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128",
+    "mp3_128"
+   ],
+   "snr_db": 27.784,
+   "lsd_ew20_db": 0.286,
+   "delta_snr_vs_best": 0.746,
+   "delta_lsd_vs_best": 0.085,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19758.0,
+   "low_band_snr_db": 35.751,
+   "high_band_snr_db": 7.875
+  },
+  {
+   "set_id": "triple_aacff_opus_vorbis",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128",
+    "vorbis_128"
+   ],
+   "snr_db": 27.551,
+   "lsd_ew20_db": 0.134,
+   "delta_snr_vs_best": 0.513,
+   "delta_lsd_vs_best": -0.067,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 35.396,
+   "high_band_snr_db": 7.211
+  },
+  {
+   "set_id": "triple_aacff_opus_vorbis",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.001,
+   "lsd_ew20_db": 0.21,
+   "delta_snr_vs_best": 0.963,
+   "delta_lsd_vs_best": 0.008,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19758.0,
+   "low_band_snr_db": 35.865,
+   "high_band_snr_db": 8.816
+  },
+  {
+   "set_id": "triple_aacfdk_opus_mp3",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_128",
+    "mp3_128"
+   ],
+   "snr_db": 27.307,
+   "lsd_ew20_db": 0.163,
+   "delta_snr_vs_best": -0.882,
+   "delta_lsd_vs_best": -0.038,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 36.035,
+   "high_band_snr_db": 7.612
+  },
+  {
+   "set_id": "triple_aacfdk_opus_mp3",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_128",
+    "mp3_128"
+   ],
+   "snr_db": 27.842,
+   "lsd_ew20_db": 0.299,
+   "delta_snr_vs_best": -0.348,
+   "delta_lsd_vs_best": 0.098,
+   "beats_best_snr": false,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19758.0,
+   "low_band_snr_db": 36.484,
+   "high_band_snr_db": 8.565
+  },
+  {
+   "set_id": "quad_aacff_opus_mp3_vorbis",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128",
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.018,
+   "lsd_ew20_db": 0.128,
+   "delta_snr_vs_best": 0.98,
+   "delta_lsd_vs_best": -0.074,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 37.019,
+   "high_band_snr_db": 7.621
+  },
+  {
+   "set_id": "quad_aacff_opus_mp3_vorbis",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "opus_128",
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.403,
+   "lsd_ew20_db": 0.24,
+   "delta_snr_vs_best": 1.365,
+   "delta_lsd_vs_best": 0.039,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19242.0,
+   "low_band_snr_db": 37.709,
+   "high_band_snr_db": 9.158
+  },
+  {
+   "set_id": "quad_aacfdk_opus_mp3_vorbis",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_128",
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.071,
+   "lsd_ew20_db": 0.125,
+   "delta_snr_vs_best": -0.119,
+   "delta_lsd_vs_best": -0.076,
+   "beats_best_snr": false,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 37.744,
+   "high_band_snr_db": 8.057
+  },
+  {
+   "set_id": "quad_aacfdk_opus_mp3_vorbis",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_fdk_128",
+    "opus_128",
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.437,
+   "lsd_ew20_db": 0.248,
+   "delta_snr_vs_best": 0.247,
+   "delta_lsd_vs_best": 0.047,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 19242.0,
+   "low_band_snr_db": 38.346,
+   "high_band_snr_db": 9.615
+  },
+  {
+   "set_id": "all_five_128",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "spectral-weighted",
+   "chosen_members": [
+    "aac_ff_128",
+    "aac_fdk_128",
+    "opus_128",
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.441,
+   "lsd_ew20_db": 0.12,
+   "delta_snr_vs_best": 0.251,
+   "delta_lsd_vs_best": -0.081,
+   "beats_best_snr": true,
+   "beats_best_lsd": true,
+   "cutoff_hz": 20039.0,
+   "low_band_snr_db": 38.732,
+   "high_band_snr_db": 8.738
+  },
+  {
+   "set_id": "all_five_128",
+   "kind": "multi_codec",
+   "rule": false,
+   "method": "waveform-avg",
+   "chosen_members": [
+    "aac_ff_128",
+    "aac_fdk_128",
+    "opus_128",
+    "mp3_128",
+    "vorbis_128"
+   ],
+   "snr_db": 28.672,
+   "lsd_ew20_db": 0.27,
+   "delta_snr_vs_best": 0.483,
+   "delta_lsd_vs_best": 0.069,
+   "beats_best_snr": true,
+   "beats_best_lsd": false,
+   "cutoff_hz": 18914.0,
+   "low_band_snr_db": 39.549,
+   "high_band_snr_db": 9.948
+  }
+ ],
+ "audio_manifest": "audio/manifest.json"
+}

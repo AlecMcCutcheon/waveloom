@@ -12,19 +12,19 @@ const USAGE: &str = "\
 audio-lab - research, validation and reporting tools for WaveLoom
 
 USAGE:
-  audio-reconstruct analyze [--seconds N] <file...>
-  audio-reconstruct reconstruct [options] <file...>
-  audio-reconstruct report --reference REF --out report.html [options] <source files...>
-  audio-reconstruct ingest --url URL --reference REF [--id ID] [--out-root DIR]
-  audio-reconstruct real-study [--out-root DIR] [--out results.json]
-  audio-reconstruct mix-study [--seconds N] [--threads N] [--out mix.json]
-  audio-reconstruct profiles
-  audio-reconstruct profile-reconstruct --profiles FILE --out-dir DIR copies...
-  audio-reconstruct full-report [--out-md FILE] [--out-html FILE]
-  audio-reconstruct listening-test [--out-dir DIR] [--tracks N] [--seconds N] [--start N]
-  audio-reconstruct listening-test-real [--out-dir DIR] [--seconds N] [--start N] [--results FILE]
-  audio-reconstruct null-test [--out-dir DIR] [--seconds N] [--start N] [--results FILE]
-  audio-reconstruct refblend [--datasets LIST] [--split all|dev|test] [--seconds N] [--real-seconds N] [--real-start N] [--threads N] [--out FILE] [--real-root DIR] [--only ID] [--write-dir DIR] [--no-eval] [--no-songs]
+  audio-lab analyze [--seconds N] <file...>
+  audio-lab reconstruct [options] <file...>
+  audio-lab report --reference REF --out report.html [options] <source files...>
+  audio-lab ingest --url URL --reference REF [--id ID] [--out-root DIR]
+  audio-lab real-study [--out-root DIR] [--out results.json]
+  audio-lab mix-study [--seconds N] [--threads N] [--out mix.json]
+  audio-lab profiles
+  audio-lab profile-reconstruct --profiles FILE --out-dir DIR copies...
+  audio-lab full-report [--out-md FILE] [--out-html FILE]
+  audio-lab listening-test [--out-dir DIR] [--tracks N] [--seconds N] [--start N]
+  audio-lab listening-test-real [--out-dir DIR] [--seconds N] [--start N] [--results FILE]
+  audio-lab null-test [--out-dir DIR] [--seconds N] [--start N] [--results FILE]
+  audio-lab refblend [--datasets LIST] [--split all|dev|test] [--seconds N] [--real-seconds N] [--real-start N] [--threads N] [--out FILE] [--real-root DIR] [--only ID] [--write-dir DIR] [--no-eval] [--no-songs]
 
 RECONSTRUCT OPTIONS:
   --out FILE.wav       Output WAV path (default: reconstructed.wav)

@@ -1,0 +1,690 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-26",
+ "note": "Mean per-band SNR and EW-LSD. Real rows are full-song means over six songs; controlled rows are 20 s clips over 30 tracks. Band energy weighting differs by song, so compare rows within a group.",
+ "real": {
+  "raw_aac_fmt140": {
+   "n_copies": 6,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 34.627,
+     "lsd_ew_db": 0.12
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 34.246,
+     "lsd_ew_db": 0.139
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 30.615,
+     "lsd_ew_db": 0.249
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 22.395,
+     "lsd_ew_db": 0.623
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 13.306,
+     "lsd_ew_db": 1.559
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 10.074,
+     "lsd_ew_db": 2.049
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 7.908,
+     "lsd_ew_db": 5.672
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": 0.002,
+     "lsd_ew_db": 77.908
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": -0.0,
+     "lsd_ew_db": 77.987
+    }
+   ]
+  },
+  "raw_opus_fmt251": {
+   "n_copies": 6,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 22.567,
+     "lsd_ew_db": 0.336
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 24.806,
+     "lsd_ew_db": 0.317
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 22.625,
+     "lsd_ew_db": 0.528
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 20.923,
+     "lsd_ew_db": 0.678
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 14.336,
+     "lsd_ew_db": 1.301
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 10.311,
+     "lsd_ew_db": 1.867
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 7.421,
+     "lsd_ew_db": 2.81
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": -0.749,
+     "lsd_ew_db": 7.252
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": -0.54,
+     "lsd_ew_db": 42.133
+    }
+   ]
+  },
+  "rule_blend": {
+   "n_songs": 6,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 26.698,
+     "lsd_ew_db": 0.2
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 29.48,
+     "lsd_ew_db": 0.193
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 27.255,
+     "lsd_ew_db": 0.331
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 23.884,
+     "lsd_ew_db": 0.516
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 15.922,
+     "lsd_ew_db": 1.076
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 12.103,
+     "lsd_ew_db": 1.392
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 9.16,
+     "lsd_ew_db": 2.078
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": -0.767,
+     "lsd_ew_db": 7.245
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": -0.542,
+     "lsd_ew_db": 41.205
+    }
+   ]
+  },
+  "rule_average": {
+   "n_songs": 6,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 27.024,
+     "lsd_ew_db": 0.183
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 29.758,
+     "lsd_ew_db": 0.179
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 27.444,
+     "lsd_ew_db": 0.321
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 24.054,
+     "lsd_ew_db": 0.511
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 16.107,
+     "lsd_ew_db": 1.108
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 12.265,
+     "lsd_ew_db": 1.492
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 9.489,
+     "lsd_ew_db": 2.437
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": 0.938,
+     "lsd_ew_db": 11.105
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": -0.12,
+     "lsd_ew_db": 45.82
+    }
+   ]
+  },
+  "raw_aac_low1000": {
+   "n_songs": 6,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0,
+     "high_hz": 60,
+     "snr_db": 34.265,
+     "lsd_ew_db": 0.13
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60,
+     "high_hz": 250,
+     "snr_db": 33.789,
+     "lsd_ew_db": 0.15
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250,
+     "high_hz": 500,
+     "snr_db": 30.397,
+     "lsd_ew_db": 0.258
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500,
+     "high_hz": 2000,
+     "snr_db": 24.159,
+     "lsd_ew_db": 0.507
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000,
+     "high_hz": 6000,
+     "snr_db": 15.917,
+     "lsd_ew_db": 1.074
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000,
+     "high_hz": 10000,
+     "snr_db": 12.096,
+     "lsd_ew_db": 1.391
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000,
+     "high_hz": 16000,
+     "snr_db": 9.153,
+     "lsd_ew_db": 2.076
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000,
+     "high_hz": 20000,
+     "snr_db": -0.775,
+     "lsd_ew_db": 7.241
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000,
+     "high_hz": 24000,
+     "snr_db": -0.543,
+     "lsd_ew_db": 41.186
+    }
+   ]
+  }
+ },
+ "controlled_128": {
+  "aac_ff_128": {
+   "n_tracks": 30,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 26.11,
+     "lsd_ew_db": 0.392
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 28.575,
+     "lsd_ew_db": 0.268
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 24.499,
+     "lsd_ew_db": 0.433
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 21.671,
+     "lsd_ew_db": 0.6
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 14.816,
+     "lsd_ew_db": 1.296
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 9.92,
+     "lsd_ew_db": 2.32
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 8.35,
+     "lsd_ew_db": 2.814
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": 2.174,
+     "lsd_ew_db": 50.952
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": 0.003,
+     "lsd_ew_db": 73.184
+    }
+   ]
+  },
+  "aac_fdk_128": {
+   "n_tracks": 30,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 33.804,
+     "lsd_ew_db": 0.148
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 35.895,
+     "lsd_ew_db": 0.106
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 32.316,
+     "lsd_ew_db": 0.158
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 27.648,
+     "lsd_ew_db": 0.284
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 19.049,
+     "lsd_ew_db": 0.786
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 13.982,
+     "lsd_ew_db": 1.459
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 9.517,
+     "lsd_ew_db": 8.915
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": -0.0,
+     "lsd_ew_db": 81.909
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": 0.002,
+     "lsd_ew_db": 75.398
+    }
+   ]
+  },
+  "opus_128": {
+   "n_tracks": 30,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 20.52,
+     "lsd_ew_db": 0.619
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 26.37,
+     "lsd_ew_db": 0.24
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 24.737,
+     "lsd_ew_db": 0.367
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 23.352,
+     "lsd_ew_db": 0.435
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 17.78,
+     "lsd_ew_db": 0.836
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 13.792,
+     "lsd_ew_db": 1.356
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 10.325,
+     "lsd_ew_db": 2.147
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": -0.545,
+     "lsd_ew_db": 7.007
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": -0.914,
+     "lsd_ew_db": 49.028
+    }
+   ]
+  },
+  "mp3_128": {
+   "n_tracks": 30,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 29.611,
+     "lsd_ew_db": 0.238
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 32.291,
+     "lsd_ew_db": 0.166
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 29.652,
+     "lsd_ew_db": 0.224
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 26.182,
+     "lsd_ew_db": 0.332
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 15.828,
+     "lsd_ew_db": 1.093
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 9.555,
+     "lsd_ew_db": 2.388
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 6.979,
+     "lsd_ew_db": 3.903
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": 0.288,
+     "lsd_ew_db": 66.261
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": -0.003,
+     "lsd_ew_db": 71.602
+    }
+   ]
+  },
+  "vorbis_128": {
+   "n_tracks": 30,
+   "bands": [
+    {
+     "name": "Sub <60",
+     "low_hz": 0.0,
+     "high_hz": 60.0,
+     "snr_db": 23.813,
+     "lsd_ew_db": 0.459
+    },
+    {
+     "name": "Bass 60-250",
+     "low_hz": 60.0,
+     "high_hz": 250.0,
+     "snr_db": 29.626,
+     "lsd_ew_db": 0.215
+    },
+    {
+     "name": "Low-mid 250-500",
+     "low_hz": 250.0,
+     "high_hz": 500.0,
+     "snr_db": 27.69,
+     "lsd_ew_db": 0.274
+    },
+    {
+     "name": "Mid 500-2k",
+     "low_hz": 500.0,
+     "high_hz": 2000.0,
+     "snr_db": 22.312,
+     "lsd_ew_db": 0.534
+    },
+    {
+     "name": "Upper-mid 2k-6k",
+     "low_hz": 2000.0,
+     "high_hz": 6000.0,
+     "snr_db": 14.278,
+     "lsd_ew_db": 1.362
+    },
+    {
+     "name": "Presence 6k-10k",
+     "low_hz": 6000.0,
+     "high_hz": 10000.0,
+     "snr_db": 9.764,
+     "lsd_ew_db": 2.249
+    },
+    {
+     "name": "Brilliance 10k-16k",
+     "low_hz": 10000.0,
+     "high_hz": 16000.0,
+     "snr_db": 6.998,
+     "lsd_ew_db": 3.114
+    },
+    {
+     "name": "Air 16k-20k",
+     "low_hz": 16000.0,
+     "high_hz": 20000.0,
+     "snr_db": 3.121,
+     "lsd_ew_db": 28.175
+    },
+    {
+     "name": "Air 20k-24k",
+     "low_hz": 20000.0,
+     "high_hz": 24000.0,
+     "snr_db": 0.0,
+     "lsd_ew_db": 81.066
+    }
+   ]
+  }
+ },
+ "controlled_128_note": "In-sample for family ordering: the rule profiles were built from the same 30 tracks (MB-01)."
+}

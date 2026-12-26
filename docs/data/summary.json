@@ -1,0 +1,271 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-26",
+ "project": "WaveLoom",
+ "tagline": "A research atlas of algorithmic audio reconstruction.",
+ "repo": "https://github.com/AlecMcCutcheon/waveloom",
+ "baseline": {
+  "label": "Frozen rule blend (fmt140 AAC + fmt251 Opus, spectral-weighted)",
+  "n_songs": 6,
+  "snr_db": 20.2953,
+  "lsd_ew20_db": 0.5645
+ },
+ "cards": [
+  {
+   "kicker": "Production baseline",
+   "value": "20.30 dB",
+   "unit": "mean SNR over six real songs",
+   "detail": "EW-LSD 0.565 dB. Beats the best single copy on both metrics on 6/6 songs (+1.06 dB SNR, -0.15 dB EW-LSD).",
+   "href": "paper.html#real-songs"
+  },
+  {
+   "kicker": "Best low-band follow-up",
+   "value": "+0.54 dB",
+   "unit": "SNR, raw AAC below 1000 Hz",
+   "detail": "EW-LSD -0.014 dB; 5/6 songs win both metrics; median +0.440 dB. Exploratory: cutoff tuned on the same six songs. The gain is largest on 9f0iRfOBb6A (+1.28 dB SNR / -0.0164 LSD) and V2uscv1zIds (+1.20 / -0.0179); RJzS9DuzalA loses SNR at every cutoff (about -0.27 to -0.32 dB) while its LSD is roughly flat or slightly better.",
+   "href": "experiments.html#low-band"
+  },
+  {
+   "kicker": "Neural model (shelved)",
+   "value": "+0.149 dB",
+   "unit": "best UnCodec variant, mean SNR",
+   "detail": "No UnCodec variant beats the rule blend on both mean metrics. Best mean-SNR variant wins both metrics on 4/6 songs but has worse mean EW-LSD (+0.013 dB). Results are archived; no model code or weights are in the product.",
+   "href": "experiments.html#uncodec"
+  },
+  {
+   "kicker": "Evidence base",
+   "value": "6 + 30",
+   "unit": "real songs | controlled tracks",
+   "detail": "Plus one 12 s synthetic sample. 570 lossy + 300 FLAC anchor rows in the controlled matrix. 0 real-song audio files published.",
+   "href": "data.html"
+  }
+ ],
+ "progression": [
+  {
+   "id": "raw-opus",
+   "label": "Raw fmt251 Opus",
+   "short": "Raw Opus",
+   "snr_db": 17.765,
+   "lsd_ew20_db": 0.712,
+   "delta_snr_db": -2.53,
+   "delta_lsd_db": 0.147,
+   "status": "raw copy",
+   "window": "full song",
+   "source": "experiments/real/results.json",
+   "note": "Best tone error among raw copies, but weak waveform SNR."
+  },
+  {
+   "id": "raw-aac",
+   "label": "Raw fmt140 AAC",
+   "short": "Raw AAC",
+   "snr_db": 19.235,
+   "lsd_ew20_db": 2.963,
+   "delta_snr_db": -1.06,
+   "delta_lsd_db": 2.399,
+   "status": "raw copy",
+   "window": "full song",
+   "source": "experiments/real/results.json",
+   "note": "Higher waveform SNR than raw Opus, much worse tone error; strong low band."
+  },
+  {
+   "id": "avg-rule-pair",
+   "label": "Plain average (fmt140 + fmt251)",
+   "short": "Simple average",
+   "snr_db": 20.5775,
+   "lsd_ew20_db": 0.6607,
+   "delta_snr_db": 0.282,
+   "delta_lsd_db": 0.096,
+   "status": "baseline method",
+   "window": "full song",
+   "source": "experiments/real/results.json",
+   "note": "Higher SNR than the rule on these six songs, but worse tone error."
+  },
+  {
+   "id": "all5-spectral",
+   "label": "All five copies, spectral blend",
+   "short": "All-5 spectral",
+   "snr_db": 17.5437,
+   "lsd_ew20_db": 0.6902,
+   "delta_snr_db": -2.752,
+   "delta_lsd_db": 0.126,
+   "status": "negative",
+   "window": "full song",
+   "source": "experiments/real/results.json",
+   "note": "Adding weaker copies (fmt139, fmt249, fmt250) pulls both metrics down on real songs."
+  },
+  {
+   "id": "rule-blend",
+   "label": "Frozen rule blend (fmt140 + fmt251)",
+   "short": "Rule blend (baseline)",
+   "snr_db": 20.2953,
+   "lsd_ew20_db": 0.5645,
+   "delta_snr_db": 0.0,
+   "delta_lsd_db": 0.0,
+   "status": "kept baseline",
+   "window": "full song",
+   "source": "experiments/real/results.json",
+   "note": "Production baseline. Beats the best single copy on both metrics on 6/6 songs (+1.06 dB SNR, -0.15 dB EW-LSD)."
+  },
+  {
+   "id": "uncodec-rule-aac",
+   "label": "Rule blend, then UnCodec (AAC checkpoint)",
+   "short": "Rule -> UnCodec",
+   "snr_db": 20.034,
+   "lsd_ew20_db": 0.567,
+   "delta_snr_db": -0.261,
+   "delta_lsd_db": 0.002,
+   "status": "shelved",
+   "window": "full song",
+   "source": "experiments/studies/uncodec.json",
+   "note": "Running the model after the blend loses SNR and adds tone error; 0/6 both-metric wins."
+  },
+  {
+   "id": "uncodec-model-opus-raw-aac",
+   "label": "UnCodec fmt251 + raw fmt140, then blend",
+   "short": "UnCodec (best SNR)",
+   "snr_db": 20.444,
+   "lsd_ew20_db": 0.578,
+   "delta_snr_db": 0.149,
+   "delta_lsd_db": 0.013,
+   "status": "shelved",
+   "window": "full song",
+   "source": "experiments/studies/uncodec.json",
+   "note": "Best mean-SNR UnCodec variant (4/6 both-metric wins) but still worse mean tone error than the rule. Model work is shelved."
+  },
+  {
+   "id": "model-air",
+   "label": "Model Opus in 16-20 kHz only",
+   "short": "Model air band",
+   "snr_db": 20.333,
+   "lsd_ew20_db": 0.577,
+   "delta_snr_db": 0.037,
+   "delta_lsd_db": 0.012,
+   "status": "exploratory",
+   "window": "full song",
+   "source": "experiments/studies/uncodec_filtered.json",
+   "note": "Small SNR gain, worse mean tone error; useful only as a 16-20 kHz add-on, and it hurts U0jcdVHbgcM."
+  },
+  {
+   "id": "model-low500",
+   "label": "Model AAC below 500 Hz",
+   "short": "Model low band",
+   "snr_db": 20.563,
+   "lsd_ew20_db": 0.575,
+   "delta_snr_db": 0.268,
+   "delta_lsd_db": 0.01,
+   "status": "exploratory",
+   "window": "full song",
+   "source": "experiments/studies/uncodec_filtered.json",
+   "note": "The model makes the low band worse on tone error; 1/6 both-metric wins."
+  },
+  {
+   "id": "raw-aac-low500",
+   "label": "Raw AAC below 500 Hz",
+   "short": "Raw AAC <500 Hz",
+   "snr_db": 20.7639,
+   "lsd_ew20_db": 0.5517,
+   "delta_snr_db": 0.4686,
+   "delta_lsd_db": -0.0128,
+   "status": "exploratory",
+   "window": "full song",
+   "source": "research/experiments/low-band-results.json",
+   "note": "First sign that the raw AAC copy, not the model, carries the low-band gain; 5/6 both-metric wins."
+  },
+  {
+   "id": "raw-aac-low1000",
+   "label": "Raw AAC below 1000 Hz",
+   "short": "Raw AAC <1000 Hz",
+   "snr_db": 20.8322,
+   "lsd_ew20_db": 0.5505,
+   "delta_snr_db": 0.5369,
+   "delta_lsd_db": -0.014,
+   "status": "exploratory",
+   "window": "full song",
+   "source": "research/experiments/low-band-results.json",
+   "note": "Best cutoff in the sweep: +0.537 dB SNR, -0.0140 dB EW-LSD, median +0.440 / -0.0158, 5/6 both-metric wins. Tuned on the same six songs; not promoted."
+  },
+  {
+   "id": "raw-aac-low1000-air",
+   "label": "Raw AAC <1000 Hz + model Opus air",
+   "short": "Raw AAC <1k + model air",
+   "snr_db": 20.877,
+   "lsd_ew20_db": 0.562,
+   "delta_snr_db": 0.582,
+   "delta_lsd_db": -0.002,
+   "status": "exploratory",
+   "window": "full song",
+   "source": "experiments/studies/uncodec_filtered.json",
+   "note": "Highest mean SNR (20.877) but the model air band erases most of the tone gain (U0 loses 0.060 dB)."
+  },
+  {
+   "id": "refblend-real",
+   "label": "refblend selector (30 s real clips)",
+   "short": "refblend (30 s clips)",
+   "snr_db": 21.017,
+   "lsd_ew20_db": 0.46,
+   "delta_snr_db": 0.032,
+   "delta_lsd_db": -0.005,
+   "status": "study tool",
+   "window": "30 s clip (30-60 s)",
+   "source": "experiments/studies/refblend.json",
+   "note": "Reference-free selection: rule 20.986 / 0.465 -> selected 21.017 / 0.460, 3/6 both-metric wins. Different clip window; not comparable with full-song rows."
+  }
+ ],
+ "findings": [
+  {
+   "title": "More copies are not automatically better",
+   "text": "Averaging helps when the copies are strong and carry different errors. On the real songs, blending all five copies was worse than blending the rule pair (all-5 spectral 17.54 dB SNR / 0.690 EW-LSD vs rule 20.30 / 0.565). Adding weak copies pulls the result down.",
+   "href": "experiments.html#simple-average"
+  },
+  {
+   "title": "Codec strengths are band-dependent and repeat",
+   "text": "AAC is strong below 500 Hz; Opus has wider bandwidth and much lower high-band tone error. The same ordering appears across 30 controlled tracks and six real platform copies, so mixing has a physical basis.",
+   "href": "experiments.html#bands"
+  },
+  {
+   "title": "Neural restoration did not beat the rule",
+   "text": "UnCodec cut raw AAC tone error from 2.96 to 1.06 dB but lowered waveform SNR and stayed below the rule. Running it after the blend lost SNR. The one useful piece was a small 16-20 kHz air add-on. Model work is shelved.",
+   "href": "experiments.html#uncodec"
+  },
+  {
+   "title": "Raw AAC lows are the strongest lead, still unproven",
+   "text": "Below 1000 Hz, raw AAC gives +0.537 dB SNR and -0.0140 dB EW-LSD on average (5/6 both). Leave-one-song-out picks 1000 Hz in every fold, but all six songs are from the same platform and the cutoff was tuned on them. It needs a held-out cleared/open test set.",
+   "href": "open-questions.html"
+  }
+ ],
+ "datasets": {
+  "real_songs": 6,
+  "real_rejected": 1,
+  "controlled_tracks": 30,
+  "controlled_lossy_rows": 570,
+  "controlled_lossy_rows_reported": 570,
+  "controlled_anchor_rows": 300,
+  "profile_tracks": 36,
+  "profile_entries": 600,
+  "refblend_cases": 66,
+  "refblend_unique_tracks": 36,
+  "synthetic_tracks": 1,
+  "synthetic_seconds": 12.0,
+  "listening_responses": 0
+ },
+ "low_band": {
+  "cutoff_hz": 1000,
+  "delta_snr_db": 0.5369,
+  "delta_lsd_db": -0.014,
+  "median_delta_snr_db": 0.4397,
+  "median_delta_lsd_db": -0.0158,
+  "wins_both": 5,
+  "n": 6,
+  "loso_cutoff_every_fold_hz": 1000
+ },
+ "sources": {
+  "real": "docs/data/real.json",
+  "lowband": "docs/data/lowband.json",
+  "methods": "docs/data/methods.json",
+  "bands": "docs/data/bands.json",
+  "codec_profiles": "docs/data/codec-profiles.json",
+  "studies": "docs/data/studies.json",
+  "reviews": "docs/data/reviews.json",
+  "audio_tests": "docs/data/audio-tests.json"
+ }
+}

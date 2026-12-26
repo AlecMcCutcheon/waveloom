@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveLoom · Cleared audio (synthetic only)</title>
+<meta name="description" content="Playable audio on WaveLoom: seven project-generated synthetic clips under CC0 1.0. No real-song audio is hosted.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="WaveLoom · Cleared audio (synthetic only)">
+<meta property="og:description" content="Playable audio on WaveLoom: seven project-generated synthetic clips under CC0 1.0. No real-song audio is hosted.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b12'/%3E%3Cpath d='M4 16c3-8 6-8 9 0s6 8 9 0 6-8 6 0' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/charts.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WaveLoom home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 12c2.4-6.2 4.6-6.2 7 0s4.6 6.2 7 0 4.6-6.2 7 0" fill="none" stroke="#7ef0c4" stroke-width="2.1" stroke-linecap="round"/><path d="M1.5 17.2c2.4-3.8 4.6-3.8 7 0s4.6 3.8 7 0 4.6-3.8 7 0" fill="none" stroke="#7fb8ff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/></svg></span>
+      <span>WaveLoom</span><span class="brand-sub">research atlas</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="paper.html">Paper</a><a href="experiments.html">Experiments</a><a href="spectrograms.html">Spectrograms</a><a href="data.html">Data</a><a href="audio.html" aria-current="page">Audio</a><a href="reviews.html">Reviews</a><a href="open-questions.html">Open questions</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Audio · cleared clips only</p>
+    <h1>Synthetic and cleared lossless test audio only</h1>
+    <p class="lead">A 12-second synthetic mix made by this project: chords, noise and drums. Four lossy copies and two blends let you hear what the codecs do. <strong>No real-song audio is hosted anywhere on this site.</strong></p>
+    <div class="callout good">
+      <span class="label">Why these files are allowed</span>
+      <p>The WaveLoom project generated the reference, so it can publish the copies and blends under <strong>CC0 1.0</strong> (<a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE-AUDIO">LICENSE-AUDIO</a>). Every file is listed in <a href="audio/manifest.json">the audio manifest</a> with its SHA-256 hash. Nothing from the six real test songs appears here.</p>
+    </div>
+    <div class="callout warn">
+      <span class="label">Listening is not a controlled test</span>
+      <p>These clips are a demo and a sanity check. The page uses no loudness matching beyond the files themselves, and no listener responses have been collected. A blend sounding “cleaner” is not proof that it is closer to the reference.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" aria-labelledby="clips">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Players</p>
+      <h2 id="clips">Reference, four lossy copies, two blends</h2>
+      <p>All seven clips are 48 kHz stereo FLAC or the lossy copy format. Players do not autoplay. The reference is first; then AAC, Opus, MP3 and Vorbis copies; then the spectral-weighted and plain-average blends.</p>
+    </div>
+    <div class="audio-clips">
+<article class="card clip-card role-reference">
+  <div class="pill-row"><span class="badge no-dot kept">Reference</span><span class="badge no-dot shelved">CC0 1.0</span></div>
+  <h3>Synthetic reference (clean mix)</h3>
+  <audio controls preload="none" src="audio/synthetic/reference.flac">
+    Your browser cannot play this file. <a href="audio/synthetic/reference.flac">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">Project-generated 12 s stereo test signal: chords, noise and drums. No third-party recording is used.</p>
+  <p class="small muted"><strong>What it shows:</strong> Clean reference for the synthetic comparison. Audio can be played because this project made it.</p>
+  <p class="clip-meta">12.00 s · flac · 48.0 kHz · 2 channels · 1793 KB</p>
+  <p class="hash" title="SHA-256: 93f32e21e1f262d376bdc56a0b3477e301b6431eb0c3f728e6923c0ae4871897">sha256 93f32e21e1f262d376bdc56a…</p>
+</article>
+<article class="card clip-card role-lossy">
+  <div class="pill-row"><span class="badge no-dot study">Lossy copy</span><span class="badge no-dot shelved">CC0 1.0</span></div>
+  <h3>Synthetic copy: AAC 128 kbps</h3>
+  <audio controls preload="none" src="audio/synthetic/copy-aac.m4a">
+    Your browser cannot play this file. <a href="audio/synthetic/copy-aac.m4a">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">AAC-LC lossy copy of the synthetic reference (48 kHz stereo, 12 s).</p>
+  <p class="small muted"><strong>What it shows:</strong> Shows AAC bandwidth limits (measured cutoff about 18.1 kHz) and high-frequency loss.</p>
+  <p class="clip-meta">12.00 s · aac · 48.0 kHz · 2 channels · 205 KB</p>
+  <p class="hash" title="SHA-256: e422eab4a4687c19efad4d49f9abbf5edaedfd6ea847ebaf45f23f16fa331cb8">sha256 e422eab4a4687c19efad4d49…</p>
+</article>
+<article class="card clip-card role-lossy">
+  <div class="pill-row"><span class="badge no-dot study">Lossy copy</span><span class="badge no-dot shelved">CC0 1.0</span></div>
+  <h3>Synthetic copy: Opus</h3>
+  <audio controls preload="none" src="audio/synthetic/copy-opus.ogg">
+    Your browser cannot play this file. <a href="audio/synthetic/copy-opus.ogg">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">Opus lossy copy of the synthetic reference (48 kHz stereo, 12 s).</p>
+  <p class="small muted"><strong>What it shows:</strong> Shows Opus bandwidth and tone behavior; compare with the AAC copy.</p>
+  <p class="clip-meta">12.01 s · opus · 48.0 kHz · 2 channels · 214 KB</p>
+  <p class="hash" title="SHA-256: 9cd3a5ed0dcd7c6caf4742b90f82e4b6dde821af4944ddab19f3236905938ddc">sha256 9cd3a5ed0dcd7c6caf4742b9…</p>
+</article>
+<article class="card clip-card role-lossy">
+  <div class="pill-row"><span class="badge no-dot study">Lossy copy</span><span class="badge no-dot shelved">CC0 1.0</span></div>
+  <h3>Synthetic copy: MP3 192 kbps</h3>
+  <audio controls preload="none" src="audio/synthetic/copy-mp3.mp3">
+    Your browser cannot play this file. <a href="audio/synthetic/copy-mp3.mp3">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">MP3 lossy copy of the synthetic reference (48 kHz stereo, 12 s).</p>
+  <p class="small muted"><strong>What it shows:</strong> A higher-bitrate MP3 copy for the comparison.</p>
+  <p class="clip-meta">12.00 s · mp3 · 48.0 kHz · 2 channels · 282 KB</p>
+  <p class="hash" title="SHA-256: 47427d9cfa7fd735045384bf234a809f6c7b12e9b544bc52c3bd78a05ee25c83">sha256 47427d9cfa7fd735045384bf…</p>
+</article>
+<article class="card clip-card role-lossy">
+  <div class="pill-row"><span class="badge no-dot study">Lossy copy</span><span class="badge no-dot shelved">CC0 1.0</span></div>
+  <h3>Synthetic copy: Vorbis q3</h3>
+  <audio controls preload="none" src="audio/synthetic/copy-vorbis.ogg">
+    Your browser cannot play this file. <a href="audio/synthetic/copy-vorbis.ogg">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">Vorbis lossy copy of the synthetic reference (48 kHz stereo, 12 s).</p>
+  <p class="small muted"><strong>What it shows:</strong> Vorbis copy; different high-frequency stereo coupling from AAC and Opus.</p>
+  <p class="clip-meta">12.00 s · vorbis · 48.0 kHz · 2 channels · 109 KB</p>
+  <p class="hash" title="SHA-256: 1b09ca63e2edc085d4ed75cb50f1ca1715597f15ca30f0adee349876a1da8398">sha256 1b09ca63e2edc085d4ed75cb…</p>
+</article>
+<article class="card clip-card role-blend">
+  <div class="pill-row"><span class="badge no-dot kept">Blend</span><span class="badge no-dot shelved">CC0 1.0</span></div>
+  <h3>Synthetic blend: spectral-weighted</h3>
+  <audio controls preload="none" src="audio/synthetic/blend-spectral-weighted.flac">
+    Your browser cannot play this file. <a href="audio/synthetic/blend-spectral-weighted.flac">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">Spectral-weighted fusion of the synthetic lossy copies, written by the WaveLoom blender.</p>
+  <p class="small muted"><strong>What it shows:</strong> Compare with the reference and the raw copies; a closer-sounding result is not proof of recovery.</p>
+  <p class="clip-meta">12.00 s · flac · 48.0 kHz · 2 channels · 1814 KB</p>
+  <p class="hash" title="SHA-256: c31631e916244972b3effa2e26d93d5b8a6e24b81c330e93bd951aa13761ad66">sha256 c31631e916244972b3effa2e…</p>
+</article>
+<article class="card clip-card role-blend">
+  <div class="pill-row"><span class="badge no-dot kept">Blend</span><span class="badge no-dot shelved">CC0 1.0</span></div>
+  <h3>Synthetic blend: plain average</h3>
+  <audio controls preload="none" src="audio/synthetic/blend-waveform-avg.flac">
+    Your browser cannot play this file. <a href="audio/synthetic/blend-waveform-avg.flac">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">Plain waveform average of the synthetic lossy copies.</p>
+  <p class="small muted"><strong>What it shows:</strong> Waveform average often has higher SNR but worse tone error than spectral fusion.</p>
+  <p class="clip-meta">12.00 s · flac · 48.0 kHz · 2 channels · 1702 KB</p>
+  <p class="hash" title="SHA-256: 8a5adaab231758bf12a6625b5cb99f0a817f7f9c1ea9a2bc2ed78821526b8372">sha256 8a5adaab231758bf12a6625b…</p>
+</article></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="third-party">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Third-party audio</p>
+      <h2 id="third-party">None yet</h2>
+      <p>Third-party public-domain or CC0 lossless music is planned for a held-out retest. If it is added, it will appear in its own section with full attribution, source link, license and hash, kept separate from the synthetic sample. The controlled MUSDB18-HQ audio and the real platform copies stay local-only forever.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="manifest">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Manifest</p>
+      <h2 id="manifest">Hashes and licenses</h2>
+    </div>
+    <div class="table-wrap"><table class="table-compact"><caption>Manifest entries. Full hashes, dates, sources and descriptions: docs/audio/manifest.json. All audio here is project-generated synthetic audio under CC0 1.0.</caption><thead><tr><th scope="col">File</th><th scope="col">Title</th><th scope="col">License</th><th scope="col">Author</th><th scope="col" class="num">Length</th><th scope="col" class="num">Size</th><th scope="col">SHA-256</th></tr></thead><tbody><tr><td><a href="audio/synthetic/reference.flac"><code>synthetic/reference.flac</code></a></td><td>Synthetic reference (clean mix)</td><td>CC0-1.0</td><td>WaveLoom project</td><td class="num">12.00 s</td><td class="num">1793 KB</td><td><span class="hash">93f32e21e1f262d3…</span></td></tr><tr><td><a href="audio/synthetic/copy-aac.m4a"><code>synthetic/copy-aac.m4a</code></a></td><td>Synthetic copy: AAC 128 kbps</td><td>CC0-1.0</td><td>WaveLoom project</td><td class="num">12.00 s</td><td class="num">205 KB</td><td><span class="hash">e422eab4a4687c19…</span></td></tr><tr><td><a href="audio/synthetic/copy-opus.ogg"><code>synthetic/copy-opus.ogg</code></a></td><td>Synthetic copy: Opus</td><td>CC0-1.0</td><td>WaveLoom project</td><td class="num">12.01 s</td><td class="num">214 KB</td><td><span class="hash">9cd3a5ed0dcd7c6c…</span></td></tr><tr><td><a href="audio/synthetic/copy-mp3.mp3"><code>synthetic/copy-mp3.mp3</code></a></td><td>Synthetic copy: MP3 192 kbps</td><td>CC0-1.0</td><td>WaveLoom project</td><td class="num">12.00 s</td><td class="num">282 KB</td><td><span class="hash">47427d9cfa7fd735…</span></td></tr><tr><td><a href="audio/synthetic/copy-vorbis.ogg"><code>synthetic/copy-vorbis.ogg</code></a></td><td>Synthetic copy: Vorbis q3</td><td>CC0-1.0</td><td>WaveLoom project</td><td class="num">12.00 s</td><td class="num">109 KB</td><td><span class="hash">1b09ca63e2edc085…</span></td></tr><tr><td><a href="audio/synthetic/blend-spectral-weighted.flac"><code>synthetic/blend-spectral-weighted.flac</code></a></td><td>Synthetic blend: spectral-weighted</td><td>CC0-1.0</td><td>WaveLoom project</td><td class="num">12.00 s</td><td class="num">1814 KB</td><td><span class="hash">c31631e916244972…</span></td></tr><tr><td><a href="audio/synthetic/blend-waveform-avg.flac"><code>synthetic/blend-waveform-avg.flac</code></a></td><td>Synthetic blend: plain average</td><td>CC0-1.0</td><td>WaveLoom project</td><td class="num">12.00 s</td><td class="num">1702 KB</td><td><span class="hash">8a5adaab231758bf…</span></td></tr></tbody></table></div>
+    <p class="table-note">Machine-readable manifest: <a href="audio/manifest.json">audio/manifest.json</a>. CI checks that every audio file under <code>docs/audio/</code> is listed in the manifest with a matching SHA-256, and that no <code>&lt;audio&gt;</code> element appears outside this page.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>WaveLoom</h4>
+        <p>Open research on algorithmic audio reconstruction: can several lossy copies of the same audio become closer to the original? We publish the wins, the failures and the data.</p>
+        <p class="no-audio-notice"><span class="dot" aria-hidden="true"></span>No copyrighted audio is hosted on this site.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="paper.html">Research paper</a></li>
+          <li><a href="experiments.html">Experiment timeline</a></li>
+          <li><a href="spectrograms.html">Spectrogram gallery</a></li>
+          <li><a href="data.html">Data and definitions</a></li>
+          <li><a href="audio.html">Synthetic audio only</a></li>
+          <li><a href="reviews.html">Reviewer reports</a></li>
+          <li><a href="open-questions.html">Limits and retests</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Licenses and source</h4>
+        <ul>
+          <li>Code: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE">MIT</a></li>
+          <li>Text, charts, data: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE-CONTENT">CC BY 4.0</a></li>
+          <li>Synthetic audio: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE-AUDIO">CC0 1.0</a></li>
+          <li><a href="https://github.com/AlecMcCutcheon/waveloom">github.com/AlecMcCutcheon/waveloom</a></li>
+          <li><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/paper.md">Paper source (Markdown)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alec McCutcheon · WaveLoom</span>
+      <span>Derived images and numbers only for real songs · synthetic audio only</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

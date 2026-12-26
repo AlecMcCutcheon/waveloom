@@ -1,6 +1,6 @@
 # WaveLoom — research repo, review and blend plan
 
-Status: draft for approval (2026-12-25). No repo has been created yet.
+Status: executed (updated 2026-12-26). Repo created at <https://github.com/AlecMcCutcheon/waveloom>; review PRs #1–#8 merged; production/research CLI split shipped; low-band sweep archived; public site in `docs/` published with GitHub Pages. Section 9 records the decisions that were made. This document is kept as the original plan.
 
 ## 1. Working name
 
@@ -31,7 +31,7 @@ Rules for the public repo and website:
 3. Never commit or host real-song audio, real-song clips, or real-song residuals. Store only metrics, manifests, charts and derived tables for real songs.
 4. Public audio is limited to synthetic audio or clearly licensed lossless test audio (public domain / CC0, or another license recorded in the manifest). Every audio file needs a source URL, license, author, hash and date in `audio_manifest.json`.
 5. The public repo gets an open-source license. Proposed split:
-   - Code: MIT OR Apache-2.0 (standard Rust choice; pick one later if you prefer).
+   - Code: MIT (shipped as `LICENSE`).
    - Research text, charts and data: CC BY 4.0.
    - Synthetic test audio made by this project: CC0.
    - Any third-party test audio keeps its own license and attribution.
@@ -251,10 +251,12 @@ Deliverable: a pass/fail table for each documented command and claim, with exact
 6. Build the static site and publish GitHub Pages with synthetic/cleared audio only.
 7. Final review pass, tag release and write the short changelog.
 
-## 9. Open decisions for you
+## 9. Decisions made
 
-- Repo name: WaveLoom, ReFusion, Second Signal or another idea?
-- License: MIT OR Apache-2.0 for code, or a single license?
-- Repo owner/org and public vs private first.
-- Whether to include cleared public-domain lossless test audio directly in the repo, or link to it only.
-- Whether to keep the model study on the public site as a “shelved” section or in the data archive only.
+- Repo name: **WaveLoom** (public: <https://github.com/AlecMcCutcheon/waveloom>).
+- Licenses: code MIT (`LICENSE`); research text, charts and data CC BY 4.0 (`LICENSE-CONTENT`); project-generated synthetic audio CC0 (`LICENSE-AUDIO`).
+- Repo visibility: public.
+- Cleared audio: only the project-generated synthetic sample is hosted, under `docs/audio/synthetic/`, with a manifest and CI audio gate. Third-party cleared lossless audio is planned and not yet added.
+- Model study: kept as archived evidence in `experiments/studies/` and on the site as a “shelved” section; no model code, checkpoints or runtime in the product.
+- Site: static GitHub Pages from `docs/` (branch `main`, folder `/docs`), replacing the earlier `site/` plan in Section 7.
+- Production baseline: frozen rule blend unchanged. Raw AAC low-band sweep is exploratory and not promoted until a held-out cleared/open test passes.

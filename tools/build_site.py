@@ -1,0 +1,1638 @@
+#!/usr/bin/env python3
+"""Build the static WaveLoom site under docs/ from sanitized data JSON and paper.md.
+
+Safety rules enforced here:
+- <audio> elements are emitted only on audio.html.
+- No real-song audio files are referenced.
+- No external network assets (fonts, scripts, styles) are referenced.
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS = ROOT / "docs"
+GH = "https://github.com/AlecMcCutcheon/waveloom/blob/main/"
+README_URL = "https://github.com/AlecMcCutcheon/waveloom"
+
+NAV = [
+    ("index.html", "Home"),
+    ("paper.html", "Paper"),
+    ("experiments.html", "Experiments"),
+    ("spectrograms.html", "Spectrograms"),
+    ("data.html", "Data"),
+    ("audio.html", "Audio"),
+    ("reviews.html", "Reviews"),
+    ("open-questions.html", "Open questions"),
+]
+
+SONG_ORDER = ["9f0iRfOBb6A", "OrhLn2XjMa8", "RJzS9DuzalA", "U0jcdVHbgcM", "V2uscv1zIds", "Y9CSY2Yu94Q"]
+
+
+def load(rel: str):
+    return json.loads((DOCS / rel).read_text(encoding="utf-8"))
+
+
+def esc(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def fmt(value, digits=2, dash="—") -> str:
+    if value is None:
+        return dash
+    try:
+        return f"{float(value):.{digits}f}"
+    except (TypeError, ValueError):
+        return dash
+
+
+def signed(value, digits=3, dash="—") -> str:
+    if value is None:
+        return dash
+    try:
+        v = float(value)
+    except (TypeError, ValueError):
+        return dash
+    return f"{v:+.{digits}f}"
+
+
+def badge(text: str, cls: str | None = None) -> str:
+    c = cls if cls is not None else status_class(text)
+    return f'<span class="badge {esc(c)}">{esc(text)}</span>'
+
+
+def status_class(text: str) -> str:
+    t = (text or "").lower()
+    if t.startswith("addressed") or t.startswith("kept") or t.startswith("shipped") or t.startswith("measured") or t == "addressed":
+        return "kept"
+    if t.startswith("partly"):
+        return "partly"
+    if t.startswith("open"):
+        return "open"
+    if t.startswith("noted") or t.startswith("acknowledged") or t.startswith("shelved"):
+        return "shelved"
+    if t.startswith("study") or t.startswith("baseline") or t.startswith("measurement"):
+        return "study"
+    if t.startswith("exploratory") or t.startswith("planned"):
+        return "exploratory"
+    if t.startswith("negative") or t.startswith("raw"):
+        return "negative"
+    return ""
+
+
+def sev_badge(sev: str) -> str:
+    s = (sev or "").lower()
+    cls = {"high": "sev-high", "medium": "sev-medium", "low": "sev-low"}.get(s, "")
+    return f'<span class="badge {cls}">{esc(s or "n/a")}</span>'
+
+
+def details(summary: str, body: str, open_: bool = False) -> str:
+    op = " open" if open_ else ""
+    return f'<details{op}><summary>{esc(summary)}</summary><div class="details-body">{body}</div></details>'
+
+
+def table(headers, rows, cls="", caption=None, numeric_from=1) -> str:
+    """headers: list of (label, is_numeric). rows: list of lists of already-safe HTML strings."""
+    cap = f"<caption>{caption}</caption>" if caption else ""
+    num_attr = ' class="num"'
+    th = "".join(
+        f'<th scope="col"{num_attr if is_num else ""}>{label}</th>'
+        for label, is_num in headers
+    )
+    body = []
+    for row in rows:
+        cells = []
+        for i, cell in enumerate(row):
+            is_num = headers[i][1] if i < len(headers) else False
+            cells.append(f'<td{num_attr if is_num else ""}>{cell}</td>')
+        body.append("<tr>" + "".join(cells) + "</tr>")
+    return f'<div class="table-wrap"><table class="{cls}">{cap}<thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
+
+
+def fix_link(href: str) -> str:
+    if not href:
+        return "#"
+    if href.endswith(".html") or href.startswith("#") or href.startswith("http://") or href.startswith("https://"):
+        return href
+    if href.startswith("../"):
+        return GH + href[3:]
+    return GH + href
+
+
+def slugify(text: str) -> str:
+    text = re.sub(r"`([^`]*)`", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)
+    text = re.sub(r"[^A-Za-z0-9]+", "-", text).strip("-").lower()
+    return text or "section"
+
+
+# --------------------------------------------------------------- markdown
+def md_inline(text: str) -> str:
+    # preserve inline code spans first
+    codes: list[str] = []
+
+    def stash(m):
+        codes.append(m.group(1))
+        return f"\x00{len(codes) - 1}\x00"
+
+    text = re.sub(r"`([^`]+)`", stash, text)
+    text = esc(text)
+    text = re.sub(r"&lt;(https?://[^\s&]+)&gt;", r'<a href="\1">\1</a>', text)
+    text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
+    text = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"<em>\1</em>", text)
+    text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{esc(m.group(2))}">{m.group(1)}</a>', text)
+    for i, code in enumerate(codes):
+        text = text.replace(f"\x00{i}\x00", f"<code>{esc(code)}</code>")
+    return text
+
+
+def md_to_html(md: str):
+    lines = md.replace("\r\n", "\n").split("\n")
+    out = []
+    toc = []
+    i = 0
+    n = len(lines)
+    while i < n:
+        line = lines[i]
+        if not line.strip():
+            i += 1
+            continue
+        # code fence
+        if line.strip().startswith("```"):
+            i += 1
+            buf = []
+            while i < n and not lines[i].strip().startswith("```"):
+                buf.append(lines[i])
+                i += 1
+            i += 1
+            out.append("<pre><code>" + esc("\n".join(buf)) + "</code></pre>")
+            continue
+        # heading with optional {#id}
+        m = re.match(r"^(#{1,4})\s+(.*?)(?:\s+\{#([A-Za-z0-9_-]+)\})?\s*$", line)
+        if m:
+            level = len(m.group(1))
+            text = m.group(2).strip()
+            hid = m.group(3) or slugify(text)
+            if level == 1:
+                # title is rendered by the page header; skip it in the body
+                i += 1
+                continue
+            anchor = f'<a class="anchor-link" href="#{hid}" aria-label="Link to this section">#</a>'
+            out.append(f"<h{level} id=\"{hid}\">{md_inline(text)}{anchor}</h{level}>")
+            if level in (2, 3):
+                toc.append((level, hid, re.sub(r"`([^`]*)`", r"\1", text)))
+            i += 1
+            continue
+        # horizontal rule
+        if re.match(r"^\s*---+\s*$", line):
+            out.append("<hr>")
+            i += 1
+            continue
+        # table
+        if line.strip().startswith("|") and i + 1 < n and re.match(r"^\s*\|?[\s:|-]+\|?\s*$", lines[i + 1]) and "-" in lines[i + 1]:
+            def cells(row):
+                row = row.strip()
+                if row.startswith("|"):
+                    row = row[1:]
+                if row.endswith("|"):
+                    row = row[:-1]
+                return [c.strip() for c in re.split(r"(?<!\\)\|", row)]
+            headers = cells(line)
+            aligns = cells(lines[i + 1])
+            numeric = [a.strip().endswith(":") for a in aligns]
+            i += 2
+            rows = []
+            while i < n and lines[i].strip().startswith("|"):
+                row = cells(lines[i])
+                row += [""] * (len(headers) - len(row))
+                rows.append(row[: len(headers)])
+                i += 1
+            out.append(table(list(zip([md_inline(h) for h in headers], numeric)),
+                             [[md_inline(c) for c in r] for r in rows]))
+            continue
+        # blockquote
+        if line.startswith(">"):
+            buf = []
+            while i < n and lines[i].startswith(">"):
+                buf.append(re.sub(r"^>\s?", "", lines[i]))
+                i += 1
+            out.append("<blockquote><p>" + md_inline(" ".join(buf)) + "</p></blockquote>")
+            continue
+        # lists
+        m_ul = re.match(r"^\s*[-*]\s+(.*)$", line)
+        m_ol = re.match(r"^\s*\d+\.\s+(.*)$", line)
+        if m_ul or m_ol:
+            ordered = bool(m_ol)
+            items = []
+            while i < n:
+                mm = re.match(r"^\s*\d+\.\s+(.*)$", lines[i]) if ordered else re.match(r"^\s*[-*]\s+(.*)$", lines[i])
+                if mm:
+                    items.append(mm.group(1).strip())
+                    i += 1
+                elif lines[i].startswith("  ") and lines[i].strip() and items:
+                    items[-1] += " " + lines[i].strip()
+                    i += 1
+                else:
+                    break
+            tag = "ol" if ordered else "ul"
+            out.append(f"<{tag}>" + "".join(f"<li>{md_inline(it)}</li>" for it in items) + f"</{tag}>")
+            continue
+        # paragraph
+        buf = []
+        while i < n and lines[i].strip() and not lines[i].strip().startswith("```") \
+                and not re.match(r"^#{1,4}\s", lines[i]) and not lines[i].strip().startswith("|") \
+                and not re.match(r"^\s*[-*]\s+", lines[i]) and not re.match(r"^\s*\d+\.\s+", lines[i]) \
+                and not lines[i].startswith(">") and not re.match(r"^\s*---+\s*$", lines[i]):
+            buf.append(lines[i].strip())
+            i += 1
+        if buf:
+            out.append("<p>" + md_inline(" ".join(buf)) + "</p>")
+        else:
+            i += 1
+    return "\n".join(out), toc
+
+
+# ----------------------------------------------------------------- layout
+BRAND_SVG = (
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'
+    '<path d="M1.5 12c2.4-6.2 4.6-6.2 7 0s4.6 6.2 7 0 4.6-6.2 7 0" fill="none" stroke="#7ef0c4" stroke-width="2.1" stroke-linecap="round"/>'
+    '<path d="M1.5 17.2c2.4-3.8 4.6-3.8 7 0s4.6 3.8 7 0 4.6-3.8 7 0" fill="none" stroke="#7fb8ff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/>'
+    "</svg>"
+)
+FAVICON = (
+    "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E"
+    "%3Crect width='32' height='32' rx='7' fill='%23070b12'/%3E"
+    "%3Cpath d='M4 16c3-8 6-8 9 0s6 8 9 0 6-8 6 0' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round'/%3E"
+    "%3C/svg%3E"
+)
+
+
+def layout(page: str, title: str, description: str, body: str) -> str:
+    current_attr = ' aria-current="page"'
+    nav = "".join(
+        f'<a href="{href}"{current_attr if href == page else ""}>{label}</a>'
+        for href, label in NAV
+    )
+    full_title = "WaveLoom · " + title if page != "index.html" else "WaveLoom · " + title
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(full_title)}</title>
+<meta name="description" content="{esc(description)}">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="{esc(full_title)}">
+<meta property="og:description" content="{esc(description)}">
+<meta property="og:type" content="website">
+<link rel="icon" href="{FAVICON}">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/charts.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WaveLoom home">
+      <span class="brand-mark">{BRAND_SVG}</span>
+      <span>WaveLoom</span><span class="brand-sub">research atlas</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation">{nav}</nav>
+  </div>
+</header>
+<main id="main">
+{body}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>WaveLoom</h4>
+        <p>Open research on algorithmic audio reconstruction: can several lossy copies of the same audio become closer to the original? We publish the wins, the failures and the data.</p>
+        <p class="no-audio-notice"><span class="dot" aria-hidden="true"></span>No copyrighted audio is hosted on this site.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="paper.html">Research paper</a></li>
+          <li><a href="experiments.html">Experiment timeline</a></li>
+          <li><a href="spectrograms.html">Spectrogram gallery</a></li>
+          <li><a href="data.html">Data and definitions</a></li>
+          <li><a href="audio.html">Synthetic audio only</a></li>
+          <li><a href="reviews.html">Reviewer reports</a></li>
+          <li><a href="open-questions.html">Limits and retests</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Licenses and source</h4>
+        <ul>
+          <li>Code: <a href="{GH}LICENSE">MIT</a></li>
+          <li>Text, charts, data: <a href="{GH}LICENSE-CONTENT">CC BY 4.0</a></li>
+          <li>Synthetic audio: <a href="{GH}LICENSE-AUDIO">CC0 1.0</a></li>
+          <li><a href="{README_URL}">github.com/AlecMcCutcheon/waveloom</a></li>
+          <li><a href="{GH}research/paper.md">Paper source (Markdown)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alec McCutcheon · WaveLoom</span>
+      <span>Derived images and numbers only for real songs · synthetic audio only</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+# --------------------------------------------------------------- helpers
+def progression_table_rows(prog):
+    rows = []
+    for p in prog:
+        rows.append([
+            esc(p["short"]), badge(p["status"]), esc(p["window"]),
+            fmt(p["snr_db"]), fmt(p["lsd_ew20_db"], 3),
+            signed(p["delta_snr_db"], 3), signed(p["delta_lsd_db"], 4),
+        ])
+    return rows
+
+
+def progression_details():
+    prog = SUMMARY["progression"]
+    rows = progression_table_rows(prog)
+    tbl = table(
+        [("Method", False), ("Status", False), ("Window", False), ("Mean SNR dB", True),
+         ("Mean EW-LSD dB", True), ("Δ SNR vs rule", True), ("Δ EW-LSD vs rule", True)],
+        rows, cls="table-compact",
+        caption="All rows are means over the six real songs unless the window says 30 s clip. The refblend row uses its own 30 s rule baseline (20.986 / 0.465 dB).",
+    )
+    return details("Data table for the progression chart", tbl)
+
+
+def lowband_sweep_rows(lb):
+    rows = []
+    for v in lb["variants"]:
+        vid = v["id"]
+        if vid == "base":
+            label = "Rule blend (baseline)"
+            desc = "Frozen rule blend, no raw-AAC low band."
+        elif vid.startswith("rawlow_") and vid.count("_") == 1:
+            label = f"Raw AAC below {vid.split('_')[1]} Hz"
+            desc = "Rule blend everywhere except below the cutoff, where the raw AAC copy is used."
+        elif vid == "rawlow_500_w25":
+            label = "Raw AAC below 500 Hz, weight 25%"
+            desc = "75% rule blend / 25% raw AAC below 500 Hz."
+        elif vid == "rawlow_500_w50":
+            label = "Raw AAC below 500 Hz, weight 50%"
+            desc = "50% rule blend / 50% raw AAC below 500 Hz."
+        else:
+            label, desc = vid, esc(v.get("description") or "")
+        lab = f"<strong>{esc(label)}</strong>" if vid == "rawlow_1000" else esc(label)
+        rows.append([
+            lab, fmt(v["mean_snr_gain_db"]), fmt(v["mean_lsd_ew20_db"], 3),
+            signed(v["delta_snr_db"], 3), signed(v["delta_lsd_db"], 4),
+            signed(v["median_delta_snr_db"], 3), signed(v["median_delta_lsd_db"], 4),
+            f'{v["both_metric_wins"]}/6',
+        ])
+    return rows
+
+
+def paper_toc_html(toc):
+    items = []
+    for level, hid, text in toc:
+        items.append(f'<li><a class="lvl{level}" href="#{hid}">{esc(text)}</a></li>')
+    return (
+        '<details class="paper-toc" open><summary>Contents</summary>'
+        f'<nav aria-label="Paper contents"><ol>{"".join(items)}</ol></nav></details>'
+    )
+
+
+# ------------------------------------------------------------------ pages
+def build_index():
+    s = SUMMARY
+    cards = "".join(
+        f'<article class="card metric-card"><span class="kicker">{esc(c["kicker"])}</span>'
+        f'<span class="value">{esc(c["value"])}</span><span class="unit">{esc(c["unit"])}</span>'
+        f'<p class="detail">{esc(c["detail"])}</p><a class="more" href="{esc(fix_link(c["href"]))}">See the evidence →</a></article>'
+        for c in s["cards"]
+    )
+    findings = "".join(
+        f'<article class="card"><h3>{esc(f["title"])}</h3><p>{esc(f["text"])}</p>'
+        f'<a class="more" href="{esc(fix_link(f["href"]))}">Read more →</a></article>'
+        for f in s["findings"]
+    )
+    prog_legend = (
+        '<div class="chart-legend">'
+        '<span><i class="swatch round" style="background:#34d399"></i>Kept baseline</span>'
+        '<span><i class="swatch round" style="background:#60a5fa"></i>Raw copy / study</span>'
+        '<span><i class="swatch round" style="background:#fbbf24"></i>Exploratory</span>'
+        '<span><i class="swatch round" style="background:#c084fc"></i>Shelved model</span>'
+        '<span><i class="swatch round" style="background:#f87171"></i>Negative</span>'
+        '<span><i class="swatch hollow" style="border-radius:1px;transform:rotate(45deg)"></i>Hollow diamond: 30 s clips, not full songs</span>'
+        '</div>'
+    )
+    body = f"""
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">WaveLoom · research atlas of algorithmic audio reconstruction</p>
+    <h1>Several lossy copies. <span class="grad">One closer signal.</span></h1>
+    <p class="lead">Can copies encoded by different codecs be combined into something closer to the lost original? We test that idea, show where it fails, and publish the data. This site shows metrics, charts and spectrograms for copyrighted test songs; it does not host their audio.</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="paper.html">Read the paper</a>
+      <a class="btn btn-ghost" href="experiments.html">See the experiments</a>
+      <a class="btn btn-ghost" href="spectrograms.html">View spectrograms</a>
+    </div>
+    <div class="hero-meta">
+      <span><i class="dot" aria-hidden="true"></i>6 real songs · 30 controlled tracks</span>
+      <span><i class="dot blue" aria-hidden="true"></i>Frozen rule blend in production</span>
+      <span><i class="dot violet" aria-hidden="true"></i>Neural model shelved</span>
+      <span><i class="dot amber" aria-hidden="true"></i>Raw-AAC low band: promising, unproven</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="numbers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Headline numbers</p>
+      <h2 id="numbers">What the evidence says now</h2>
+      <p>Every number links to its table. Most results are a mean over six real songs from one platform, so treat them as a small sample, not a law.</p>
+    </div>
+    <div class="grid grid-4">{cards}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="progression">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Progression</p>
+      <h2 id="progression">From raw copies to band hybrids</h2>
+      <p>Each point is a method generation. The story is not a straight line: simple averaging wins SNR, the frozen rule wins tone, a neural model lost, and the best lead came from mixing the raw AAC copy, not the model.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">Mean SNR gain vs tone error, six real songs</p>
+        <p class="figure-sub">Full-song rows · dashed cross = rule baseline · up and right is better</p>
+      </div>
+      <div class="chart" data-chart="progression" data-src="data/summary.json">
+        <p class="chart-fallback">Chart needs JavaScript. The data table below lists every method, status and metric.</p>
+      </div>
+      {prog_legend}
+      <figcaption><strong>How to read it:</strong> x is waveform accuracy (SNR, higher is better); y is tone error (EW-LSD ≤20 kHz, logarithmic, lower is better, so low values sit at the top). The log axis spreads the tight cluster near 0.55 dB so methods that differ by hundredths of a dB stay visible. The hollow diamond is the reference-free <code>refblend</code> selector, which used 30 s clips from 30 s instead of full songs and is not directly comparable. Values in the <a href="data.html">data files</a>; source: <code>experiments/real/results.json</code>, <code>experiments/studies/</code>, <code>research/experiments/low-band-results.json</code>.</figcaption>
+    </figure>
+    {progression_details()}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="latest">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Latest finding · exploratory</p>
+      <h2 id="latest">Raw AAC lows: the best lead, not a production result</h2>
+      <p>Replacing the rule blend below a cutoff with the raw AAC copy improved both mean metrics for every cutoff from 100 to 1500 Hz. 2000 Hz lost tone quality. The peak is near 1000 Hz: mean SNR +{fmt(s["low_band"]["delta_snr_db"], 3)} dB, mean EW-LSD {fmt(s["low_band"]["delta_lsd_db"], 4)} dB, {s["low_band"]["wins_both"]}/6 songs winning both. Leave-one-song-out selection picks 1000 Hz in every fold.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">Cutoff sweep: raw AAC low band versus the rule blend</p>
+        <p class="figure-sub">Six real songs, full song · all variants archived, including the 2000 Hz failure</p>
+      </div>
+      <div class="chart" data-chart="sweep" data-src="data/lowband.json">
+        <p class="chart-fallback">Chart needs JavaScript. The full cutoff table is on the <a href="experiments.html#low-band">experiments page</a>.</p>
+      </div>
+      <figcaption><strong>Caveats:</strong> the cutoff was chosen on the same six songs; <code>RJzS9DuzalA</code> loses SNR at every cutoff (−0.27 to −0.32 dB); all songs come from one platform. Bottom panel flips the sign so that up is better in both panels (tone improvement = −Δ EW-LSD).</figcaption>
+    </figure>
+    <div class="grid grid-3">
+      <article class="card"><h3>What changed in the pipeline</h3><p>Band-weighted mixing did not gain-match its inputs. After the fix in <code>src/blend.rs</code>, inputs are matched to source 0 with one least-squares gain, and a unit test covers it. That fix is what made direct low-band mixing score above the rule.</p></article>
+      <article class="card"><h3>Why raw AAC, not the model</h3><p>UnCodec's AAC checkpoint made the low band worse on tone error. The raw AAC copy carries the useful low-frequency waveform. Model output was only mildly useful in the 16–20 kHz air band.</p></article>
+      <article class="card"><h3>What would prove it</h3><p>A held-out, clearly licensed lossless test set with a predeclared cutoff rule, song-level uncertainty, and blind listening. Production stays on the frozen rule until then.</p></article>
+    </div>
+    <p class="mt-1"><a class="btn btn-ghost" href="experiments.html#low-band">Full low-band tables and per-song results</a></p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="learned">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow violet">What we learned</p>
+      <h2 id="learned">Four findings, including the failures</h2>
+    </div>
+    <div class="grid grid-2">{findings}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="explore">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow amber">Explore</p>
+      <h2 id="explore">Inspect the evidence yourself</h2>
+    </div>
+    <div class="grid grid-3">
+      <a class="card card-link" href="paper.html"><h3>Research paper</h3><p class="muted">The full narrative: datasets, methods, progression of findings, tables, threats to validity and open questions.</p></a>
+      <a class="card card-link" href="experiments.html"><h3>Experiments and timeline</h3><p class="muted">Twelve stages with questions, changes and results. Deep dives on the low-band sweep, band heatmaps, UnCodec, refblend, null tests and ViSQOL.</p></a>
+      <a class="card card-link" href="spectrograms.html"><h3>Spectrogram gallery</h3><p class="muted">Reference, raw AAC, raw Opus and rule blend images for each song. Same scale and color map. Images only; no real-song audio.</p></a>
+      <a class="card card-link" href="data.html"><h3>Data and definitions</h3><p class="muted">Sanitized JSON downloads, metric definitions, codec matrices and every per-song table. No raw audio paths.</p></a>
+      <a class="card card-link" href="audio.html"><h3>Cleared audio only</h3><p class="muted">Listen to the 12 s synthetic reference, four lossy copies and two blends. CC0. Real songs are never playable here.</p></a>
+      <a class="card card-link" href="reviews.html"><h3>Reviews and open questions</h3><p class="muted">Six reviewer reports with fixes, unresolved issues, limits and planned retests.</p></a>
+    </div>
+  </div>
+</section>
+"""
+    return layout(
+        "index.html", "Algorithmic audio reconstruction from lossy copies",
+        "WaveLoom tests whether multiple lossy copies of the same audio can be combined closer to the original. Charts, spectrograms and data; no copyrighted audio hosted.",
+        body,
+    )
+
+
+def build_paper():
+    md_path = ROOT / "research" / "paper.md"
+    md = md_path.read_text(encoding="utf-8")
+    title_m = re.search(r"^#\s+(.*)$", md, re.M)
+    paper_title = title_m.group(1).strip() if title_m else "WaveLoom paper"
+    html_body, toc = md_to_html(md)
+    toc_html = paper_toc_html(toc)
+    s = SUMMARY
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Research paper · public snapshot</p>
+    <h1>{esc(paper_title)}</h1>
+    <p class="lead">A reference-free algorithm that blends lossy copies, tested on six real songs and 30 controlled tracks. The frozen rule wins on both metrics in the tested songs; neural restoration did not; the raw-AAC low-band lead is promising and unproven.</p>
+    <div class="paper-meta">
+      <span>Alec McCutcheon</span><span>Updated 2026-12-26</span>
+      <span>Base: snapshot <code>ff93fec</code> + review PRs #1–#8 + CLI split</span>
+      <span><a href="{GH}research/paper.md">Markdown source</a></span>
+      <span><a href="{GH}research/codec-literature.md">Codec literature</a></span>
+      <span><a href="data.html">Data files</a></span>
+    </div>
+  </div>
+</section>
+<div class="wrap paper-layout">
+  {toc_html}
+  <article class="prose paper-body">
+    {html_body}
+  </article>
+</div>
+"""
+    return layout(
+        "paper.html", paper_title,
+        "WaveLoom research paper: combining multiple lossy audio copies, the frozen rule blend baseline, shelved UnCodec model results, raw AAC low-band sweep and open limits.",
+        body,
+    )
+
+
+def build_experiments():
+    methods = load("data/methods.json")
+    lb = load("data/lowband.json")
+    studies = load("data/studies.json")
+    bands = load("data/bands.json")
+    at = load("data/audio-tests.json")
+
+    group_map = {
+        "kept baseline": "kept", "shipped": "kept",
+        "study tool": "study", "baseline method": "study", "measurement only": "study", "negative": "study",
+        "shelved": "shelved", "exploratory": "exploratory", "planned": "planned",
+    }
+    tl = []
+    for item in methods["timeline"]:
+        status = item["status"]
+        grp = group_map.get(status, "")
+        m = item.get("metrics") or {}
+        pills = []
+        if m.get("snr_db") is not None and m.get("lsd_ew20_db") is not None:
+            pills.append(f'<span class="badge no-dot">SNR {fmt(m["snr_db"])} dB</span>')
+            pills.append(f'<span class="badge no-dot">EW-LSD {fmt(m["lsd_ew20_db"], 3)} dB</span>')
+        if m.get("note"):
+            pills.append(f'<span class="small muted">{esc(m["note"])}</span>')
+        links = "".join(f'<a href="{esc(fix_link(l["href"]))}">{esc(l["label"])} →</a>' for l in item.get("links", []))
+        tl.append(f"""
+<li class="timeline-item" data-status-group="{grp}" id="stage-{esc(item['id'])}">
+  <span class="timeline-dot" aria-hidden="true"></span>
+  <div class="timeline-card">
+    <div class="timeline-meta"><span>{esc(item['stage'])} · {esc(item['when'])}</span>{badge(status)}</div>
+    <h3>{esc(item['title'])}</h3>
+    <p class="timeline-q">“{esc(item['question'])}”</p>
+    <p><strong>What changed:</strong> {esc(item['change'])}</p>
+    <p class="timeline-result"><strong>Result:</strong> {esc(item['result'])}</p>
+    <div class="pill-row mt-1">{''.join(pills)}</div>
+    <div class="timeline-links">{links}<span class="faint small">Source: <code>{esc(item['source'])}</code></span></div>
+  </div>
+</li>""")
+
+    # low-band tables
+    sweep_tbl = table(
+        [("Variant", False), ("Mean SNR dB", True), ("Mean EW-LSD dB", True), ("Δ SNR", True), ("Δ EW-LSD", True),
+         ("Median Δ SNR", True), ("Median Δ EW-LSD", True), ("Both wins", True)],
+        lowband_sweep_rows(lb), cls="table-compact",
+        caption="All 12 low-band variants on six full real songs. Mean SNR is dB gain over the reference; EW-LSD is ≤20 kHz. Negative Δ EW-LSD is better.",
+    )
+    loso = lb["leave_one_song_out"]
+    loso_rows = []
+    for row in loso["results"]:
+        loso_rows.append([
+            f'<code>{esc(row["held_out_song"])}</code>', esc(row["chosen_variant"]),
+            signed(row["train_delta_snr_db"], 3), signed(row["train_delta_lsd_db"], 4),
+            signed(row["held_out_delta_snr_db"], 3), signed(row["held_out_delta_lsd_db"], 4),
+            "yes" if row.get("held_out_both_metric_win") else "no",
+        ])
+    loso_tbl = table(
+        [("Held-out song", False), ("Chosen cutoff", False), ("Train Δ SNR", True), ("Train Δ EW-LSD", True),
+         ("Held-out Δ SNR", True), ("Held-out Δ EW-LSD", True), ("Both win", False)],
+        loso_rows, cls="table-compact",
+        caption="Selection uses the other five songs only; the cutoff choice is still drawn from the same six-song pool. Objective: highest mean SNR delta with mean EW-LSD delta ≤ 0.",
+    )
+    findings_lb = "".join(f"<li>{esc(x)}</li>" for x in lb["findings"])
+    lowband_json = '<a href="data/lowband.json">data/lowband.json</a> · <a href="' + GH + 'research/experiments/low-band-results.json">source JSON</a> · <a href="' + GH + 'research/reviews/low-band-experiments.md">R3 report</a>'
+
+    # band heatmap fallback tables
+    def band_table(group_key, label):
+        source = bands[group_key]
+        names = [b["name"] for b in next(iter(source.values()))["bands"]]
+        row_labels = {
+            "raw_aac_fmt140": "Raw AAC fmt140", "raw_opus_fmt251": "Raw Opus fmt251",
+            "rule_blend": "Rule blend", "rule_average": "Rule blend, plain average",
+            "raw_aac_low1000": "Raw AAC <1000 Hz blend",
+            "aac_ff_128": "AAC ffmpeg 128", "aac_fdk_128": "AAC FDK 128", "mp3_128": "MP3 128",
+            "opus_128": "Opus 128", "vorbis_128": "Vorbis 128",
+        }
+        rows_snr, rows_lsd = [], []
+        for k, v in source.items():
+            by = {b["name"]: b for b in v["bands"]}
+            rows_snr.append([esc(row_labels.get(k, k))] + [fmt(by[n]["snr_db"]) if n in by else "—" for n in names])
+            rows_lsd.append([esc(row_labels.get(k, k))] + [fmt(by[n]["lsd_ew_db"], 3) if n in by else "—" for n in names])
+        hdr = [("Source", False)] + [(n, True) for n in names]
+        return (
+            f"<h4>{esc(label)}: SNR (dB)</h4>" + table(hdr, rows_snr, cls="table-compact") +
+            f"<h4>{esc(label)}: EW-LSD (dB)</h4>" + table(hdr, rows_lsd, cls="table-compact")
+        )
+    bands_fallback = band_table("real", "Six real songs, full-song means") + band_table("controlled_128", "30 controlled tracks, 128 kbps, 20 s clips")
+
+    # UnCodec tables
+    unc_rows = []
+    for v in studies["uncodec"]["variants"]:
+        unc_rows.append([
+            f'<code>{esc(v["id"])}</code><br><span class="small muted">{esc(v["description"])}</span>',
+            fmt(v["mean_snr_gain_db"]), fmt(v["mean_lsd_ew20_db"], 3),
+            signed(v["delta_snr_db"], 3), signed(v["delta_lsd_db"], 4),
+            f'{v["wins_both"]}/6', fmt(v["mean_cutoff_hz"], 0),
+            f'{fmt(v["min_cutoff_hz"], 0)}–{fmt(v["max_cutoff_hz"], 0)}',
+        ])
+    unc_tbl = table(
+        [("Variant", False), ("Mean SNR dB", True), ("Mean EW-LSD dB", True), ("Δ SNR vs rule", True),
+         ("Δ EW-LSD vs rule", True), ("Both wins", True), ("Mean cutoff Hz", True), ("Cutoff range Hz", True)],
+        unc_rows, cls="table-compact",
+        caption="UnCodec study on six full real songs, frozen rule baseline (20.295 dB SNR / 0.565 dB EW-LSD). Cutoff above 20 kHz is not scored by EW-LSD ≤20 kHz.",
+    )
+    filt_rows = []
+    for v in studies["filtered"]["variants"]:
+        filt_rows.append([
+            f'<code>{esc(v["id"])}</code>',
+            f'<span class="small">{esc(v["description"])}</span>',
+            fmt(v["mean_snr_gain_db"]), fmt(v["mean_lsd_ew20_db"], 3),
+            signed(v["delta_snr_db"], 3), signed(v["delta_lsd_db"], 4), f'{v["both_metric_wins"]}/6',
+        ])
+    filt_tbl = table(
+        [("Variant", False), ("What it does", False), ("Mean SNR dB", True), ("Mean EW-LSD dB", True),
+         ("Δ SNR vs rule", True), ("Δ EW-LSD vs rule", True), ("Both wins", True)],
+        filt_rows, cls="table-compact",
+        caption="Filtered band-hybrid study on six full real songs. Cutoffs were chosen on these same songs; exploratory only.",
+    )
+
+    # refblend + mix
+    rb_rows = []
+    for g in studies["refblend"]["groups"]:
+        rb_rows.append([
+            esc(g["label"]), str(g["n"]),
+            f'{fmt(g["rule"]["snr_db"])} / {fmt(g["rule"]["lsd_ew20_db"], 3)}',
+            f'{fmt(g["selected"]["snr_db"])} / {fmt(g["selected"]["lsd_ew20_db"], 3)}',
+            f'{signed(g["delta"]["snr_db"], 3)} / {signed(g["delta"]["lsd_ew20_db"], 4)}',
+            f'{g["wins"]["snr"]} / {g["wins"]["lsd"]} / {g["wins"]["both"]}',
+        ])
+    rb_tbl = table(
+        [("Dataset", False), ("n", True), ("Rule SNR / LSD", True), ("Selected SNR / LSD", True),
+         ("Δ SNR / Δ LSD", True), ("Wins SNR / LSD / both", True)],
+        rb_rows, cls="table-compact",
+        caption="refblend selected blends vs the rule pair. Real rows use 30 s clips from 30 s, not full songs.",
+    )
+    rb_song_rows = []
+    for r in studies["refblend"]["real_per_song"]:
+        rb_song_rows.append([
+            f'<code>{esc(r["id"])}</code> {esc(r["title"])}', esc(r["selected_blend"]),
+            f'{fmt(r["selected_snr_db"])} / {fmt(r["selected_lsd_db"], 3)}',
+            f'{fmt(r["rule_snr_db"])} / {fmt(r["rule_lsd_db"], 3)}',
+        ])
+    rb_song_tbl = table(
+        [("Song", False), ("Selected blend", False), ("Selected SNR / LSD", True), ("Rule SNR / LSD", True)],
+        rb_song_rows, cls="table-compact",
+        caption="Real songs, 30 s clips from 30 s. Per-song values from the README table; the 9f0iRfOBb6A and RJzS9DuzalA clips lose on at least one metric.",
+    )
+    # mix summary rows
+    def mix_rows(only_ids=None):
+        out = []
+        for st in studies["mix"]["sets"]:
+            if only_ids is not None and st["id"] not in only_ids:
+                continue
+            for mname, mlabel in [("spectral-weighted", "spectral"), ("waveform-avg", "average")]:
+                mm = st.get(mname)
+                if not mm:
+                    continue
+                chosen = ", ".join(f'{k} ×{v}' for k, v in (mm.get("chosen_counts") or {}).items())
+                out.append([
+                    f'<code>{esc(st["id"])}</code>', esc(mlabel),
+                    f'<span class="small muted">{esc(st.get("description") or "")}</span>',
+                    f'<span class="small">{esc(chosen)}</span>',
+                    fmt(mm["snr_db_mean"]), fmt(mm["lsd_ew20_db_mean"], 3),
+                    signed(mm["delta_snr_vs_best"], 2), signed(mm["delta_lsd_vs_best"], 3),
+                    f'{mm["snr_wins"]}/30 · {mm["lsd_wins"]}/30',
+                ])
+        return out
+    mix_headers = [("Set", False), ("Method", False), ("What is available", False), ("Chosen copies", False),
+                   ("Mean SNR dB", True), ("Mean EW-LSD dB", True), ("Δ SNR vs best", True), ("Δ EW-LSD vs best", True), ("Wins SNR · LSD", True)]
+    key_sets = ["rule_all_128", "rule_aac_ff_opus_128", "rule_aac_fdk_opus_128", "rule_no_opus", "rule_mp3_opus",
+                "all_five_128", "triple_aacff_opus_mp3", "mix_aacff64_128", "mix_aacff64_opus128"]
+    available_ids = {st["id"] for st in studies["mix"]["sets"]}
+    key_sets = [k for k in key_sets if k in available_ids]
+    mix_tbl = table(mix_headers, mix_rows(key_sets), cls="table-compact",
+                    caption="Selected controlled sets (30 tracks, 20 s clips). SNR and EW-LSD are song-level means; wins count tracks beating the best single member.")
+    mix_all_tbl = table(mix_headers, mix_rows(), cls="table-compact",
+                        caption="All 25 controlled availability sets × 2 fusion methods. In-sample for family ordering (MB-01).")
+
+    paired = studies["mix"]["paired_spectral_minus_waveform"]
+    paired_bits = []
+    if "delta_snr_spectral_minus_avg" in paired:
+        p = paired["delta_snr_spectral_minus_avg"]
+        ci = p.get("ci95", [None, None])
+        paired_bits.append(f'<li><strong>SNR:</strong> spectral minus average = {fmt(p.get("mean"), 2)} dB '
+                           f'(reported 95% CI {fmt(ci[0], 2)} to {fmt(ci[1], 2)}); average wins {p.get("avg_wins")}, spectral wins {p.get("spectral_wins")} of {p.get("n_pairs") or 750} pairs.</li>')
+    if "delta_lsd_spectral_minus_avg" in paired:
+        p = paired["delta_lsd_spectral_minus_avg"]
+        ci = p.get("ci95", [None, None])
+        paired_bits.append(f'<li><strong>EW-LSD ≤20 kHz:</strong> spectral minus average = {fmt(p.get("mean"), 3)} dB '
+                           f'(reported 95% CI {fmt(ci[0], 3)} to {fmt(ci[1], 3)}); spectral wins {p.get("spectral_wins")}, average wins {p.get("avg_wins")} of {p.get("n_pairs") or 750} pairs.</li>')
+    paired_html = "<ul>" + "".join(paired_bits) + "</ul>"
+
+    # validation tables
+    nt = studies["null_tests"]
+    null_rows = []
+    for t in nt["tracks"]:
+        null_rows.append([
+            f'<code>{esc(t["id"])}</code> {esc(t["title"])}',
+            fmt(t["opus_snr_db"]), fmt(t["blend_snr_db"]), fmt(t["avg_snr_db"]),
+            signed(t["blend_gain_db"], 2), signed(t["avg_gain_db"], 2),
+            fmt(t["spec_blend_improve_pct"], 1) + "%", fmt(t["spec_blend_remaining_mean_pct"], 1) + "%",
+            fmt(t["spec_avg_improve_pct"], 1) + "%", fmt(t["spec_avg_remaining_mean_pct"], 1) + "%",
+        ])
+    null_tbl = table(
+        [("Song", False), ("Raw Opus SNR", True), ("Spectral SNR", True), ("Average SNR", True),
+         ("Spectral gain", True), ("Average gain", True), ("Spectral mean −Δ%", True), ("Spectral remaining", True),
+         ("Average mean −Δ%", True), ("Average remaining", True)],
+        null_rows, cls="table-compact",
+        caption="30 s clips from 30 s, aligned and level-matched to the FLAC reference. “Improve” and “remaining” compare mean absolute spectral error against the raw Opus baseline (100% = raw Opus, 0% = reference). Negative improvement = worse than raw Opus. This is spectral magnitude only, not a listening score.",
+    )
+    vq = studies["visqol"]["entries"]
+    vq_rows = [[esc(e["group"]), f'<code>{esc(e["label"])}</code>', str(e["n"]), fmt(e["mos_mean"], 2)] for e in vq]
+    vq_tbl = table([("Group", False), ("Version", False), ("n", True), ("ViSQOL MOS", True)], vq_rows, cls="table-compact",
+                    caption="ViSQOL v3 is an external perceptual estimate, not a listening test. Real subset has 4 songs; it predates the restored Y9CSY2Yu94Q and 9f0iRfOBb6A tracks.")
+
+    # synthetic table
+    syn_rows_sorted = sorted(at["rows"], key=lambda r: (-(r["snr_db"] or -99)))[:10]
+    syn_rows = [[esc(r["set_id"]), esc(r["method"]), fmt(r["snr_db"]), fmt(r["lsd_ew20_db"], 3),
+                 signed(r["delta_snr_vs_best"], 2), signed(r["delta_lsd_vs_best"], 3),
+                 ", ".join(r["chosen_members"] or [])] for r in syn_rows_sorted]
+    syn_tbl = table([("Set", False), ("Method", False), ("SNR dB", True), ("EW-LSD dB", True),
+                     ("Δ SNR vs best", True), ("Δ EW-LSD vs best", True), ("Chosen copies", False)],
+                    syn_rows, cls="table-compact",
+                    caption="Top 10 of 50 synthetic-sample rows by SNR (one 12 s track, not population evidence).")
+
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Experiments</p>
+    <h1>Twelve stages, including what failed</h1>
+    <p class="lead">From raw copies to the raw-AAC low-band sweep. Each card states the question, what changed and what the numbers showed. Negative and shelved work stays in the record.</p>
+    <div class="pill-row">
+      <a class="btn btn-ghost" href="#low-band">Low-band sweep</a>
+      <a class="btn btn-ghost" href="#bands">Band profiles</a>
+      <a class="btn btn-ghost" href="#uncodec">UnCodec</a>
+      <a class="btn btn-ghost" href="#refblend">refblend and mix study</a>
+      <a class="btn btn-ghost" href="#validation">Null tests and ViSQOL</a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" aria-labelledby="timeline">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Timeline</p>
+      <h2 id="timeline">Progression of findings</h2>
+    </div>
+    <div class="filter-row" role="group" aria-label="Filter stages by status (needs JavaScript)">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="kept" aria-pressed="false">Kept / shipped</button>
+      <button type="button" data-filter="study" aria-pressed="false">Study / negative</button>
+      <button type="button" data-filter="shelved" aria-pressed="false">Shelved</button>
+      <button type="button" data-filter="exploratory" aria-pressed="false">Exploratory</button>
+      <button type="button" data-filter="planned" aria-pressed="false">Planned</button>
+      <span class="small muted" id="filter-count" aria-live="polite">All stages shown</span>
+    </div>
+    <ol class="timeline">{''.join(tl)}</ol>
+  </div>
+</section>
+
+<section class="section" id="low-band" aria-labelledby="low-band-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Deep dive · exploratory</p>
+      <h2 id="low-band-h">Raw AAC low-band cutoff sweep</h2>
+      <p>{esc(lb['hypothesis'])}</p>
+    </div>
+    <div class="callout warn">
+      <span class="label">Read this first</span>
+      <p>This is exploratory evidence from the same six single-platform songs. Cutoffs were tuned on them. The frozen rule stays in production. Leave-one-song-out selection picks 1000 Hz in every fold, but that is not a new dataset. See <a href="open-questions.html">open questions</a>.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">Cutoff sweep, all archived variants</p>
+        <p class="figure-sub">Top: Δ SNR vs rule. Bottom: tone improvement (−Δ EW-LSD), so up is better in both.</p>
+      </div>
+      <div class="chart" data-chart="sweep" data-src="data/lowband.json">
+        <p class="chart-fallback">Chart needs JavaScript. The table below has every cutoff and metric.</p>
+      </div>
+    </figure>
+    {sweep_tbl}
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">Per-song change at the best mean cutoff (1000 Hz)</p>
+        <p class="figure-sub">Positive bars are improvements; red bars are regressions</p>
+      </div>
+      <div class="chart" data-chart="song-deltas" data-src="data/lowband.json">
+        <p class="chart-fallback">Chart needs JavaScript. Per-song values are inside <a href="data/lowband.json">lowband.json</a>.</p>
+      </div>
+      <figcaption><strong>RJzS9DuzalA</strong> loses SNR at every cutoff (−0.27 to −0.32 dB) while its tone error is nearly flat. The mean gain is carried by five songs, led by 9f0iRfOBb6A (+1.28 dB) and V2uscv1zIds (+1.20 dB). The other five songs improve on both metrics at 1000 Hz.</figcaption>
+    </figure>
+    <h3>Leave-one-song-out selection</h3>
+    <p class="muted">For each held-out song, pick the cutoff with the best mean SNR delta on the other five songs, subject to mean EW-LSD delta ≤ 0. Partial weights are excluded.</p>
+    {loso_tbl}
+    <div class="callout good">
+      <span class="label">Gain-matching fix</span>
+      <p>{esc(lb['gain_match_note'])}</p>
+    </div>
+    <h3>What the sweep showed</h3>
+    <ul>{findings_lb}</ul>
+    <p class="table-note">Machine-readable data: {lowband_json}.</p>
+  </div>
+</section>
+
+<section class="section" id="bands" aria-labelledby="bands-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Band profiles</p>
+      <h2 id="bands-h">Where each codec is strong</h2>
+      <p>Mean SNR per frequency band. Numbers are printed in every cell, so the color is a second cue, not the only one. Rows within a group are comparable; real-song rows and controlled rows are not comparable with each other.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">Six real songs, mean per-band SNR (dB)</p>
+        <p class="figure-sub">Full song · raw AAC is strongest below 500 Hz · raw Opus is stronger in the top bands</p>
+      </div>
+      <div class="chart" data-chart="heatmap" data-group="real" data-metric="snr" data-src="data/bands.json">
+        <p class="chart-fallback">Chart needs JavaScript. Full SNR and EW-LSD tables are below.</p>
+      </div>
+      <figcaption><strong>AAC vs Opus:</strong> below 500 Hz the raw AAC copy has higher SNR (Sub, Bass, Low-mid); from 6 kHz up, raw Opus holds more waveform detail in the comparison. The rule blend takes the AAC low band and the Opus upper band, so it beats raw AAC on air-band tone error and raw Opus on lows. The raw AAC &lt;1000 Hz blend changes the lowest three bands.</figcaption>
+    </figure>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">30 controlled tracks at nominal 128 kbps, mean per-band SNR (dB)</p>
+        <p class="figure-sub">First 20 s · direct encodes · in-sample for family ordering (MB-01)</p>
+      </div>
+      <div class="chart" data-chart="heatmap" data-group="controlled" data-metric="snr" data-src="data/bands.json">
+        <p class="chart-fallback">Chart needs JavaScript. Full SNR and EW-LSD tables are below.</p>
+      </div>
+      <figcaption><strong>FDK AAC</strong> leads the low bands by a wide margin; <strong>Opus</strong> keeps content to ~19.5 kHz but has low low-band SNR; <strong>Vorbis</strong> is comparatively strong in 16–20 kHz relative to its cutoff. At 16–20 kHz SNR is low for every codec: the air band is hard for all of them.</figcaption>
+    </figure>
+    {details("Per-band SNR and EW-LSD tables (real songs and controlled 128 kbps)", bands_fallback)}
+  </div>
+</section>
+
+<section class="section" id="uncodec" aria-labelledby="uncodec-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow violet">Shelved · neural restoration</p>
+      <h2 id="uncodec-h">UnCodec did not beat the rule blend</h2>
+      <p>UnCodec is an external PyTorch restoration model with checkpoints for YouTube Opus 251 and AAC 140. We tested it on the six real songs with the blend frozen, seed 1234, RTX 3080, FP16, 4 s chunks. No variant beats the rule on both mean metrics.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">UnCodec variants vs the frozen rule</p>
+        <p class="figure-sub">Full song · mean over six real songs · dashed zero = rule blend</p>
+      </div>
+      <div class="chart" data-chart="uncodec" data-src="data/studies.json">
+        <p class="chart-fallback">Chart needs JavaScript. All ten variants are in the table below.</p>
+      </div>
+      <figcaption><strong>Best mean-SNR variant:</strong> model Opus + raw AAC → blend (amber bar) beats the rule on SNR by +0.149 dB and on tone by −0.013 dB (4/6 songs both), but loses on <code>RJzS9DuzalA</code> and <code>U0jcdVHbgcM</code>. Running the model after the blend loses SNR. Model outputs raise cutoff above 20 kHz, which EW-LSD ≤20 kHz cannot score.</figcaption>
+    </figure>
+    {unc_tbl}
+    <div class="callout violet">
+      <span class="label">Status: shelved / archived evidence</span>
+      <p>The result JSON stays in the repo, but no model code, checkpoints or runtime are part of the product. These numbers cannot be regenerated from this repo without the external model. Source: <a href="{GH}experiments/studies/uncodec.json">uncodec.json</a>.</p>
+    </div>
+    <h3 class="mt-2">Filtered band hybrid: the model loses to raw AAC in the low band</h3>
+    <p>Starting from the rule blend, we added model or raw-copy pieces only in chosen bands. Model air (16–20 kHz) gave a small SNR gain but worse mean tone error. The model's AAC low band was worse on tone error than the base blend. Raw AAC in the low band was the real signal.</p>
+    {filt_tbl}
+    <p class="table-note">Source: <a href="{GH}experiments/studies/uncodec_filtered.json">uncodec_filtered.json</a>. These rows predate the full cutoff sweep and agree with it within 0.01 dB for raw AAC &lt;1000 Hz. Cutoffs were chosen on the same six songs.</p>
+  </div>
+</section>
+
+<section class="section" id="refblend" aria-labelledby="refblend-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Reference-free selection and controlled mixes</p>
+      <h2 id="refblend-h">refblend: complexity that did not transfer</h2>
+      <p><code>refblend</code> chooses among 48–57 candidate blends per song using only features from the copies. It tuned {studies['refblend']['tuning']['grid_size']} configs on the controlled dev split and evaluated {studies['refblend']['cases']['dataset_song_cases']} dataset-song cases across {studies['refblend']['cases']['unique_tracks']} unique tracks ({studies['refblend']['candidate_counts']['total_evaluated']:,} candidates).</p>
+    </div>
+    {rb_tbl}
+    <p>The controlled gains are large; the real gain is tiny (+0.032 dB SNR, −0.005 dB EW-LSD, 3/6 both-metric wins on 30 s clips). Decision: keep the simple rule for real songs and keep <code>refblend</code> as a study tool.</p>
+    {details("Per-song refblend results on real songs (30 s clips)", rb_song_tbl, open_=True)}
+    <h3 class="mt-2">Controlled 30-track mix study</h3>
+    <p>Twenty-five availability sets × two fusion methods on 30 controlled tracks (first 20 s). <strong>In-sample for family ordering:</strong> the profiles used by the rule were built from the same 30 tracks (MB-01).</p>
+    <div class="callout">
+      <span class="label">Spectral-weighted vs plain average across 750 set/track pairs</span>
+      {paired_html}
+      <p class="small muted">The reported CIs treat 750 correlated rows as independent; there are only 30 tracks (MB-03). Trust the direction, not the width.</p>
+    </div>
+    {mix_tbl}
+    {details("All 25 controlled availability sets, both methods", mix_all_tbl)}
+  </div>
+</section>
+
+<section class="section" id="validation" aria-labelledby="validation-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Validation measurements</p>
+      <h2 id="validation-h">Null tests, ViSQOL and the synthetic sample</h2>
+      <p>These check the direction of the effect; they are not listening tests. No listener responses have been collected.</p>
+    </div>
+    <h3>Residual null tests</h3>
+    <p>The identical-file control passed (lag 0, zero nonzero samples). Both blends beat raw Opus on SNR for 6/6 30 s clips. Spectral blending is closer to the reference on mean absolute spectral error for 6/6 songs; plain average is closer on 5/6.</p>
+    {null_tbl}
+    <p class="table-note">Source: <a href="{GH}experiments/listening_real/null/manifest.json">null-test manifest</a>. The residual audio pages are local-only because they contain real-song material.</p>
+    <h3 class="mt-2">ViSQOL v3 (external measurement)</h3>
+    {vq_tbl}
+    <p>Differences are small: spectral vs average is +0.02 MOS on controlled test tracks and +0.05 MOS on the four real songs. ViSQOL does not replace blind listening.</p>
+    <h3 class="mt-2">Synthetic sample (playable)</h3>
+    <p>One project-generated 12 s track (chords, noise, drums) with four lossy copies and two blends. These rows test the code path and give a <a href="audio.html">lawful demo</a>. They are not population evidence and are never pooled with real-song results.</p>
+    {syn_tbl}
+    <p class="table-note">All 50 rows: <a href="data/audio-tests.json">data/audio-tests.json</a>.</p>
+  </div>
+</section>
+"""
+    return layout(
+        "experiments.html", "Experiment timeline and deep dives",
+        "WaveLoom experiment timeline: single-copy baselines, simple average, rule blend, refblend, UnCodec (shelved), filtered band hybrid and raw AAC low-band sweep, with tables and charts.",
+        body,
+    )
+
+
+def build_spectrograms():
+    real = {s["id"]: s for s in load("data/real.json")["songs"]}
+    caveats = load("data/real.json")["caveats"]
+    panels = [
+        ("reference", "Reference FLAC", None),
+        ("raw-aac", "Raw AAC fmt140", "140"),
+        ("raw-opus", "Raw Opus fmt251", "251"),
+        ("rule-blend", "Rule blend (frozen)", None),
+    ]
+    cards = []
+    for sid in SONG_ORDER:
+        s = real[sid]
+        copies = {c["format_id"]: c for c in s["copies"]}
+        rule = s["fusions"]["rule_spectral_weighted"]
+        figs = []
+        for slug, label, fmt_id in panels:
+            if slug == "reference":
+                cap = f'{s["reference_sample_rate_hz"] / 1000:.1f} kHz source, decoded to 48 kHz'
+            elif fmt_id:
+                c = copies[fmt_id]
+                cap = f'SNR {fmt(c["snr_db"])} dB · EW-LSD {fmt(c["lsd_ew20_db"], 2)} dB · cutoff {c["cutoff_hz"] / 1000:.1f} kHz'
+            else:
+                cap = f'SNR {fmt(rule["snr_db"])} dB · EW-LSD {fmt(rule["lsd_ew20_db"], 3)} dB · lag {rule["lag_samples"]} samples'
+            alt = f'Spectrogram of {s["title"]} ({sid}): {label}, frequency 0 to 22 kHz over {s["duration_s"]:.0f} seconds, brighter means stronger energy.'
+            figs.append(
+                f'<figure class="spec-panel"><img src="assets/spectrograms/{sid}-{slug}.webp" '
+                f'alt="{esc(alt)}" width="1244" height="528" loading="lazy" decoding="async">'
+                f'<figcaption><strong>{esc(label)}</strong><span>{esc(cap)}</span></figcaption></figure>'
+            )
+        cav = caveats.get(sid)
+        cav_html = f'<p class="small" style="color:var(--amber)"><strong>Known caveat:</strong> {esc(cav)}</p>' if cav else ""
+        cards.append(f"""
+<article class="card spec-song" id="song-{sid}">
+  <div class="spec-song-head">
+    <h3>{esc(s["title"])} · <code>{sid}</code></h3>
+    <span class="small muted">{esc(s["uploader"])} · {s["duration_s"]:.0f} s · {s["n_copies"]} copies · rule pair {esc(", ".join(s["rule_pair_formats"] or []))}</span>
+  </div>
+  {cav_html}
+  <div class="spec-grid">{''.join(figs)}</div>
+  {details("What to look for in " + s["title"], "<ul>"
+           "<li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li>"
+           "<li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li>"
+           "<li><strong>Rule blend:</strong> low and mid detail comes from AAC, upper bands from Opus. The blend cannot recover what neither copy contains.</li>"
+           "<li>Brightness shows energy at a time and frequency. It does not measure whether the result sounds closer; that needs metrics and listening.</li>"
+           "</ul>")}
+</article>""")
+
+    synth = [
+        ("reference", "Reference (synthetic)", "Clean 12 s project-generated reference"),
+        ("raw-aac", "Raw AAC copy", "AAC 128 kbps copy"),
+        ("raw-opus", "Raw Opus copy", "Opus copy"),
+        ("rule-blend", "Spectral-weighted blend", "Spectral-weighted fusion of the synthetic copies"),
+    ]
+    syn_figs = "".join(
+        f'<figure class="spec-panel"><img src="assets/spectrograms/synthetic-{slug}.webp" '
+        f'alt="Spectrogram of the synthetic 12 second reference: {esc(label)}, frequency 0 to 22 kHz." '
+        f'width="1244" height="528" loading="lazy" decoding="async">'
+        f'<figcaption><strong>{esc(label)}</strong><span>{esc(cap)}</span></figcaption></figure>'
+        for slug, label, cap in synth
+    )
+
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Spectrogram gallery · images only</p>
+    <h1>Seeing where codecs differ</h1>
+    <p class="lead">Each song shows the lossless reference, the raw AAC copy, the raw Opus copy and the frozen rule blend on the same frequency scale, color map and dynamic range. These are derived images. <strong>Real-song audio is not hosted.</strong></p>
+    <div class="callout warn">
+      <span class="label">Publication rule</span>
+      <p>No <code>&lt;audio&gt;</code> element, download link or clip exists on this page for any real song. Playable audio is limited to the project-generated synthetic sample on <a href="audio.html">the audio page</a>.</p>
+    </div>
+    <div class="spec-legend">
+      <span class="spec-scale"><span>Quiet (−100 dBFS)</span><span class="grad" aria-hidden="true"></span><span>Loud (0 dBFS)</span></span>
+      <span>Hann window · linear 0–22 kHz · log display scale · 100 dB range · magma colormap</span>
+      <span>48 kHz stereo mixdown · same settings for every panel</span>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap">
+    {''.join(cards)}
+  </div>
+</section>
+<section class="section" aria-labelledby="synth-spec">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Synthetic comparison · playable audio allowed</p>
+      <h2 id="synth-spec">The 12 s project-generated sample</h2>
+      <p>The same four views for the cleared synthetic reference. You can listen to these files on <a href="audio.html">the audio page</a> because the project generated them (CC0 1.0).</p>
+    </div>
+    <div class="spec-grid four">{syn_figs}</div>
+    <p class="table-note">How these images were made: <code>ffmpeg</code> <code>showspectrumpic</code>, plot size 960×400 (1244×528 px output including axes and legend), <code>aresample=48000</code>, <code>color=magma</code>, <code>scale=log</code>, <code>fscale=lin</code>, <code>win_func=hann</code>, <code>start=0</code>, <code>stop=22000</code>, <code>drange=100</code>. Rule-blend WAVs were generated with <code>audio-reconstruct blend --config presets/rule-v1.json</code> and then rendered to images; the audio files were deleted after rendering and never committed.</p>
+  </div>
+</section>
+"""
+    return layout(
+        "spectrograms.html", "Spectrogram gallery",
+        "Spectrograms of six real songs: reference FLAC, raw AAC, raw Opus and the WaveLoom rule blend. Images only; no real-song audio is hosted.",
+        body,
+    )
+
+
+def build_data():
+    cp = load("data/codec-profiles.json")
+    real = load("data/real.json")
+    at = load("data/audio-tests.json")
+    s = SUMMARY
+    sizes = {
+        "summary.json": ("Headline numbers, dataset counts, progression points and findings", "charts and cards"),
+        "real.json": ("Six real songs: raw copies, fusions, per-song wins, rejected reference, caveats", "full-song real results"),
+        "lowband.json": ("Raw AAC cutoff sweep: 12 variants, per-song values, bands, leave-one-song-out selection", "low-band experiment"),
+        "methods.json": ("Experiment timeline: questions, changes, statuses, links", "experiments page"),
+        "bands.json": ("Per-band SNR and EW-LSD means: real songs and controlled 128 kbps codecs", "heatmaps"),
+        "codec-profiles.json": ("Controlled codec matrix (19 lossy variants + 10 FLAC anchors) and family profiles", "codec charts and tables"),
+        "studies.json": ("UnCodec variants, filtered hybrids, refblend, mix study, ViSQOL, null tests", "studies and validation"),
+        "reviews.json": ("Six reviewer passes with issue lists and site update status", "reviews page"),
+        "audio-tests.json": ("50 synthetic-sample rows (one 12 s track, 25 sets × 2 methods)", "synthetic sample"),
+    }
+    data_rows = []
+    for name, (desc, usage) in sizes.items():
+        p = DOCS / "data" / name
+        kb = p.stat().st_size / 1024
+        data_rows.append([f'<a href="data/{name}"><code>{name}</code></a>', esc(desc), f"{kb:.0f} KB", esc(usage)])
+    data_tbl = table([("File", False), ("Contents", False), ("Size", True), ("Used by", False)], data_rows, cls="table-compact")
+
+    # 128 kbps table
+    key128 = [c for c in cp["controlled"] if c["target_kbps"] == 128 and not c["anchor"]]
+    order = ["aac_ff_128", "aac_fdk_128", "mp3_128", "opus_128", "vorbis_128"]
+    key128.sort(key=lambda c: order.index(c["encode_id"]) if c["encode_id"] in order else 99)
+    rows128 = [[
+        f'<code>{esc(c["encode_id"])}</code>', esc(c["codec"]), esc(c["encoder"]),
+        fmt(c["file_bitrate_kbps"], 1), fmt(c["snr_db"]), fmt(c["lsd_ew20_db"]),
+        fmt(c["lsd_ew16_db"]), fmt(c["cutoff_hz"], 0), fmt(c["true_peak_dbfs"]),
+    ] for c in key128]
+    tbl128 = table([("Variant", False), ("Codec", False), ("Encoder", False), ("Actual kbps", True), ("SNR dB", True),
+                    ("EW-LSD ≤20k", True), ("EW-LSD ≤16k", True), ("Cutoff Hz", True), ("True peak dBFS", True)],
+                   rows128, cls="table-compact",
+                   caption="Controlled matrix, 30 tracks, 20 s clips, direct encodes. Spread at 128 kbps: SNR 4.98 dB, EW-LSD ≤20k 0.77 dB, cutoff 3,999 Hz.")
+    all_rows = [[
+        f'<code>{esc(c["encode_id"])}</code>', "anchor" if c["anchor"] else "lossy", esc(c["codec"]),
+        fmt(c["file_bitrate_kbps"], 1), fmt(c["snr_db"]), fmt(c["lsd_ew20_db"]),
+        fmt(c["lsd_ew16_db"]), fmt(c["cutoff_hz"], 0), fmt(c["true_peak_dbfs"]), fmt(c["side_snr_db"]),
+    ] for c in cp["controlled"]]
+    all_tbl = table([("Variant", False), ("Kind", False), ("Codec", False), ("Actual kbps", True), ("SNR dB", True),
+                     ("EW-LSD ≤20k", True), ("EW-LSD ≤16k", True), ("Cutoff Hz", True), ("True peak dBFS", True), ("Side SNR dB", True)],
+                    all_rows, cls="table-compact",
+                    caption="All 19 lossy variants and 10 downsampled FLAC anchors. MUSDB18-HQ source audio is academic/non-commercial and not hosted.")
+
+    fam_rows = []
+    for key, label in [("family_profiles_128", "Controlled 128 kbps family means (30 tracks)"), ("real_family_profiles", "Real platform copies (6 songs, all available copies)")]:
+        src = cp.get(key) or {}
+        for fam, v in src.items():
+            fam_rows.append([
+                esc(label), esc(fam), str(v.get("n_songs", "")), str(v.get("n_entries", "")),
+                fmt(v.get("bitrate_kbps_mean"), 1), fmt(v.get("snr_db_mean")), fmt(v.get("lsd_ew20_db_mean")),
+                fmt(v.get("low_band_snr_db")), fmt(v.get("high_band_snr_db")), fmt(v.get("cutoff_hz_mean"), 0),
+            ])
+    fam_tbl = table([("Group", False), ("Family", False), ("Songs", True), ("Entries", True), ("kbps", True),
+                     ("SNR dB", True), ("EW-LSD dB", True), ("Low-band SNR", True), ("High-band SNR", True), ("Cutoff Hz", True)],
+                    fam_rows, cls="table-compact",
+                    caption="Family profiles pool both AAC encoders in the controlled 128 set (60 entries) and all AAC/Opus copies in the real set. The real family table pools different bitrates.")
+
+    # real per-song table
+    rs_rows = []
+    for song in real["songs"]:
+        copies = {c["format_id"]: c for c in song["copies"]}
+        rule = song["fusions"]["rule_spectral_weighted"]
+        aac = copies.get("140", {})
+        opus = copies.get("251", {})
+        rs_rows.append([
+            f'<a href="spectrograms.html#song-{song["id"]}"><code>{song["id"]}</code></a><br><span class="small muted">{esc(song["title"])} · {esc(song["uploader"])}</span>',
+            fmt(song["duration_s"], 0),
+            f'{fmt(aac.get("snr_db"))} / {fmt(aac.get("lsd_ew20_db"), 2)}',
+            f'{fmt(opus.get("snr_db"))} / {fmt(opus.get("lsd_ew20_db"), 2)}',
+            f'<strong>{fmt(rule["snr_db"])} / {fmt(rule["lsd_ew20_db"], 3)}</strong>',
+            f'{fmt(aac.get("cutoff_hz"), 0)} / {fmt(opus.get("cutoff_hz"), 0)}',
+        ])
+    rs_tbl = table([("Song", False), ("Seconds", True), ("Raw AAC SNR / LSD", True), ("Raw Opus SNR / LSD", True),
+                    ("Rule blend SNR / LSD", True), ("Cutoffs AAC / Opus Hz", True)],
+                   rs_rows, cls="table-compact",
+                   caption="Six real songs, full-song metrics after alignment and one least-squares gain. Rule blend means: 20.295 dB SNR / 0.565 dB EW-LSD. All values from experiments/real/results.json.")
+
+    # all copies
+    copy_rows = []
+    for song in real["songs"]:
+        for c in song["copies"]:
+            copy_rows.append([f'<code>{song["id"]}</code>', f'fmt{c["format_id"]}', esc(c["family"]), fmt(c["file_bitrate_kbps"], 1),
+                              fmt(c["snr_db"]), fmt(c["lsd_ew20_db"], 3), fmt(c["cutoff_hz"], 0), str(c["lag_samples"])])
+    copies_tbl = table([("Song", False), ("Format", False), ("Family", False), ("kbps", True), ("SNR dB", True),
+                        ("EW-LSD dB", True), ("Cutoff Hz", True), ("Lag samples", True)], copy_rows, cls="table-compact",
+                       caption="All 30 raw platform copies across six songs (AAC fmt139/140, Opus fmt249/250/251). A positive lag means the copy is behind the reference in the aligned overlap.")
+
+    # synthetic rows
+    syn_rows = [[esc(r["set_id"]), esc(r["method"]), esc(", ".join(r["chosen_members"] or [])), fmt(r["snr_db"]),
+                 fmt(r["lsd_ew20_db"], 3), signed(r["delta_snr_vs_best"], 2), signed(r["delta_lsd_vs_best"], 3),
+                 "yes" if r["beats_best_snr"] else "no", "yes" if r["beats_best_lsd"] else "no"] for r in at["rows"]]
+    syn_tbl = table([("Set", False), ("Method", False), ("Chosen", False), ("SNR dB", True), ("EW-LSD dB", True),
+                     ("Δ SNR vs best", True), ("Δ EW-LSD vs best", True), ("Beats best SNR", False), ("Beats best LSD", False)],
+                    syn_rows, cls="table-compact", caption="All 50 rows for the one 12 s synthetic track.")
+
+    defs = [
+        ("SNR gain (dB)", "Waveform accuracy against the lossless reference after alignment and one overall least-squares gain. Higher is better."),
+        ("EW-LSD ≤20 kHz (dB)", "Energy-weighted log-spectral distance from 0 to 20 kHz after the same alignment and gain. Lower is better. It does not score content above 20 kHz."),
+        ("Per-band SNR / EW-LSD", "The same measures inside nine bands: Sub &lt;60, Bass 60–250, Low-mid 250–500, Mid 500–2k, Upper-mid 2k–6k, Presence 6k–10k, Brilliance 10k–16k, Air 16k–20k, Air 20k–24k."),
+        ("Cutoff (Hz)", "Highest frequency within 60 dB of the strongest spectral bin. A bandwidth check, not a quality score; the active rule does not use it."),
+        ("Alignment lag", "Sample offset found by FFT cross-correlation on a high-energy probe (12 s, search up to ±8 s), then crop to overlap. Frames are 48 kHz stereo."),
+        ("Gain matching", "One least-squares gain per comparison; band-weighted blends match every input to source 0 before mixing (fixed after R3)."),
+        ("Both-metric win", "A song where the candidate beats the baseline on SNR and EW-LSD at the same time. A mean gain alone does not imply both-metric wins."),
+        ("Best single copy", "Per song, the copy with the highest SNR for the SNR comparison and the copy with the lowest EW-LSD for the tone comparison (they can differ)."),
+        ("Rule baseline (full song)", "Frozen rule blend of fmt140 AAC + fmt251 Opus (spectral-weighted), six full songs: 20.295 dB SNR / 0.565 dB EW-LSD."),
+        ("Rule baseline (30 s clip)", "The same rule on 30 s clips from 30 s: 20.986 dB SNR / 0.465 dB EW-LSD. Do not mix it with full-song baselines."),
+        ("Controlled matrix", "30 MUSDB18-HQ tracks, first 20 s, direct encodes at 64–160 kbps (570 lossy rows) + 300 downsampled FLAC anchor rows. Not comparable to real platform copies."),
+        ("Recovered / improved %", "Used only in null-test spectral tables: (raw Opus error − version error) ÷ raw Opus error × 100 on one fixed error metric. Relative to raw Opus, not a percent of sound quality; negative means worse than raw Opus."),
+        ("Δ vs rule", "Candidate mean minus rule-blend mean on the same songs and window. For EW-LSD, negative is better."),
+        ("Mean over six songs", "Arithmetic mean of per-song values. Six songs from one platform: a small, tuned sample. Per-song wins and medians are reported next to means."),
+    ]
+    defs_rows = [[f"<strong>{esc(k)}</strong>", v if k == "Per-band SNR / EW-LSD" else esc(v)] for k, v in defs]
+    defs_tbl = table([("Term", False), ("Meaning", False)], defs_rows, cls="table-compact")
+
+    lic_rows = [
+        ["Code (<code>src/</code>, <code>tools/</code>)", "MIT", '<a href="' + GH + 'LICENSE">LICENSE</a>', "Use, change and share with credit."],
+        ["Research text, charts, tables, JSON data", "CC BY 4.0", '<a href="' + GH + 'LICENSE-CONTENT">LICENSE-CONTENT</a>', "Credit WaveLoom / Alec McCutcheon and link the license."],
+        ["Project-generated synthetic audio", "CC0 1.0", '<a href="' + GH + 'LICENSE-AUDIO">LICENSE-AUDIO</a>', "Public-domain dedication; credit is still given."],
+        ["Real-song audio (six test songs)", "Not hosted", "—", "Never committed or served. Only derived numbers, charts and spectrogram images appear."],
+        ["MUSDB18-HQ controlled audio", "Academic / non-commercial; some tracks CC BY-NC-SA", "—", "Local-only source audio. Only metrics, profiles and tables are published."],
+        ["UnCodec model results", "Archived evidence", '<a href="' + GH + 'experiments/studies/uncodec.json">uncodec.json</a>', "No model code or checkpoints in the repo or product."],
+    ]
+    lic_tbl = table([("Material", False), ("License / status", False), ("File", False), ("Notes", False)], lic_rows, cls="table-compact")
+
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Data · sanitized downloads and definitions</p>
+    <h1>Every number has a source file</h1>
+    <p class="lead">The JSON files under <code>docs/data/</code> are built from the tracked result files. Local filesystem paths and raw audio path fields are removed; numeric values are unchanged. No audio is in these files.</p>
+    <div class="pill-row">
+      <a class="btn btn-primary" href="data/summary.json">summary.json</a>
+      <a class="btn btn-ghost" href="data/real.json">real.json</a>
+      <a class="btn btn-ghost" href="data/lowband.json">lowband.json</a>
+      <a class="btn btn-ghost" href="audio/manifest.json">audio manifest</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="downloads">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Downloads</p>
+      <h2 id="downloads">Site data files</h2>
+    </div>
+    {data_tbl}
+    <p class="table-note">Built by <code>tools/build_site_data.py</code> from <code>experiments/real/results.json</code>, <code>experiments/profiles/profiles.json</code>, <code>experiments/studies/*.json</code>, <code>experiments/validation/results/*</code>, <code>experiments/listening_real/null/manifest.json</code> and <code>research/experiments/low-band-results.json</code>. What changed from the raw archive: local paths, raw audio path fields and presentation-only detail were removed; all reported metrics are the same. Raw archive files live on <a href="{README_URL}">GitHub</a>.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="definitions">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Definitions</p>
+      <h2 id="definitions">What the numbers mean</h2>
+    </div>
+    {defs_tbl}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="real-table">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Real songs</p>
+      <h2 id="real-table">Six full songs: raw copies and rule blend</h2>
+      <p>Known caveats: <code>OrhLn2XjMa8</code> reference decode error near 71.9 s; <code>RJzS9DuzalA</code> streams start 2.34 s before the reference; <code>U0jcdVHbgcM</code> rejects model air and plain-average tone changes. One rejected song (<code>zbcwKVOpeKM</code>) is excluded because its FLAC reference matched fmt251 at 50.34 dB SNR.</p>
+    </div>
+    {rs_tbl}
+    {details("All 30 raw copies (fmt139/140 AAC, fmt249/250/251 Opus)", copies_tbl)}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="codec-data">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Controlled codec matrix</p>
+      <h2 id="codec-data">Codecs at 128 kbps: no family wins everything</h2>
+      <p>30 MUSDB18-HQ tracks, first 20 s, direct encodes from a lossless reference. At the same nominal bitrate the codec means spread by 4.98 dB SNR, 0.77 dB EW-LSD ≤20 kHz and 3,999 Hz cutoff. FDK AAC has the best SNR; Opus has the lowest tone error and widest cutoff; AAC is strongest in the low bands.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">Five codec families at nominal 128 kbps</p>
+        <p class="figure-sub">30 controlled tracks · mean over tracks · teal bar = best in panel</p>
+      </div>
+      <div class="chart" data-chart="codec-bars" data-src="data/codec-profiles.json">
+        <p class="chart-fallback">Chart needs JavaScript. The table below has the same values.</p>
+      </div>
+      <figcaption>Actual file bitrates differ slightly from nominal (AAC ffmpeg 131.6 kbps, FDK 129.5, Opus 131.7, MP3 128.0, Vorbis 118.1). Absolute values are not comparable to the six real platform songs.</figcaption>
+    </figure>
+    {tbl128}
+    {details("All 19 lossy variants and 10 FLAC anchors", all_tbl)}
+    <h3 class="mt-2">Family profiles</h3>
+    {fam_tbl}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="synth-data">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Synthetic sample</p>
+      <h2 id="synth-data">One 12 s track, 25 sets × 2 methods</h2>
+      <p>Project-generated audio (CC0). Playable on the <a href="audio.html">audio page</a>. These rows test the code path and are never pooled with real-song results.</p>
+    </div>
+    {details("All 50 synthetic-sample rows", syn_tbl, open_=True)}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="licenses">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Licenses</p>
+      <h2 id="licenses">What you may reuse</h2>
+    </div>
+    {lic_tbl}
+  </div>
+</section>
+"""
+    return layout(
+        "data.html", "Data and definitions",
+        "Sanitized WaveLoom data downloads, metric definitions, real-song and controlled codec tables, synthetic rows and licenses.",
+        body,
+    )
+
+
+def build_audio():
+    manifest = load("audio/manifest.json")
+    cards = []
+    for m in manifest["files"]:
+        role_cls = {"reference": "role-reference", "lossy copy": "role-lossy", "blend": "role-blend"}.get(m["role"], "")
+        role_label = {"reference": "Reference", "lossy copy": "Lossy copy", "blend": "Blend"}.get(m["role"], m["role"])
+        cards.append(f"""
+<article class="card clip-card {role_cls}">
+  <div class="pill-row">{badge(role_label, 'no-dot ' + ('kept' if m['role'] == 'reference' else 'study' if m['role'] == 'lossy copy' else 'kept'))}{badge('CC0 1.0', 'no-dot shelved')}</div>
+  <h3>{esc(m["title"])}</h3>
+  <audio controls preload="none" src="{esc(m["url"])}">
+    Your browser cannot play this file. <a href="{esc(m['url'])}">Download the synthetic clip</a>.
+  </audio>
+  <p class="small">{esc(m["description"])}</p>
+  <p class="small muted"><strong>What it shows:</strong> {esc(m["demonstrates"])}</p>
+  <p class="clip-meta">{m["duration_s"]:.2f} s · {esc(m["codec"])} · {m["sample_rate_hz"] / 1000:.1f} kHz · {m["channels"]} channels · {m["bytes"] / 1024:.0f} KB</p>
+  <p class="hash" title="SHA-256: {esc(m['sha256'])}">sha256 {esc(m['sha256'][:24])}…</p>
+</article>""")
+    mrows = []
+    for m in manifest["files"]:
+        mrows.append([
+            f'<a href="{esc(m["url"])}"><code>{esc(m["file"])}</code></a>', esc(m["title"]),
+            esc(m["license"]), "WaveLoom project" if "WaveLoom" in m["author"] else esc(m["author"]),
+            f'{m["duration_s"]:.2f} s', f'{m["bytes"] / 1024:.0f} KB',
+            f'<span class="hash">{esc(m["sha256"][:16])}…</span>',
+        ])
+    mtbl = table([("File", False), ("Title", False), ("License", False), ("Author", False), ("Length", True), ("Size", True), ("SHA-256", False)],
+                 mrows, cls="table-compact", caption="Manifest entries. Full hashes, dates, sources and descriptions: docs/audio/manifest.json. All audio here is project-generated synthetic audio under CC0 1.0.")
+
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Audio · cleared clips only</p>
+    <h1>Synthetic and cleared lossless test audio only</h1>
+    <p class="lead">A 12-second synthetic mix made by this project: chords, noise and drums. Four lossy copies and two blends let you hear what the codecs do. <strong>No real-song audio is hosted anywhere on this site.</strong></p>
+    <div class="callout good">
+      <span class="label">Why these files are allowed</span>
+      <p>The WaveLoom project generated the reference, so it can publish the copies and blends under <strong>CC0 1.0</strong> (<a href="{GH}LICENSE-AUDIO">LICENSE-AUDIO</a>). Every file is listed in <a href="audio/manifest.json">the audio manifest</a> with its SHA-256 hash. Nothing from the six real test songs appears here.</p>
+    </div>
+    <div class="callout warn">
+      <span class="label">Listening is not a controlled test</span>
+      <p>These clips are a demo and a sanity check. The page uses no loudness matching beyond the files themselves, and no listener responses have been collected. A blend sounding “cleaner” is not proof that it is closer to the reference.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight" aria-labelledby="clips">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Players</p>
+      <h2 id="clips">Reference, four lossy copies, two blends</h2>
+      <p>All seven clips are 48 kHz stereo FLAC or the lossy copy format. Players do not autoplay. The reference is first; then AAC, Opus, MP3 and Vorbis copies; then the spectral-weighted and plain-average blends.</p>
+    </div>
+    <div class="audio-clips">{''.join(cards)}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="third-party">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Third-party audio</p>
+      <h2 id="third-party">None yet</h2>
+      <p>Third-party public-domain or CC0 lossless music is planned for a held-out retest. If it is added, it will appear in its own section with full attribution, source link, license and hash, kept separate from the synthetic sample. The controlled MUSDB18-HQ audio and the real platform copies stay local-only forever.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="manifest">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Manifest</p>
+      <h2 id="manifest">Hashes and licenses</h2>
+    </div>
+    {mtbl}
+    <p class="table-note">Machine-readable manifest: <a href="audio/manifest.json">audio/manifest.json</a>. CI checks that every audio file under <code>docs/audio/</code> is listed in the manifest with a matching SHA-256, and that no <code>&lt;audio&gt;</code> element appears outside this page.</p>
+  </div>
+</section>
+"""
+    return layout(
+        "audio.html", "Cleared audio (synthetic only)",
+        "Playable audio on WaveLoom: seven project-generated synthetic clips under CC0 1.0. No real-song audio is hosted.",
+        body,
+    )
+
+
+def build_reviews():
+    rv = load("data/reviews.json")
+    cards = []
+    total = 0
+    addressed = 0
+    openish = 0
+    for r in rv["reviewers"]:
+        issues = r["issues"]
+        total += len(issues)
+        for i in issues:
+            st = (i.get("status") or "").lower()
+            if st.startswith("addressed"):
+                addressed += 1
+            elif st.startswith("open") or st.startswith("partly") or st.startswith("acknowledged"):
+                openish += 1
+        rows = []
+        for i in issues:
+            status = i.get("status", "")
+            rows.append([
+                f'<div><span class="mono small muted">{esc(i["id"])}</span> {sev_badge(i.get("severity", ""))}</div>'
+                f'<div><strong>{esc(i["title"])}</strong></div>'
+                f'<div class="small muted">{esc((i.get("detail") or "")[:340])}{"…" if len(i.get("detail") or "") > 340 else ""}</div>',
+                badge(status),
+                f'<span class="small">{esc(i.get("note") or "")}</span>',
+            ])
+        itbl = table([("Issue", False), ("Status", False), ("What changed / what is open", False)], rows, cls="table-compact")
+        cards.append(f"""
+<article class="card reviewer" id="{esc(r['id'].lower())}">
+  <div class="reviewer-head">
+    <span class="badge no-dot kept">{esc(r['id'])}</span>
+    <h2>{esc(r['name'])}</h2>
+    <a class="small" href="{GH}{esc(r['report'])}">Full report (Markdown) →</a>
+  </div>
+  <p class="reviewer-summary">{esc(r['summary'])}</p>
+  {itbl}
+</article>""")
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Reviews</p>
+    <h1>Six reviewers, including the uncomfortable findings</h1>
+    <p class="lead">Independent review passes checked arithmetic, leakage, tuning bias, architecture, publication risk and reproducibility on the public snapshot. Status notes say what changed for this site and what is still open. Nothing is hidden because it is negative.</p>
+    <div class="grid grid-3 mt-1">
+      <div class="card metric-card"><span class="kicker">Issues recorded</span><span class="value">{total}</span><span class="unit">across six reports</span></div>
+      <div class="card metric-card"><span class="kicker">Addressed for the public site</span><span class="value">{addressed}</span><span class="unit">documented, fixed or clarified</span></div>
+      <div class="card metric-card"><span class="kicker">Open or partly open</span><span class="value">{openish}</span><span class="unit">mostly held-out tests and tooling</span></div>
+    </div>
+    <p class="small muted mt-1">Statuses were assigned after the public-site fixes. R1/R2/R4/R6 issue lists come from their JSON files; R3 comes from the low-band report; R5 comes from the audio inventory. “Addressed” means the public docs/site handle the issue — it does not mean a held-out experiment has run.</p>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap">
+    {''.join(cards)}
+    <div class="callout">
+      <span class="label">Reports on GitHub</span>
+      <p><a href="{GH}research/reviews/data-integrity.md">R1 data integrity</a> · <a href="{GH}research/reviews/methods-bias.md">R2 methods and bias</a> · <a href="{GH}research/reviews/low-band-experiments.md">R3 low-band experiment</a> · <a href="{GH}research/reviews/architecture.md">R4 architecture</a> · <a href="{GH}research/reviews/publication-audio.md">R5 publication and audio</a> · <a href="{GH}research/reviews/reproducibility.md">R6 reproducibility</a> · <a href="{GH}research/reviews/site-outline.md">R5 site outline</a>.</p>
+    </div>
+  </div>
+</section>
+"""
+    return layout(
+        "reviews.html", "Reviewer reports",
+        "WaveLoom reviewer reports: data integrity, methods and bias, low-band experiment, architecture, publication/audio and reproducibility, with fixes and open issues.",
+        body,
+    )
+
+
+def build_open_questions():
+    limits = [
+        ("Six real songs from one platform", "Every real-song mean is over six songs from one platform and often derived from the same platform master. Do not treat it as a population estimate. Soft limits: one genre mix, one master chain, one source of copies."),
+        ("The low-band cutoff was tuned on the test songs", "Cutoffs 100–2000 Hz were swept and scored on the same six songs. Leave-one-song-out helps, but every fold still draws from the same six songs. The raw-AAC low-band gain is exploratory."),
+        ("No listening test", "No listener responses exist. ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR and EW-LSD are not audibility scores. A metric gain can be inaudible or unpleasant."),
+        ("Metric mismatch: full-band SNR vs ≤20 kHz tone error", "The rule baseline uses full-band SNR but EW-LSD only to 20 kHz. Model outputs added content above 20 kHz, which SNR can reward and EW-LSD ignores. Most main result files do not record clipping or true peak."),
+        ("Alignment is sample-level only", "The aligner crops to overlap after integer/FFT lag search. Small clock drift, resampling differences and edits inside a song are not modelled. <code>RJzS9DuzalA</code> has a 2.34 s start offset."),
+        ("Reference quality varies", "<code>OrhLn2XjMa8</code> has a FLAC decode error near 71.9 s. One song (<code>zbcwKVOpeKM</code>) was rejected because its reference looked derived from fmt251. Other references are assumed independent but not proven masters."),
+        ("Controlled family ordering is in-sample", "The rule's family profiles and the controlled evaluation reuse the same 30 MUSDB18-HQ tracks (first 20 s). Controlled rule tables are labelled in-sample until a leave-one-track-out rerun."),
+        ("Uncertainty is understated", "A reported 95% CI treated 750 correlated set/track rows as independent while only 30 tracks are independent. Track-clustered uncertainty is not done yet."),
+        ("refblend windows differ from the main results", "The reference-free selector was evaluated on 30 s clips from 30 s (rule clip baseline 20.986 / 0.465 dB), not full songs. Keep those rows separate."),
+        ("UnCodec evidence is archive-only", "One seed, an external model, four-second chunks, and no way to regenerate from this repo. No model code or checkpoints are part of the product, so the archived numbers can only be audited, not rerun, here."),
+    ]
+    limit_cards = "".join(
+        f'<div class="q-item"><div class="pill-row">{badge("Limit", "no-dot open")}</div><h3>{esc(t)}</h3><p>{d}</p></div>'
+        for t, d in limits
+    )
+    negative = [
+        "Blending all five real copies was worse than blending the best pair (all-5 spectral 17.54 dB SNR / 0.690 EW-LSD vs rule 20.30 / 0.565).",
+        "Adding a weak low-bitrate copy hurt both metrics on 30/30 controlled tracks (e.g. AAC ffmpeg 64k + 128k: −3.26 dB SNR, +0.13 dB EW-LSD).",
+        "Running UnCodec after the rule blend lost SNR with both checkpoints (Opus −0.127 dB, AAC −0.261 dB) and won both metrics on 0/6 songs.",
+        "UnCodec's AAC low band was worse than the base blend on tone error (+0.010 dB EW-LSD, 1/6 both wins).",
+        "Raw AAC below 2000 Hz loses mean tone quality (+0.0071 dB) and only wins both metrics on 2/6 songs; RJzS9DuzalA loses SNR at every cutoff.",
+        "When FDK AAC is available, the controlled rule loses waveform SNR on 21/30 tracks even though tone error improves on 28/30.",
+        "refblend's real-song gain was tiny (+0.032 dB SNR, −0.005 dB EW-LSD, 3/6 both).",
+        "ViSQOL differences between spectral and average were +0.02 MOS (controlled) and +0.05 MOS (real subset) — close to noise for 4–15 tracks.",
+        "Plain average beats spectral weighting on SNR in 734/750 controlled pairs; spectral only wins tone error. There is no single metric winner.",
+    ]
+    neg_items = "".join(f"<li>{esc(x)}</li>" for x in negative)
+    retests = [
+        ("Open / cleared lossless test set", "Add clearly licensed lossless music or voice recordings, hashed and attributed, kept separate from the six real songs. Run the frozen rule and the low-band candidate unchanged.", "planned"),
+        ("Predeclared low-band cutoff rule + held-out test", "Decide the cutoff from an explicit rule or dev split before scoring. Report mean, median, per-song wins and every losing song.", "planned"),
+        ("Track-clustered uncertainty", "Replace the flat-row bootstrap with a song/track-clustered bootstrap or mixed model; report intervals for the low-band and rule claims.", "planned"),
+        ("Blind listening study", "Collect responses for rule vs average vs raw-AAC low band on cleared audio. Metrics alone do not show audible benefit.", "planned"),
+        ("Metric repairs", "Add clipping share, true peak and SNR ≤20 kHz to all future result rows; rerun the controlled profiles leave-one-track-out.", "planned"),
+        ("Residual correlation and phase", "Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC errors; test H2–H4 (3 dB bound, frequency-dependent weights, transients) and H5 (Mid/Side blending).", "planned"),
+        ("Independent real copies", "Test CD rips, different uploads, remasters and genres; check start-offset and clip-window sensitivity.", "planned"),
+        ("Promotion rule", "Promote a config to production only if it beats the frozen rule on both metrics on held-out data with no song losing badly on tone or waveform. Otherwise keep it as a study result.", "open"),
+    ]
+    retest_cards = "".join(
+        f'<div class="q-item"><div class="pill-row">{badge(st, "no-dot " + st)}</div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>'
+        for t, d, st in retests
+    )
+    hypotheses = [
+        ("H1 — Bandwidth complementarity", "Most gain should appear above the AAC cutoff. Opus 16–20 kHz is largely folded or noise-filled, so lower EW-LSD there may mean plausible content, not exact recovery. Status: untested directly."),
+        ("H2 — Residual correlation sets the SNR bound", "Averaging equal-power uncorrelated errors can give at most +3 dB. Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC. Status: untested."),
+        ("H3 — Optimal weights depend on frequency", "ρ should be high where both codecs are transparent (low bands) and lower where AAC makes holes and Opus folds spectra (high bands). Status: direction supported by band profiles; not measured yet."),
+        ("H4 — Transients are the hard case", "Pre-echo is window-shaped and correlated. Test per-frame weighting and compare steady versus transient frames. Status: untested."),
+        ("H5 — Mid/Side domain", "Stereo side channels are starved differently by AAC and Opus; L/R blending risks phase cancellation. Compare L/R with M/S blending. Status: untested."),
+    ]
+    hyp_cards = "".join(
+        f'<div class="q-item"><div class="pill-row">{badge("Hypothesis", "no-dot study")}</div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>'
+        for t, d in hypotheses
+    )
+    body = f"""
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Trust page</p>
+    <h1>Limits, failed ideas and retests</h1>
+    <p class="lead">This page is not marketing. It lists what the evidence cannot support yet, what lost, and what would change our mind.</p>
+    <div class="callout good">
+      <span class="label">Current decision</span>
+      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band result is exploratory until it wins a held-out test on new, clearly licensed audio. A clear “no” with numbers is still a result.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="limits">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow amber">Limits</p>
+      <h2 id="limits">What the evidence cannot prove yet</h2>
+    </div>
+    <div class="q-list">{limit_cards}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="negative">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Negative and failed results</p>
+      <h2 id="negative">Things that did not work</h2>
+      <p>Keeping failures is part of the method. These rows are archived in the data files, not removed.</p>
+    </div>
+    <div class="card"><ul class="mb-0">{neg_items}</ul></div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="retests">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Next</p>
+      <h2 id="retests">Planned retests</h2>
+      <p>In rough order. None of these has run yet on new data.</p>
+    </div>
+    <div class="q-list">{retest_cards}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="hypotheses">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow violet">Codec hypotheses</p>
+      <h2 id="hypotheses">Five testable explanations from the literature</h2>
+      <p>From the companion <a href="{GH}research/codec-literature.md">codec literature review</a>. Each has a source and a confidence label there.</p>
+    </div>
+    <div class="q-list">{hyp_cards}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="refs">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Sources and related pages</p>
+      <h2 id="refs">Go deeper</h2>
+    </div>
+    <div class="grid grid-3">
+      <a class="card card-link" href="paper.html#open-questions"><h3>Paper: open questions</h3><p class="muted">The same limits in the paper's own words, with method details.</p></a>
+      <a class="card card-link" href="{GH}research/reviews/methods-bias.md"><h3>R2 methods and bias report</h3><p class="muted">Selection leakage, tuning bias, CI problems and wording fixes.</p></a>
+      <a class="card card-link" href="{GH}research/reviews/low-band-experiments.md"><h3>R3 low-band report</h3><p class="muted">The cutoff sweep method, gain bug and leave-one-song-out analysis.</p></a>
+      <a class="card card-link" href="{GH}research/codec-literature.md"><h3>Codec literature review</h3><p class="muted">AAC, Opus, MP3 and Vorbis artifacts with citations, source quality labels and hypotheses H1–H5.</p></a>
+      <a class="card card-link" href="{GH}PLAN.md"><h3>Project plan</h3><p class="muted">Reviewer roles, site rules, licenses and the promotion decision rule.</p></a>
+      <a class="card card-link" href="reviews.html"><h3>All reviewer reports</h3><p class="muted">Six reviews with issue lists, fixes applied and open items.</p></a>
+    </div>
+  </div>
+</section>
+"""
+    return layout(
+        "open-questions.html", "Limits, failed ideas and retests",
+        "WaveLoom limits, negative results and planned retests: six-song sample, tuning risk, no listening test, archived model evidence and held-out validation plans.",
+        body,
+    )
+
+
+def main():
+    DOCS.mkdir(exist_ok=True)
+    SUMMARY.clear()
+    SUMMARY.update(load("data/summary.json"))
+    (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    pages = {
+        "index.html": build_index(),
+        "paper.html": build_paper(),
+        "experiments.html": build_experiments(),
+        "spectrograms.html": build_spectrograms(),
+        "data.html": build_data(),
+        "audio.html": build_audio(),
+        "reviews.html": build_reviews(),
+        "open-questions.html": build_open_questions(),
+    }
+    for name, text in pages.items():
+        (DOCS / name).write_text(text, encoding="utf-8")
+        print(f"wrote docs/{name} ({len(text) / 1024:.1f} KB)")
+
+
+SUMMARY: dict = {}
+
+if __name__ == "__main__":
+    main()

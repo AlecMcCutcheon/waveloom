@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveLoom · Spectrogram gallery</title>
+<meta name="description" content="Spectrograms of six real songs: reference FLAC, raw AAC, raw Opus and the WaveLoom rule blend. Images only; no real-song audio is hosted.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="WaveLoom · Spectrogram gallery">
+<meta property="og:description" content="Spectrograms of six real songs: reference FLAC, raw AAC, raw Opus and the WaveLoom rule blend. Images only; no real-song audio is hosted.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b12'/%3E%3Cpath d='M4 16c3-8 6-8 9 0s6 8 9 0 6-8 6 0' fill='none' stroke='%2334d399' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/charts.js" defer></script>
+<script src="assets/app.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="WaveLoom home">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M1.5 12c2.4-6.2 4.6-6.2 7 0s4.6 6.2 7 0 4.6-6.2 7 0" fill="none" stroke="#7ef0c4" stroke-width="2.1" stroke-linecap="round"/><path d="M1.5 17.2c2.4-3.8 4.6-3.8 7 0s4.6 3.8 7 0 4.6-3.8 7 0" fill="none" stroke="#7fb8ff" stroke-width="1.6" stroke-linecap="round" opacity=".75"/></svg></span>
+      <span>WaveLoom</span><span class="brand-sub">research atlas</span>
+    </a>
+    <nav class="site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="paper.html">Paper</a><a href="experiments.html">Experiments</a><a href="spectrograms.html" aria-current="page">Spectrograms</a><a href="data.html">Data</a><a href="audio.html">Audio</a><a href="reviews.html">Reviews</a><a href="open-questions.html">Open questions</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-head">
+  <div class="wrap">
+    <p class="eyebrow">Spectrogram gallery · images only</p>
+    <h1>Seeing where codecs differ</h1>
+    <p class="lead">Each song shows the lossless reference, the raw AAC copy, the raw Opus copy and the frozen rule blend on the same frequency scale, color map and dynamic range. These are derived images. <strong>Real-song audio is not hosted.</strong></p>
+    <div class="callout warn">
+      <span class="label">Publication rule</span>
+      <p>No <code>&lt;audio&gt;</code> element, download link or clip exists on this page for any real song. Playable audio is limited to the project-generated synthetic sample on <a href="audio.html">the audio page</a>.</p>
+    </div>
+    <div class="spec-legend">
+      <span class="spec-scale"><span>Quiet (−100 dBFS)</span><span class="grad" aria-hidden="true"></span><span>Loud (0 dBFS)</span></span>
+      <span>Hann window · linear 0–22 kHz · log display scale · 100 dB range · magma colormap</span>
+      <span>48 kHz stereo mixdown · same settings for every panel</span>
+    </div>
+  </div>
+</section>
+<section class="section-tight">
+  <div class="wrap">
+    
+<article class="card spec-song" id="song-9f0iRfOBb6A">
+  <div class="spec-song-head">
+    <h3>Solo Dolo (Nightmare) · <code>9f0iRfOBb6A</code></h3>
+    <span class="small muted">Kid Cudi · 266 s · 5 copies · rule pair copies/9f0iRfOBb6A.fmt140.m4a, copies/9f0iRfOBb6A.fmt251.webm</span>
+  </div>
+  <p class="small" style="color:var(--amber)"><strong>Known caveat:</strong> Older pair restored into the same layout; not in the earlier ViSQOL subset.</p>
+  <div class="spec-grid"><figure class="spec-panel"><img src="assets/spectrograms/9f0iRfOBb6A-reference.webp" alt="Spectrogram of Solo Dolo (Nightmare) (9f0iRfOBb6A): Reference FLAC, frequency 0 to 22 kHz over 266 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Reference FLAC</strong><span>44.1 kHz source, decoded to 48 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/9f0iRfOBb6A-raw-aac.webp" alt="Spectrogram of Solo Dolo (Nightmare) (9f0iRfOBb6A): Raw AAC fmt140, frequency 0 to 22 kHz over 266 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw AAC fmt140</strong><span>SNR 25.56 dB · EW-LSD 0.75 dB · cutoff 15.8 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/9f0iRfOBb6A-raw-opus.webp" alt="Spectrogram of Solo Dolo (Nightmare) (9f0iRfOBb6A): Raw Opus fmt251, frequency 0 to 22 kHz over 266 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw Opus fmt251</strong><span>SNR 22.09 dB · EW-LSD 0.34 dB · cutoff 20.0 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/9f0iRfOBb6A-rule-blend.webp" alt="Spectrogram of Solo Dolo (Nightmare) (9f0iRfOBb6A): Rule blend (frozen), frequency 0 to 22 kHz over 266 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Rule blend (frozen)</strong><span>SNR 26.04 dB · EW-LSD 0.225 dB · lag -13 samples</span></figcaption></figure></div>
+  <details><summary>What to look for in Solo Dolo (Nightmare)</summary><div class="details-body"><ul><li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li><li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li><li><strong>Rule blend:</strong> low and mid detail comes from AAC, upper bands from Opus. The blend cannot recover what neither copy contains.</li><li>Brightness shows energy at a time and frequency. It does not measure whether the result sounds closer; that needs metrics and listening.</li></ul></div></details>
+</article>
+<article class="card spec-song" id="song-OrhLn2XjMa8">
+  <div class="spec-song-head">
+    <h3>Bully · <code>OrhLn2XjMa8</code></h3>
+    <span class="small muted">Shinedown · 243 s · 5 copies · rule pair copies/OrhLn2XjMa8.fmt140.m4a, copies/OrhLn2XjMa8.fmt251.webm</span>
+  </div>
+  <p class="small" style="color:var(--amber)"><strong>Known caveat:</strong> The reference FLAC has a decode error near 71.9 s; full-song numbers need this warning.</p>
+  <div class="spec-grid"><figure class="spec-panel"><img src="assets/spectrograms/OrhLn2XjMa8-reference.webp" alt="Spectrogram of Bully (OrhLn2XjMa8): Reference FLAC, frequency 0 to 22 kHz over 243 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Reference FLAC</strong><span>44.1 kHz source, decoded to 48 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/OrhLn2XjMa8-raw-aac.webp" alt="Spectrogram of Bully (OrhLn2XjMa8): Raw AAC fmt140, frequency 0 to 22 kHz over 243 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw AAC fmt140</strong><span>SNR 17.47 dB · EW-LSD 1.27 dB · cutoff 15.8 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/OrhLn2XjMa8-raw-opus.webp" alt="Spectrogram of Bully (OrhLn2XjMa8): Raw Opus fmt251, frequency 0 to 22 kHz over 243 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw Opus fmt251</strong><span>SNR 16.38 dB · EW-LSD 0.81 dB · cutoff 20.0 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/OrhLn2XjMa8-rule-blend.webp" alt="Spectrogram of Bully (OrhLn2XjMa8): Rule blend (frozen), frequency 0 to 22 kHz over 243 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Rule blend (frozen)</strong><span>SNR 19.48 dB · EW-LSD 0.561 dB · lag 0 samples</span></figcaption></figure></div>
+  <details><summary>What to look for in Bully</summary><div class="details-body"><ul><li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li><li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li><li><strong>Rule blend:</strong> low and mid detail comes from AAC, upper bands from Opus. The blend cannot recover what neither copy contains.</li><li>Brightness shows energy at a time and frequency. It does not measure whether the result sounds closer; that needs metrics and listening.</li></ul></div></details>
+</article>
+<article class="card spec-song" id="song-RJzS9DuzalA">
+  <div class="spec-song-head">
+    <h3>Kaancepts 2 · <code>RJzS9DuzalA</code></h3>
+    <span class="small muted">K.A.A.N. · 334 s · 5 copies · rule pair copies/RJzS9DuzalA.fmt140.m4a, copies/RJzS9DuzalA.fmt251.webm</span>
+  </div>
+  <p class="small" style="color:var(--amber)"><strong>Known caveat:</strong> Streams start about 2.34 s before the reference (lag -112,114 samples); the aligner uses the overlap.</p>
+  <div class="spec-grid"><figure class="spec-panel"><img src="assets/spectrograms/RJzS9DuzalA-reference.webp" alt="Spectrogram of Kaancepts 2 (RJzS9DuzalA): Reference FLAC, frequency 0 to 22 kHz over 334 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Reference FLAC</strong><span>48.0 kHz source, decoded to 48 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/RJzS9DuzalA-raw-aac.webp" alt="Spectrogram of Kaancepts 2 (RJzS9DuzalA): Raw AAC fmt140, frequency 0 to 22 kHz over 334 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw AAC fmt140</strong><span>SNR 17.91 dB · EW-LSD 1.98 dB · cutoff 15.8 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/RJzS9DuzalA-raw-opus.webp" alt="Spectrogram of Kaancepts 2 (RJzS9DuzalA): Raw Opus fmt251, frequency 0 to 22 kHz over 334 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw Opus fmt251</strong><span>SNR 17.64 dB · EW-LSD 1.01 dB · cutoff 20.0 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/RJzS9DuzalA-rule-blend.webp" alt="Spectrogram of Kaancepts 2 (RJzS9DuzalA): Rule blend (frozen), frequency 0 to 22 kHz over 334 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Rule blend (frozen)</strong><span>SNR 18.39 dB · EW-LSD 0.954 dB · lag -112114 samples</span></figcaption></figure></div>
+  <details><summary>What to look for in Kaancepts 2</summary><div class="details-body"><ul><li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li><li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li><li><strong>Rule blend:</strong> low and mid detail comes from AAC, upper bands from Opus. The blend cannot recover what neither copy contains.</li><li>Brightness shows energy at a time and frequency. It does not measure whether the result sounds closer; that needs metrics and listening.</li></ul></div></details>
+</article>
+<article class="card spec-song" id="song-U0jcdVHbgcM">
+  <div class="spec-song-head">
+    <h3>American Kids · <code>U0jcdVHbgcM</code></h3>
+    <span class="small muted">Kenny Chesney · 183 s · 5 copies · rule pair copies/U0jcdVHbgcM.fmt140.m4a, copies/U0jcdVHbgcM.fmt251.webm</span>
+  </div>
+  <p class="small" style="color:var(--amber)"><strong>Known caveat:</strong> Several mixing variants, especially model air-band injection and simple average, hurt tone error here.</p>
+  <div class="spec-grid"><figure class="spec-panel"><img src="assets/spectrograms/U0jcdVHbgcM-reference.webp" alt="Spectrogram of American Kids (U0jcdVHbgcM): Reference FLAC, frequency 0 to 22 kHz over 183 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Reference FLAC</strong><span>44.1 kHz source, decoded to 48 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/U0jcdVHbgcM-raw-aac.webp" alt="Spectrogram of American Kids (U0jcdVHbgcM): Raw AAC fmt140, frequency 0 to 22 kHz over 183 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw AAC fmt140</strong><span>SNR 13.47 dB · EW-LSD 11.90 dB · cutoff 16.0 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/U0jcdVHbgcM-raw-opus.webp" alt="Spectrogram of American Kids (U0jcdVHbgcM): Raw Opus fmt251, frequency 0 to 22 kHz over 183 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw Opus fmt251</strong><span>SNR 13.05 dB · EW-LSD 1.02 dB · cutoff 20.4 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/U0jcdVHbgcM-rule-blend.webp" alt="Spectrogram of American Kids (U0jcdVHbgcM): Rule blend (frozen), frequency 0 to 22 kHz over 183 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Rule blend (frozen)</strong><span>SNR 13.87 dB · EW-LSD 0.899 dB · lag 544 samples</span></figcaption></figure></div>
+  <details><summary>What to look for in American Kids</summary><div class="details-body"><ul><li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li><li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li><li><strong>Rule blend:</strong> low and mid detail comes from AAC, upper bands from Opus. The blend cannot recover what neither copy contains.</li><li>Brightness shows energy at a time and frequency. It does not measure whether the result sounds closer; that needs metrics and listening.</li></ul></div></details>
+</article>
+<article class="card spec-song" id="song-V2uscv1zIds">
+  <div class="spec-song-head">
+    <h3>Water (feat. ZOHARA) · <code>V2uscv1zIds</code></h3>
+    <span class="small muted">KREAM · 193 s · 5 copies · rule pair copies/V2uscv1zIds.fmt140.m4a, copies/V2uscv1zIds.fmt251.webm</span>
+  </div>
+  
+  <div class="spec-grid"><figure class="spec-panel"><img src="assets/spectrograms/V2uscv1zIds-reference.webp" alt="Spectrogram of Water (feat. ZOHARA) (V2uscv1zIds): Reference FLAC, frequency 0 to 22 kHz over 193 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Reference FLAC</strong><span>44.1 kHz source, decoded to 48 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/V2uscv1zIds-raw-aac.webp" alt="Spectrogram of Water (feat. ZOHARA) (V2uscv1zIds): Raw AAC fmt140, frequency 0 to 22 kHz over 193 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw AAC fmt140</strong><span>SNR 23.07 dB · EW-LSD 1.17 dB · cutoff 15.8 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/V2uscv1zIds-raw-opus.webp" alt="Spectrogram of Water (feat. ZOHARA) (V2uscv1zIds): Raw Opus fmt251, frequency 0 to 22 kHz over 193 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw Opus fmt251</strong><span>SNR 20.26 dB · EW-LSD 0.42 dB · cutoff 20.0 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/V2uscv1zIds-rule-blend.webp" alt="Spectrogram of Water (feat. ZOHARA) (V2uscv1zIds): Rule blend (frozen), frequency 0 to 22 kHz over 193 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Rule blend (frozen)</strong><span>SNR 23.94 dB · EW-LSD 0.281 dB · lag 0 samples</span></figcaption></figure></div>
+  <details><summary>What to look for in Water (feat. ZOHARA)</summary><div class="details-body"><ul><li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li><li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li><li><strong>Rule blend:</strong> low and mid detail comes from AAC, upper bands from Opus. The blend cannot recover what neither copy contains.</li><li>Brightness shows energy at a time and frequency. It does not measure whether the result sounds closer; that needs metrics and listening.</li></ul></div></details>
+</article>
+<article class="card spec-song" id="song-Y9CSY2Yu94Q">
+  <div class="spec-song-head">
+    <h3>Emergence · <code>Y9CSY2Yu94Q</code></h3>
+    <span class="small muted">Sleep Token · 386 s · 5 copies · rule pair copies/Y9CSY2Yu94Q.fmt140.m4a, copies/Y9CSY2Yu94Q.fmt251.webm</span>
+  </div>
+  <p class="small" style="color:var(--amber)"><strong>Known caveat:</strong> Older pair restored into the same layout; not in the earlier ViSQOL subset.</p>
+  <div class="spec-grid"><figure class="spec-panel"><img src="assets/spectrograms/Y9CSY2Yu94Q-reference.webp" alt="Spectrogram of Emergence (Y9CSY2Yu94Q): Reference FLAC, frequency 0 to 22 kHz over 386 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Reference FLAC</strong><span>44.1 kHz source, decoded to 48 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/Y9CSY2Yu94Q-raw-aac.webp" alt="Spectrogram of Emergence (Y9CSY2Yu94Q): Raw AAC fmt140, frequency 0 to 22 kHz over 386 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw AAC fmt140</strong><span>SNR 17.93 dB · EW-LSD 0.71 dB · cutoff 15.7 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/Y9CSY2Yu94Q-raw-opus.webp" alt="Spectrogram of Emergence (Y9CSY2Yu94Q): Raw Opus fmt251, frequency 0 to 22 kHz over 386 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw Opus fmt251</strong><span>SNR 17.17 dB · EW-LSD 0.67 dB · cutoff 16.5 kHz</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/Y9CSY2Yu94Q-rule-blend.webp" alt="Spectrogram of Emergence (Y9CSY2Yu94Q): Rule blend (frozen), frequency 0 to 22 kHz over 386 seconds, brighter means stronger energy." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Rule blend (frozen)</strong><span>SNR 20.06 dB · EW-LSD 0.467 dB · lag 503 samples</span></figcaption></figure></div>
+  <details><summary>What to look for in Emergence</summary><div class="details-body"><ul><li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li><li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li><li><strong>Rule blend:</strong> low and mid detail comes from AAC, upper bands from Opus. The blend cannot recover what neither copy contains.</li><li>Brightness shows energy at a time and frequency. It does not measure whether the result sounds closer; that needs metrics and listening.</li></ul></div></details>
+</article>
+  </div>
+</section>
+<section class="section" aria-labelledby="synth-spec">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow blue">Synthetic comparison · playable audio allowed</p>
+      <h2 id="synth-spec">The 12 s project-generated sample</h2>
+      <p>The same four views for the cleared synthetic reference. You can listen to these files on <a href="audio.html">the audio page</a> because the project generated them (CC0 1.0).</p>
+    </div>
+    <div class="spec-grid four"><figure class="spec-panel"><img src="assets/spectrograms/synthetic-reference.webp" alt="Spectrogram of the synthetic 12 second reference: Reference (synthetic), frequency 0 to 22 kHz." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Reference (synthetic)</strong><span>Clean 12 s project-generated reference</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/synthetic-raw-aac.webp" alt="Spectrogram of the synthetic 12 second reference: Raw AAC copy, frequency 0 to 22 kHz." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw AAC copy</strong><span>AAC 128 kbps copy</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/synthetic-raw-opus.webp" alt="Spectrogram of the synthetic 12 second reference: Raw Opus copy, frequency 0 to 22 kHz." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Raw Opus copy</strong><span>Opus copy</span></figcaption></figure><figure class="spec-panel"><img src="assets/spectrograms/synthetic-rule-blend.webp" alt="Spectrogram of the synthetic 12 second reference: Spectral-weighted blend, frequency 0 to 22 kHz." width="1244" height="528" loading="lazy" decoding="async"><figcaption><strong>Spectral-weighted blend</strong><span>Spectral-weighted fusion of the synthetic copies</span></figcaption></figure></div>
+    <p class="table-note">How these images were made: <code>ffmpeg</code> <code>showspectrumpic</code>, plot size 960×400 (1244×528 px output including axes and legend), <code>aresample=48000</code>, <code>color=magma</code>, <code>scale=log</code>, <code>fscale=lin</code>, <code>win_func=hann</code>, <code>start=0</code>, <code>stop=22000</code>, <code>drange=100</code>. Rule-blend WAVs were generated with <code>audio-reconstruct blend --config presets/rule-v1.json</code> and then rendered to images; the audio files were deleted after rendering and never committed.</p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>WaveLoom</h4>
+        <p>Open research on algorithmic audio reconstruction: can several lossy copies of the same audio become closer to the original? We publish the wins, the failures and the data.</p>
+        <p class="no-audio-notice"><span class="dot" aria-hidden="true"></span>No copyrighted audio is hosted on this site.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="paper.html">Research paper</a></li>
+          <li><a href="experiments.html">Experiment timeline</a></li>
+          <li><a href="spectrograms.html">Spectrogram gallery</a></li>
+          <li><a href="data.html">Data and definitions</a></li>
+          <li><a href="audio.html">Synthetic audio only</a></li>
+          <li><a href="reviews.html">Reviewer reports</a></li>
+          <li><a href="open-questions.html">Limits and retests</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Licenses and source</h4>
+        <ul>
+          <li>Code: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE">MIT</a></li>
+          <li>Text, charts, data: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE-CONTENT">CC BY 4.0</a></li>
+          <li>Synthetic audio: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/LICENSE-AUDIO">CC0 1.0</a></li>
+          <li><a href="https://github.com/AlecMcCutcheon/waveloom">github.com/AlecMcCutcheon/waveloom</a></li>
+          <li><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/paper.md">Paper source (Markdown)</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Alec McCutcheon · WaveLoom</span>
+      <span>Derived images and numbers only for real songs · synthetic audio only</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

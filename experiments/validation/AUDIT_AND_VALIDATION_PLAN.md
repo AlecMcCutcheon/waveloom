@@ -1,5 +1,7 @@
 # Independent validation audit and plan
 
+> **Historical document (2026-12-24, Python era).** Kept for the audit trail only. It describes an earlier implementation and earlier two-song numbers; current methods, results and limits are in `research/paper.md`, `research/reviews/methods-bias.md` and the public site in `docs/`. Where this file conflicts with tracked Rust results, the tracked results and paper win (review issue MB-07).
+
 Date: 2026-12-24  
 Scope: audit the current reconstruction implementation, profiles, reports and metrics. No reconstruction algorithm was changed.
 

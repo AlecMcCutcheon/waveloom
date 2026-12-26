@@ -1,0 +1,1156 @@
+#!/usr/bin/env python3
+"""Build sanitized data files for the WaveLoom GitHub Pages site.
+
+Reads tracked result files only. Writes docs/data/*.json and
+docs/audio/manifest.json. No audio except the cleared synthetic files under
+docs/audio/synthetic/ is read or copied.
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import re
+import subprocess
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "docs" / "data"
+AUDIO = ROOT / "docs" / "audio"
+
+
+def load(rel: str):
+    with open(ROOT / rel, "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def jloadl(rel: str):
+    rows = []
+    with open(ROOT / rel, "r", encoding="utf-8") as fh:
+        for line in fh:
+            line = line.strip()
+            if line:
+                rows.append(json.loads(line))
+    return rows
+
+
+def write(rel: str, obj) -> None:
+    path = ROOT / rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    text = json.dumps(obj, indent=1, ensure_ascii=False) + "\n"
+    # Final guard: never publish local filesystem paths in site data.
+    text = re.sub(r"/(?:var/)?home/[A-Za-z0-9_.-]+", "a local folder", text)
+    text = re.sub(r"/Users/[A-Za-z0-9_.-]+", "a local folder", text)
+    for old, new in [
+        ("a local folder/... and a local disk/...", "absolute local paths"),
+        ("a local folder/...", "absolute local paths"), ("a local disk/...", "absolute local paths"),
+        ("/var/mnt/NVME", "a local disk"), ("/var/mnt", "a local disk"),
+        ("<local-downloads>", "a local folder"), ("<local-home>", "a local folder"),
+        ("file://", ""), ("/tmp/", "a temporary folder "),
+    ]:
+        text = text.replace(old, new)
+    text = text.replace("a local folder/... and a local disk/...", "absolute local paths")
+    text = text.replace("a local folder/...", "absolute local paths").replace("a local disk/...", "absolute local paths")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(text)
+
+
+def r(x, n=3):
+    if x is None:
+        return None
+    return round(float(x), n)
+
+
+def mean(xs):
+    xs = [float(x) for x in xs]
+    return sum(xs) / len(xs) if xs else None
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def probe(path: Path) -> dict:
+    out = subprocess.run(
+        [
+            "ffprobe", "-v", "error", "-show_entries",
+            "format=duration:stream=codec_name,sample_rate,channels",
+            "-of", "json", str(path),
+        ],
+        check=True, capture_output=True, text=True,
+    ).stdout
+    info = json.loads(out)
+    stream = (info.get("streams") or [{}])[0]
+    return {
+        "duration_s": round(float(info["format"]["duration"]), 3),
+        "codec": stream.get("codec_name"),
+        "sample_rate_hz": int(stream.get("sample_rate", 0)),
+        "channels": int(stream.get("channels", 0)),
+    }
+
+
+def main() -> None:
+    real = load("experiments/real/results.json")
+    profiles = load("experiments/profiles/profiles.json")
+    refblend = load("experiments/studies/refblend.json")
+    uncodec = load("experiments/studies/uncodec.json")
+    filtered = load("experiments/studies/uncodec_filtered.json")
+    mix = load("experiments/studies/mix_study.json")
+    lowband = load("research/experiments/low-band-results.json")
+    null = load("experiments/listening_real/null/manifest.json")
+    visqol = load("experiments/validation/results/visqol_fusion.json")
+    syn_rows = jloadl("experiments/studies/synthetic_rows.jsonl")
+
+    generated = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+
+    # ---------------------------------------------------------------- real
+    RULE = "rule_spectral_weighted"
+    song_order = [s["song"] for s in real["songs"]]
+    real_songs = []
+    for s in real["songs"]:
+        copies = []
+        for c in s["copies"]:
+            m = c["metrics"]
+            copies.append({
+                "format_id": c["format_id"],
+                "family": c["family"],
+                "codec": c["codec"],
+                "sample_rate_hz": c["sample_rate_hz"],
+                "file_bitrate_kbps": r(c["file_bitrate_kbps"], 2),
+                "snr_db": r(m["snr_gain_db"]),
+                "lsd_ew20_db": r(m["lsd_ew20_db"], 4),
+                "cutoff_hz": r(m.get("cutoff_hz"), 1),
+                "lag_samples": m.get("lag_samples"),
+                "low_band_snr_db": r(m.get("low_band_snr_db")),
+                "high_band_snr_db": r(m.get("high_band_snr_db")),
+            })
+        fusions = {}
+        for f in s["fusions"]:
+            fm = f["metrics"]
+            fusions[f["base_name"]] = {
+                "method": f["method"],
+                "members": f.get("members"),
+                "snr_db": r(f["snr_db"], 4),
+                "lsd_ew20_db": r(f["lsd_ew20_db"], 4),
+                "lag_samples": fm.get("lag_samples"),
+                "cutoff_hz": r(fm.get("cutoff_hz"), 1),
+                "delta_snr_vs_best_single": r(f.get("delta_snr_vs_best_single"), 4),
+                "delta_lsd_vs_best_single": r(f.get("delta_lsd_vs_best_single"), 4),
+                "beats_best_single_snr": bool(f.get("beats_best_single_snr")),
+                "beats_best_single_lsd": bool(f.get("beats_best_single_lsd")),
+                "bands": [
+                    {"name": b["name"], "low_hz": b["low_hz"], "high_hz": b["high_hz"],
+                     "snr_db": r(b["snr_db"]), "lsd_ew_db": r(b["lsd_ew_db"], 3)}
+                    for b in fm.get("bands", [])
+                ],
+            }
+        real_songs.append({
+            "id": s["song"],
+            "title": s["title"],
+            "uploader": s["uploader"],
+            "duration_s": r(s["reference"]["duration_s"], 1),
+            "reference_sample_rate_hz": s["reference"]["sample_rate_hz"],
+            "reference_channels": s["reference"]["channels"],
+            "n_copies": s["n_copies"],
+            "rule_pair_formats": [f.split()[-1] for f in (s.get("rule_chosen_files") or [])] or None,
+            "best_single_snr": {
+                "format_id": s["best_single_snr"]["format_id"],
+                "snr_db": r(s["best_single_snr"]["snr_db"], 4),
+            },
+            "best_single_lsd": {
+                "format_id": s["best_single_lsd"]["format_id"],
+                "lsd_ew20_db": r(s["best_single_lsd"]["lsd_ew20_db"], 4),
+            },
+            "copies": copies,
+            "fusions": fusions,
+        })
+
+    def fusion_mean(name):
+        vals = [s["fusions"][name] for s in real_songs if name in s["fusions"]]
+        return (
+            r(mean([v["snr_db"] for v in vals]), 4) if vals else None,
+            r(mean([v["lsd_ew20_db"] for v in vals]), 4) if vals else None,
+            len(vals),
+        )
+
+    rule_snr, rule_lsd, _ = fusion_mean(RULE)
+    real_summary = {
+        "schema_version": 1,
+        "generated": generated,
+        "source": "experiments/real/results.json",
+        "note": "Six full real songs from one platform. Metrics are full-song after alignment and one least-squares gain. Real audio is not hosted.",
+        "rule": real.get("rule"),
+        "reference_check": real.get("reference_check"),
+        "mean_over_six_songs": {
+            "rule_blend": {"snr_db": rule_snr, "lsd_ew20_db": rule_lsd},
+            "raw_aac_fmt140": {"snr_db": 19.2352, "lsd_ew20_db": 2.9630},
+            "raw_opus_fmt251": {"snr_db": 17.7653, "lsd_ew20_db": 0.7117},
+            "rule_pair_waveform_avg": {"snr_db": fusion_mean("rule_waveform_avg")[0], "lsd_ew20_db": fusion_mean("rule_waveform_avg")[1]},
+            "all5_spectral": {"snr_db": fusion_mean("all_spectral_weighted")[0], "lsd_ew20_db": fusion_mean("all_spectral_weighted")[1]},
+            "all5_waveform_avg": {"snr_db": fusion_mean("all_waveform_avg")[0], "lsd_ew20_db": fusion_mean("all_waveform_avg")[1]},
+            "rule_blend_vs_best_single": {"delta_snr_db": 1.0602, "delta_lsd_db": -0.1500},
+        },
+        "songs": real_songs,
+        "rejected": [
+            {
+                "id": x["song"],
+                "title": x.get("title"),
+                "uploader": x.get("uploader"),
+                "status": x.get("status"),
+                "reason": x["reference_check"].get("reason"),
+                "best_format_id": x["reference_check"].get("best_format_id"),
+                "best_snr_db": r(x["reference_check"].get("best_snr_db"), 2),
+                "best_lsd_db": r(x["reference_check"].get("best_lsd_db"), 3),
+            }
+            for x in real.get("rejected", [])
+        ],
+        "caveats": {
+            "OrhLn2XjMa8": "The reference FLAC has a decode error near 71.9 s; full-song numbers need this warning.",
+            "RJzS9DuzalA": "Streams start about 2.34 s before the reference (lag -112,114 samples); the aligner uses the overlap.",
+            "U0jcdVHbgcM": "Several mixing variants, especially model air-band injection and simple average, hurt tone error here.",
+            "Y9CSY2Yu94Q": "Older pair restored into the same layout; not in the earlier ViSQOL subset.",
+            "9f0iRfOBb6A": "Older pair restored into the same layout; not in the earlier ViSQOL subset.",
+        },
+    }
+    write("docs/data/real.json", real_summary)
+
+    # ----------------------------------------------------------- low-band
+    lb_variants = []
+    for vid, v in lowband["variants"].items():
+        per_song = {}
+        for sid, sv in v.get("songs", {}).items():
+            per_song[sid] = {
+                "snr_gain_db": r(sv["snr_gain_db"], 4),
+                "lsd_ew20_db": r(sv["lsd_ew20_db"], 4),
+                "delta_snr_db": r(sv["delta_snr_db"], 4),
+                "delta_lsd_db": r(sv["delta_lsd_db"], 4),
+                "both_win": bool(sv.get("both_win")),
+                "lag_samples": sv.get("lag_samples"),
+                "peak": r(sv.get("peak"), 4),
+                "clip_gt_099_share": sv.get("clip_gt_099_share"),
+                "bands": [
+                    {"name": b["name"], "low_hz": b["low_hz"], "high_hz": b["high_hz"],
+                     "snr_db": r(b["snr_db"]), "lsd_ew_db": r(b["lsd_ew_db"], 3)}
+                    for b in sv.get("bands", [])
+                ],
+            }
+        lb_variants.append({
+            "id": vid,
+            "description": v.get("description"),
+            "mean_snr_gain_db": r(v["mean_snr_gain_db"], 4),
+            "mean_lsd_ew20_db": r(v["mean_lsd_ew20_db"], 4),
+            "delta_snr_db": r(v["delta_snr_db"], 4),
+            "delta_lsd_db": r(v["delta_lsd_db"], 4),
+            "median_delta_snr_db": r(v.get("median_delta_snr_db"), 4),
+            "median_delta_lsd_db": r(v.get("median_delta_lsd_db"), 4),
+            "both_metric_wins": v.get("both_metric_wins"),
+            "max_abs_lag_samples": v.get("max_abs_lag_samples"),
+            "per_song": per_song,
+        })
+    lb_best = next(v for v in lb_variants if v["id"] == "rawlow_1000")
+    lowband_data = {
+        "schema_version": 1,
+        "generated": generated,
+        "source": "research/experiments/low-band-results.json",
+        "report": "research/reviews/low-band-experiments.md",
+        "status": lowband.get("status"),
+        "hypothesis": lowband.get("hypothesis"),
+        "method": {
+            "baseline": "preset rule blend from fmt140 AAC + fmt251 Opus (gain-matched inputs)",
+            "low_source": "raw fmt140 AAC, aligned and gain-matched to the baseline before band mixing",
+            "scoring": "full song, project aligner, one least-squares gain, SNR gain dB, EW-LSD <= 20 kHz, peak and clipped-sample share",
+            "cutoff_sweep_hz": lowband["method"].get("cutoff_sweep_hz"),
+            "partial_weights_at_500_hz": lowband["method"].get("partial_weights_at_500_hz"),
+            "crossover_hz": lowband["method"].get("crossover_hz"),
+        },
+        "base_check_all_six_match_results_json": lowband.get("base_check", {}).get("all_six_match_experiments_real_results_json"),
+        "gain_match_note": "The sweep used a gain-match workaround: raw AAC was aligned and pre-scaled to the baseline with one least-squares gain before band mixing. At the time, the production band-weighted CLI did not gain-match inputs; blending the baseline directly with raw AAC gave 23.752 dB SNR / 0.477 EW-LSD on 9f0iRfOBb6A versus 26.039 / 0.225 for the rule. src/blend.rs now applies dsp::optimal_gain to every input against source 0, with a unit test. Archived filtered rows predate the sweep and agree with it within 0.01 dB (raw AAC <1000 Hz: 20.836 vs 20.832 dB SNR).",
+        "variants": lb_variants,
+        "highlight": {
+            "variant": "rawlow_1000",
+            "mean_snr_gain_db": lb_best["mean_snr_gain_db"],
+            "mean_lsd_ew20_db": lb_best["mean_lsd_ew20_db"],
+            "delta_snr_db": lb_best["delta_snr_db"],
+            "delta_lsd_db": lb_best["delta_lsd_db"],
+            "median_delta_snr_db": lb_best["median_delta_snr_db"],
+            "median_delta_lsd_db": lb_best["median_delta_lsd_db"],
+            "both_metric_wins": lb_best["both_metric_wins"],
+        },
+        "leave_one_song_out": lowband.get("leave_one_song_out"),
+        "findings": lowband.get("findings"),
+    }
+    write("docs/data/lowband.json", lowband_data)
+
+    # -------------------------------------------------------- progression
+    def lb(vid):
+        return next(v for v in lb_variants if v["id"] == vid)
+
+    def filt(vid):
+        return filtered["variants"][vid]
+
+    def unc(vid):
+        return next(v for v in uncodec["variants"] if v["id"] == vid)
+
+    progression = [
+        {
+            "id": "raw-opus", "label": "Raw fmt251 Opus", "short": "Raw Opus",
+            "snr_db": 17.765, "lsd_ew20_db": 0.712, "delta_snr_db": -2.530, "delta_lsd_db": 0.147,
+            "status": "raw copy", "window": "full song", "source": "experiments/real/results.json",
+            "note": "Best tone error among raw copies, but weak waveform SNR.",
+        },
+        {
+            "id": "raw-aac", "label": "Raw fmt140 AAC", "short": "Raw AAC",
+            "snr_db": 19.235, "lsd_ew20_db": 2.963, "delta_snr_db": -1.060, "delta_lsd_db": 2.399,
+            "status": "raw copy", "window": "full song", "source": "experiments/real/results.json",
+            "note": "Higher waveform SNR than raw Opus, much worse tone error; strong low band.",
+        },
+        {
+            "id": "avg-rule-pair", "label": "Plain average (fmt140 + fmt251)", "short": "Simple average",
+            "snr_db": fusion_mean("rule_waveform_avg")[0], "lsd_ew20_db": fusion_mean("rule_waveform_avg")[1],
+            "delta_snr_db": r(fusion_mean("rule_waveform_avg")[0] - rule_snr, 3),
+            "delta_lsd_db": r(fusion_mean("rule_waveform_avg")[1] - rule_lsd, 3),
+            "status": "baseline method", "window": "full song", "source": "experiments/real/results.json",
+            "note": "Higher SNR than the rule on these six songs, but worse tone error.",
+        },
+        {
+            "id": "all5-spectral", "label": "All five copies, spectral blend", "short": "All-5 spectral",
+            "snr_db": fusion_mean("all_spectral_weighted")[0], "lsd_ew20_db": fusion_mean("all_spectral_weighted")[1],
+            "delta_snr_db": r(fusion_mean("all_spectral_weighted")[0] - rule_snr, 3),
+            "delta_lsd_db": r(fusion_mean("all_spectral_weighted")[1] - rule_lsd, 3),
+            "status": "negative", "window": "full song", "source": "experiments/real/results.json",
+            "note": "Adding weaker copies (fmt139, fmt249, fmt250) pulls both metrics down on real songs.",
+        },
+        {
+            "id": "rule-blend", "label": "Frozen rule blend (fmt140 + fmt251)", "short": "Rule blend (baseline)",
+            "snr_db": rule_snr, "lsd_ew20_db": rule_lsd, "delta_snr_db": 0.0, "delta_lsd_db": 0.0,
+            "status": "kept baseline", "window": "full song", "source": "experiments/real/results.json",
+            "note": "Production baseline. Beats the best single copy on both metrics on 6/6 songs (+1.06 dB SNR, -0.15 dB EW-LSD).",
+        },
+        {
+            "id": "uncodec-rule-aac", "label": "Rule blend, then UnCodec (AAC checkpoint)", "short": "Rule -> UnCodec",
+            "snr_db": r(unc("uncodec_rule_aac")["mean_snr_gain_db"], 3), "lsd_ew20_db": r(unc("uncodec_rule_aac")["mean_lsd_ew20_db"], 3),
+            "delta_snr_db": r(unc("uncodec_rule_aac")["mean_delta_snr_db_vs_rule"], 3),
+            "delta_lsd_db": r(unc("uncodec_rule_aac")["mean_delta_lsd_ew20_db_vs_rule"], 3),
+            "status": "shelved", "window": "full song", "source": "experiments/studies/uncodec.json",
+            "note": "Running the model after the blend loses SNR and adds tone error; 0/6 both-metric wins.",
+        },
+        {
+            "id": "uncodec-model-opus-raw-aac", "label": "UnCodec fmt251 + raw fmt140, then blend", "short": "UnCodec (best SNR)",
+            "snr_db": r(unc("blend_uncodec251_raw140")["mean_snr_gain_db"], 3),
+            "lsd_ew20_db": r(unc("blend_uncodec251_raw140")["mean_lsd_ew20_db"], 3),
+            "delta_snr_db": r(unc("blend_uncodec251_raw140")["mean_delta_snr_db_vs_rule"], 3),
+            "delta_lsd_db": r(unc("blend_uncodec251_raw140")["mean_delta_lsd_ew20_db_vs_rule"], 3),
+            "status": "shelved", "window": "full song", "source": "experiments/studies/uncodec.json",
+            "note": "Best mean-SNR UnCodec variant (4/6 both-metric wins) but still worse mean tone error than the rule. Model work is shelved.",
+        },
+        {
+            "id": "model-air", "label": "Model Opus in 16-20 kHz only", "short": "Model air band",
+            "snr_db": r(filt("air")["mean_snr_gain_db"], 3), "lsd_ew20_db": r(filt("air")["mean_lsd_ew20_db"], 3),
+            "delta_snr_db": r(filt("air")["delta_snr_db"], 3), "delta_lsd_db": r(filt("air")["delta_lsd_db"], 3),
+            "status": "exploratory", "window": "full song", "source": "experiments/studies/uncodec_filtered.json",
+            "note": "Small SNR gain, worse mean tone error; useful only as a 16-20 kHz add-on, and it hurts U0jcdVHbgcM.",
+        },
+        {
+            "id": "model-low500", "label": "Model AAC below 500 Hz", "short": "Model low band",
+            "snr_db": r(filt("low500_model")["mean_snr_gain_db"], 3),
+            "lsd_ew20_db": r(filt("low500_model")["mean_lsd_ew20_db"], 3),
+            "delta_snr_db": r(filt("low500_model")["delta_snr_db"], 3),
+            "delta_lsd_db": r(filt("low500_model")["delta_lsd_db"], 3),
+            "status": "exploratory", "window": "full song", "source": "experiments/studies/uncodec_filtered.json",
+            "note": "The model makes the low band worse on tone error; 1/6 both-metric wins.",
+        },
+        {
+            "id": "raw-aac-low500", "label": "Raw AAC below 500 Hz", "short": "Raw AAC <500 Hz",
+            "snr_db": lb("rawlow_500")["mean_snr_gain_db"], "lsd_ew20_db": lb("rawlow_500")["mean_lsd_ew20_db"],
+            "delta_snr_db": lb("rawlow_500")["delta_snr_db"], "delta_lsd_db": lb("rawlow_500")["delta_lsd_db"],
+            "status": "exploratory", "window": "full song", "source": "research/experiments/low-band-results.json",
+            "note": "First sign that the raw AAC copy, not the model, carries the low-band gain; 5/6 both-metric wins.",
+        },
+        {
+            "id": "raw-aac-low1000", "label": "Raw AAC below 1000 Hz", "short": "Raw AAC <1000 Hz",
+            "snr_db": lb("rawlow_1000")["mean_snr_gain_db"], "lsd_ew20_db": lb("rawlow_1000")["mean_lsd_ew20_db"],
+            "delta_snr_db": lb("rawlow_1000")["delta_snr_db"], "delta_lsd_db": lb("rawlow_1000")["delta_lsd_db"],
+            "status": "exploratory", "window": "full song", "source": "research/experiments/low-band-results.json",
+            "note": "Best cutoff in the sweep: +0.537 dB SNR, -0.0140 dB EW-LSD, median +0.440 / -0.0158, 5/6 both-metric wins. Tuned on the same six songs; not promoted.",
+        },
+        {
+            "id": "raw-aac-low1000-air", "label": "Raw AAC <1000 Hz + model Opus air", "short": "Raw AAC <1k + model air",
+            "snr_db": r(filt("rawlow1000_air")["mean_snr_gain_db"], 3),
+            "lsd_ew20_db": r(filt("rawlow1000_air")["mean_lsd_ew20_db"], 3),
+            "delta_snr_db": r(filt("rawlow1000_air")["delta_snr_db"], 3),
+            "delta_lsd_db": r(filt("rawlow1000_air")["delta_lsd_db"], 3),
+            "status": "exploratory", "window": "full song", "source": "experiments/studies/uncodec_filtered.json",
+            "note": "Highest mean SNR (20.877) but the model air band erases most of the tone gain (U0 loses 0.060 dB).",
+        },
+        {
+            "id": "refblend-real", "label": "refblend selector (30 s real clips)", "short": "refblend (30 s clips)",
+            "snr_db": 21.017, "lsd_ew20_db": 0.460, "delta_snr_db": 0.032, "delta_lsd_db": -0.005,
+            "status": "study tool", "window": "30 s clip (30-60 s)",
+            "source": "experiments/studies/refblend.json",
+            "note": "Reference-free selection: rule 20.986 / 0.465 -> selected 21.017 / 0.460, 3/6 both-metric wins. Different clip window; not comparable with full-song rows.",
+        },
+    ]
+
+    summary = {
+        "schema_version": 1,
+        "generated": generated,
+        "project": "WaveLoom",
+        "tagline": "A research atlas of algorithmic audio reconstruction.",
+        "repo": "https://github.com/AlecMcCutcheon/waveloom",
+        "baseline": {
+            "label": "Frozen rule blend (fmt140 AAC + fmt251 Opus, spectral-weighted)",
+            "n_songs": 6,
+            "snr_db": rule_snr,
+            "lsd_ew20_db": rule_lsd,
+        },
+        "cards": [
+            {
+                "kicker": "Production baseline", "value": f"{rule_snr:.2f} dB",
+                "unit": "mean SNR over six real songs",
+                "detail": f"EW-LSD {rule_lsd:.3f} dB. Beats the best single copy on both metrics on 6/6 songs (+1.06 dB SNR, -0.15 dB EW-LSD).",
+                "href": "paper.html#real-songs",
+            },
+            {
+                "kicker": "Best low-band follow-up", "value": "+0.54 dB",
+                "unit": "SNR, raw AAC below 1000 Hz",
+                "detail": f"EW-LSD -0.014 dB; 5/6 songs win both metrics; median +0.440 dB. Exploratory: cutoff tuned on the same six songs. {next(x for x in lowband['findings'] if 'RJzS9DuzalA loses SNR' in x)}",
+                "href": "experiments.html#low-band",
+            },
+            {
+                "kicker": "Neural model (shelved)", "value": "+0.149 dB",
+                "unit": "best UnCodec variant, mean SNR",
+                "detail": "No UnCodec variant beats the rule blend on both mean metrics. Best mean-SNR variant wins both metrics on 4/6 songs but has worse mean EW-LSD (+0.013 dB). Results are archived; no model code or weights are in the product.",
+                "href": "experiments.html#uncodec",
+            },
+            {
+                "kicker": "Evidence base", "value": "6 + 30",
+                "unit": "real songs | controlled tracks",
+                "detail": "Plus one 12 s synthetic sample. 570 lossy + 300 FLAC anchor rows in the controlled matrix. 0 real-song audio files published.",
+                "href": "data.html",
+            },
+        ],
+        "progression": progression,
+        "findings": [
+            {
+                "title": "More copies are not automatically better",
+                "text": "Averaging helps when the copies are strong and carry different errors. On the real songs, blending all five copies was worse than blending the rule pair (all-5 spectral 17.54 dB SNR / 0.690 EW-LSD vs rule 20.30 / 0.565). Adding weak copies pulls the result down.",
+                "href": "experiments.html#simple-average",
+            },
+            {
+                "title": "Codec strengths are band-dependent and repeat",
+                "text": "AAC is strong below 500 Hz; Opus has wider bandwidth and much lower high-band tone error. The same ordering appears across 30 controlled tracks and six real platform copies, so mixing has a physical basis.",
+                "href": "experiments.html#bands",
+            },
+            {
+                "title": "Neural restoration did not beat the rule",
+                "text": "UnCodec cut raw AAC tone error from 2.96 to 1.06 dB but lowered waveform SNR and stayed below the rule. Running it after the blend lost SNR. The one useful piece was a small 16-20 kHz air add-on. Model work is shelved.",
+                "href": "experiments.html#uncodec",
+            },
+            {
+                "title": "Raw AAC lows are the strongest lead, still unproven",
+                "text": "Below 1000 Hz, raw AAC gives +0.537 dB SNR and -0.0140 dB EW-LSD on average (5/6 both). Leave-one-song-out picks 1000 Hz in every fold, but all six songs are from the same platform and the cutoff was tuned on them. It needs a held-out cleared/open test set.",
+                "href": "open-questions.html",
+            },
+        ],
+        "datasets": {
+            "real_songs": 6, "real_rejected": 1, "controlled_tracks": 30,
+            "controlled_lossy_rows": sum(1 for e in profiles["all_entries"] if e["source"] == "controlled_validation_lossy"),
+            "controlled_lossy_rows_reported": 570, "controlled_anchor_rows": 300,
+            "profile_tracks": profiles.get("n_tracks"), "profile_entries": profiles.get("n_entries"),
+            "refblend_cases": 66, "refblend_unique_tracks": 36,
+            "synthetic_tracks": 1, "synthetic_seconds": 12.0,
+            "listening_responses": 0,
+        },
+        "low_band": {
+            "cutoff_hz": 1000, "delta_snr_db": lb_best["delta_snr_db"], "delta_lsd_db": lb_best["delta_lsd_db"],
+            "median_delta_snr_db": lb_best["median_delta_snr_db"], "median_delta_lsd_db": lb_best["median_delta_lsd_db"],
+            "wins_both": lb_best["both_metric_wins"], "n": 6,
+            "loso_cutoff_every_fold_hz": 1000,
+        },
+        "sources": {
+            "real": "docs/data/real.json",
+            "lowband": "docs/data/lowband.json",
+            "methods": "docs/data/methods.json",
+            "bands": "docs/data/bands.json",
+            "codec_profiles": "docs/data/codec-profiles.json",
+            "studies": "docs/data/studies.json",
+            "reviews": "docs/data/reviews.json",
+            "audio_tests": "docs/data/audio-tests.json",
+        },
+    }
+    write("docs/data/summary.json", summary)
+
+    # ---------------------------------------------------------------- bands
+    def band_mean_from_real(select_copy):
+        acc = {}
+        n = 0
+        for s in real["songs"]:
+            for c in s["copies"]:
+                if not select_copy(c):
+                    continue
+                n += 1
+                for b in c["metrics"]["bands"]:
+                    a = acc.setdefault(b["name"], {"snr": [], "lsd": [], "low_hz": b["low_hz"], "high_hz": b["high_hz"]})
+                    a["snr"].append(b["snr_db"])
+                    a["lsd"].append(b["lsd_ew_db"])
+        return [
+            {"name": k, "low_hz": v["low_hz"], "high_hz": v["high_hz"],
+             "snr_db": r(mean(v["snr"])), "lsd_ew_db": r(mean(v["lsd"]), 3)}
+            for k, v in acc.items()
+        ], n
+
+    def band_mean_from_fusion(name):
+        acc = {}
+        n = 0
+        for s in real["songs"]:
+            for f in s["fusions"]:
+                if f["base_name"] != name:
+                    continue
+                n += 1
+                for b in f["metrics"]["bands"]:
+                    a = acc.setdefault(b["name"], {"snr": [], "lsd": [], "low_hz": b["low_hz"], "high_hz": b["high_hz"]})
+                    a["snr"].append(b["snr_db"])
+                    a["lsd"].append(b["lsd_ew_db"])
+        return [
+            {"name": k, "low_hz": v["low_hz"], "high_hz": v["high_hz"],
+             "snr_db": r(mean(v["snr"])), "lsd_ew_db": r(mean(v["lsd"]), 3)}
+            for k, v in acc.items()
+        ], n
+
+    def band_mean_from_lowband(vid):
+        acc = {}
+        n = 0
+        for s, sv in lowband["variants"][vid]["songs"].items():
+            n += 1
+            for b in sv["bands"]:
+                a = acc.setdefault(b["name"], {"snr": [], "lsd": [], "low_hz": b["low_hz"], "high_hz": b["high_hz"]})
+                a["snr"].append(b["snr_db"])
+                a["lsd"].append(b["lsd_ew_db"])
+        return [
+            {"name": k, "low_hz": v["low_hz"], "high_hz": v["high_hz"],
+             "snr_db": r(mean(v["snr"])), "lsd_ew_db": r(mean(v["lsd"]), 3)}
+            for k, v in acc.items()
+        ], n
+
+    real_bands = {}
+    for key, sel in [
+        ("raw_aac_fmt140", lambda c: c["format_id"] == "140"),
+        ("raw_opus_fmt251", lambda c: c["format_id"] == "251"),
+    ]:
+        bands, n = band_mean_from_real(sel)
+        real_bands[key] = {"n_copies": n, "bands": bands}
+    for key, fn in [("rule_blend", RULE), ("rule_average", "rule_waveform_avg")]:
+        bands, n = band_mean_from_fusion(fn)
+        real_bands[key] = {"n_songs": n, "bands": bands}
+    bands, n = band_mean_from_lowband("rawlow_1000")
+    real_bands["raw_aac_low1000"] = {"n_songs": n, "bands": bands}
+
+    # controlled 128 codec band profiles from profiles.json
+    ctrl_variants = ["aac_ff_128", "aac_fdk_128", "opus_128", "mp3_128", "vorbis_128"]
+    ctrl_bands = {}
+    for vid in ctrl_variants:
+        entries = [e for e in profiles["all_entries"] if e["source"] == "controlled_validation_lossy" and e["label"].endswith(" " + vid)]
+        acc = {}
+        for e in entries:
+            for b in e["bands"]:
+                a = acc.setdefault(b["name"], {"snr": [], "lsd": [], "low_hz": b["low_hz"], "high_hz": b["high_hz"]})
+                a["snr"].append(b["snr_db"])
+                a["lsd"].append(b["lsd_ew_db"])
+        ctrl_bands[vid] = {
+            "n_tracks": len(entries),
+            "bands": [
+                {"name": k, "low_hz": v["low_hz"], "high_hz": v["high_hz"],
+                 "snr_db": r(mean(v["snr"])), "lsd_ew_db": r(mean(v["lsd"]), 3)}
+                for k, v in acc.items()
+            ],
+        }
+    write("docs/data/bands.json", {
+        "schema_version": 1,
+        "generated": generated,
+        "note": "Mean per-band SNR and EW-LSD. Real rows are full-song means over six songs; controlled rows are 20 s clips over 30 tracks. Band energy weighting differs by song, so compare rows within a group.",
+        "real": real_bands,
+        "controlled_128": ctrl_bands,
+        "controlled_128_note": "In-sample for family ordering: the rule profiles were built from the same 30 tracks (MB-01).",
+    })
+
+    # -------------------------------------------------------- codec profiles
+    with open(ROOT / "experiments/validation/results/variant_summary.csv", newline="", encoding="utf-8") as fh:
+        rows = list(csv.DictReader(fh))
+    controlled = []
+    for row in rows:
+        def f(k):
+            v = row.get(k, "")
+            return None if v in ("", None) else float(v)
+        controlled.append({
+            "encode_id": row["encode_id"], "codec": row["codec"], "encoder": row["encoder"],
+            "target_kbps": int(float(row["target_kbps"])) if row.get("target_kbps") else None,
+            "anchor": row["anchor"].strip().lower() == "true",
+            "sample_rate_hz": int(float(row["sample_rate_hz"])) if row.get("sample_rate_hz") else None,
+            "file_bitrate_kbps": r(f("file_bitrate_kbps_mean"), 1),
+            "snr_db": r(f("snr_mean")),
+            "lsd_ew20_db": r(f("lsd_ew20_mean")),
+            "lsd_ew16_db": r(f("lsd_ew16_mean")),
+            "cutoff_hz": r(f("cutoff_mean"), 0),
+            "side_snr_db": r(f("side_snr_mean")),
+            "transient_snr_db": r(f("transient_snr_mean")),
+            "true_peak_dbfs": r(f("true_peak_mean")),
+            "stereo_corr": r(f("stereo_corr_est_mean")),
+        })
+
+    def spread(target):
+        grp = [c for c in controlled if not c["anchor"] and c["target_kbps"] == target]
+        out = {}
+        for key in ("snr_db", "lsd_ew20_db", "cutoff_hz"):
+            vals = [c[key] for c in grp if c[key] is not None]
+            out[key] = {"min": min(vals), "max": max(vals), "spread": r(max(vals) - min(vals), 2)}
+        out["n"] = len(grp)
+        return out
+
+    fam128 = profiles.get("family_profiles_128", {})
+    write("docs/data/codec-profiles.json", {
+        "schema_version": 1,
+        "generated": generated,
+        "note": "Controlled matrix: 30 MUSDB18-HQ tracks, first 20 s, direct encodes from the FLAC reference. Academic/non-commercial source audio is not hosted. These absolute values are not comparable to the six real platform songs.",
+        "controlled": controlled,
+        "spread_by_target_kbps": {"128": spread(128), "160": spread(160)},
+        "family_profiles_128": fam128,
+        "real_family_profiles": profiles.get("real_family_profiles"),
+        "profile_counts": {"tracks": profiles.get("n_tracks"), "entries": profiles.get("n_entries"),
+                           "controlled_entries": 570, "real_entries": 30},
+        "real_copy_note": "Real family profiles pool all available platform copies of the six songs: AAC fmt139/140, Opus fmt249/250/251.",
+    })
+
+    # ------------------------------------------------------------- studies
+    unc_variants = []
+    for v in uncodec["variants"]:
+        unc_variants.append({
+            "id": v["id"], "group": v.get("group"), "description": v.get("description"),
+            "n": v.get("n"), "mean_snr_gain_db": r(v["mean_snr_gain_db"], 4),
+            "mean_lsd_ew20_db": r(v["mean_lsd_ew20_db"], 4),
+            "delta_snr_db": r(v["mean_delta_snr_db_vs_rule"], 4),
+            "delta_lsd_db": r(v["mean_delta_lsd_ew20_db_vs_rule"], 4),
+            "wins_snr": v.get("wins_snr_vs_rule"), "wins_lsd": v.get("wins_lsd_vs_rule"),
+            "wins_both": v.get("wins_both_vs_rule"),
+            "mean_cutoff_hz": r(v.get("mean_cutoff_hz"), 0),
+            "min_cutoff_hz": r(v.get("min_cutoff_hz"), 0), "max_cutoff_hz": r(v.get("max_cutoff_hz"), 0),
+            "mean_low_band_snr_db": r(v.get("mean_low_band_snr_db")),
+            "mean_high_band_snr_db": r(v.get("mean_high_band_snr_db")),
+        })
+
+    filt_variants = []
+    filt_base = {}
+    for srow in filtered.get("songs", []):
+        for frow in srow.get("files", []):
+            if frow.get("label") == "base":
+                filt_base[srow.get("id")] = frow
+    for k, v in filtered["variants"].items():
+        per_song = {}
+        for srow in filtered.get("songs", []):
+            sid = srow.get("id")
+            for frow in srow.get("files", []):
+                if frow.get("label") == k:
+                    b = filt_base.get(sid, {})
+                    per_song[sid] = {
+                        "snr_gain_db": r(frow.get("snr_gain_db"), 4),
+                        "lsd_ew20_db": r(frow.get("lsd_ew20_db"), 4),
+                        "delta_snr_db": r(frow["snr_gain_db"] - b["snr_gain_db"], 4) if b else None,
+                        "delta_lsd_db": r(frow["lsd_ew20_db"] - b["lsd_ew20_db"], 4) if b else None,
+                    }
+        filt_variants.append({
+            "id": k, "description": v.get("description"),
+            "mean_snr_gain_db": r(v["mean_snr_gain_db"], 4), "mean_lsd_ew20_db": r(v["mean_lsd_ew20_db"], 4),
+            "delta_snr_db": r(v["delta_snr_db"], 4), "delta_lsd_db": r(v["delta_lsd_db"], 4),
+            "both_metric_wins": v.get("both_metric_wins"),
+            "per_song": per_song,
+        })
+
+    rb_groups = []
+    for key, label, src in [
+        ("controlled128_test", "Controlled 128 test", "refblend"),
+        ("controlled_mixed_test", "Controlled mixed test", "refblend"),
+        ("real", "Real songs (30 s clips)", "refblend"),
+    ]:
+        g = refblend["chosen_summary"].get(key)
+        if not g:
+            continue
+        b = g["baselines"]
+        rb_groups.append({
+            "key": key, "label": label, "n": g["n"],
+            "rule": {"snr_db": r(b["rule_spec"]["snr_db"], 3), "lsd_ew20_db": r(b["rule_spec"]["lsd_ew20_db"], 3)},
+            "selected": {"snr_db": r(g["selected"]["snr_db"], 3), "lsd_ew20_db": r(g["selected"]["lsd_ew20_db"], 3)},
+            "delta": {"snr_db": r(g["delta_vs_rule_spec"]["snr_db"], 3), "lsd_ew20_db": r(g["delta_vs_rule_spec"]["lsd_ew20_db"], 3)},
+            "wins": {"snr": g["selected"]["wins_snr_vs_rule"], "lsd": g["selected"]["wins_lsd_vs_rule"], "both": g["selected"]["wins_both_vs_rule"]},
+            "baselines": {
+                "all_avg": {"snr_db": r(b["all_avg"]["snr_db"], 3), "lsd_ew20_db": r(b["all_avg"]["lsd_ew20_db"], 3)},
+                "all_spec": {"snr_db": r(b["all_spec"]["snr_db"], 3), "lsd_ew20_db": r(b["all_spec"]["lsd_ew20_db"], 3)},
+                "oracle_q": {"snr_db": r(b["oracle_q"]["snr_db"], 3), "lsd_ew20_db": r(b["oracle_q"]["lsd_ew20_db"], 3)},
+            },
+            "selected_counts": g.get("selected_counts"),
+        })
+
+    rb_real_songs = [
+        {"id": "9f0iRfOBb6A", "title": "Solo Dolo (Nightmare)", "selected_blend": "hybrid-50 weighted all-5, alpha=4",
+         "selected_snr_db": 24.99, "selected_lsd_db": 0.262, "rule_snr_db": 25.42, "rule_lsd_db": 0.253},
+        {"id": "OrhLn2XjMa8", "title": "Bully", "selected_blend": "hybrid-75 weighted all-5, alpha=4",
+         "selected_snr_db": 19.79, "selected_lsd_db": 0.537, "rule_snr_db": 19.47, "rule_lsd_db": 0.558},
+        {"id": "RJzS9DuzalA", "title": "Kaancepts 2", "selected_blend": "waveform-avg pair fmt140 + fmt251",
+         "selected_snr_db": 19.71, "selected_lsd_db": 0.501, "rule_snr_db": 19.67, "rule_lsd_db": 0.474},
+        {"id": "U0jcdVHbgcM", "title": "American Kids", "selected_blend": "hybrid-75 weighted all-5, alpha=4",
+         "selected_snr_db": 14.26, "selected_lsd_db": 0.842, "rule_snr_db": 14.04, "rule_lsd_db": 0.885},
+        {"id": "V2uscv1zIds", "title": "Water (feat. ZOHARA)", "selected_blend": "hybrid-50 weighted all-5, alpha=4",
+         "selected_snr_db": 23.29, "selected_lsd_db": 0.321, "rule_snr_db": 23.11, "rule_lsd_db": 0.321},
+        {"id": "Y9CSY2Yu94Q", "title": "Emergence", "selected_blend": "spectral-weighted weighted all-5, alpha=4",
+         "selected_snr_db": 24.06, "selected_lsd_db": 0.295, "rule_snr_db": 24.21, "rule_lsd_db": 0.298},
+    ]
+
+    mix_sets = []
+    for s in mix["sets"]:
+        entry = {
+            "id": s["id"], "description": s.get("description"), "kind": s.get("kind"),
+            "rule": bool(s.get("rule")), "members": s.get("members"),
+        }
+        for mname in ("spectral-weighted", "waveform-avg"):
+            mm = s["methods"].get(mname)
+            if not mm:
+                continue
+            entry[mname] = {
+                "snr_db_mean": r(mm["snr_db_mean"], 3), "lsd_ew20_db_mean": r(mm["lsd_ew20_db_mean"], 3),
+                "delta_snr_vs_best": r(mm["delta_snr_vs_best_mean"], 3),
+                "delta_lsd_vs_best": r(mm["delta_lsd_vs_best_mean"], 3),
+                "snr_wins": mm["snr_wins_vs_best"], "lsd_wins": mm["lsd_wins_vs_best"],
+                "chosen_counts": mm.get("chosen_counts"),
+            }
+        mix_sets.append(entry)
+
+    paired_all = mix.get("paired_spectral_minus_waveform", {}).get("all", {})
+    paired = {}
+    for key, val in paired_all.items():
+        if isinstance(val, dict):
+            paired[key] = {k: (r(v, 3) if isinstance(v, (int, float)) else v) for k, v in val.items()}
+
+    null_rows = []
+    for t in null.get("tracks", []):
+        m = t.get("metrics", {})
+        null_rows.append({
+            "id": t.get("id"), "title": t.get("title"),
+            "opus_snr_db": r(m.get("opus_snr_db")), "blend_snr_db": r(m.get("blend_snr_db")),
+            "avg_snr_db": r(m.get("avg_snr_db")),
+            "blend_gain_db": r(m.get("snr_gain_db")), "avg_gain_db": r(m.get("avg_snr_gain_db")),
+            "blend_corr": r(m.get("blend_correlation"), 4), "avg_corr": r(m.get("avg_correlation"), 4),
+            "spec_blend_improve_pct": r(m.get("spec_blend_improve_pct"), 2),
+            "spec_avg_improve_pct": r(m.get("spec_avg_improve_pct"), 2),
+            "spec_blend_outside_recovered_pct": r(m.get("spec_blend_outside_recovered_pct"), 2),
+            "spec_avg_outside_recovered_pct": r(m.get("spec_avg_outside_recovered_pct"), 2),
+            "spec_blend_remaining_mean_pct": r(m.get("spec_blend_remaining_mean_pct"), 2),
+            "spec_avg_remaining_mean_pct": r(m.get("spec_avg_remaining_mean_pct"), 2),
+        })
+
+    visqol_rows = [
+        {"group": e["group"], "label": e["label"], "n": e["n"], "mos_mean": e["mos_mean"], "notes": e.get("notes")}
+        for e in visqol.get("entries", [])
+    ]
+
+    write("docs/data/studies.json", {
+        "schema_version": 1,
+        "generated": generated,
+        "uncodec": {
+            "status": "shelved / archived evidence",
+            "model": "UnCodec (external PyTorch restoration model)",
+            "repo": uncodec.get("uncodec", {}).get("repo"),
+            "commit": uncodec.get("uncodec", {}).get("commit"),
+            "seed": 1234, "precision": "FP16", "device": "NVIDIA RTX 3080",
+            "chunking": "4 s chunks, 50% overlap", "mean_inference_s_per_song": 4.78,
+            "note": "Archived results only. No model code, checkpoints or runtime are part of the product. These results cannot be regenerated from this repo.",
+            "variants": unc_variants,
+            "findings": uncodec.get("findings"),
+        },
+        "filtered": {
+            "status": "exploratory",
+            "idea": filtered.get("filter_hybrid", {}).get("idea"),
+            "note": "Starts from the frozen rule blend and replaces selected bands with model or raw-copy pieces. Cutoffs were chosen on the same six songs. Archived raw-copy low-band rows predate the full sweep and agree with it within 0.01 dB; production now gain-matches all inputs after the R3 fix.",
+            "variants": filt_variants,
+            "findings": filtered.get("findings"),
+        },
+        "refblend": {
+            "status": "study tool",
+            "chosen_config": refblend.get("chosen_config"),
+            "candidate_counts": {"controlled128": 48, "controlled_mixed": 57, "real": 57, "total_evaluated": refblend.get("n_candidates_total")},
+            "cases": {"dataset_song_cases": refblend.get("n_songs"), "unique_tracks": 36, "note": "30 controlled tracks appear in both controlled pools, plus 6 real songs."},
+            "clip": refblend.get("clip"),
+            "tuning": {
+                "grid_size": refblend["tuning"].get("grid_size"),
+                "objective": refblend["tuning"].get("objective"),
+                "note": refblend["tuning"].get("note"),
+                "chosen": refblend["tuning"].get("chosen"),
+            },
+            "groups": rb_groups,
+            "real_per_song": rb_real_songs,
+            "real_per_song_source": "README.md, refblend real songs table (30 s clips from 30 s)",
+            "decision": "Keep the simple rule for real songs; keep refblend as a reference-free study tool.",
+        },
+        "mix": {
+            "note": "Controlled 30 tracks, 20 s clips, 25 encoding-availability sets x 2 fusion methods. In-sample for family ordering (MB-01).",
+            "n_tracks": mix.get("n_tracks"), "seconds_per_track": mix.get("seconds_per_track"),
+            "sets": mix_sets,
+            "paired_spectral_minus_waveform": paired,
+            "synthetic_paired": mix.get("synthetic", {}).get("paired_spectral_minus_waveform", {}).get("all"),
+        },
+        "visqol": {
+            "note": visqol.get("note"),
+            "entries": visqol_rows,
+        },
+        "null_tests": {
+            "clip_seconds": null.get("clip_seconds"), "clip_start_s": null.get("clip_start_s"),
+            "n_tracks": null.get("n_tracks"),
+            "control": null.get("control"),
+            "note": "Spectral magnitude only; no listening responses. Percent recovered is relative to the raw Opus error baseline, not a percent of sound quality.",
+            "tracks": null_rows,
+        },
+    })
+
+    # -------------------------------------------------------- audio tests
+    syn_out = []
+    for row in syn_rows:
+        syn_out.append({
+            "set_id": row.get("set_id"), "kind": row.get("kind"), "rule": row.get("rule"),
+            "method": row.get("method"), "chosen_members": row.get("chosen_members"),
+            "snr_db": r(row.get("snr_db"), 3), "lsd_ew20_db": r(row.get("lsd_ew20_db"), 3),
+            "delta_snr_vs_best": r(row.get("delta_snr_vs_best"), 3),
+            "delta_lsd_vs_best": r(row.get("delta_lsd_vs_best"), 3),
+            "beats_best_snr": row.get("beats_best_snr"),
+            "beats_best_lsd": row.get("beats_best_lsd"),
+            "cutoff_hz": r(row.get("cutoff_hz"), 0),
+            "low_band_snr_db": r(row.get("low_band_snr_db"), 3),
+            "high_band_snr_db": r(row.get("high_band_snr_db"), 3),
+        })
+    write("docs/data/audio-tests.json", {
+        "schema_version": 1,
+        "generated": generated,
+        "source": "experiments/studies/synthetic_rows.jsonl",
+        "note": "One project-generated 12 s synthetic track. These rows test the code path and give a playable demo. They are not population evidence and are not pooled with real-song results.",
+        "rows": syn_out,
+        "audio_manifest": "audio/manifest.json",
+    })
+
+    # ------------------------------------------------------------- reviews
+    def issues_of(rel):
+        d = load(rel)
+        items = d.get("issues", d) if isinstance(d, dict) else d
+        return items
+
+    di = issues_of("research/reviews/data-integrity-issues.json")
+    mb = issues_of("research/reviews/methods-bias-issues.json")
+    arch = issues_of("research/reviews/architecture-issues.json")
+    r6 = issues_of("research/reviews/reproducibility-issues.json")
+    inv = load("research/reviews/audio-inventory.json")
+
+    di_status = {
+        "DI-01": ("Addressed", "Result JSON, manifests and provenance are tracked; audio stays ignored."),
+        "DI-02": ("Addressed", "Doc-referenced JSON results and profile metadata are tracked or marked local-only."),
+        "DI-03": ("Addressed", "Listening pages are labelled local-only. Their audio never enters git."),
+        "DI-04": ("Addressed", "UnCodec is labelled shelved in README, paper and site."),
+        "DI-05": ("Noted", "Both study field names are kept; site data uses one normalized schema."),
+        "DI-06": ("Addressed", "Profiles are described as 36 tracks / 600 entries; refblend as 66 cases / 36 unique tracks."),
+    }
+    mb_status = {
+        "MB-01": ("Open - labelled in-sample", "Controlled rule tables and family profiles are marked in-sample. A leave-one-track-out or held-out rerun is still needed."),
+        "MB-02": ("Partly addressed", "The full cutoff sweep and leave-one-song-out selection are archived. Cutoffs were still chosen on the same six songs; label exploratory."),
+        "MB-03": ("Open", "Intervals remain descriptive; replace with a track-clustered bootstrap."),
+        "MB-04": ("Addressed in wording", "Refblend counts 66 dataset-song cases across 36 unique tracks."),
+        "MB-05": ("Acknowledged", "Every claim states six single-platform real songs and 20 s controlled clips."),
+        "MB-06": ("Partly addressed", "Low-band sweep reports peak and clipped-sample share; general results still pair full-band SNR with <=20 kHz EW-LSD."),
+        "MB-07": ("Addressed", "The old Python-era audit plan is marked historical."),
+        "MB-08": ("Addressed in wording", "Site says 'beats the best single copy on the tested songs', not 'verified'."),
+        "MB-09": ("Addressed", "Real results and null-test manifests are tracked."),
+        "MB-10": ("Addressed", "Full-song and 30 s clip baselines are labelled separately."),
+    }
+    arch_status = {
+        "ARCH-001": ("Addressed (PR #2)", "Added src/lib.rs and separate audio-reconstruct and audio-lab binaries."),
+        "ARCH-002": ("Addressed (PR #2)", "Production and profile paths share the pipeline; inputs are gain-matched."),
+        "ARCH-003": ("Addressed (PR #2)", "Added band-weighted config v1 and presets/rule-v1.json."),
+        "ARCH-010": ("Partly addressed", "Unit tests grew to 12 (including band gain matching); audio I/O and CLI integration tests are still open."),
+        "ARCH-012": ("Partly addressed", "presets/rule-v1.json and presets/README.md document the frozen preset."),
+    }
+    r6_status = {
+        "R6-001": ("Addressed", "Result JSON and manifests are tracked; audio remains ignored."),
+        "R6-002": ("Open", "full-report still needs an input guard and working output flags."),
+        "R6-003": ("Partly addressed", "README explains local-only data; rebuild commands still need local audio."),
+        "R6-004": ("Addressed", "Local paths and stale localhost URLs removed from docs."),
+        "R6-005": ("Addressed", "Zip snapshots are ignored and not released."),
+        "R6-006": ("Addressed", "Corrected to +0.302 dB raw Opus gain and 19.94-21.63 kHz mean cutoff range."),
+        "R6-007": ("Addressed", "README, paper and site state that model results are archive-only."),
+        "R6-008": ("Addressed", "Artifact list updated and includes uncodec_filtered.json."),
+    }
+    pa_status = {
+        "PA-01": ("Addressed", "Local paths were sanitized in tracked files; git grep finds none."),
+        "PA-02": ("Addressed", "Profile HTML reports with audio controls were removed from the index and ignored."),
+        "PA-03": ("Addressed", "Model weight extensions and model folders are ignored."),
+        "PA-04": ("Addressed", "Only synthetic cleared audio is hosted; CI audio gate checks docs/audio against a manifest."),
+        "PA-05": ("Noted", "Shipped license files are LICENSE (MIT), LICENSE-CONTENT (CC BY 4.0), LICENSE-AUDIO (CC0)."),
+        "PA-06": ("Noted", "Synthetic audio is CC0; the site still credits WaveLoom."),
+        "PA-07": ("Noted", "MUSDB18 audio is local-only, academic/non-commercial, and never hosted."),
+        "PA-08": ("Addressed", "Manifests/answer keys are tracked; listening pages stay local-only."),
+    }
+
+    def norm_issues(items, status_map):
+        out = []
+        for i in items:
+            sid = i.get("id")
+            st, note = status_map.get(sid, (i.get("status", "Open"), i.get("recommended_action") or i.get("suggested_fix") or i.get("action") or ""))
+            out.append({
+                "id": sid, "severity": i.get("severity"), "title": i.get("title"),
+                "status": st, "note": note,
+                "detail": i.get("detail") or i.get("impact") or i.get("evidence") or "",
+            })
+        return out
+
+    pa_issues = [
+        {"id": x.get("id"), "severity": x.get("severity"), "title": x.get("issue", "")[:150],
+         "status": pa_status.get(x.get("id"), ("Open", ""))[0],
+         "note": pa_status.get(x.get("id"), ("Open", ""))[1], "detail": x.get("issue", "")}
+        for x in inv.get("risks", [])
+    ]
+
+    reviewers = [
+        {
+            "id": "R1", "name": "Data integrity", "report": "research/reviews/data-integrity.md",
+            "summary": "Recomputed means, deltas, win counts, labels, lags and row counts from saved JSON. The six-song rule baseline matches results.json to six decimals and the UnCodec/filtered tables recompute exactly. Main gaps: files hidden by .gitignore, local-only listening pages, shelved wording.",
+            "issues": norm_issues(di, di_status),
+        },
+        {
+            "id": "R2", "name": "Methods and bias", "report": "research/reviews/methods-bias.md",
+            "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Confirmed the arithmetic; flagged that controlled family profiles reuse the 30 evaluation tracks, filtered cutoffs were tuned on the same six songs, and 750 correlated rows were bootstrapped as independent.",
+            "issues": norm_issues(mb, mb_status),
+        },
+        {
+            "id": "R3", "name": "Low-band experiment", "report": "research/reviews/low-band-experiments.md",
+            "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gives +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). RJzS9DuzalA loses SNR at every cutoff.",
+            "issues": [
+                {"id": "R3-1", "severity": "high", "title": "Band-weighted mix did not gain-match inputs",
+                 "status": "Addressed", "note": "src/blend.rs now applies dsp::optimal_gain to every input against source 0; unit test added.",
+                 "detail": "Before the fix, raw AAC below 500 Hz scored 23.752 dB SNR on 9f0iRfOBb6A instead of 27.108 dB."},
+                {"id": "R3-2", "severity": "high", "title": "Low-band gain is tuned on the same six songs",
+                 "status": "Open - exploratory", "note": "Keep the frozen rule as production; retest on held-out cleared/open audio.",
+                 "detail": "All cutoffs 100-1500 Hz improve both mean metrics, but selection and scoring share songs."},
+                {"id": "R3-3", "severity": "medium", "title": "RJzS9DuzalA regresses in SNR at every cutoff",
+                 "status": "Open - documented", "note": "Reported on the site and in the paper; not hidden by the mean.",
+                 "detail": "SNR delta is about -0.27 to -0.32 dB across cutoffs; EW-LSD is roughly flat."},
+            ],
+        },
+        {
+            "id": "R4", "name": "Architecture and tests", "report": "research/reviews/architecture.md",
+            "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests and CI remain thin.",
+            "issues": norm_issues(arch, arch_status),
+        },
+        {
+            "id": "R5", "name": "Publication, audio and licenses", "report": "research/reviews/publication-audio.md",
+            "summary": "Inventoried tracked and local-only media. No audio bytes or model weights were tracked. Risks: local paths in tracked files, HTML reports with audio controls, no audio gate. The site hosts only synthetic CC0 audio, shows spectrograms for real songs, and publishes this manifest plus a CI audio check.",
+            "issues": pa_issues,
+        },
+        {
+            "id": "R6", "name": "Reproducibility and claims", "report": "research/reviews/reproducibility.md",
+            "summary": "Clean-checkout build and tests passed; key numbers trace to JSON. Flagged untracked source JSON, full-report overwriting results on incomplete checkouts, local-data rebuild commands, stale docs and small claim drift (+0.302 dB, cutoff range).",
+            "issues": norm_issues(r6, r6_status),
+        },
+    ]
+    write("docs/data/reviews.json", {
+        "schema_version": 1,
+        "generated": generated,
+        "note": "Six independent review passes on the public snapshot. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
+        "reviewers": reviewers,
+    })
+
+    # ------------------------------------------------------------- methods
+    timeline = [
+        {
+            "id": "single-copy", "stage": "Stage 1", "title": "Single-copy baselines",
+            "status": "measured", "when": "Start",
+            "question": "How far is each raw lossy copy from the lossless reference?",
+            "change": "Defined SNR gain, EW-LSD <=20 kHz, cutoff, alignment and per-band metrics; measured 19 codec variants and 10 FLAC anchors over 30 controlled tracks.",
+            "result": "At 128 kbps the codec means span 4.98 dB SNR, 0.77 dB EW-LSD and 3,999 Hz cutoff. No codec wins every band or both metrics.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "128 kbps codec means span 4.98 dB SNR / 0.77 dB EW-LSD"},
+            "links": [{"label": "Controlled results", "href": "../experiments/validation/results/RESULTS_CODEC_BITRATE.md"},
+                      {"label": "Paper section", "href": "paper.html#controlled-matrix"}],
+            "source": "experiments/validation/results/variant_summary.csv",
+        },
+        {
+            "id": "simple-average", "stage": "Stage 2", "title": "Plain waveform average",
+            "status": "baseline method", "when": "Early study",
+            "question": "Can averaging independent errors cancel distortion?",
+            "change": "Averaged copies sample by sample and compared with spectral-weighted fusion.",
+            "result": "Average wins waveform SNR on 734/750 controlled pairs (-0.31 dB for spectral) but loses tone error (spectral wins 713/750). On the six real songs, the rule-pair average has higher mean SNR than the rule (20.58 vs 20.30) and worse EW-LSD (0.661 vs 0.565).",
+            "metrics": {"snr_db": fusion_mean("rule_waveform_avg")[0], "lsd_ew20_db": fusion_mean("rule_waveform_avg")[1], "note": "rule-pair average, six real songs"},
+            "links": [{"label": "Paper section", "href": "paper.html#simple-average"}],
+            "source": "experiments/studies/mix_study.json; experiments/real/results.json",
+        },
+        {
+            "id": "spectral-blends", "stage": "Stage 3", "title": "Spectral-weighted hybrid chosen",
+            "status": "study", "when": "Early tuning",
+            "question": "Which fusion method gives the best tone error without giving up too much SNR?",
+            "change": "Kept spectral-weighted fusion as the production method and dropped all-copy blending after real-song results.",
+            "result": "All five real copies blend worse (17.54 dB SNR / 0.690 EW-LSD) than the best pair. More copies are not automatically better; weak members pull the blend down.",
+            "metrics": {"snr_db": fusion_mean("all_spectral_weighted")[0], "lsd_ew20_db": fusion_mean("all_spectral_weighted")[1], "note": "all-5 spectral blend, six real songs"},
+            "links": [{"label": "Paper section", "href": "paper.html#controlled-matrix"}],
+            "source": "experiments/real/results.json",
+        },
+        {
+            "id": "rule", "stage": "Stage 4", "title": "Frozen rule blend becomes the baseline",
+            "status": "kept baseline", "when": "Milestone",
+            "question": "Can a small reference-free rule pick the low-band and high-band sources?",
+            "change": "Pick the family with the best matched-128 low-band SNR for the low role, and a different family with the lowest EW-LSD <=20 kHz for the high role; take the highest-bitrate copy in each family; fuse with spectral-weighted. Shipped as presets/rule-v1.json.",
+            "result": "On six real songs the rule beats raw Opus on both metrics 6/6 and beats the best single copy on both metrics 6/6 (+1.06 dB SNR, -0.15 dB EW-LSD). Controlled family ordering is in-sample (MB-01).",
+            "metrics": {"snr_db": rule_snr, "lsd_ew20_db": rule_lsd, "note": "six real songs, full song"},
+            "links": [{"label": "Preset", "href": "../presets/rule-v1.json"}, {"label": "Paper section", "href": "paper.html#real-songs"}],
+            "source": "experiments/real/results.json; presets/rule-v1.json",
+        },
+        {
+            "id": "refblend", "stage": "Stage 5", "title": "Reference-free selector (refblend)",
+            "status": "study tool", "when": "Study",
+            "question": "Can a selector choose among 48-57 candidate blends without reading the reference?",
+            "change": "Tuned 765 selector configs on the controlled dev split; evaluated 66 dataset-song cases across 36 unique tracks (3,492 candidates).",
+            "result": "Controlled test gains are large (+3.64 dB SNR / -0.068 EW-LSD on controlled128), but real 30 s clips gain only +0.032 dB SNR / -0.005 EW-LSD with 3/6 both-metric wins. Kept as a study tool, not the product.",
+            "metrics": {"snr_db": 21.017, "lsd_ew20_db": 0.460, "note": "real 30 s clips, selected"},
+            "links": [{"label": "Paper section", "href": "paper.html#refblend"}],
+            "source": "experiments/studies/refblend.json",
+        },
+        {
+            "id": "null-visqol", "stage": "Stage 6", "title": "Residual null tests and ViSQOL",
+            "status": "measurement only", "when": "Validation",
+            "question": "Do the blends really move closer to the reference, and does a perceptual metric agree?",
+            "change": "Rendered aligned residuals and shared-scale spectrograms; ran ViSQOL v3 on controlled test tracks and four real songs.",
+            "result": "Both blends beat raw Opus SNR on 6/6 30 s clips. ViSQOL differences are small (controlled: spectral 4.485, Opus 4.477, average 4.468; real subset: 4.608 / 4.599 / 4.555). ViSQOL is an estimate; no listening responses exist.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "ViSQOL MOS 4.485 (controlled test, spectral) vs 4.477 Opus / 4.468 average"},
+            "links": [{"label": "Paper section", "href": "paper.html#null-tests"}, {"label": "Open questions", "href": "open-questions.html"}],
+            "source": "experiments/listening_real/null/manifest.json; experiments/validation/results/visqol_fusion.json",
+        },
+        {
+            "id": "uncodec", "stage": "Stage 7", "title": "UnCodec neural restoration (shelved)",
+            "status": "shelved", "when": "Study",
+            "question": "Does an external codec-specific restoration model beat the rule blend?",
+            "change": "Ran UnCodec checkpoints for YouTube Opus 251 and AAC 140 on the six real songs: raw copy -> model, rule blend -> model, and model outputs -> blend.",
+            "result": "No variant beats the rule on both mean metrics. Raw AAC tone error drops from 2.96 to 1.06 dB but SNR falls and stays below the rule; running the model after the blend loses SNR. Best mean-SNR variant (model Opus + raw AAC -> blend) gives +0.149 dB SNR / +0.013 EW-LSD, 4/6 both wins. Model raises cutoff above 20 kHz, which EW-LSD cannot score.",
+            "metrics": {"snr_db": 20.444, "lsd_ew20_db": 0.578, "note": "best mean-SNR UnCodec variant"},
+            "links": [{"label": "Paper section", "href": "paper.html#uncodec"}],
+            "source": "experiments/studies/uncodec.json",
+        },
+        {
+            "id": "filtered", "stage": "Stage 8", "title": "Filtered band hybrid: raw AAC beats the model",
+            "status": "exploratory", "when": "Turn",
+            "question": "Can the model help if it is mixed in only inside chosen bands?",
+            "change": "Started from the rule blend, injected model output in 16-20 kHz air and/or below 500-1000 Hz, then replaced model low band with raw AAC.",
+            "result": "Model air adds +0.037 dB SNR but +0.012 EW-LSD. Model AAC below 500 Hz adds +0.268 dB SNR but +0.010 EW-LSD (1/6 both). Raw AAC below 500 Hz gives +0.470 / -0.013 (5/6 both). Raw AAC below 1000 Hz + model air reaches 20.877 dB SNR but loses most of the tone gain.",
+            "metrics": {"snr_db": 20.765, "lsd_ew20_db": 0.552, "note": "raw AAC <500 Hz"},
+            "links": [{"label": "Paper section", "href": "paper.html#filtered-hybrid"}],
+            "source": "experiments/studies/uncodec_filtered.json",
+        },
+        {
+            "id": "low-band", "stage": "Stage 9", "title": "Raw AAC low-band sweep",
+            "status": "exploratory", "when": "Latest experiment",
+            "question": "Where should the raw AAC low band stop, and does the gain survive held-out song selection?",
+            "change": "Swept cutoffs 100-2000 Hz using a gain-matched raw AAC input, tested partial weights at 500 Hz, ran leave-one-song-out selection, and fixed the band-weighted CLI gain bug afterwards. Archived all 12 variants.",
+            "result": f"All cutoffs 100-1500 Hz improve both mean metrics; 2000 Hz harms tone error. Best at 1000 Hz: {lb_best['mean_snr_gain_db']:.3f} dB SNR, {lb_best['mean_lsd_ew20_db']:.3f} dB EW-LSD ({lb_best['delta_snr_db']:+.3f} / {lb_best['delta_lsd_db']:+.4f}), median +0.440 / -0.0158, 5/6 both-metric wins. Leave-one-song-out picks 1000 Hz in every fold. RJzS9DuzalA loses SNR at every cutoff (-0.27 to -0.32 dB).",
+            "metrics": {"snr_db": lb_best["mean_snr_gain_db"], "lsd_ew20_db": lb_best["mean_lsd_ew20_db"], "note": "raw AAC <1000 Hz"},
+            "links": [{"label": "Low-band report", "href": "../research/reviews/low-band-experiments.md"},
+                      {"label": "Paper section", "href": "paper.html#low-band"}],
+            "source": "research/experiments/low-band-results.json",
+        },
+        {
+            "id": "gain-fix", "stage": "Fix", "title": "Band-weighted gain matching fix",
+            "status": "shipped", "when": "After R3",
+            "question": "Why did direct band-weighted mixes score below the rule?",
+            "change": "The band-weighted pipeline fused inputs without matching their gains. src/blend.rs now applies dsp::optimal_gain to each input against source 0, and a unit test covers the case.",
+            "result": "On 9f0iRfOBb6A, raw AAC below 500 Hz moved from 23.752 dB SNR / 0.477 EW-LSD to 27.108 / 0.211, above the 26.039 / 0.225 rule baseline. The sweep above used the same gain-match workaround; production now applies that matching to every band-weighted blend.",
+            "metrics": {"snr_db": 27.108, "lsd_ew20_db": 0.211, "note": "9f0iRfOBb6A raw AAC <500 Hz after fix"},
+            "links": [{"label": "Paper section", "href": "paper.html#low-band"}],
+            "source": "src/blend.rs",
+        },
+        {
+            "id": "product-split", "stage": "Fix", "title": "Product and research split",
+            "status": "shipped", "when": "PR #2",
+            "question": "Can the production tool stay small and free of model code?",
+            "change": "Added src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and the frozen preset. Removed tracked HTML reports from the index. Sanitized local paths.",
+            "result": "The production path has no model dependency. The products are two binaries built from one package; unit tests cover metrics, blending, config parsing and gain matching.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "cargo test --offline passing (12 tests)"},
+            "links": [{"label": "Code", "href": "../src/bin/audio-reconstruct.rs"}],
+            "source": "src/blend.rs; src/bin/audio-reconstruct.rs; src/bin/audio-lab.rs",
+        },
+        {
+            "id": "open-retest", "stage": "Next", "title": "Open audio retest and uncertainty",
+            "status": "planned", "when": "Planned",
+            "question": "Does the raw-AAC low-band gain hold on new music with a predeclared cutoff?",
+            "change": "Add a small cleared/open lossless test set, predeclare the cutoff rule, report song-level clustered uncertainty and add blind listening responses.",
+            "result": "Not started. Production stays on the frozen rule until a replacement wins a fair held-out test.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "held-out test pending"},
+            "links": [{"label": "Open questions", "href": "open-questions.html"}],
+            "source": "PLAN.md",
+        },
+    ]
+    write("docs/data/methods.json", {
+        "schema_version": 1,
+        "generated": generated,
+        "note": "Stages, failed variants and fixes, in order. Statuses: kept baseline, study tool, shelved, exploratory, shipped, planned.",
+        "timeline": timeline,
+    })
+
+    # ---------------------------------------------------------- audio manifest
+    audio_files = [
+        ("reference.flac", "Synthetic reference (clean mix)", "Project-generated 12 s stereo test signal: chords, noise and drums. No third-party recording is used.",
+         "Clean reference for the synthetic comparison. Audio can be played because this project made it.", "reference"),
+        ("copy-aac.m4a", "Synthetic copy: AAC 128 kbps", "AAC-LC lossy copy of the synthetic reference (48 kHz stereo, 12 s).",
+         "Shows AAC bandwidth limits (measured cutoff about 18.1 kHz) and high-frequency loss.", "lossy copy"),
+        ("copy-opus.ogg", "Synthetic copy: Opus", "Opus lossy copy of the synthetic reference (48 kHz stereo, 12 s).",
+         "Shows Opus bandwidth and tone behavior; compare with the AAC copy.", "lossy copy"),
+        ("copy-mp3.mp3", "Synthetic copy: MP3 192 kbps", "MP3 lossy copy of the synthetic reference (48 kHz stereo, 12 s).",
+         "A higher-bitrate MP3 copy for the comparison.", "lossy copy"),
+        ("copy-vorbis.ogg", "Synthetic copy: Vorbis q3", "Vorbis lossy copy of the synthetic reference (48 kHz stereo, 12 s).",
+         "Vorbis copy; different high-frequency stereo coupling from AAC and Opus.", "lossy copy"),
+        ("blend-spectral-weighted.flac", "Synthetic blend: spectral-weighted", "Spectral-weighted fusion of the synthetic lossy copies, written by the WaveLoom blender.",
+         "Compare with the reference and the raw copies; a closer-sounding result is not proof of recovery.", "blend"),
+        ("blend-waveform-avg.flac", "Synthetic blend: plain average", "Plain waveform average of the synthetic lossy copies.",
+         "Waveform average often has higher SNR but worse tone error than spectral fusion.", "blend"),
+    ]
+    manifest_files = []
+    for fname, title, desc, demo, role in audio_files:
+        path = AUDIO / "synthetic" / fname
+        info = probe(path)
+        manifest_files.append({
+            "file": f"synthetic/{fname}",
+            "url": f"audio/synthetic/{fname}",
+            "title": title,
+            "role": role,
+            "description": desc,
+            "demonstrates": demo,
+            "source_type": "synthetic_project_generated",
+            "author": "WaveLoom project (Alec McCutcheon)",
+            "source_url": "https://github.com/AlecMcCutcheon/waveloom",
+            "license": "CC0-1.0",
+            "license_name": "CC0 1.0 Universal (public domain dedication)",
+            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "sha256": sha256(path),
+            "bytes": path.stat().st_size,
+            "duration_s": info["duration_s"],
+            "codec": info["codec"],
+            "sample_rate_hz": info["sample_rate_hz"],
+            "channels": info["channels"],
+            "date": "2026-12-25",
+        })
+    write("docs/audio/manifest.json", {
+        "schema_version": 1,
+        "generated": generated,
+        "project": "WaveLoom",
+        "policy": "Playable audio on this site is limited to project-generated synthetic audio (CC0 1.0). No real-song audio, clips or residuals are hosted.",
+        "allowed_extensions": [".flac", ".wav", ".m4a", ".mp3", ".ogg"],
+        "cleared_third_party": [],
+        "files": manifest_files,
+    })
+
+    print("Wrote docs/data/*.json and docs/audio/manifest.json")
+
+
+if __name__ == "__main__":
+    main()

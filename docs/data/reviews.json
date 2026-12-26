@@ -1,0 +1,431 @@
+{
+ "schema_version": 1,
+ "generated": "2026-12-26",
+ "note": "Six independent review passes on the public snapshot. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
+ "reviewers": [
+  {
+   "id": "R1",
+   "name": "Data integrity",
+   "report": "research/reviews/data-integrity.md",
+   "summary": "Recomputed means, deltas, win counts, labels, lags and row counts from saved JSON. The six-song rule baseline matches results.json to six decimals and the UnCodec/filtered tables recompute exactly. Main gaps: files hidden by .gitignore, local-only listening pages, shelved wording.",
+   "issues": [
+    {
+     "id": "DI-01",
+     "severity": "high",
+     "title": "Core result and provenance JSON files are missing from the public checkout",
+     "status": "Addressed",
+     "note": "Result JSON, manifests and provenance are tracked; audio stays ignored.",
+     "detail": "A clean clone cannot trace the six-song baselines, real-study tables, null-test tables or dataset provenance to their source files."
+    },
+    {
+     "id": "DI-02",
+     "severity": "medium",
+     "title": "Additional doc-referenced non-audio results are untracked or unstaged",
+     "status": "Addressed",
+     "note": "Doc-referenced JSON results and profile metadata are tracked or marked local-only.",
+     "detail": "Docs reference files that disappear in a clean clone; generated evidence cannot be traced."
+    },
+    {
+     "id": "DI-03",
+     "severity": "medium",
+     "title": "Listening-test pages are local-only but docs do not label them that way",
+     "status": "Addressed",
+     "note": "Listening pages are labelled local-only. Their audio never enters git.",
+     "detail": "Readers of the public repo see broken references; there is a risk someone later forces copyrighted audio into git to 'fix' them."
+    },
+    {
+     "id": "DI-04",
+     "severity": "low",
+     "title": "Model studies are preserved but not explicitly labelled shelved in README/RUN_REPORT",
+     "status": "Addressed",
+     "note": "UnCodec is labelled shelved in README, paper and site.",
+     "detail": "Readers may think the model is still an active product component."
+    },
+    {
+     "id": "DI-05",
+     "severity": "low",
+     "title": "UnCodec study files use different song-ID field names",
+     "status": "Noted",
+     "note": "Both study field names are kept; site data uses one normalized schema.",
+     "detail": "A shared script that reads .id will get undefined for the original UnCodec study."
+    },
+    {
+     "id": "DI-06",
+     "severity": "low",
+     "title": "README profile wording conflates tracks and copy entries",
+     "status": "Addressed",
+     "note": "Profiles are described as 36 tracks / 600 entries; refblend as 66 cases / 36 unique tracks.",
+     "detail": "Ambiguous count may confuse readers comparing entries and tracks."
+    }
+   ]
+  },
+  {
+   "id": "R2",
+   "name": "Methods and bias",
+   "report": "research/reviews/methods-bias.md",
+   "summary": "Audited leakage, tuning bias, uncertainty and claim wording. Confirmed the arithmetic; flagged that controlled family profiles reuse the 30 evaluation tracks, filtered cutoffs were tuned on the same six songs, and 750 correlated rows were bootstrapped as independent.",
+   "issues": [
+    {
+     "id": "MB-01",
+     "severity": "high",
+     "title": "Rule profiles and controlled evaluation reuse the same 30 tracks",
+     "status": "Open - labelled in-sample",
+     "note": "Controlled rule tables and family profiles are marked in-sample. A leave-one-track-out or held-out rerun is still needed.",
+     "detail": "Controlled rule performance and family ordering are not independently validated; results can be optimistic and 'verified' wording is too strong for performance."
+    },
+    {
+     "id": "MB-02",
+     "severity": "high",
+     "title": "Filtered band-hybrid cutoffs were selected on the same six songs and only selected variants are archived",
+     "status": "Partly addressed",
+     "note": "The full cutoff sweep and leave-one-song-out selection are archived. Cutoffs were still chosen on the same six songs; label exploratory.",
+     "detail": "Multiple cutoffs tested on six songs can produce optimistic means; bootstrap CIs over six songs do not account for cutoff search. Six songs cannot establish a population regularity claim."
+    },
+    {
+     "id": "MB-03",
+     "severity": "high",
+     "title": "Overall 95% CIs bootstrap 750 correlated set/track rows as independent",
+     "status": "Open",
+     "note": "Intervals remain descriptive; replace with a track-clustered bootstrap.",
+     "detail": "CIs are too narrow because only 30 tracks are independent and each track repeats across 25 overlapping sets; uncertainty of the spectral-vs-average tradeoff is understated."
+    },
+    {
+     "id": "MB-04",
+     "severity": "medium",
+     "title": "Refblend '66 songs' counts 30 tracks twice",
+     "status": "Addressed in wording",
+     "note": "Refblend counts 66 dataset-song cases across 36 unique tracks.",
+     "detail": "Overstates independent evidence as 66 songs; uncertainty and split interpretation should account for the same 30 controlled tracks appearing in both copy-pool conditions."
+    },
+    {
+     "id": "MB-05",
+     "severity": "medium",
+     "title": "Real evidence is 6 single-platform songs; controlled evidence is 30 first-20s direct encodes; no listening responses",
+     "status": "Acknowledged",
+     "note": "Every claim states six single-platform real songs and 20 s controlled clips.",
+     "detail": "Cannot establish population-level or 'regular' codec behavior, exact real-world gains, or audible quality from this sample alone; clip-window and master-sharing effects remain untested."
+    },
+    {
+     "id": "MB-06",
+     "severity": "medium",
+     "title": "Full-band SNR is paired with <=20 kHz EW-LSD; clipping/true peak is absent from main results and Orh has a known reference decode error",
+     "status": "Partly addressed",
+     "note": "Low-band sweep reports peak and clipped-sample share; general results still pair full-band SNR with <=20 kHz EW-LSD.",
+     "detail": "Adding >20 kHz content can move SNR without changing EW-LSD<=20k; clipping or distortion could be hidden; full-song Orh numbers are affected by a known reference error."
+    },
+    {
+     "id": "MB-07",
+     "severity": "medium",
+     "title": "Stale Python-era audit document reads like current evidence",
+     "status": "Addressed",
+     "note": "The old Python-era audit plan is marked historical.",
+     "detail": "Public readers or reviewers may cite superseded leakage/hybrid claims as current; confusion about which pipeline is active."
+    },
+    {
+     "id": "MB-08",
+     "severity": "medium",
+     "title": "'Verified end to end' overstates replay of deterministic selection as performance validation",
+     "status": "Addressed in wording",
+     "note": "Site says 'beats the best single copy on the tested songs', not 'verified'.",
+     "detail": "Implementation replay is correct but is not independent evidence of rule superiority on new data."
+    },
+    {
+     "id": "MB-09",
+     "severity": "medium",
+     "title": "Main real-song result JSON and null-test manifests are absent from the public git tree",
+     "status": "Addressed",
+     "note": "Real results and null-test manifests are tracked.",
+     "detail": "A fresh public clone cannot recompute or audit the six-song baseline and null-test tables without local files; 'open data' claim is weakened even though only audio should be excluded."
+    },
+    {
+     "id": "MB-10",
+     "severity": "low",
+     "title": "Two different 'rule' baselines (full-song vs 30 s clip) are easy to conflate",
+     "status": "Addressed",
+     "note": "Full-song and 30 s clip baselines are labelled separately.",
+     "detail": "Readers may think one baseline number is wrong or compare results across different windows."
+    }
+   ]
+  },
+  {
+   "id": "R3",
+   "name": "Low-band experiment",
+   "report": "research/reviews/low-band-experiments.md",
+   "summary": "Ran the raw-AAC low-band cutoff sweep, partial-weight check and leave-one-song-out selection on the six songs. Found a band-weighted gain bug in the production pipeline; after the fix, raw AAC below 1000 Hz gives +0.537 dB SNR / -0.0140 dB EW-LSD (5/6 both). RJzS9DuzalA loses SNR at every cutoff.",
+   "issues": [
+    {
+     "id": "R3-1",
+     "severity": "high",
+     "title": "Band-weighted mix did not gain-match inputs",
+     "status": "Addressed",
+     "note": "src/blend.rs now applies dsp::optimal_gain to every input against source 0; unit test added.",
+     "detail": "Before the fix, raw AAC below 500 Hz scored 23.752 dB SNR on 9f0iRfOBb6A instead of 27.108 dB."
+    },
+    {
+     "id": "R3-2",
+     "severity": "high",
+     "title": "Low-band gain is tuned on the same six songs",
+     "status": "Open - exploratory",
+     "note": "Keep the frozen rule as production; retest on held-out cleared/open audio.",
+     "detail": "All cutoffs 100-1500 Hz improve both mean metrics, but selection and scoring share songs."
+    },
+    {
+     "id": "R3-3",
+     "severity": "medium",
+     "title": "RJzS9DuzalA regresses in SNR at every cutoff",
+     "status": "Open - documented",
+     "note": "Reported on the site and in the paper; not hidden by the mean.",
+     "detail": "SNR delta is about -0.27 to -0.32 dB across cutoffs; EW-LSD is roughly flat."
+    }
+   ]
+  },
+  {
+   "id": "R4",
+   "name": "Architecture and tests",
+   "report": "research/reviews/architecture.md",
+   "summary": "Reviewed the single 10.8k-line binary and test coverage. Recommended a library boundary and two binaries. PR #2 delivered src/lib.rs, production audio-reconstruct (average, blend --config), research audio-lab and presets/rule-v1.json. Integration tests and CI remain thin.",
+   "issues": [
+    {
+     "id": "ARCH-001",
+     "severity": "high",
+     "title": "No library target or separate product/research binaries",
+     "status": "Addressed (PR #2)",
+     "note": "Added src/lib.rs and separate audio-reconstruct and audio-lab binaries.",
+     "detail": "All modules are private modules of one binary. Production code cannot be reused or tested as a library, and every build includes the full research suite."
+    },
+    {
+     "id": "ARCH-002",
+     "severity": "high",
+     "title": "Blend pipeline duplicated in profiles.rs with different clipping and alignment reporting",
+     "status": "Addressed (PR #2)",
+     "note": "Production and profile paths share the pipeline; inputs are gain-matched.",
+     "detail": "reconstruct_cmd applies a peak guard and prints lags; run_profile_reconstruct repeats decode/align/fuse/write but has no peak guard and writes duplicate manifests. A band-aware config would need two implementations."
+    },
+    {
+     "id": "ARCH-003",
+     "severity": "high",
+     "title": "No band-aware blend or blend config file",
+     "status": "Addressed (PR #2)",
+     "note": "Added band-weighted config v1 and presets/rule-v1.json.",
+     "detail": "Fusion supports only global weights and a fixed Method enum. There is no JSON config, no per-band weights, no smooth crossovers and no serialized rule-v1 preset. The raw-AAC-low hypothesis cannot be expressed."
+    },
+    {
+     "id": "ARCH-004",
+     "severity": "medium",
+     "title": "CLI parsing is duplicated and inconsistent; parsers call process::exit",
+     "status": "Open",
+     "note": "Use one argument parser returning options; move help/exit handling to main; support --flag=value consistently.",
+     "detail": "Most research commands accept only --flag value while reconstruct/report also accept --flag=value. Missing --seconds prints invalid '' on analyze. --help inside reconstruct/report exits the process, preventing parser unit tests. A -- separator is not supported."
+    },
+    {
+     "id": "ARCH-005",
+     "severity": "medium",
+     "title": "Implicit source gain policy for weighted and band blends",
+     "status": "Open",
+     "note": "Document the policy and add an explicit config option (for example gain_match: none|optimal) with default none for backward compatibility; test it.",
+     "detail": "Inputs are not globally gain-matched before fusion. Spectral methods and WaveformAvg have different sensitivity to level differences. optimal_gain exists but is not used in the blend pipeline."
+    },
+    {
+     "id": "ARCH-006",
+     "severity": "medium",
+     "title": "STFT implementations and band tables are repeated",
+     "status": "Open",
+     "note": "Centralize STFT iterator/help functions and the canonical metric band table in audio-core; keep research-specific settings explicit at call sites.",
+     "detail": "Multiple window/hop setups and three different band definitions exist. A band config can drift from metric bands, and FFT bug fixes must be repeated."
+    },
+    {
+     "id": "ARCH-007",
+     "severity": "medium",
+     "title": "Research commands rely on repository-relative hardcoded paths",
+     "status": "Open",
+     "note": "Pass data/output paths explicitly or resolve them from one documented root helper; keep production free of experiments/ paths.",
+     "detail": "Running from another working directory reads or writes the wrong place. profile-reconstruct defaults to experiments/out, which leaks research layout into a blend-like command."
+    },
+    {
+     "id": "ARCH-008",
+     "severity": "medium",
+     "title": "External tool and platform assumptions are spread through the code",
+     "status": "Open",
+     "note": "Move ingest/yt-dlp to audio-lab; replace date shell-out with pure Rust or a maintained crate; give typed errors for missing tools; document or guard the WAV size limit.",
+     "detail": "ffmpeg/ffprobe are required at runtime through PATH; ingest shells out to GNU date -u -d; ingest also needs yt-dlp and node; WAV data length is u32 and overflows above 4 GB; only 48 kHz stereo is supported by design."
+    },
+    {
+     "id": "ARCH-009",
+     "severity": "medium",
+     "title": "Writes are not atomic and some paths can panic",
+     "status": "Open",
+     "note": "Write to a temp file and rename on success in the product pipeline; remove panics from product paths; document or require explicit output path.",
+     "detail": "A failed write can leave a partial WAV/FLAC. Some writer/report paths call unwrap. Default output reconstructed.wav silently goes into the current directory."
+    },
+    {
+     "id": "ARCH-010",
+     "severity": "high",
+     "title": "Only 5 unit tests; no audio, CLI, config or pipeline integration tests",
+     "status": "Partly addressed",
+     "note": "Unit tests grew to 12 (including band gain matching); audio I/O and CLI integration tests are still open.",
+     "detail": "Tested: one lag case, two reference-leak cases, identity for spectral-fuse and waveform-avg. Untested: spectral-avg/weighted/median, weighted fusion, short/silent inputs, decode/write, config parsing, CLI parsing, output clipping, pipeline lags."
+    },
+    {
+     "id": "ARCH-011",
+     "severity": "low",
+     "title": "Ten compiler warnings and no CI/clippy/rustfmt config",
+     "status": "Open",
+     "note": "Clear warnings; add CI for cargo test/build and a tracked-audio check; add rustfmt/clippy after the split.",
+     "detail": "Unused variables/fields/functions remain. No .github/workflows exists; no MSRV or formatting policy. Cargo.lock exists but offline CI needs a populated cache or network fetch."
+    },
+    {
+     "id": "ARCH-012",
+     "severity": "low",
+     "title": "No default blend preset or documented weight semantics",
+     "status": "Partly addressed",
+     "note": "presets/rule-v1.json and presets/README.md document the frozen preset.",
+     "detail": "The frozen rule blend exists only as CLI method name spectral-weighted with uniform weights. There is no preset file or config documentation tied to research results."
+    }
+   ]
+  },
+  {
+   "id": "R5",
+   "name": "Publication, audio and licenses",
+   "report": "research/reviews/publication-audio.md",
+   "summary": "Inventoried tracked and local-only media. No audio bytes or model weights were tracked. Risks: local paths in tracked files, HTML reports with audio controls, no audio gate. The site hosts only synthetic CC0 audio, shows spectrograms for real songs, and publishes this manifest plus a CI audio check.",
+   "issues": [
+    {
+     "id": "PA-01",
+     "severity": "high",
+     "title": "46 tracked files contain local filesystem paths (including absolute local paths). Two profile metric files name local copyrighted re",
+     "status": "Addressed",
+     "note": "Local paths were sanitized in tracked files; git grep finds none.",
+     "detail": "46 tracked files contain local filesystem paths (including absolute local paths). Two profile metric files name local copyrighted reference paths."
+    },
+    {
+     "id": "PA-02",
+     "severity": "high",
+     "title": "Four tracked HTML reports contain <audio> elements whose src values are local audio paths (paths resolve to untracked copyrighted audio).",
+     "status": "Addressed",
+     "note": "Profile HTML reports with audio controls were removed from the index and ignored.",
+     "detail": "Four tracked HTML reports contain <audio> elements whose src values are local audio paths (paths resolve to untracked copyrighted audio)."
+    },
+    {
+     "id": "PA-03",
+     "severity": "high",
+     "title": ".gitignore does not ignore model weight extensions (.pt, .pth, .ckpt, .onnx, .safetensors) or model directories.",
+     "status": "Addressed",
+     "note": "Model weight extensions and model folders are ignored.",
+     "detail": ".gitignore does not ignore model weight extensions (.pt, .pth, .ckpt, .onnx, .safetensors) or model directories."
+    },
+    {
+     "id": "PA-04",
+     "severity": "medium",
+     "title": ".gitignore unignores everything under docs/audio (via !docs/audio/**), not just lossless .wav/.flac; a stray mp3/m4a could be committed and played.",
+     "status": "Addressed",
+     "note": "Only synthetic cleared audio is hosted; CI audio gate checks docs/audio against a manifest.",
+     "detail": ".gitignore unignores everything under docs/audio (via !docs/audio/**), not just lossless .wav/.flac; a stray mp3/m4a could be committed and played."
+    },
+    {
+     "id": "PA-05",
+     "severity": "medium",
+     "title": "License files use LICENSE (MIT), LICENSE-CONTENT, LICENSE-AUDIO while PLAN.md structure/decision text refers to LICENSE-MIT/LICENSE-APACHE and calls t",
+     "status": "Noted",
+     "note": "Shipped license files are LICENSE (MIT), LICENSE-CONTENT (CC BY 4.0), LICENSE-AUDIO (CC0).",
+     "detail": "License files use LICENSE (MIT), LICENSE-CONTENT, LICENSE-AUDIO while PLAN.md structure/decision text refers to LICENSE-MIT/LICENSE-APACHE and calls the license decision open. README still starts as audio-reconstruct."
+    },
+    {
+     "id": "PA-06",
+     "severity": "low",
+     "title": "Synthetic audio is CC0, which does not require credit; user asked for credit generally. Third-party test audio may require attribution and must stay s",
+     "status": "Noted",
+     "note": "Synthetic audio is CC0; the site still credits WaveLoom.",
+     "detail": "Synthetic audio is CC0, which does not require credit; user asked for credit generally. Third-party test audio may require attribution and must stay separated."
+    },
+    {
+     "id": "PA-07",
+     "severity": "medium",
+     "title": "Local MUSDB18 subset (experiments/validation/dataset/musdb_cc30) is academic/non-commercial/CC BY-NC-SA; validation-results zips and neural output JSO",
+     "status": "Noted",
+     "note": "MUSDB18 audio is local-only, academic/non-commercial, and never hosted.",
+     "detail": "Local MUSDB18 subset (experiments/validation/dataset/musdb_cc30) is academic/non-commercial/CC BY-NC-SA; validation-results zips and neural output JSONs reference this evaluation audio."
+    },
+    {
+     "id": "PA-08",
+     "severity": "low",
+     "title": "Tracked listening test answer keys were not committed (ignored with experiments/listening_real/). If blind listening manifests are needed publicly, th",
+     "status": "Addressed",
+     "note": "Manifests/answer keys are tracked; listening pages stay local-only.",
+     "detail": "Tracked listening test answer keys were not committed (ignored with experiments/listening_real/). If blind listening manifests are needed publicly, they must be added separately as sanitized JSON only."
+    }
+   ]
+  },
+  {
+   "id": "R6",
+   "name": "Reproducibility and claims",
+   "report": "research/reviews/reproducibility.md",
+   "summary": "Clean-checkout build and tests passed; key numbers trace to JSON. Flagged untracked source JSON, full-report overwriting results on incomplete checkouts, local-data rebuild commands, stale docs and small claim drift (+0.302 dB, cutoff range).",
+   "issues": [
+    {
+     "id": "R6-001",
+     "severity": "high",
+     "title": "Referenced result JSON and manifests absent from clean checkout because .gitignore excludes their folders",
+     "status": "Addressed",
+     "note": "Result JSON and manifests are tracked; audio remains ignored.",
+     "detail": "A fresh clone cannot verify the baseline real-song table, the null-test tables or the full report from repository data. The public research page would cite data that is not in the repo."
+    },
+    {
+     "id": "R6-002",
+     "severity": "high",
+     "title": "full-report exits 0 on missing real results and overwrites tracked report; output flags are ignored",
+     "status": "Open",
+     "note": "full-report still needs an input guard and working output flags.",
+     "detail": "A user running the documented command on an incomplete checkout silently corrupts the tracked report and produces misleading public numbers."
+    },
+    {
+     "id": "R6-003",
+     "severity": "high",
+     "title": "Documented rebuild commands fail on a clean checkout without local audio, datasets and yt-dlp",
+     "status": "Partly addressed",
+     "note": "README explains local-only data; rebuild commands still need local audio.",
+     "detail": "A reader cannot run the documented rebuild chain from the repo alone. Some of this is intentional (copyrighted audio must stay local), but the docs present the commands without a setup/prerequisite section."
+    },
+    {
+     "id": "R6-004",
+     "severity": "medium",
+     "title": "Absolute local path, stale localhost URLs and missing yt-dlp setup in README",
+     "status": "Addressed",
+     "note": "Local paths and stale localhost URLs removed from docs.",
+     "detail": "Copy-pasted commands fail or point to pages that do not exist in a clean checkout."
+    },
+    {
+     "id": "R6-005",
+     "severity": "medium",
+     "title": "Zip artifacts are stale/partial snapshots and undocumented",
+     "status": "Addressed",
+     "note": "Zip snapshots are ignored and not released.",
+     "detail": "A reader who finds a zip may treat stale data as current; the current repo has no documented archive."
+    },
+    {
+     "id": "R6-006",
+     "severity": "medium",
+     "title": "Minor claim drift in UnCodec summary and cutoff range",
+     "status": "Addressed",
+     "note": "Corrected to +0.302 dB raw Opus gain and 19.94-21.63 kHz mean cutoff range.",
+     "detail": "Small numerical inaccuracy in the public report; reviewers should not repeat the wrong range."
+    },
+    {
+     "id": "R6-007",
+     "severity": "medium",
+     "title": "Model results cannot be regenerated from the repo; archive-only status not stated in README/RUN_REPORT",
+     "status": "Addressed",
+     "note": "README, paper and site state that model results are archive-only.",
+     "detail": "Readers can trace numbers but cannot reproduce the model runs offline; the docs currently present setup details without saying the code/checkpoints are external and the work is shelved."
+    },
+    {
+     "id": "R6-008",
+     "severity": "low",
+     "title": "README artifact inventory includes local-only/missing files and omits uncodec_filtered.json",
+     "status": "Addressed",
+     "note": "Artifact list updated and includes uncodec_filtered.json.",
+     "detail": "Artifact inventory misleads readers about what is in the repo."
+    }
+   ]
+  }
+ ]
+}

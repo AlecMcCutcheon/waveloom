@@ -2,6 +2,10 @@
 
 Generated: 2026-12-25
 
+> **Historical snapshot (2026-12-25 local data).** Kept for the audit trail. Current results, wording and limits are in `research/paper.md`, `README.md` and the public site in `docs/`. Corrections after this report was written: UnCodec and model work are **shelved** (results archived in `experiments/studies/`, no model code or weights in the product); the raw Opus UnCodec gain is **+0.302 dB** (not +0.303); refblend is **66 dataset-song cases across 36 unique tracks** (30 controlled tracks appear in both pools); the blind listening and null-test pages are **local-only** and not tracked; the raw-AAC low-band result was extended to a full cutoff sweep with leave-one-song-out selection in `research/experiments/low-band-results.json` (best mean at 1000 Hz: +0.537 dB SNR / −0.0140 dB EW-LSD, 5/6 both wins, exploratory); and band-weighted blending now gain-matches inputs to source 0 in `src/blend.rs`.
+
+Generated: 2026-12-25
+
 This is one consolidated report for the current null-test run and the other saved
 validation results. Data sources:
 
@@ -275,6 +279,8 @@ songs as Section 3. ViSQOL is a perceptual estimate, not proof of audibility.
 - Blind listening pages are ready but no responses have been collected:
   `experiments/listening/index.html` (6 controlled tracks) and
   `experiments/listening_real/index.html` (4 hidden clips A–D per real song).
+  These pages and their clips are local-only (ignored by git) because they
+  contain controlled or real-song audio; only manifests/answer keys are tracked.
 
 ## 5. Limits
 
@@ -304,8 +310,10 @@ Candidate pool per song: all pairs, top-3 bitrate, and all copies; methods
 all-copy blends with alpha 1, 2, 4 for waveform and spectral-weighted; hybrid
 mixes `(1−λ)·waveform-avg + λ·spectral-weighted` for λ = 0.25, 0.5, 0.75.
 This gives 48 candidates per controlled128 song and 57 per controlled_mixed or
-real song. The study ran 66 songs and 3,492 candidates in 185.36 s with 8
-threads, including reference evaluation and leave-one-out checks.
+real song. The study ran 66 dataset-song cases across 36 unique tracks (30
+controlled tracks appear in both pools, plus 6 real songs) and 3,492 candidates
+in 185.36 s with 8 threads, including reference evaluation and leave-one-out
+checks.
 
 Selector features: coarse 32-band fingerprints (2048-sample Hann, 2048 hop,
 23.4 Hz–20 kHz), coarse spectral distance and gain-matched SNR to each copy,
@@ -362,7 +370,9 @@ Decision: keep the simple rule for real YouTube songs. The reference-free
 selector improved both measures on only 3/6 real songs and changed the means
 by about +0.03 dB SNR and −0.005 dB EW-LSD. It remains a study tool.
 
-## 7. UnCodec experiment (frozen rule baseline)
+## 7. UnCodec experiment (frozen rule baseline; shelved, archived evidence)
+
+UnCodec results are kept as archived evidence. No model code, checkpoints or runtime are part of the product, and these results cannot be regenerated from this repo.
 
 UnCodec (`https://github.com/SmezMorePrakezz/UnCodec`, commit
 `da9a43fad9b3c0a44b6aebc07783c73a46e06b56`) was tested on the six real songs
@@ -388,7 +398,7 @@ variants completed without errors.
 | Raw fmt251 + UnCodec fmt140 → blend | 20.262 / 0.580 | −0.033 / +0.015 | 0/6 |
 
 Raw copies for reference: raw fmt140 mean 19.235 / 2.963, raw fmt251 mean
-17.765 / 0.712. UnCodec alone raises raw Opus SNR by +0.303 dB on average
+17.765 / 0.712. UnCodec alone raises raw Opus SNR by +0.302 dB on average
 (4/6 songs) but stays below the rule blend. On raw AAC, UnCodec lowers mean
 tone error strongly (2.963 → 1.059 dB) but lowers SNR (19.235 → 18.940 dB) and
 stays below the rule blend.
@@ -438,22 +448,31 @@ Full details: `experiments/studies/uncodec_filtered.json`.
 
 ## 8. Files and rebuild commands
 
-- Null-test page: `experiments/listening_real/null/index.html`
-- Null-test manifest: `experiments/listening_real/null/manifest.json`
-- Null-test audio: `experiments/listening_real/null/audio/` (18 FLAC files)
-- Blind real test: `experiments/listening_real/index.html`
+- Null-test page (local-only, ignored): `experiments/listening_real/null/index.html`
+- Null-test manifest (tracked): `experiments/listening_real/null/manifest.json`
+- Null-test audio (local-only, ignored): `experiments/listening_real/null/audio/` (18 FLAC files)
+- Blind real test (local-only, ignored): `experiments/listening_real/index.html`
 - Real-study results: `experiments/real/results.json`
 - Full validation report: `experiments/validation/VALIDATION_REPORT.md`
 - Reference-free study: `experiments/studies/refblend.json`
-- UnCodec study: `experiments/studies/uncodec.json`
-- Profiles: `experiments/profiles/profiles.json`
+- UnCodec study (shelved): `experiments/studies/uncodec.json`
+- Filtered band hybrid (exploratory): `experiments/studies/uncodec_filtered.json`
+- Raw-AAC low-band sweep (exploratory): `research/experiments/low-band-results.json`
+- Profiles: `experiments/profiles/profiles.json` (36 tracks / 600 entries)
+- Public site data: `docs/data/*.json`; audio manifest: `docs/audio/manifest.json`
 
 ```bash
-./target/release/audio-reconstruct null-test
-./target/release/audio-reconstruct listening-test-real
-./target/release/audio-reconstruct real-study
-./target/release/audio-reconstruct refblend --threads 8
-./target/release/audio-reconstruct full-report
+# Research binary (needs local audio for audio-reading commands)
+./target/release/audio-lab null-test
+./target/release/audio-lab listening-test-real
+./target/release/audio-lab real-study
+./target/release/audio-lab refblend --threads 8
+./target/release/audio-lab full-report
+
+# Site data and HTML (tracked inputs only; no audio needed)
+python3 tools/build_site_data.py
+python3 tools/build_site.py
+python3 tools/check_site.py
 ```
 
-Rebuild the Rust project with `cargo build --release --offline`.
+Rebuild the Rust project with `cargo build --release --offline`. Production uses `./target/release/audio-reconstruct average|blend`.
