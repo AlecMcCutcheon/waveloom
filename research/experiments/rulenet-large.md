@@ -1,0 +1,111 @@
+# Scaling RuleNet: more lossless data and alternative rule models
+
+Date: 2026-12-26. Code: [`research/models/rulenet/`](../models/rulenet/README.md). Results: [`rulenet-large-results.json`](rulenet-large-results.json). Training-data provenance: [`research/open/musopen-training-manifest.json`](../open/musopen-training-manifest.json).
+
+## Question
+
+The first RuleNet run trained on 30 tracks (10 controlled dev + 20 open initial) and failed on all six real platform songs. This follow-up asks three questions:
+
+1. Does much more lossless training data improve held-out 128k clips and reduce the real-song failure?
+2. Do different model designs behave differently on held-out clips and on real platform copies?
+3. What does the failure imply for the next step?
+
+Every model here keeps the same safety rule: output STFT bins are a bounded, weighted combination of the two input copies. No model reads the reference, a track ID, or a generation path at inference.
+
+## Why the UnCodec repository was not used as a training set
+
+The UnCodec repository does not contain or link a training-track archive. Checked: the current file tree, all 13 commits and full git history (including deleted files), branches, tags, releases, issues, the Hugging Face model repository and the author's other public repositories/datasets. The repository has source scripts, one `example.wav`, example outputs, and six checkpoints on Hugging Face. `prepare_dataset.py` takes a local lossless folder supplied by the user. The README's "500+ tracks" statement has no track list, archive, or download link anywhere in that history.
+
+So this run uses a different legal source: **Musopen Collection as FLAC** on Internet Archive (Public Domain Mark 1.0), which has 145 FLAC files (7.70 GB). The first 60 s of each file was streamed from archive.org and re-encoded as FLAC for local training only. All tracks performed by **Musopen Symphony** or **Musopen String Quartet** (30 files in 12 folders) were excluded because those performers appear in the held-out open corpus (12 tracks, initial and expansion). That leaves **115 training tracks**. Source URLs, source sizes, and SHA-256 hashes of the 60 s clips are in `research/open/musopen-training-manifest.json`. No audio or weights are tracked.
+
+## Method
+
+### Training data and sampling
+
+- **290 training examples from 163 tracks**: 10 controlled-dev tracks × 4 AAC/Opus pairs (40; 128/128, 96/128, 128/96, 160/160), 20 open-initial tracks × 128/128 (20), and 115 Musopen tracks × 2 pairs (230). For Musopen, every track gets 128/128; even-index tracks get 96/128 and odd-index tracks get 128/160. The Musopen clips are direct ffmpeg AAC and libopus encodes of the lossless source.
+- Each example keeps one random **20 s context window**. Its 247 copy-only features (same feature set as the first RuleNet run) are computed once on that 20 s window. Each epoch picks a random **6 s loss crop** inside the context window. The feature context matches the 20 s window used by evaluation; the old run used 6 s crops for both features and loss.
+- Training adds Gaussian noise (std 0.03) to the standardised features and uses joint loss `mean(-SNR_dB + 25 * LSD_dB)`. Optimiser: AdamW, learning rate 1.2e-3 cosine-decayed, weight decay 2e-3, batch size 8, gradient clip 2.0, plus L2 (0.0015) and band-smoothness (0.02) terms.
+- Validation: the same 9 tracks as before (5 controlled-dev + 4 open-initial), used only for early stopping and checkpoint choice. Validation loss is computed on full 20 s clips.
+- Untouched tests: controlled test 15, open expansion 26, and the six full real platform songs. They are not used for fitting, feature scaling, or checkpoint choice.
+
+### Models
+
+All models see the same 247 standardised copy-only features and output 32 log AAC/Opus band weights. The output is passed to the existing spectral-weighted fusion formula.
+
+1. **RuleNet-Large** — MLP `247 -> 192 -> 192 -> 32`, GELU, dropout 0.2, output `3*tanh(head/3)` (initialised at zero, so training starts at the frozen equal-weight rule). 16 epochs; best epoch 10 on validation.
+2. **RuleNet-Basis** — low-capacity, bounded rule mixture. MLP `247 -> 96 -> 48 -> 10` produces 10 logits; softmax mixes 10 smooth basis curves over the 32 bands: constant, linear ramp, quadratic curve, and low/mid/high Gaussian bumps, each paired with its negative. Output `r = 1.5 * mixture @ basis`. This limits each band to a bounded smooth combination and prevents extreme saturation. 14 epochs; best epoch 7.
+3. **RuleNet-Conv** — per-band convolution. The 7 per-band features are reshaped to a `7 x 32` band-frequency matrix; two 1D convolutions (48 channels, kernel 3, padding 1) run across frequency bands, a projection of the 23 global features is added, and a 1x1 convolution outputs 32 band weights. 14 epochs; best epoch 4.
+
+## Results
+
+Deltas compare each model with the frozen spectral-weighted rule on the same audio. Positive ΔSNR and negative ΔEW-LSD are better. CIs are track-level percentile bootstraps (2000 resamples).
+
+| Model | Set | n | ΔSNR dB [95% CI] | ΔLSD dB [95% CI] | Both wins | Median ΔSNR / ΔLSD |
+|---|---|---:|---|---|---:|---|
+| RuleNet-Large | Controlled test | 15 | +0.422 [+0.170, +0.664] | −0.0059 [−0.0140, +0.0038] | 12/15 | +0.350 / −0.0064 |
+| RuleNet-Large | Open expansion | 26 | +1.856 [+0.789, +3.356] | −0.0385 [−0.0840, −0.0138] | 23/26 | +0.598 / −0.0130 |
+| RuleNet-Large | Open validation (not trained) | 4 | +0.883 [+0.029, +2.145] | −0.0229 [−0.0447, −0.0023] | 3/4 | +0.475 / −0.0216 |
+| RuleNet-Large | Combined held-out clips | 41 | +1.332 [+0.632, +2.301] | −0.0266 [−0.0533, −0.0098] | 35/41 | +0.544 / −0.0095 |
+| RuleNet-Large | **Real full songs** | 6 | **−0.520 [−0.901, −0.135]** | **+0.0484 [+0.0173, +0.0842]** | **0/6** | −0.478 / +0.0340 |
+| RuleNet-Basis | Controlled test | 15 | +0.303 [+0.108, +0.489] | −0.0072 [−0.0126, −0.0024] | 12/15 | +0.243 / −0.0042 |
+| RuleNet-Basis | Open expansion | 26 | +1.115 [+0.491, +2.098] | −0.0291 [−0.0648, −0.0097] | 23/26 | +0.495 / −0.0103 |
+| RuleNet-Basis | Open validation (not trained) | 4 | +0.359 [+0.094, +0.660] | −0.0062 [−0.0154, +0.0018] | 3/4 | +0.324 / −0.0067 |
+| RuleNet-Basis | Combined held-out clips | 41 | +0.818 [+0.392, +1.411] | −0.0211 [−0.0423, −0.0082] | 35/41 | +0.387 / −0.0080 |
+| RuleNet-Basis | **Real full songs** | 6 | **+0.036 [−0.078, +0.153]** | **+0.0024 [−0.0014, +0.0057]** | **2/6** | +0.010 / +0.0029 |
+| RuleNet-Conv | Controlled test | 15 | +0.150 [−0.040, +0.356] | −0.0046 [−0.0099, +0.0001] | 9/15 | +0.158 / −0.0029 |
+| RuleNet-Conv | Open expansion | 26 | +1.172 [+0.295, +2.584] | −0.0295 [−0.0743, −0.0046] | 15/26 | +0.186 / −0.0093 |
+| RuleNet-Conv | Open validation (not trained) | 4 | +0.922 [+0.295, +2.001] | −0.0308 [−0.0413, −0.0117] | 4/4 | +0.451 / −0.0394 |
+| RuleNet-Conv | Combined held-out clips | 41 | +0.798 [+0.212, +1.674] | −0.0204 [−0.0469, −0.0043] | 24/41 | +0.175 / −0.0045 |
+| RuleNet-Conv | **Real full songs** | 6 | **−0.379 [−0.905, +0.114]** | **+0.0550 [+0.0137, +0.1063]** | **0/6** | −0.275 / +0.0371 |
+
+Frozen-rule baselines: controlled test 25.268 dB SNR / 0.2957 dB EW-LSD; open expansion 25.642 / 0.3050; open validation 26.458 / 0.3655; real full songs 20.295 / 0.5645.
+
+### What changed with more data
+
+- The larger MLP improved the combined held-out clip mean from +1.187 dB SNR / −0.0243 dB EW-LSD (first run, 41 clips, 34/41 both) to **+1.332 dB / −0.0266 dB, 35/41 both**, and won SNR on all 26 open-expansion tracks. Its real-song loss shrank from −0.954 dB SNR / +0.0618 dB EW-LSD (0/6 both) to **−0.520 dB / +0.0484 dB (0/6 both)**. It still loses on both mean metrics and on 6/6 tone errors, so it is not promoted.
+- The bounded **RuleNet-Basis** is the best generalising design in this round: it confirms both metrics on controlled test (ΔSNR CI above zero, ΔLSD CI below zero) and wins both on 35/41 combined held-out clips, while its real-song change is near zero (+0.036 dB SNR / +0.0024 dB EW-LSD; both CIs include zero; 2/6 both wins). It avoids the real-song harm of the larger MLP, but it does **not** beat the frozen rule on real songs, so it is not promoted either.
+- **RuleNet-Conv** is weaker: controlled-test CIs include zero on both metrics (9/15 both), only 15/26 open-expansion both wins, and it loses on real songs (+0.0550 dB EW-LSD, 0/6 both). The frequency-local convolution is not worth keeping.
+- On real songs, the large model still predicts band log-ratios near the ±3 limit in the low bands (+3 at the lowest bands on all six songs), the same saturation pattern as the first run. Post-hoc diagnostics (not used for selection) confirm that shrinking the weights reduces the harm but does not produce a real-song win.
+
+| RuleNet-Large real-song variant | ΔSNR dB | ΔLSD dB | Both wins | SNR wins / tone wins |
+|---|---:|---:|---:|---:|
+| Full-song features, scale 1.0 (main) | −0.520 | +0.0484 | 0/6 | 1 / 0 |
+| Chunk-averaged predictions | −0.414 | +0.0409 | 0/6 | 1 / 0 |
+| First-20 s features, applied to full song | −0.243 | +0.0310 | 1/6 | 2 / 1 |
+| Shrink log-ratio by 0.5 | −0.136 | +0.0191 | 0/6 | 1 / 1 |
+| Shrink log-ratio by 0.25 | +0.075 | +0.0023 | 2/6 | 3 / 2 |
+| Clip log-ratio to ±1 | −0.029 | +0.0125 | 1/6 | 2 / 1 |
+
+The basis model's bounded output already gives a similar conservative effect without a hand-tuned shrink factor. The remaining gap is data, not capacity: the extra Musopen tracks are mostly Classical orchestral/chamber/piano recordings with direct ffmpeg encodes, not modern platform copies with unknown encoder, rate-control, and processing differences. More of the same data improves 128k proxies but does not make the model trustworthy on the six real platform songs.
+
+## Decision
+
+Production stays on the frozen rule (`presets/rule-v1.json`). The first promotion rule is unchanged: a candidate must beat the frozen rule on held-out data on both SNR and EW-LSD, with no bad per-song regressions. None of these models meets it on the real songs. RuleNet-Basis is the best candidate for a future run once platform-like training copies (or a reliable abstention/trust-region signal) are available.
+
+## Reproduce
+
+Requirements: Python 3.12, numpy, PyTorch, ffmpeg. Checkpoints and audio stay local.
+
+```bash
+cd research/models/rulenet
+# Extra Musopen clips are local-only; provenance is in research/open/musopen-training-manifest.json
+python train_rulenet.py --out /path/to/checkpoints \
+  --open-raw /path/to/open-flac-dir --open-cache /path/to/open-encoded-dir \
+  --extra-lossless-dir /path/to/extra-lossless-clips --extra-cache /path/to/extra-encoded-cache \
+  --arch mlp --hidden 192 --noise 0.03 --epochs 16 --alpha 25 --tag large_joint
+python train_rulenet.py ... --arch basis --hidden 192 --noise 0.03 --epochs 14 --alpha 25 --tag large_basis
+python train_rulenet.py ... --arch conv --hidden 192 --noise 0.03 --epochs 14 --alpha 25 --tag large_conv
+python eval_rulenet.py --model /path/to/checkpoints/rulenet_large_basis.pt \
+  --open-raw /path/to/open-flac-dir --open-cache /path/to/open-encoded-dir \
+  --sets ctrl_test,open_expansion,open_val,real --out /path/to/eval.json
+```
+
+The original 30-track run is preserved in `research/experiments/rulenet.md` and results JSON; the current training script extends that code with 20 s context features, extra lossless clips, feature noise, and the `--arch` choices. Encoded extra clips are cached locally and never tracked.
+
+## Files
+
+- `research/models/rulenet/train_rulenet.py`: feature extraction, RuleNet MLP/basis/conv models, training loop, checkpoint saving.
+- `research/models/rulenet/eval_rulenet.py`: held-out evaluation summaries, bootstrap intervals, per-track rows.
+- `research/models/rulenet/README.md`: usage and summary.
+- `research/open/musopen-training-manifest.json`: 115 Musopen training files, source URLs, clip hashes and exclusions.
+- `research/experiments/rulenet-large-results.json`: summaries, rows and real-song diagnostics (no weights or audio).

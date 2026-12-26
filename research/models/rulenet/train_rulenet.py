@@ -5,7 +5,7 @@ Input: copy-only features from AAC and Opus STFTs/time-domain audio.
 Output: 32 band weights (AAC/Opus ratio) used in spectral-weighted fusion.
 Every output sample is a weighted combination of the two input copies.
 """
-import os, sys, json, math, time, random, argparse, subprocess, hashlib
+import os, sys, json, math, time, random, argparse, subprocess, hashlib, re, glob
 from pathlib import Path
 import numpy as np
 import torch
@@ -30,6 +30,8 @@ MANIFEST = os.path.join(REPO, 'research/open/open-corpus.json')
 REAL = os.path.join(REPO, 'experiments/real')
 OPEN_RAW = None
 OPEN_CACHE = None
+EXTRA_RAW = None
+EXTRA_CACHE = None
 
 def configure_paths(open_raw, open_cache=None, work_dir=None):
     """Set local-only open-corpus directories. Audio is never stored in the repo."""
@@ -41,6 +43,16 @@ def configure_paths(open_raw, open_cache=None, work_dir=None):
         open_cache = os.path.join(work_dir, 'open-cache')
     OPEN_CACHE = open_cache
     os.makedirs(OPEN_CACHE, exist_ok=True)
+
+def configure_extra(extra_raw=None, extra_cache=None):
+    """Optional extra lossless clip directory for larger training runs."""
+    global EXTRA_RAW, EXTRA_CACHE
+    EXTRA_RAW = extra_raw
+    EXTRA_CACHE = extra_cache
+    if EXTRA_RAW:
+        if EXTRA_CACHE is None:
+            raise ValueError('Pass --extra-cache with --extra-lossless-dir')
+        os.makedirs(EXTRA_CACHE, exist_ok=True)
 
 _t0 = time.time()
 def log(*a):
@@ -89,6 +101,29 @@ def ensure_open_encoded(t):
                            '-c:a', 'libopus', '-b:a', '128k', '-vbr', 'on', '-application', 'audio', opus])
     os.remove(tmp)
     return aac, opus
+
+EXTRA_SPECS = {
+    'aac_ff_96.m4a': ['-c:a', 'aac', '-b:a', '96k', '-ar', '44100'],
+    'aac_ff_128.m4a': ['-c:a', 'aac', '-b:a', '128k', '-ar', '44100'],
+    'opus_128.opus': ['-c:a', 'libopus', '-b:a', '128k', '-vbr', 'on', '-application', 'audio'],
+    'opus_160.opus': ['-c:a', 'libopus', '-b:a', '160k', '-vbr', 'on', '-application', 'audio'],
+}
+
+def extra_cache_key(src):
+    return re.sub(r'[^A-Za-z0-9_.-]+', '_', Path(src).stem)
+
+def ensure_extra_encoded(src, key):
+    d = os.path.join(EXTRA_CACHE, key)
+    os.makedirs(d, exist_ok=True)
+    paths = {}
+    for name, opts in EXTRA_SPECS.items():
+        out = os.path.join(d, name)
+        if not (os.path.exists(out) and os.path.getsize(out) > 1000):
+            tmp = out + '.part' + os.path.splitext(out)[1]
+            subprocess.check_call(['ffmpeg', '-y', '-v', 'error', '-i', src] + opts + [tmp])
+            os.replace(tmp, out)
+        paths[name] = out
+    return paths
 
 def open_track(t, seconds=20.0):
     ref = decode(os.path.join(OPEN_RAW, t['filename']), seconds)
@@ -242,7 +277,87 @@ class RuleNet(nn.Module):
     def forward(self, x):
         return 3.0 * torch.tanh(self.head(self.body(x)) / 3.0)
 
-def build_data(seed=20261226):
+def _q16(x):
+    return np.clip(np.rint(x * 32767.0), -32768, 32767).astype(np.int16)
+
+def make_entry(name, group, source, tag, ref, aac, opus, context_s, window_seed):
+    """Cut a context window, compute reference-free features once, and keep int16 audio."""
+    n = min(len(ref), len(aac), len(opus))
+    L = min(n, int(context_s * SR))
+    if n <= L:
+        st = 0
+    else:
+        st = random.Random(window_seed).randint(0, n - L)
+    ref = ref[st:st + L]; aac = aac[st:st + L]; opus = opus[st:st + L]
+    sa, so = stft_t(aac), stft_t(opus)
+    feat = audio_features_torch(sa[None], so[None], torch.from_numpy(aac)[None].float(), torch.from_numpy(opus)[None].float())[0]
+    return {'name': name, 'group': group, 'source': source, 'tag': tag,
+            'ref': _q16(ref), 'aac': _q16(aac), 'opus': _q16(opus), 'feat_raw': feat}
+
+class RuleNetBasis(nn.Module):
+    """Low-capacity smooth rule-basis model: bounds and smooths the weights."""
+    def __init__(self, in_dim, n_bands=N_BANDS, hidden=96, dropout=0.2, amplitude=1.5):
+        super().__init__()
+        x = np.linspace(0.0, 1.0, n_bands)
+        curves = [np.ones(n_bands), x - 0.5, x * x - 1/3]
+        for c, width in ((0.18, 0.18), (0.5, 0.2), (0.82, 0.18)):
+            curves.append(np.exp(-0.5 * ((x - c) / width) ** 2))
+        basis = []
+        for c in curves:
+            c = c - np.mean(c)
+            n = np.max(np.abs(c)) + 1e-9
+            c = c / n
+            basis.append(c); basis.append(-c)
+        self.register_buffer('basis', torch.tensor(np.stack(basis, 0), dtype=torch.float32))  # [K, B]
+        self.k = self.basis.shape[0]
+        self.amplitude = amplitude
+        self.body = nn.Sequential(
+            nn.Linear(in_dim, hidden), nn.GELU(), nn.Dropout(dropout),
+            nn.Linear(hidden, hidden // 2), nn.GELU(), nn.Dropout(dropout),
+        )
+        self.head = nn.Linear(hidden // 2, self.k)
+        nn.init.zeros_(self.head.weight); nn.init.zeros_(self.head.bias)
+    def forward(self, x):
+        logits = self.head(self.body(x))
+        mix = torch.softmax(logits, dim=1)
+        return self.amplitude * (mix @ self.basis)
+
+class RuleConvNet(nn.Module):
+    """Frequency-convolution model: shares weights across neighbouring bands."""
+    def __init__(self, in_dim, n_bands=N_BANDS, channels=48, dropout=0.2):
+        super().__init__()
+        self.n_bands = n_bands
+        self.perband_dim = 7 * n_bands
+        self.glob_dim = in_dim - self.perband_dim
+        self.conv = nn.Sequential(
+            nn.Conv1d(7, channels, kernel_size=3, padding=1), nn.GELU(), nn.Dropout(dropout),
+            nn.Conv1d(channels, channels, kernel_size=3, padding=1), nn.GELU(), nn.Dropout(dropout),
+            nn.Conv1d(channels, 1, kernel_size=1),
+        )
+        self.gproj = nn.Linear(self.glob_dim, channels) if self.glob_dim > 0 else None
+        self.head = nn.Conv1d(1, 1, kernel_size=1)
+        nn.init.zeros_(self.head.weight); nn.init.zeros_(self.head.bias)
+    def forward(self, x):
+        pb = x[:, :self.perband_dim].reshape(x.shape[0], 7, self.n_bands)
+        h = self.conv[:2](pb)
+        if self.gproj is not None:
+            g = self.gproj(x[:, self.perband_dim:])[:, :, None]
+            h = h + g
+        h = self.conv[3:5](h)
+        h = self.conv[6](h)
+        out = self.head(h)[:, 0, :]
+        return 3.0 * torch.tanh(out / 3.0)
+
+def make_arch(arch, in_dim, n_bands=N_BANDS, hidden=192, dropout=0.2):
+    if arch == 'mlp':
+        return RuleNet(in_dim, n_bands=n_bands, hidden=hidden, dropout=dropout)
+    if arch == 'basis':
+        return RuleNetBasis(in_dim, n_bands=n_bands, hidden=max(96, hidden // 2), dropout=dropout)
+    if arch == 'conv':
+        return RuleConvNet(in_dim, n_bands=n_bands, channels=max(32, hidden // 4), dropout=dropout)
+    raise ValueError(arch)
+
+def build_data(seed=20261226, context_s=20.0):
     rng = random.Random(seed)
     splits = json.load(open(os.path.join(CONTROL, 'splits.json')))
     man = load_manifest()
@@ -252,7 +367,6 @@ def build_data(seed=20261226):
     train_ctrl = [t for t in dev if t not in val_ctrl]
     initial = [t for t in man['tracks'] if t.get('batch', 'initial') == 'initial']
     initial_sorted = sorted(initial, key=lambda t: t['id'])
-    # deterministic 4 tracks with distinct groups
     seen = set(); val_open_ids = []
     for t in initial_sorted:
         g = t.get('recording_group', t['id'])
@@ -266,23 +380,53 @@ def build_data(seed=20261226):
     pairs = [('aac_ff_128.m4a', 'opus_128.opus', '128/128'), ('aac_ff_96.m4a', 'opus_128.opus', '96/128'),
              ('aac_ff_128.m4a', 'opus_96.opus', '128/96'), ('aac_ff_160.m4a', 'opus_160.opus', '160/160')]
     train_entries = []
+    ws = seed
     for tid in train_ctrl:
-        ref = decode(os.path.join(CONTROL, 'refs', tid, 'mixture.wav'), 20.0)
-        apaths = {p[0]: decode(os.path.join(CONTROL, 'encoded', tid, p[0]), 20.0) for p in pairs}
-        opaths = {p[1]: decode(os.path.join(CONTROL, 'encoded', tid, p[1]), 20.0) for p in pairs}
+        ref = decode(os.path.join(CONTROL, 'refs', tid, 'mixture.wav'), context_s)
+        apaths = {p[0]: decode(os.path.join(CONTROL, 'encoded', tid, p[0]), context_s) for p in pairs}
+        opaths = {p[1]: decode(os.path.join(CONTROL, 'encoded', tid, p[1]), context_s) for p in pairs}
         for ap, op, tag in pairs:
-            train_entries.append({'name': f'{tid}|{tag}', 'group': tid, 'ref': ref, 'aac': apaths[ap], 'opus': opaths[op], 'source': 'controlled', 'tag': tag})
+            ws += 1
+            train_entries.append(make_entry(f'{tid}|{tag}', tid, 'controlled', tag, ref, apaths[ap], opaths[op], context_s, ws))
     for t in train_open:
-        ref, aac, opus = open_track(t, 20.0)
-        train_entries.append({'name': f"{t['id']}|128/128", 'group': t.get('recording_group', t['id']), 'ref': ref, 'aac': aac, 'opus': opus, 'source': 'open', 'tag': '128/128'})
+        ref, aac, opus = open_track(t, context_s)
+        ws += 1
+        train_entries.append(make_entry(f"{t['id']}|128/128", t.get('recording_group', t['id']), 'open', '128/128', ref, aac, opus, context_s, ws))
+    extra_files = []
+    if EXTRA_RAW:
+        for ext in ('*.flac', '*.wav'):
+            extra_files.extend(glob.glob(os.path.join(EXTRA_RAW, ext)))
+        extra_files = sorted(extra_files)
+        log('extra lossless clips', len(extra_files), 'from', EXTRA_RAW)
+        for i, src in enumerate(extra_files):
+            key = extra_cache_key(src)
+            enc = ensure_extra_encoded(src, key)
+            ref = decode(src)
+            aac128 = decode(enc['aac_ff_128.m4a'])
+            opus128 = decode(enc['opus_128.opus'])
+            ws += 1
+            train_entries.append(make_entry(f'{key}|128/128', key, 'extra', '128/128', ref, aac128, opus128, context_s, ws))
+            if i % 2 == 0:
+                aac2 = decode(enc['aac_ff_96.m4a']); opus2 = opus128; tag = '96/128'
+            else:
+                aac2 = aac128; opus2 = decode(enc['opus_160.opus']); tag = '128/160'
+            ws += 1
+            train_entries.append(make_entry(f'{key}|{tag}', key, 'extra', tag, ref, aac2, opus2, context_s, ws))
+            if (i + 1) % 20 == 0:
+                log('  extra built', i + 1, '/', len(extra_files), 'entries', len(train_entries))
     val_entries = []
     for tid in sorted(val_ctrl):
-        ref, aac, opus = controlled_track(tid, 20.0)
-        val_entries.append({'name': f'{tid}|128/128', 'group': tid, 'ref': ref, 'aac': aac, 'opus': opus, 'source': 'controlled', 'tag': '128/128'})
+        ref = decode(os.path.join(CONTROL, 'refs', tid, 'mixture.wav'), context_s)
+        aac = decode(os.path.join(CONTROL, 'encoded', tid, 'aac_ff_128.m4a'), context_s)
+        opus = decode(os.path.join(CONTROL, 'encoded', tid, 'opus_128.opus'), context_s)
+        ws += 1
+        val_entries.append(make_entry(f'{tid}|128/128', tid, 'controlled', '128/128', ref, aac, opus, context_s, ws))
     for tid in sorted(val_open):
         t = next(x for x in initial if x['id'] == tid)
-        ref, aac, opus = open_track(t, 20.0)
-        val_entries.append({'name': f"{tid}|128/128", 'group': t.get('recording_group', tid), 'ref': ref, 'aac': aac, 'opus': opus, 'source': 'open', 'tag': '128/128'})
+        ref, aac, opus = open_track(t, context_s)
+        ws += 1
+        val_entries.append(make_entry(f"{tid}|128/128", t.get('recording_group', tid), 'open', '128/128', ref, aac, opus, context_s, ws))
+    log('entries: train', len(train_entries), 'val', len(val_entries), 'context_s', context_s)
     return train_entries, val_entries, splits, man, val_open
 
 def entry_features(entry, crop_s=None, start=None):
@@ -298,30 +442,28 @@ def entry_features(entry, crop_s=None, start=None):
     return sa[None], so[None], sr[None], feats
 
 def fit_scaler(train_entries):
-    feats = []
-    with torch.no_grad():
-        for e in train_entries:
-            sa, so, sr, f = entry_features(e, crop_s=6.0, start=max(0, (len(e['ref']) - 6 * SR) // 2))
-            feats.append(f)
-    X = torch.cat(feats, 0)
+    X = torch.stack([e['feat_raw'] for e in train_entries], 0)
     mean = X.mean(0); std = X.std(0).clamp_min(1e-6)
     return mean, std
 
-def make_batch(entries, mean, std, crop_s=6.0):
+def _ctx_float(e, key, st, L):
+    return e[key][st:st + L].astype(np.float32) / 32768.0
+
+def make_batch(entries, mean, std, crop_s=6.0, full=False):
     sas, sos, srs, fs = [], [], [], []
     for e in entries:
-        sa, so, sr, f = entry_features(e, crop_s=crop_s)
-        sas.append(sa); sos.append(so); srs.append(sr); fs.append((f - mean) / std)
-    return torch.cat(sas), torch.cat(sos), torch.cat(srs), torch.cat(fs)
+        n = len(e['ref'])
+        L = n if full else min(n, int(crop_s * SR))
+        st = 0 if full or n <= L else random.randint(0, n - L)
+        ref = _ctx_float(e, 'ref', st, L); aac = _ctx_float(e, 'aac', st, L); opus = _ctx_float(e, 'opus', st, L)
+        sas.append(stft_t(aac)[None]); sos.append(stft_t(opus)[None]); srs.append(stft_t(ref)[None])
+        fs.append((e['feat_raw'] - mean) / std)
+    return torch.cat(sas), torch.cat(sos), torch.cat(srs), torch.stack(fs, 0)
 
-def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max_epochs=24, batch_size=8, seed=20261226, tag='joint'):
+def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max_epochs=24, batch_size=8, seed=20261226, tag='joint', hidden=192, noise=0.03, arch='mlp'):
     torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)
-    in_dim = train_entries[0]['ref'].shape[0]  # placeholder
-    # get feature dim
-    with torch.no_grad():
-        _, _, _, f0 = entry_features(train_entries[0], crop_s=2.0, start=0)
-    in_dim = f0.shape[1]
-    model = RuleNet(in_dim, n_bands=N_BANDS, hidden=128, dropout=0.2)
+    in_dim = train_entries[0]['feat_raw'].shape[0]
+    model = make_arch(arch, in_dim, n_bands=N_BANDS, hidden=hidden, dropout=0.2)
     opt = torch.optim.AdamW(model.parameters(), lr=1.2e-3, weight_decay=2e-3)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max_epochs)
     best = {'val': 1e9, 'epoch': -1, 'state': None}
@@ -333,6 +475,8 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
         for i in range(0, len(order), batch_size):
             batch = [train_entries[j] for j in order[i:i+batch_size]]
             sa, so, sr, f = make_batch(batch, mean, std, crop_s=6.0)
+            if noise > 0:
+                f = f + noise * torch.randn_like(f)
             r = model(f)
             loss, snr, lsd = metric_loss(sa, so, sr, r, alpha=alpha)
             reg = 0.0015 * (r ** 2).mean() + 0.02 * ((r[:, 1:] - r[:, :-1]) ** 2).mean()
@@ -344,7 +488,7 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
         sched.step()
         model.eval()
         with torch.no_grad():
-            sa, so, sr, f = make_batch(val_entries, mean, std, crop_s=8.0)
+            sa, so, sr, f = make_batch(val_entries, mean, std, full=True)
             r = model(f)
             vloss, vsnr, vlsd = metric_loss(sa, so, sr, r, alpha=alpha)
             vscore = float(vloss)
@@ -353,7 +497,7 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
         if vscore < best['val']:
             best = {'val': vscore, 'epoch': ep, 'state': {k: v.detach().clone() for k, v in model.state_dict().items()}}
     model.load_state_dict(best['state'])
-    torch.save({'state_dict': best['state'], 'mean': mean, 'std': std, 'in_dim': in_dim, 'n_bands': N_BANDS, 'alpha': alpha,
+    torch.save({'state_dict': best['state'], 'mean': mean, 'std': std, 'in_dim': in_dim, 'n_bands': N_BANDS, 'hidden': hidden, 'arch': arch, 'alpha': alpha,
                 'best_epoch': best['epoch'], 'val_loss': best['val'], 'history': hist, 'tag': tag}, out_path)
     log(tag, 'best epoch', best['epoch'], 'val', round(best['val'], 4), 'saved', out_path)
     return model
@@ -406,11 +550,18 @@ if __name__ == '__main__':
     ap.add_argument('--open-raw', required=True, help='Local directory with the 50 open-corpus FLAC files')
     ap.add_argument('--open-cache', default=None, help='Directory for encoded open clips (optional)')
     ap.add_argument('--work-dir', default=None, help='Directory under which open-cache is created if --open-cache is omitted')
+    ap.add_argument('--extra-lossless-dir', default=None, help='Optional local directory of extra lossless training clips')
+    ap.add_argument('--extra-cache', default=None, help='Local cache for encoded extra clips')
+    ap.add_argument('--hidden', type=int, default=192)
+    ap.add_argument('--arch', choices=['mlp', 'basis', 'conv'], default='mlp')
+    ap.add_argument('--noise', type=float, default=0.03, help='Gaussian feature noise during training')
     ap.add_argument('--seed', type=int, default=20261226)
     args = ap.parse_args()
     configure_paths(args.open_raw, args.open_cache, args.work_dir)
+    configure_extra(args.extra_lossless_dir, args.extra_cache)
     os.makedirs(args.out, exist_ok=True)
     train_entries, val_entries, splits, man, val_open = build_data()
     mean, std = fit_scaler(train_entries)
     log('scaler done; feature dim', len(mean))
-    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag)
+    log('train entries', len(train_entries), 'val entries', len(val_entries))
+    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag, hidden=args.hidden, noise=args.noise, arch=args.arch)

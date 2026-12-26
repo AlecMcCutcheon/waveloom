@@ -11,7 +11,7 @@ TR.BAND_OF_BIN_T = torch.from_numpy(TR.BAND_OF_BIN)
 
 def load_model(path):
     ck = torch.load(path, map_location='cpu', weights_only=False)
-    m = TR.RuleNet(ck['in_dim'], n_bands=ck['n_bands'], hidden=128, dropout=0.0)
+    m = TR.make_arch(ck.get('arch', 'mlp'), ck['in_dim'], n_bands=ck['n_bands'], hidden=ck.get('hidden', 128), dropout=0.0)
     m.load_state_dict(ck['state_dict']); m.eval()
     return m, ck['mean'], ck['std'], ck
 

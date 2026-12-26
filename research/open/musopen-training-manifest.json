@@ -1,0 +1,1045 @@
+{
+ "collection": "Musopen Collection as FLAC",
+ "collection_url": "https://archive.org/details/MusopenCollectionAsFlac",
+ "license": "Public Domain Mark 1.0",
+ "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+ "clip_note": "First 60 s of each source FLAC, streamed from archive.org and re-encoded as FLAC for local training only. Audio is not tracked.",
+ "excluded_groups_note": "All tracks performed by Musopen Symphony or Musopen String Quartet were excluded from training because those groups appear in the held-out open corpus (12 tracks, initial and expansion).",
+ "tracks": [
+  {
+   "id": "m000",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-01-GoldbergVariationsBwv.988-Aria.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-01-GoldbergVariationsBwv.988-Aria.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-01-GoldbergVariationsBwv.988-Aria.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "bb62fa5fc4edfb6a449316a1ba2e8dae88205f3c1e470b10b51668f1dccac1fe",
+   "source_size_bytes": 13519283
+  },
+  {
+   "id": "m001",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-02-GoldbergVariationsBwv.988-Variation1.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-02-GoldbergVariationsBwv.988-Variation1.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-02-GoldbergVariationsBwv.988-Variation1.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "b379057da2a9f440b00f6b4c9760b13e5b6013bc4d840f0b96677e08b809cf60",
+   "source_size_bytes": 6273290
+  },
+  {
+   "id": "m002",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-03-GoldbergVariationsBwv.988-Variation2.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-03-GoldbergVariationsBwv.988-Variation2.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-03-GoldbergVariationsBwv.988-Variation2.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "fd987fbe15e87a000a88a62ffd19e82f98a9490d02793365ea19332a05cb675a",
+   "source_size_bytes": 4569446
+  },
+  {
+   "id": "m003",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-04-GoldbergVariationsBwv.988-Variation3.CanonOnTheUnison.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-04-GoldbergVariationsBwv.988-Variation3.CanonOnTheUnison.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-04-GoldbergVariationsBwv.988-Variation3.CanonOnTheUnison.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "ec8466b09315052751bf1a1bba911d9266d2b364c56c230009d4a5802401b1d3",
+   "source_size_bytes": 6053073
+  },
+  {
+   "id": "m004",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-05-GoldbergVariationsBwv.988-Variation4.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-05-GoldbergVariationsBwv.988-Variation4.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-05-GoldbergVariationsBwv.988-Variation4.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "34a98b103165f58a422dc599c134674bec4570d73b2669770e51ba1cf9c17995",
+   "source_size_bytes": 3015744
+  },
+  {
+   "id": "m005",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-06-GoldbergVariationsBwv.988-Variation5.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-06-GoldbergVariationsBwv.988-Variation5.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-06-GoldbergVariationsBwv.988-Variation5.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "60475f353c7dafc605771638f0377a92d08ed688a2235ede977e23e30addfa5a",
+   "source_size_bytes": 4745762
+  },
+  {
+   "id": "m006",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-07-GoldbergVariationsBwv.988-Variation6.CanonOnTheSecond.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-07-GoldbergVariationsBwv.988-Variation6.CanonOnTheSecond.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-07-GoldbergVariationsBwv.988-Variation6.CanonOnTheSecond.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "a4f8daf4533e4f08e9848ae0f63a6ad78e4b20b09c671b98751db1da367f482f",
+   "source_size_bytes": 3361539
+  },
+  {
+   "id": "m007",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-08-GoldbergVariationsBwv.988-Variation7.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-08-GoldbergVariationsBwv.988-Variation7.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-08-GoldbergVariationsBwv.988-Variation7.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "2cd99547a641282d55c0a0f22074ba250e9ef9e3c4ddeca20f70db21437bd49c",
+   "source_size_bytes": 7588122
+  },
+  {
+   "id": "m008",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-09-GoldbergVariationsBwv.988-Variation8.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-09-GoldbergVariationsBwv.988-Variation8.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-09-GoldbergVariationsBwv.988-Variation8.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "5b1eadc76c2986b4c44ef8cdd58b56af0cad62c3748be9fb20f5fbb2dfc71daf",
+   "source_size_bytes": 6109516
+  },
+  {
+   "id": "m009",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-10-GoldbergVariationsBwv.988-Variation9.CanonOnTheThird.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-10-GoldbergVariationsBwv.988-Variation9.CanonOnTheThird.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-10-GoldbergVariationsBwv.988-Variation9.CanonOnTheThird.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "01187959677812bb03ae448350e15c892c064af66aafe79cd2f113b5eeacf382",
+   "source_size_bytes": 5122474
+  },
+  {
+   "id": "m010",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-11-GoldbergVariationsBwv.988-Variation10.Fughetta.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-11-GoldbergVariationsBwv.988-Variation10.Fughetta.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-11-GoldbergVariationsBwv.988-Variation10.Fughetta.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "835acb3bbebcb32e2a7753931058d8997d2f28ee4f97267c0145b7668253c91c",
+   "source_size_bytes": 5843886
+  },
+  {
+   "id": "m011",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-12-GoldbergVariationsBwv.988-Variation11.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-12-GoldbergVariationsBwv.988-Variation11.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-12-GoldbergVariationsBwv.988-Variation11.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "fc7b5876366a261f3f1a8ed9df87f93c44318735a9ea84eab53df56ed3aa8d6a",
+   "source_size_bytes": 5501269
+  },
+  {
+   "id": "m012",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-13-GoldbergVariationsBwv.988-Variation12.CanonOnTheFourth.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-13-GoldbergVariationsBwv.988-Variation12.CanonOnTheFourth.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-13-GoldbergVariationsBwv.988-Variation12.CanonOnTheFourth.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "47cc56605f09b851fd8f800bef568ac6dafc765674479848a5da960300e97e9d",
+   "source_size_bytes": 7961873
+  },
+  {
+   "id": "m013",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-14-GoldbergVariationsBwv.988-Variation13.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-14-GoldbergVariationsBwv.988-Variation13.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-14-GoldbergVariationsBwv.988-Variation13.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "edd6e2355323df10561fd2d7f3aac7f5baac4c91f9432d3cc018a12f46ccc198",
+   "source_size_bytes": 14125815
+  },
+  {
+   "id": "m014",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-15-GoldbergVariationsBwv.988-Variation14.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-15-GoldbergVariationsBwv.988-Variation14.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-15-GoldbergVariationsBwv.988-Variation14.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "ef2e9f2b91cf6f304073247fe4aa232dceaa9864c86564ed3e76e483eff62986",
+   "source_size_bytes": 8003048
+  },
+  {
+   "id": "m015",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-16-GoldbergVariationsBwv.988-Variation15.CanonOnTheFifth.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-16-GoldbergVariationsBwv.988-Variation15.CanonOnTheFifth.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-16-GoldbergVariationsBwv.988-Variation15.CanonOnTheFifth.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "f2a4bc535d296f019c3f10d487ac61dfb6fa73ddcdfd3e84af5da17b81f6892a",
+   "source_size_bytes": 12733953
+  },
+  {
+   "id": "m016",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-17-GoldbergVariationsBwv.988-Variation16.Overture.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-17-GoldbergVariationsBwv.988-Variation16.Overture.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-17-GoldbergVariationsBwv.988-Variation16.Overture.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "5559ee47d07749d6cbd2484468d1e1fb1984b429a3e81f7a2e494f9692231916",
+   "source_size_bytes": 6501964
+  },
+  {
+   "id": "m017",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-18-GoldbergVariationsBwv.988-Variation17.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-18-GoldbergVariationsBwv.988-Variation17.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-18-GoldbergVariationsBwv.988-Variation17.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "52c600b2cbed371dfbc83f3d105a73b29408babf268ff3a5ba64638b98e58716",
+   "source_size_bytes": 5581570
+  },
+  {
+   "id": "m018",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-19-GoldbergVariationsBwv.988-Variation18.CanonOnTheSixth.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-19-GoldbergVariationsBwv.988-Variation18.CanonOnTheSixth.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-19-GoldbergVariationsBwv.988-Variation18.CanonOnTheSixth.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "bb1820bd9118aa1d34c80ee5d6ebcbccb1107c79e1c0c91c920f751318c685fe",
+   "source_size_bytes": 4245288
+  },
+  {
+   "id": "m019",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-20-GoldbergVariationsBwv.988-Variation19.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-20-GoldbergVariationsBwv.988-Variation19.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-20-GoldbergVariationsBwv.988-Variation19.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "c981ba2c3b522848ddd6aa27382e48015c26d60c3d96c351d0f93ee161bde8b7",
+   "source_size_bytes": 3689944
+  },
+  {
+   "id": "m020",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-21-GoldbergVariationsBwv.988-Variation20.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-21-GoldbergVariationsBwv.988-Variation20.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-21-GoldbergVariationsBwv.988-Variation20.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "1e18605592020e240746996de296bc7ef9d9f6bee66b41fdca34d2a2883094b4",
+   "source_size_bytes": 6867248
+  },
+  {
+   "id": "m021",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-22-GoldbergVariationsBwv.988-Variation21.CanonOnTheSeventh.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-22-GoldbergVariationsBwv.988-Variation21.CanonOnTheSeventh.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-22-GoldbergVariationsBwv.988-Variation21.CanonOnTheSeventh.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "2ded65d490cefb569e21dd0bdf6d34cbd099335ece251dc91da953b327647323",
+   "source_size_bytes": 5156464
+  },
+  {
+   "id": "m022",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-23-GoldbergVariationsBwv.988-Variation22.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-23-GoldbergVariationsBwv.988-Variation22.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-23-GoldbergVariationsBwv.988-Variation22.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "b5b72fe8ee22d8aaec51328652ecc952b66fd43a9bd9695ccce7efc69cbca0c0",
+   "source_size_bytes": 5079882
+  },
+  {
+   "id": "m023",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-24-GoldbergVariationsBwv.988-Variation23.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-24-GoldbergVariationsBwv.988-Variation23.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-24-GoldbergVariationsBwv.988-Variation23.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "fdc41b5bc8c5781f9dbf66f21772d66bc1feb8b8378b7837f633ec70b5ff7df9",
+   "source_size_bytes": 6970521
+  },
+  {
+   "id": "m024",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-25-GoldbergVariationsBwv.988-Variation24.CanonOnTheOctave.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-25-GoldbergVariationsBwv.988-Variation24.CanonOnTheOctave.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-25-GoldbergVariationsBwv.988-Variation24.CanonOnTheOctave.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "fa840de3725215d36e2bd5a05f09539ef08bb75767afc3136eaffb534ea5359c",
+   "source_size_bytes": 8372759
+  },
+  {
+   "id": "m025",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-26-GoldbergVariationsBwv.988-Variation25.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-26-GoldbergVariationsBwv.988-Variation25.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-26-GoldbergVariationsBwv.988-Variation25.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "ce018cb376bbf2c68271a440beabdcf392d0f36f4d284b7369fdc8839c0139d4",
+   "source_size_bytes": 17916122
+  },
+  {
+   "id": "m026",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-27-GoldbergVariationsBwv.988-Variation26.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-27-GoldbergVariationsBwv.988-Variation26.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-27-GoldbergVariationsBwv.988-Variation26.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "f0526931b31a15f0726f1baf64a1760cde43c0aec28c8fecacb9971bc161fb85",
+   "source_size_bytes": 7370923
+  },
+  {
+   "id": "m027",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-28-GoldbergVariationsBwv.988-Variation27.CanonOnTheNinth.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-28-GoldbergVariationsBwv.988-Variation27.CanonOnTheNinth.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-28-GoldbergVariationsBwv.988-Variation27.CanonOnTheNinth.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "9fe4b6c0a778cf9bd1ca9cd5059e365f720a6ac5f3915fdd13b965fc33f7cbe0",
+   "source_size_bytes": 5432743
+  },
+  {
+   "id": "m028",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-29-GoldbergVariationsBwv.988-Variation28.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-29-GoldbergVariationsBwv.988-Variation28.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-29-GoldbergVariationsBwv.988-Variation28.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "87925fe0b6aab71cb3d045ca224b02c52a754cd46d49aac0797b1dee5f299522",
+   "source_size_bytes": 7355796
+  },
+  {
+   "id": "m029",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-30-GoldbergVariationsBwv.988-Variation29.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-30-GoldbergVariationsBwv.988-Variation29.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-30-GoldbergVariationsBwv.988-Variation29.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "5b9c79f6ecb84d2745f2ab02cc60ff6b990825f36c3afec82dc7afe809c8ce56",
+   "source_size_bytes": 7877807
+  },
+  {
+   "id": "m030",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-31-GoldbergVariationsBwv.988-Variation30.Quodlibet.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-31-GoldbergVariationsBwv.988-Variation30.Quodlibet.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-31-GoldbergVariationsBwv.988-Variation30.Quodlibet.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "9a2aef35e44073630df6acfdc7e12141d9bd06796acb13280647f5c347c259d9",
+   "source_size_bytes": 6102617
+  },
+  {
+   "id": "m031",
+   "source_file": "Bach_GoldbergVariations/JohannSebastianBach-32-GoldbergVariationsBwv.988-AriaDaCapo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Bach_GoldbergVariations/JohannSebastianBach-32-GoldbergVariationsBwv.988-AriaDaCapo.flac",
+   "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-32-GoldbergVariationsBwv.988-AriaDaCapo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "0899163f660dd8187f2dd1c9d49446e6a834be1c256d50dbe03b2efe5da870fc",
+   "source_size_bytes": 13085948
+  },
+  {
+   "id": "m032",
+   "source_file": "Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.flac",
+   "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "8e868996070c76a2c6b05a43387eda44ab7bd095f3941f6c45488c081b88e835",
+   "source_size_bytes": 159115806
+  },
+  {
+   "id": "m033",
+   "source_file": "Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.flac",
+   "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "7a7ae7eeb0464c30ac058f78dc65e1a96a31c99915eb493881e6f6e7622d6655",
+   "source_size_bytes": 150441484
+  },
+  {
+   "id": "m034",
+   "source_file": "Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.flac",
+   "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "85d300acd74b79528cb4b8d0e4f2b4bd6f6be91721becd8650c0524452e47372",
+   "source_size_bytes": 56950797
+  },
+  {
+   "id": "m035",
+   "source_file": "Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_SymphonyNo.3Eroica/LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.flac",
+   "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "de778614a7e3d0f6c4146977b38127e4b5eaf9a25b2d55333ac0e03ba5cfd7b5",
+   "source_size_bytes": 121351486
+  },
+  {
+   "id": "m036",
+   "source_file": "Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-01-AllegroModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-01-AllegroModerato.flac",
+   "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-01-AllegroModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "2652c87b7be1a73e20ff698f455214f145a702acc8caa1430d235c6b536b7a0b",
+   "source_size_bytes": 90242936
+  },
+  {
+   "id": "m037",
+   "source_file": "Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-02-ScherzoAllegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-02-ScherzoAllegro.flac",
+   "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-02-ScherzoAllegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "8d90a6de4bfb1ef62e12f363e4ac6b94e43e6ab181728c38681aca1409941e65",
+   "source_size_bytes": 55826382
+  },
+  {
+   "id": "m038",
+   "source_file": "Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-03-NocturneAndante.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-03-NocturneAndante.flac",
+   "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-03-NocturneAndante.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "4dbfa964f8dee83d795a903d89a9cb0ff3ec91056a5e733b3c8fd9cdbf5a9d5c",
+   "source_size_bytes": 89501570
+  },
+  {
+   "id": "m039",
+   "source_file": "Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-04-FinaleAndante-Vivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Borodin_StringQuartetNo.2inDMajor/AlexanderBorodin-StringQuartetNo.2InDMajor-04-FinaleAndante-Vivace.flac",
+   "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-04-FinaleAndante-Vivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "a2d4ce83f7b263d17e8bc6b5631d9cad9c0bd8beae1be5747270e0b00b156303",
+   "source_size_bytes": 70025343
+  },
+  {
+   "id": "m040",
+   "source_file": "Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-01-UnPocoSostenuto-Allegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-01-UnPocoSostenuto-Allegro.flac",
+   "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-01-UnPocoSostenuto-Allegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "a335764098a09c890e059d93b3448241089a8f252b90f52eff27619bbb012ee8",
+   "source_size_bytes": 140673511
+  },
+  {
+   "id": "m041",
+   "source_file": "Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-02-AndanteSostenuto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-02-AndanteSostenuto.flac",
+   "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-02-AndanteSostenuto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "25d0ae47994d1170c52d1f186199205a0fa6484a83606bb44936d72a48a1ed9e",
+   "source_size_bytes": 78251360
+  },
+  {
+   "id": "m042",
+   "source_file": "Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-03-UnPocoAllegrettoEGrazioso.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-03-UnPocoAllegrettoEGrazioso.flac",
+   "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-03-UnPocoAllegrettoEGrazioso.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "1906541d8988ffb37797c405c7fe0b925232f4365c63aa60fd74069bb1264570",
+   "source_size_bytes": 46687877
+  },
+  {
+   "id": "m043",
+   "source_file": "Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-04-Adagio-PiAndante-AllegroNonTroppoMaConBrio.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.1inCMinor/JohannesBrahms-SymphonyNo.1InCMinorOp.68-04-Adagio-PiAndante-AllegroNonTroppoMaConBrio.flac",
+   "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-04-Adagio-PiAndante-AllegroNonTroppoMaConBrio.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "60789b1e02000fc5d84c56537787aeff38f71ca39110101d82933afc7a8357bc",
+   "source_size_bytes": 166468316
+  },
+  {
+   "id": "m044",
+   "source_file": "Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-01-AllegroNonTroppo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-01-AllegroNonTroppo.flac",
+   "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-01-AllegroNonTroppo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "7919f63e737a065e1e4da43bbfcfd5ff7cc2a2e95cf2245d06cd20a646d051e2",
+   "source_size_bytes": 158019140
+  },
+  {
+   "id": "m045",
+   "source_file": "Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-02-AdagioNonToppo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-02-AdagioNonToppo.flac",
+   "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-02-AdagioNonToppo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "ec82f187c1200e72ffac403cf4cf26f7e054e8e1be66ed77d5df724c7cc3ab56",
+   "source_size_bytes": 87241267
+  },
+  {
+   "id": "m046",
+   "source_file": "Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake1.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake1.flac",
+   "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake1.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "4e19782fa5d4225f4dbd435e616666bb9c3ad4aa5829da99f8ca6182d35afe11",
+   "source_size_bytes": 43769872
+  },
+  {
+   "id": "m047",
+   "source_file": "Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake2.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake2.flac",
+   "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake2.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "8f175beeb0bf2fd8d8f4bb4041d983f8b49d6f2baab0494984fbb969714df938",
+   "source_size_bytes": 43551290
+  },
+  {
+   "id": "m048",
+   "source_file": "Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-04-AllegroConSpirito.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.2inDMajor/JohannesBrahms-SymphonyNo.2InDMajorOp.73-04-AllegroConSpirito.flac",
+   "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-04-AllegroConSpirito.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "1623d41cd2d523ccf328fe9923de2b12d54daf849b31b9d2d0ab4f11bf10aa2a",
+   "source_size_bytes": 96974400
+  },
+  {
+   "id": "m049",
+   "source_file": "Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-01-AllegroConBrio.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-01-AllegroConBrio.flac",
+   "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-01-AllegroConBrio.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "84edace7bdc5a108a2f40a69ecda234101256453aae2ef07f5f078ff7f96652b",
+   "source_size_bytes": 93111879
+  },
+  {
+   "id": "m050",
+   "source_file": "Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-02-Andante.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-02-Andante.flac",
+   "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-02-Andante.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "3e2ba9ffff437e4505c5086304e3f7d80dc51db949c3f74421244229449590c3",
+   "source_size_bytes": 74458296
+  },
+  {
+   "id": "m051",
+   "source_file": "Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-03-PocoAllegretto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-03-PocoAllegretto.flac",
+   "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-03-PocoAllegretto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "e7fb73963163e733b7a5a5b85296db6a07bf47ae33736e23f75e1b4a1ac0be6b",
+   "source_size_bytes": 52705826
+  },
+  {
+   "id": "m052",
+   "source_file": "Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-04-Allegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.3inFMajor/JohannesBrahms-SymphonyNo.3InFMajorOp.90-04-Allegro.flac",
+   "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-04-Allegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "2adabfba3d6b9d9e81d3f9b9298454dedb98f2a975375a213966232238822063",
+   "source_size_bytes": 91371893
+  },
+  {
+   "id": "m053",
+   "source_file": "Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-01-AllegroNonTroppo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-01-AllegroNonTroppo.flac",
+   "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-01-AllegroNonTroppo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "bf9d3a9a51b70f53cf5a8551aef862fae31efbb8a9ee889fad481f92e5271ef4",
+   "source_size_bytes": 125892314
+  },
+  {
+   "id": "m054",
+   "source_file": "Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-02-AndanteModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-02-AndanteModerato.flac",
+   "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-02-AndanteModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "c84078090798b0f8473a4ab80b76de04efd49873f41e07fa9649148810d0f393",
+   "source_size_bytes": 103707971
+  },
+  {
+   "id": "m055",
+   "source_file": "Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-03-AllegroGiocoso.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-03-AllegroGiocoso.flac",
+   "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-03-AllegroGiocoso.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "c933dbd1c442ddc59ec742d35dd4ef92dbfd7081dc32cd56b1d9590db9121390",
+   "source_size_bytes": 63381927
+  },
+  {
+   "id": "m056",
+   "source_file": "Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-04-AllegroEnergicoEPassionato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_SymphonyNo.4inEMinor/JohannesBrahms-SymphonyNo.4InEMinorOp.98-04-AllegroEnergicoEPassionato.flac",
+   "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-04-AllegroEnergicoEPassionato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "e6871e0200623072ba7743e0e282c30a782fdb3c5d7c60414cc2dbf1a1b26db8",
+   "source_size_bytes": 107058979
+  },
+  {
+   "id": "m057",
+   "source_file": "Brahms_TragicOverture/JohannesBrahms-TragicOverture.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Brahms_TragicOverture/JohannesBrahms-TragicOverture.flac",
+   "clip_file": "Brahms_TragicOverture__JohannesBrahms-TragicOverture.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "384d16938ab60acd69c6a26988de0247664e2d3eb21c1ed6cec1ea9f46299e10",
+   "source_size_bytes": 134270870
+  },
+  {
+   "id": "m058",
+   "source_file": "Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-01-AllegroMaNonTroppo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-01-AllegroMaNonTroppo.flac",
+   "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-01-AllegroMaNonTroppo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "6d2ef75c7083fc2a968b9e17a81c6eed0dc35323a3753aaacf790e3cf562a6de",
+   "source_size_bytes": 109185802
+  },
+  {
+   "id": "m059",
+   "source_file": "Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-02-Dumka.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-02-Dumka.flac",
+   "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-02-Dumka.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "f364836758b4f7161ed2928f0daf341c4d54c2f35fc1c08e0260a48d4cfb1047",
+   "source_size_bytes": 73182454
+  },
+  {
+   "id": "m060",
+   "source_file": "Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-03-Romanza.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-03-Romanza.flac",
+   "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-03-Romanza.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "b95c202e381ef5719da19deb69aca0643249fe05e4b56beedb73def5adecb130",
+   "source_size_bytes": 56985407
+  },
+  {
+   "id": "m061",
+   "source_file": "Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-04-FinaleAllegroAssai.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Dvorak_StringQuartetNo.10inEFlatOp.51/AntonnDvorak-StringQuartetNo.10InEFlatOp.51-04-FinaleAllegroAssai.flac",
+   "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-04-FinaleAllegroAssai.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "6ca2c50b6be5d946b51f2f7695558a6bf3c475e1a31e5f55a92dab25dc9b4969",
+   "source_size_bytes": 70820388
+  },
+  {
+   "id": "m062",
+   "source_file": "Mendelssohn_Hebrides/FelixMendelssohn-HebridesOvertureFingalsCave.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_Hebrides/FelixMendelssohn-HebridesOvertureFingalsCave.flac",
+   "clip_file": "Mendelssohn_Hebrides__FelixMendelssohn-HebridesOvertureFingalsCave.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "dfa7c50ba80550352605cf81b76d1e0827a6507abefc1abfd443ead4372c54b5",
+   "source_size_bytes": 104081780
+  },
+  {
+   "id": "m063",
+   "source_file": "Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-01-AllegroVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-01-AllegroVivace.flac",
+   "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-01-AllegroVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "eacaf6be5c4c8e5bb8e5dbed7ceffa4d9f00aa77ef7c76b37a15f5b13f284f9d",
+   "source_size_bytes": 73828214
+  },
+  {
+   "id": "m064",
+   "source_file": "Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-02-AndanteConMoto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-02-AndanteConMoto.flac",
+   "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-02-AndanteConMoto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "925bd7c2acb4195e803b94362a1d09294fa35e41cf42c69c414303d993d851e0",
+   "source_size_bytes": 51532576
+  },
+  {
+   "id": "m065",
+   "source_file": "Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-03-ConMotoModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-03-ConMotoModerato.flac",
+   "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-03-ConMotoModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "f6381a8656dd049efe71d46dc5c010d56c278d2424cd858eb429549313a4c5a6",
+   "source_size_bytes": 65043430
+  },
+  {
+   "id": "m066",
+   "source_file": "Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-04-Saltarellopresto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ItalianSymphony/FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-04-Saltarellopresto.flac",
+   "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-04-Saltarellopresto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "dd1e095a1886832baaa3c4a63388b787c9f600151f671ab03dfd9c41e4c5b1ac",
+   "source_size_bytes": 57948023
+  },
+  {
+   "id": "m067",
+   "source_file": "Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-01-AndanteConMoto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-01-AndanteConMoto.flac",
+   "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-01-AndanteConMoto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "d846e1716093a6c09165d04c23877bcab29b6db84e6debf6c3f9cfb7483297a3",
+   "source_size_bytes": 127834276
+  },
+  {
+   "id": "m068",
+   "source_file": "Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-02-VivaceNonTroppo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-02-VivaceNonTroppo.flac",
+   "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-02-VivaceNonTroppo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "6cdecff248180b59b4d38d142d5da77d3381584b71046e06a274fa5888d3c4bb",
+   "source_size_bytes": 38319188
+  },
+  {
+   "id": "m069",
+   "source_file": "Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-03-Adagio.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-03-Adagio.flac",
+   "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-03-Adagio.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "e413d063c53d637cb4d74655452a6ef14791aaf544930b935733614fba4be5a5",
+   "source_size_bytes": 82606968
+  },
+  {
+   "id": "m070",
+   "source_file": "Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-04-AllegroVivacissimo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_ScottishSymphony/FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-04-AllegroVivacissimo.flac",
+   "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-04-AllegroVivacissimo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "8bbb52b75e33c792915eaedd4c8ceded78847cc5928d62b639a9f78d755ce793",
+   "source_size_bytes": 105883052
+  },
+  {
+   "id": "m071",
+   "source_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-01-AllegroVivaceAssai.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-01-AllegroVivaceAssai.flac",
+   "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-01-AllegroVivaceAssai.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "104c6ef4dde09b93e7c37d7eab358fc934bdbed021d1e5737151e64d54e88165",
+   "source_size_bytes": 76738307
+  },
+  {
+   "id": "m072",
+   "source_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-02-AllegroAssai.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-02-AllegroAssai.flac",
+   "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-02-AllegroAssai.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "7e88533b901d5b9b92912c3fe9cdbb518cc31ce6780c7728f10c734515326d06",
+   "source_size_bytes": 48120299
+  },
+  {
+   "id": "m073",
+   "source_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-03-Adagio.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-03-Adagio.flac",
+   "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-03-Adagio.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "bfd15839138d35421b4f4ba9265f93d916441a66eb11c8a4b3a7ba70d743ccf0",
+   "source_size_bytes": 77347176
+  },
+  {
+   "id": "m074",
+   "source_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-04-Fuga.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mendelssohn_StringQuartetNo.6inFMinorOp.80/FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-04-Fuga.flac",
+   "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-04-Fuga.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "7e01fa552587a9162363ae2290d79bf3df7d422ca208fc186155cc31f1e81eba",
+   "source_size_bytes": 62990665
+  },
+  {
+   "id": "m075",
+   "source_file": "Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-01-AllegroModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-01-AllegroModerato.flac",
+   "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-01-AllegroModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "9ffe7bebe2e4107fbcda87ce7ef56d52ff648d71b6cd2a808e1fe118293404dd",
+   "source_size_bytes": 71122696
+  },
+  {
+   "id": "m076",
+   "source_file": "Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-02-Andante.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-02-Andante.flac",
+   "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-02-Andante.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "a6747d082ba5a459e6c67f2d53e37a96b5e1456a04bf4ab3e90a487189c28b13",
+   "source_size_bytes": 45814596
+  },
+  {
+   "id": "m077",
+   "source_file": "Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-03-Minuetto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-03-Minuetto.flac",
+   "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-03-Minuetto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "ae5d3b06931f8fa02ffa22651c15e02243706f14d7d6c87b97276a04b392c4d2",
+   "source_size_bytes": 38277849
+  },
+  {
+   "id": "m078",
+   "source_file": "Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-04-AllegroMaNonTroppo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.15inDMinorK421/WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-04-AllegroMaNonTroppo.flac",
+   "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-04-AllegroMaNonTroppo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "5acda63baac5139bd8983fe78d16a012b4e03a1917213f3f7978a3b89f611af9",
+   "source_size_bytes": 60886240
+  },
+  {
+   "id": "m079",
+   "source_file": "Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-01-AdagioAllegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-01-AdagioAllegro.flac",
+   "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-01-AdagioAllegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "edda5670ef018665c87453a1b577c1de7e92730cb534403384be417d509fb47b",
+   "source_size_bytes": 83398705
+  },
+  {
+   "id": "m080",
+   "source_file": "Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-02-AndanteCantabile.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-02-AndanteCantabile.flac",
+   "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-02-AndanteCantabile.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "bca52bc1a1bebca4be858730ca013a2167b2fc7228669f61006d2a6a1c8232a8",
+   "source_size_bytes": 72104295
+  },
+  {
+   "id": "m081",
+   "source_file": "Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-03-MinuettoAllegretto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-03-MinuettoAllegretto.flac",
+   "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-03-MinuettoAllegretto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "e346659ba909bf0524a96cbc793a7b6ff0a62905f98d73996e797d9d52e1b3b3",
+   "source_size_bytes": 51487779
+  },
+  {
+   "id": "m082",
+   "source_file": "Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-04-AllegroVolto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Mozart_StringQuartetNo.19inCMajorK465/WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-04-AllegroVolto.flac",
+   "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-04-AllegroVolto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "3342d8da4b63972b882e100594abf1e8831023a3bd27b384a6e74c74d9ef2f77",
+   "source_size_bytes": 56831055
+  },
+  {
+   "id": "m083",
+   "source_file": "Rimsky-Korsakov_RussianOverture/NikolaiRimsky-korsakov-RussianEasterFestivalOvertureOp.36.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Rimsky-Korsakov_RussianOverture/NikolaiRimsky-korsakov-RussianEasterFestivalOvertureOp.36.flac",
+   "clip_file": "Rimsky-Korsakov_RussianOverture__NikolaiRimsky-korsakov-RussianEasterFestivalOvertureOp.36.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "4f2dcb95cae4c4223c4aa91e8a950950e49a254e8452f13cfd6b3836ff412834",
+   "source_size_bytes": 162994552
+  },
+  {
+   "id": "m084",
+   "source_file": "Schubert_SonataInAMajorD.664/FranzSchubert-SonataInAMajorD.664-01-AllegroModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMajorD.664/FranzSchubert-SonataInAMajorD.664-01-AllegroModerato.flac",
+   "clip_file": "Schubert_SonataInAMajorD.664__FranzSchubert-SonataInAMajorD.664-01-AllegroModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "fceb76dcab36eef05aa208635df79f54f3afadcf0efce2b04a803bcc09a16c83",
+   "source_size_bytes": 26756850
+  },
+  {
+   "id": "m085",
+   "source_file": "Schubert_SonataInAMajorD.664/FranzSchubert-SonataInAMajorD.664-02-Andante.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMajorD.664/FranzSchubert-SonataInAMajorD.664-02-Andante.flac",
+   "clip_file": "Schubert_SonataInAMajorD.664__FranzSchubert-SonataInAMajorD.664-02-Andante.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "8585e15c6cc0cfda19508acb49d860d5da924d4f7686adfb0fa2df2ab46c1e15",
+   "source_size_bytes": 15055413
+  },
+  {
+   "id": "m086",
+   "source_file": "Schubert_SonataInAMajorD.664/FranzSchubert-SonataInAMajorD.664-03-Allegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMajorD.664/FranzSchubert-SonataInAMajorD.664-03-Allegro.flac",
+   "clip_file": "Schubert_SonataInAMajorD.664__FranzSchubert-SonataInAMajorD.664-03-Allegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "c8286a91f7f58d3795b32fe16d7e768787f9af1874d423595e3182e61781a914",
+   "source_size_bytes": 21142011
+  },
+  {
+   "id": "m087",
+   "source_file": "Schubert_SonataInAMinorD.784/FranzSchubert-SonataInAMinorD.784-01-AllegroGiusto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.784/FranzSchubert-SonataInAMinorD.784-01-AllegroGiusto.flac",
+   "clip_file": "Schubert_SonataInAMinorD.784__FranzSchubert-SonataInAMinorD.784-01-AllegroGiusto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "a8a74c7ea4e0e0dbd45d55ebf3323de83c2bab3e26a1d95d5ca2cd4d9d434cd1",
+   "source_size_bytes": 30391918
+  },
+  {
+   "id": "m088",
+   "source_file": "Schubert_SonataInAMinorD.784/FranzSchubert-SonataInAMinorD.784-02-Andante.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.784/FranzSchubert-SonataInAMinorD.784-02-Andante.flac",
+   "clip_file": "Schubert_SonataInAMinorD.784__FranzSchubert-SonataInAMinorD.784-02-Andante.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "420815239232c611787c9192be7065e4caaa18816a802947e0a21ec09657bf87",
+   "source_size_bytes": 12222732
+  },
+  {
+   "id": "m089",
+   "source_file": "Schubert_SonataInAMinorD.784/FranzSchubert-SonataInAMinorD.784-03-AllegroVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.784/FranzSchubert-SonataInAMinorD.784-03-AllegroVivace.flac",
+   "clip_file": "Schubert_SonataInAMinorD.784__FranzSchubert-SonataInAMinorD.784-03-AllegroVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "0506fbd0a1f8ee9980683ba8bf94fa4c05091304e2ff4b1a96c1a7c0a223407a",
+   "source_size_bytes": 22322128
+  },
+  {
+   "id": "m090",
+   "source_file": "Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-01-Moderato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-01-Moderato.flac",
+   "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-01-Moderato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "699f39af37b03241e69b6b2cdff1b0f3f0d168075df34d8337134398332c58fc",
+   "source_size_bytes": 37249111
+  },
+  {
+   "id": "m091",
+   "source_file": "Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-02-AndantePocoMosso.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-02-AndantePocoMosso.flac",
+   "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-02-AndantePocoMosso.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "b31553f4cdaf01a37b5e39f105b60f728078bcf953efe310d3cd076e7d1e940d",
+   "source_size_bytes": 41670217
+  },
+  {
+   "id": "m092",
+   "source_file": "Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-03-Scherzo.AllegroVivace-Trio.UnPocoPiuLento.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-03-Scherzo.AllegroVivace-Trio.UnPocoPiuLento.flac",
+   "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-03-Scherzo.AllegroVivace-Trio.UnPocoPiuLento.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "37ab4be34be82d14866445800eef5ea831d01e9fd02f3c5e3fe53736be309da9",
+   "source_size_bytes": 24853042
+  },
+  {
+   "id": "m093",
+   "source_file": "Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-04-Rondo.AllegroVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.845/FranzSchubert-SonataInAMinorD.845-04-Rondo.AllegroVivace.flac",
+   "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-04-Rondo.AllegroVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "d5aac4a6ba3f548f1a96debc5a0a6285986c8c88be9395bb09340ac8b8a9e93f",
+   "source_size_bytes": 21014756
+  },
+  {
+   "id": "m094",
+   "source_file": "Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-01-Allegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-01-Allegro.flac",
+   "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-01-Allegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "2672701220027e652a63be90c16c705f30ff1597045fd9ae00d67f12a9982d82",
+   "source_size_bytes": 41196743
+  },
+  {
+   "id": "m095",
+   "source_file": "Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-02-Andantino.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-02-Andantino.flac",
+   "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-02-Andantino.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "987e2cebca4fe531bf32b980a508550af4a3df13de2a1ec10fb7cd5983752399",
+   "source_size_bytes": 29286217
+  },
+  {
+   "id": "m096",
+   "source_file": "Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-03-Scherzo.AllegroVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-03-Scherzo.AllegroVivace.flac",
+   "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-03-Scherzo.AllegroVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "b4f88e528f965b4d4afa3c7bd4903e155f5cf7c545d24c71137f2d4475b2ed18",
+   "source_size_bytes": 19098848
+  },
+  {
+   "id": "m097",
+   "source_file": "Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-04-Rondo.Allegretto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInAMinorD.959/FranzSchubert-SonataInAMinorD.959-04-Rondo.Allegretto.flac",
+   "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-04-Rondo.Allegretto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "028cfc42bad8e59c969beeb1773da1a954c7cc7c6076e276121f0c5ab6c625a6",
+   "source_size_bytes": 44612440
+  },
+  {
+   "id": "m098",
+   "source_file": "Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-01-Allegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-01-Allegro.flac",
+   "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-01-Allegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "af7c5cc9dcbd3d22e008cbcc7c1b2c0e59815b4bf9907ffc54db61cf910492bc",
+   "source_size_bytes": 40766329
+  },
+  {
+   "id": "m099",
+   "source_file": "Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-02-Adagio.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-02-Adagio.flac",
+   "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-02-Adagio.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "e8744410c4b4085dd8a95207fa4d1779706313cb10865a99c874ff47b7282fb8",
+   "source_size_bytes": 23477591
+  },
+  {
+   "id": "m100",
+   "source_file": "Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-03-MenuettoAllegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-03-MenuettoAllegro.flac",
+   "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-03-MenuettoAllegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "8e63e33eb5694f2ca8bad4471a25f410f3feb27788faa5d66d5543c9befd1f79",
+   "source_size_bytes": 10805637
+  },
+  {
+   "id": "m101",
+   "source_file": "Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-04-Allegro.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInCMinorD.958/FranzSchubert-SonataInCMinorD.958-04-Allegro.flac",
+   "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-04-Allegro.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "8756faaa0164b160914e1727ef632fbd36c6109f1f36b0518f362b55508c34e8",
+   "source_size_bytes": 39817784
+  },
+  {
+   "id": "m102",
+   "source_file": "Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-01-AllegroVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-01-AllegroVivace.flac",
+   "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-01-AllegroVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "1079f1beff7ea660a4307f8c0b68a08fea091c90bda387df638cab448308a7d4",
+   "source_size_bytes": 34342244
+  },
+  {
+   "id": "m103",
+   "source_file": "Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-02-ConMoto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-02-ConMoto.flac",
+   "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-02-ConMoto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "5e819ef559f1739e0233b29eb199f9b1afb02180e4adf94013fc0437beb34a1b",
+   "source_size_bytes": 35537786
+  },
+  {
+   "id": "m104",
+   "source_file": "Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-03-Scherzo.AllegroVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-03-Scherzo.AllegroVivace.flac",
+   "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-03-Scherzo.AllegroVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "6bde5d92238f977b739a8a2ba7462431b6e64f6b93bd5b8075a044aa38c619db",
+   "source_size_bytes": 33279299
+  },
+  {
+   "id": "m105",
+   "source_file": "Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-04-Rondo.AllegroModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInDMajorD.850/FranzSchubert-SonataInDMajorD.850-04-Rondo.AllegroModerato.flac",
+   "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-04-Rondo.AllegroModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "e1a25ba7086e172328888046278a03fab6c4a3a1ffb17916eeebd0940667679b",
+   "source_size_bytes": 28096432
+  },
+  {
+   "id": "m106",
+   "source_file": "Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-01-AllegroModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-01-AllegroModerato.flac",
+   "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-01-AllegroModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "2707648c843ae8d64cd4ee612a7bed4e44fc129a01aec9cfdfdd7641740dfad9",
+   "source_size_bytes": 35882878
+  },
+  {
+   "id": "m107",
+   "source_file": "Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-02-AndanteMolto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-02-AndanteMolto.flac",
+   "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-02-AndanteMolto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "2826c9a7ea64ff683cb4133704f9c8be7d0c9f095a23d1b57cd97394471a7fca",
+   "source_size_bytes": 20534028
+  },
+  {
+   "id": "m108",
+   "source_file": "Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-03-MenuettoAllegretto.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-03-MenuettoAllegretto.flac",
+   "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-03-MenuettoAllegretto.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "cfd6103005fbd858546b2ffc8c1443dc02ebf0a4f65698edfcf1fb8092f1464c",
+   "source_size_bytes": 15019468
+  },
+  {
+   "id": "m109",
+   "source_file": "Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-04-AllegroModerato.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Schubert_SonataInEFlatMajorD.568/FranzSchubert-SonataInEFlatMajorD.568-04-AllegroModerato.flac",
+   "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-04-AllegroModerato.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "d106e44e9c209555f2d385a4cc01257cc963c8e9cb100631beb103695123430d",
+   "source_size_bytes": 27591115
+  },
+  {
+   "id": "m110",
+   "source_file": "Suk_Meditation/JosefSuk-Meditation.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Suk_Meditation/JosefSuk-Meditation.flac",
+   "clip_file": "Suk_Meditation__JosefSuk-Meditation.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "583ae712eb81603e3d61ec2b86e06ade4c445aff660607765ce29fdde3f89671",
+   "source_size_bytes": 65797149
+  },
+  {
+   "id": "m111",
+   "source_file": "Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-01-AdagioAllegroNonTroppo.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-01-AdagioAllegroNonTroppo.flac",
+   "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-01-AdagioAllegroNonTroppo.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "1be2fa54653927ed48baa26780ccaad1c284156b1ec1035e68efdc302f4e356a",
+   "source_size_bytes": 147106209
+  },
+  {
+   "id": "m112",
+   "source_file": "Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-02-AllegroConGracia.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-02-AllegroConGracia.flac",
+   "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-02-AllegroConGracia.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "41daa41a11d878535a7633a2f3530f6250ec233314bcb55d9ebdd6e5e8cf6f28",
+   "source_size_bytes": 72084637
+  },
+  {
+   "id": "m113",
+   "source_file": "Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-03-AllegroMoltoVivace.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-03-AllegroMoltoVivace.flac",
+   "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-03-AllegroMoltoVivace.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "ad157018e104126e89bd45ec8dd404fd056eb71ef547b40b0e7de38ba5e12c01",
+   "source_size_bytes": 90689821
+  },
+  {
+   "id": "m114",
+   "source_file": "Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-04-FinaleAdagioLamentoso.flac",
+   "source_url": "https://archive.org/download/MusopenCollectionAsFlac/Tchaikovsky_SymphonyPathetique/PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-04-FinaleAdagioLamentoso.flac",
+   "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-04-FinaleAdagioLamentoso.flac",
+   "clip_seconds": 60,
+   "clip_sha256": "7d076971953abefc967f83f183a2079b40fb657e7d0f8617bbd1daeeb2f7878d",
+   "source_size_bytes": 84418166
+  }
+ ]
+}
