@@ -290,6 +290,7 @@ struct OpenTrack {
     filename: String,
     category: String,
     group: String,
+    batch: String,
 }
 
 fn parsed_tracks(manifest: &Value, audio_root: &Path) -> Result<Vec<OpenTrack>, String> {
@@ -370,11 +371,19 @@ fn parsed_tracks(manifest: &Value, audio_root: &Path) -> Result<Vec<OpenTrack>, 
             .filter(|s| !s.is_empty())
             .map(str::to_string)
             .unwrap_or_else(|| id.clone());
+        let batch = t
+            .get("batch")
+            .and_then(Value::as_str)
+            .map(str::trim)
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+            .unwrap_or_else(|| "initial".to_string());
         out.push(OpenTrack {
             id,
             filename,
             category,
             group,
+            batch,
         });
     }
     Ok(out)
@@ -539,6 +548,7 @@ fn run_track(
         "track_id": track.id,
         "category": track.category,
         "recording_group": track.group,
+        "batch": track.batch,
         "variants": Value::Object(variant_out),
         "rules": Value::Object(rules_out),
         "lowband": {
@@ -548,7 +558,7 @@ fn run_track(
     }))
 }
 
-fn aggregate(rows: &[Value]) -> Value {
+fn aggregate_rows(rows: &[Value]) -> Value {
     let n = rows.len();
     let n_groups = rows
         .iter()
@@ -822,6 +832,27 @@ fn aggregate(rows: &[Value]) -> Value {
             "results": low_results,
         },
     })
+}
+
+fn aggregate(rows: &[Value]) -> Value {
+    let mut out = aggregate_rows(rows);
+    let mut grouped: BTreeMap<String, Vec<Value>> = BTreeMap::new();
+    for row in rows {
+        let batch = row
+            .get("batch")
+            .and_then(Value::as_str)
+            .unwrap_or("initial")
+            .to_string();
+        grouped.entry(batch).or_default().push(row.clone());
+    }
+    let mut batches = Map::new();
+    for (name, subset) in grouped {
+        batches.insert(name, aggregate_rows(&subset));
+    }
+    if let Some(obj) = out.as_object_mut() {
+        obj.insert("batches".into(), Value::Object(batches));
+    }
+    out
 }
 
 fn write_atomic(path: &Path, text: &str) -> Result<(), String> {
@@ -1180,8 +1211,11 @@ mod tests {
         assert!(parsed_tracks(&bad_name, &dir).is_err());
         let bad_id = json!({"tracks": [{"id": "../t1", "filename": "t.flac", "sha256": good}]});
         assert!(parsed_tracks(&bad_id, &dir).is_err());
-        let grouped = json!({"tracks": [{"id": "t1", "filename": "t.flac", "sha256": good, "recording_group": "performer a"}]});
-        assert_eq!(parsed_tracks(&grouped, &dir).unwrap()[0].group, "performer a");
+        let grouped = json!({"tracks": [{"id": "t1", "filename": "t.flac", "sha256": good, "recording_group": "performer a", "batch": "expansion"}]});
+        let parsed = parsed_tracks(&grouped, &dir).unwrap();
+        assert_eq!(parsed[0].group, "performer a");
+        assert_eq!(parsed[0].batch, "expansion");
+        assert_eq!(tracks[0].batch, "initial");
         let missing = json!({"tracks": [{"id": "t1", "filename": "missing.flac", "sha256": good}]});
         assert!(parsed_tracks(&missing, &dir).unwrap_err().contains("local audio missing"));
         let _ = fs::remove_dir_all(&dir);

@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "checked_on": "2026-12-26",
+  "tool": "yt-dlp",
+  "yt_dlp_version": "2026.12.12",
+  "js_runtime": "node v22.14.0",
+  "js_runtime_note": "With yt-dlp 2026.12.12, JavaScript challenge solving used node v22.14.0. Pass --js-runtimes node if extraction fails or lists few formats.",
+  "method": "Ran yt-dlp -F (format listing only, no audio downloaded) on two public videos and recorded the audio-only rows. Also read format metadata already stored for the six real songs in experiments/real/results.json. Formats can change by video, region, client and yt-dlp version.",
+  "live_checks": [
+    {
+      "video_id": "jNQXAC9IVRw",
+      "title": "Me at the zoo",
+      "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw",
+      "audio_rows": [
+        {"id": "139", "ext": "m4a", "acodec": "mp4a.40.5", "abr_kbps": 49, "asr_hz": 22000, "channels": 2},
+        {"id": "249", "ext": "webm", "acodec": "opus", "abr_kbps": 47, "asr_hz": 48000, "channels": 2},
+        {"id": "250", "ext": "webm", "acodec": "opus", "abr_kbps": 60, "asr_hz": 48000, "channels": 2},
+        {"id": "140", "ext": "m4a", "acodec": "mp4a.40.2", "abr_kbps": 130, "asr_hz": 44000, "channels": 2},
+        {"id": "251", "ext": "webm", "acodec": "opus", "abr_kbps": 106, "asr_hz": 48000, "channels": 2}
+      ],
+      "notes": "DRC copies 139-drc, 249-drc, 250-drc, 140-drc and 251-drc were also listed. Muxed format 18 carried 44 kbps AAC."
+    },
+    {
+      "video_id": "aqz-KE-bpKQ",
+      "title": "Big Buck Bunny 60fps 4K",
+      "url": "https://www.youtube.com/watch?v=aqz-KE-bpKQ",
+      "audio_rows": [
+        {"id": "139", "ext": "m4a", "acodec": "mp4a.40.5", "abr_kbps": 49, "asr_hz": 22000, "channels": 2},
+        {"id": "249", "ext": "webm", "acodec": "opus", "abr_kbps": 50, "asr_hz": 48000, "channels": 2},
+        {"id": "250", "ext": "webm", "acodec": "opus", "abr_kbps": 65, "asr_hz": 48000, "channels": 2},
+        {"id": "140", "ext": "m4a", "acodec": "mp4a.40.2", "abr_kbps": 129, "asr_hz": 44000, "channels": 2},
+        {"id": "251", "ext": "webm", "acodec": "opus", "abr_kbps": 129, "asr_hz": 48000, "channels": 2},
+        {"id": "256", "ext": "m4a", "acodec": "mp4a.40.5", "abr_kbps": 195, "asr_hz": 24000, "channels": 6},
+        {"id": "258", "ext": "m4a", "acodec": "mp4a.40.2", "abr_kbps": 388, "asr_hz": 48000, "channels": 6},
+        {"id": "380", "ext": "m4a", "acodec": "ac-3", "abr_kbps": 384, "asr_hz": 48000, "channels": 6},
+        {"id": "328", "ext": "m4a", "acodec": "ec-3", "abr_kbps": 384, "asr_hz": 48000, "channels": 6}
+      ],
+      "notes": "DRC copies and muxed format 18 (44 kbps AAC) were also listed. The 6-channel high-bitrate rows may not appear on ordinary music videos."
+    }
+  ],
+  "real_song_rows": {
+    "source": "experiments/real/results.json",
+    "note": "Six real songs downloaded with yt-dlp native audio-only formats. Observed mean file bitrates across the six songs; AAC 139/140 are stereo, Opus 249/250/251 are stereo.",
+    "ranges": [
+      {"id": "139", "ext": "m4a", "acodec": "mp4a.40.5", "file_bitrate_kbps": [48.01, 48.9], "channels": 2},
+      {"id": "140", "ext": "m4a", "acodec": "mp4a.40.2", "file_bitrate_kbps": [128.01, 129.6], "channels": 2},
+      {"id": "249", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [47.44, 56.52], "channels": 2},
+      {"id": "250", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [63.06, 74.74], "channels": 2},
+      {"id": "251", "ext": "webm", "acodec": "opus", "file_bitrate_kbps": [126.92, 146.28], "channels": 2}
+    ]
+  },
+  "formats": [
+    {
+      "group": "Recommended pair",
+      "ids": "140, 251",
+      "ext": "m4a (140), webm (251)",
+      "codec": "AAC-LC 44.1 kHz (140); Opus 48 kHz (251)",
+      "bitrate": "about 128-130 kbps (140); about 106-146 kbps (251, varies by song)",
+      "note": "Native audio-only streams for the same upload. These are the two formats used by the frozen rule and the six real-song tests."
+    },
+    {
+      "group": "Lower-bitrate stereo",
+      "ids": "139, 249, 250",
+      "ext": "m4a (139), webm (249, 250)",
+      "codec": "AAC-LC 22.05 kHz (139); Opus 48 kHz (249, 250)",
+      "bitrate": "about 49 kbps (139); about 47-57 kbps (249); about 60-75 kbps (250)",
+      "note": "Useful only when the higher formats are absent. These are weaker copies and belong to the same two codec families."
+    },
+    {
+      "group": "DRC copies",
+      "ids": "139-drc, 140-drc, 249-drc, 250-drc, 251-drc",
+      "ext": "m4a / webm",
+      "codec": "Same codecs with dynamic range compression",
+      "bitrate": "Same nominal bitrate as the base format",
+      "note": "May appear in yt-dlp -F output. DRC changes dynamics; WaveLoom has not tested these variants. Pick the plain 140 and 251 rows."
+    },
+    {
+      "group": "Higher-bitrate extras",
+      "ids": "256, 258, 380, 328",
+      "ext": "m4a",
+      "codec": "HE-AAC (256), AAC-LC 48 kHz (258), AC-3 (380), E-AC-3 (328)",
+      "bitrate": "about 195-388 kbps",
+      "note": "May appear on some videos, usually as 6-channel streams. WaveLoom expects stereo and its profiles cover 128k stereo copies, so these are outside the tested setup."
+    },
+    {
+      "group": "Muxed with video",
+      "ids": "18",
+      "ext": "mp4",
+      "codec": "AAC-LC in MP4 with video",
+      "bitrate": "about 44 kbps audio",
+      "note": "Low-bitrate video container. Avoid it for blending."
+    }
+  ],
+  "conversion_note": "yt-dlp can also run ffmpeg after download (-x / --audio-format / --audio-quality). That transcodes one stream, adds another lossy step and does not create an independent copy. WaveLoom needs two native copies from different codec families, such as 140 and 251."
+}

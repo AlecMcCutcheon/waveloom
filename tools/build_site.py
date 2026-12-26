@@ -479,7 +479,7 @@ def build_index():
         )
 
         codec_rows = []
-        for key, ds_label in [("real", "6 real songs"), ("controlled", "30 controlled tracks"), ("open", "24 open-license tracks")]:
+        for key, ds_label in [("real", "6 real songs"), ("controlled", "30 controlled tracks"), ("open", f'{s["open_set"]["n_tracks"]} open-license tracks')]:
             c = dg["codecs"][key]
             for row in c["rows"]:
                 wf = '<span class="badge kept no-dot">best (baseline)</span>' if row["best_waveform"] else f'{pct_badge(row["waveform_vs_best"])} <span class="small muted">than {esc(c["best_waveform"])}</span>'
@@ -496,7 +496,85 @@ def build_index():
         tone_vals = [c_real["tone"]["pct"], c_ctrl_pair["tone"]["pct"], c_open_pair["tone"]["pct"]]
         wf_range = f"{pct_num(min(wf_vals))}–{pct_num(max(wf_vals))}%"
         tone_range = f"{pct_num(min(tone_vals))}–{pct_num(max(tone_vals))}%"
-        top3_groups = sum(sorted(s["open_set"].get("recording_groups", {}).values(), reverse=True)[:3])
+        open_groups = s["open_set"].get("recording_groups", {})
+        top3_groups = sum(sorted(open_groups.values(), reverse=True)[:3])
+        single_groups = sum(1 for v in open_groups.values() if v == 1)
+        yt = dg.get("yt_dlp") or {}
+        yt_html = ""
+        if yt:
+            yt_fmt_rows = []
+            for f in yt.get("formats", []):
+                yt_fmt_rows.append([
+                    f'<strong>{esc(f["group"])}</strong>',
+                    f'<code>{esc(f["ids"])}</code>',
+                    f'{esc(f["ext"])}; {esc(f["codec"])}',
+                    esc(f["bitrate"]),
+                    esc(f["note"]),
+                ])
+            yt_fmt_tbl = table(
+                [("Format group", False), ("IDs", False), ("Codec / container", False), ("Typical bitrate", False), ("Note", False)],
+                yt_fmt_rows, cls="table-compact",
+                caption=f"Native audio formats seen with yt-dlp {yt.get('version', '')} (checked {yt.get('checked_on', '')}). Format IDs and availability vary by video and can change; run yt-dlp -F before downloading.",
+            )
+            yt_raw_rows = []
+            for row in yt.get("raw_single", []):
+                yt_raw_rows.append([
+                    f'<strong>{esc(row["label"])}</strong>',
+                    fmt(row["snr_db"]),
+                    fmt(row["lsd_ew20_db"], 3),
+                    pct_badge(row["waveform_vs_rule"]),
+                    pct_badge(row["tone_vs_rule"]),
+                ])
+            yt_raw_tbl = table(
+                [("Copy", False), ("SNR dB", True), ("EW-LSD dB", True), ("Waveform error vs rule", False), ("Tone error vs rule", False)],
+                yt_raw_rows, cls="table-compact",
+                caption="Mean over the six real-song tests, full songs. Higher SNR is better; lower EW-LSD is better. Percentages compare average mean error with the frozen rule blend. These are native platform streams, not 128k test encodes.",
+            )
+            yt_exp_rows = []
+            for row in yt.get("expected", []):
+                has_blend = row["wins_both"]["n"] > 0
+                yt_exp_rows.append([
+                    f'<strong>{esc(row["situation"])}</strong>',
+                    esc(row["dataset"]),
+                    signed(row["snr_db"], 2) if has_blend else "0.00",
+                    signed(row["lsd_db"], 3) if has_blend else "0.000",
+                    pct_badge(row["waveform"]),
+                    pct_badge(row["tone"]),
+                    f'<strong>{esc(row["wins_both"]["text"])}</strong>',
+                ])
+            yt_exp_tbl = table(
+                [("Situation", False), ("Test set", False), ("Waveform ΔSNR dB", True), ("Tone ΔEW-LSD dB", True), ("Waveform error", False), ("Tone error", False), ("Won both", False)],
+                yt_exp_rows, cls="table-compact",
+                caption="Gain of the stated blend over the best single member per metric; positive ΔSNR and negative ΔEW-LSD are better. One copy gives no gain. Controlled and open rows are matched 128k AAC + Opus proxies; the real-song row uses native 140 and 251 streams.",
+            )
+            batch_bits = []
+            for b in dg.get("open_batches", []):
+                bp = b["pair"]
+                batch_bits.append(
+                    f'<li><strong>{esc(b["label"])} ({b["n_groups"]} groups):</strong> AAC + Opus won both on {esc(bp["wins_both"]["text"])}; waveform {pct_phrase(bp["waveform"])} and tone {pct_phrase(bp["tone"])} error than the best member (mean ΔSNR {signed(bp["snr_db"], 2)} dB, mean ΔEW-LSD {signed(bp["lsd_db"], 3)} dB).</li>'
+                )
+            batch_html = f'<ul class="mb-0">{"".join(batch_bits)}</ul>' if batch_bits else ""
+            yt_html = f'''
+    <h3 class="mt-2" id="yt-dlp">Using WaveLoom with yt-dlp downloads: what to expect</h3>
+    <p>Most people reach WaveLoom with copies they already downloaded. yt-dlp (checked here with version {esc(yt.get("version", ""))}) lists native audio-only streams for most YouTube videos. The useful pair is format <code>140</code> (AAC in M4A, about 128k, 44.1 kHz) and format <code>251</code> (Opus in WebM, about 106–146k, 48 kHz). They are independent encodes from the same upload, so they are the codec pair WaveLoom was built for. Download both as separate files, then pass AAC first and Opus second:</p>
+    <pre><code>yt-dlp -f 140 -o "song.fmt140.m4a" "URL"
+yt-dlp -f 251 -o "song.fmt251.webm" "URL"
+audio-reconstruct blend --config presets/rule-v1.json song.fmt140.m4a song.fmt251.webm --out song.rule.wav</code></pre>
+    <p class="table-note">You can also use <code>audio-reconstruct ingest</code>, which downloads several yt-dlp formats and builds a rule report. Only download audio you have the right to use, and follow the platform's terms.</p>
+    <h4>Native formats yt-dlp listed</h4>
+    {yt_fmt_tbl}
+    <p class="table-note">Two test videos showed format IDs <code>139</code>, <code>249</code>, <code>250</code>, <code>140</code>, <code>251</code>, plus DRC copies and muxed video format <code>18</code>. One video also offered 6-channel streams <code>256</code>, <code>258</code>, <code>380</code> and <code>328</code>. Native streams for the six real songs used IDs 139 (48–49k), 140 (128–130k), 249 (47–57k), 250 (63–75k) and 251 (127–146k), so bitrate varies by upload. {esc(yt.get("js_runtime_note", ""))} {esc(yt.get("conversion_note", ""))}</p>
+    <h4>Raw yt-dlp copies vs the frozen rule (six real songs)</h4>
+    {yt_raw_tbl}
+    <h4>Expected gain when you blend two copies</h4>
+    {yt_exp_tbl}
+    <p class="table-note">The frozen rule uses AAC for the low band and Opus for the upper band. A single copy cannot be blended, so the gain is 0 dB and 0% by definition. WaveLoom is not a general upscaler: if you have only one copy, download the other native format instead of transcoding one copy with <code>-x</code> or <code>--audio-format</code>. Transcoding does not create an independent second encode.</p>
+    {batch_html}
+    <div class="callout warn">
+      <span class="label">Before you rely on a yt-dlp result</span>
+      <p>Format lists differ between videos and change over time, so run <code>yt-dlp -F URL</code> first. Prefer plain <code>140</code> and <code>251</code>; DRC rows change dynamics and have not been tested, and high-bitrate 6-channel rows are outside the stereo test setup. Real-song gains are small and come from six songs on one platform. On the {s["open_set"]["n_tracks"]} open-license tracks the AAC + Opus tone gain is confirmed under recording-group clustering, but the waveform gain is not; no blind listening test has checked whether any gain is audible.</p>
+    </div>
+'''
         extras_html = f'''<div class="card"><ul class="mb-0">
       <li><strong>All five copies vs the frozen pair (six real songs):</strong> {pct_phrase(ex["all_five_vs_rule"]["waveform"])} waveform error and {pct_phrase(ex["all_five_vs_rule"]["tone"])} tone error. More copies pulled the blend down.</li>
       <li><strong>Plain average vs the frozen rule (six real songs):</strong> {pct_phrase(ex["plain_average_vs_rule"]["waveform"])} waveform error but {pct_phrase(ex["plain_average_vs_rule"]["tone"])} tone error. Average favors waveform; the rule favors tone.</li>
@@ -513,7 +591,7 @@ def build_index():
     </div>
     <div class="callout good">
       <span class="label">Short answer: is it worth using?</span>
-      <p><strong>Yes, as a modest improvement, when you have an AAC copy and an Opus copy of the same recording.</strong> The frozen rule beat the best single copy on {c_real["wins_both"]["text"]} real songs: {pct_phrase(c_real["waveform"])} waveform error and {pct_phrase(c_real["tone"])} tone error. An AAC + Opus pair like the frozen rule won on {c_ctrl_pair["wins_both"]["text"]} controlled tracks and {c_open_pair["wins_both"]["text"]} open-license tracks (tested as matched 128k copies), with {pct_phrase(c_ctrl_pair["waveform"])} and {pct_phrase(c_open_pair["waveform"])} waveform error than the best single member. Do not expect a big jump or a guaranteed win: the generic rule that picks MP3 + Opus did not hold up on open tracks, adding more copies made results worse, and no listening test has checked whether the gain is audible.</p>
+      <p><strong>Yes, as a small improvement, when you have an AAC copy and an Opus copy of the same recording.</strong> The frozen rule beat the best single copy on {c_real["wins_both"]["text"]} real songs: {pct_phrase(c_real["waveform"])} waveform error and {pct_phrase(c_real["tone"])} tone error. An AAC + Opus pair like the frozen rule won on {c_ctrl_pair["wins_both"]["text"]} controlled tracks and {c_open_pair["wins_both"]["text"]} open-license tracks (tested as matched 128k copies), with {pct_phrase(c_ctrl_pair["waveform"])} and {pct_phrase(c_open_pair["waveform"])} mean waveform error than the best single member. On the open tracks the tone gain holds under performer grouping, but the mean waveform gain is not confirmed. Do not expect a big jump or a guaranteed win: the generic rule that picks MP3 + Opus did not hold up on open tracks, adding more copies made results worse, and no listening test has checked whether the gain is audible.</p>
     </div>
     <div class="grid grid-3">
       <article class="card metric-card"><span class="kicker">Frozen rule · six real songs</span><span class="value">{pct_phrase(c_real["waveform"])}</span><span class="unit">waveform error vs best copy</span><p class="detail">Tone error {pct_phrase(c_real["tone"])}; won both metrics on {c_real["wins_both"]["text"]}. Six songs from one platform.</p></article>
@@ -527,7 +605,7 @@ def build_index():
 
     <h3 class="mt-2">What seems true about the reconstruction</h3>
     <div class="grid grid-3">
-      <article class="card"><div class="pill-row">{badge("Supported", "kept")}</div><h3>AAC + Opus helps modestly</h3><p>The frozen rule won both metrics on {c_real["wins_both"]["text"]} real songs. The AAC + Opus pair won both on {c_ctrl_pair["wins_both"]["text"]} controlled tracks and {c_open_pair["wins_both"]["text"]} open-license tracks. On average they had {wf_range} less waveform error than the best single copy. Tone gains were smaller: {tone_range} on the spectral-error scale.</p></article>
+      <article class="card"><div class="pill-row">{badge("Supported", "kept")}</div><h3>AAC + Opus helps modestly</h3><p>The frozen rule won both metrics on {c_real["wins_both"]["text"]} real songs. The AAC + Opus pair won both on {c_ctrl_pair["wins_both"]["text"]} controlled tracks and {c_open_pair["wins_both"]["text"]} open-license tracks. On average they had {wf_range} less waveform error and {tone_range} less tone error than the best single copy. On the open set, only the tone gain holds under recording-group clustering; the waveform gain does not.</p></article>
       <article class="card"><div class="pill-row">{badge("Supported", "kept")}</div><h3>Codecs fail in different ways</h3><p>No raw codec was best at both. AAC-family copies, especially FDK AAC, led on waveform error; Opus led on overall tone error in every test set. Band data from the controlled and real songs shows AAC is strong in low frequencies and Opus in high-frequency tone. That gap is what makes blending useful.</p></article>
       <article class="card"><div class="pill-row">{badge("Supported", "kept")}</div><h3>More or bigger is not better</h3><p>On the six real songs, blending all five copies gave {pct_phrase(ex["all_five_vs_rule"]["waveform"])} waveform error than the frozen pair. Plain average trades tone for waveform. The neural model did not beat the rule on both metrics and is shelved.</p></article>
     </div>
@@ -544,10 +622,10 @@ def build_index():
     <p>Different codecs fail in different ways. AAC copies, especially FDK AAC, tend to have lower waveform error; Opus copies tend to have lower tone error. The encoder matters too: FDK AAC and ffmpeg AAC behave differently. That difference is what gives blending something to work with.</p>
     {codec_tbl}
     <p class="table-note">Green = best raw copy in that test set; red = more error than the best raw copy. Compare copies within a test set, not across rows. Real-song copies are platform AAC (fmt140) and Opus (fmt251) streams at different bitrates; controlled and open copies are direct 128k encodes. Tone percentages are small because raw copies already sit close to the reference spectrum; for example, EW-LSD near 0.3 dB is about 3.5% spectral-amplitude error, so a 0.06 dB gap is about 0.7%.</p>
-
+{yt_html}
     <div class="callout warn">
       <span class="label">What is not proven</span>
-      <p>These are metric results, not listening results. No blind listening test has run, so we cannot say whether the change is audible. The six real songs come from one platform. The {s["open_set"]["n_tracks"]} open-license tracks form only {s["open_set"].get("n_groups", 0)} recording groups, with {top3_groups} tracks from three groups. On that set, the AAC + Opus tone gain holds under recording-group clustering, but its waveform gain is borderline (the group interval slightly includes zero). The generic rule won both metrics on only {c_open_rule["wins_both"]["text"]} and its small tone gain is not robust once tracks from the same performer are grouped. Treat the gains as modest, and test on your own files before relying on them.</p>
+      <p>These are metric results, not listening results. No blind listening test has run, so we cannot say whether the change is audible. The six real songs come from one platform. The {s["open_set"]["n_tracks"]} open-license tracks form {s["open_set"].get("n_groups", 0)} recording groups, with {top3_groups} tracks from three groups and {single_groups} groups contributing one track. On that set, the AAC + Opus tone gain holds under recording-group clustering, but its mean waveform gain is not confirmed (the group interval includes zero). The generic MP3 + Opus rule won both metrics on {c_open_rule["wins_both"]["text"]}; its mean SNR gain is not confirmed, and its small mean tone gain is not robust once tracks from the same performer are grouped. A few sparse tracks where one copy had very low SNR pull the mean down; median track SNR still gains. Treat the gains as modest, and test on your own files before relying on them.</p>
     </div>
 
     <details>
@@ -575,7 +653,7 @@ def build_index():
       <a class="btn btn-ghost" href="spectrograms.html">View spectrograms</a>
     </div>
     <div class="hero-meta">
-      <span><i class="dot" aria-hidden="true"></i>6 real songs · 30 controlled tracks · 24 open-license tracks</span>
+      <span><i class="dot" aria-hidden="true"></i>6 real songs · 30 controlled tracks · {s["open_set"]["n_tracks"]} open-license tracks</span>
       <span><i class="dot blue" aria-hidden="true"></i>Frozen rule blend in production</span>
       <span><i class="dot violet" aria-hidden="true"></i>Neural model shelved</span>
       <span><i class="dot amber" aria-hidden="true"></i>Raw-AAC low band: failed held-out and open tests</span>
@@ -691,7 +769,7 @@ def build_paper():
   <div class="wrap">
     <p class="eyebrow">Research paper · public snapshot</p>
     <h1>{esc(paper_title)}</h1>
-    <p class="lead">A reference-free algorithm that blends lossy copies, tested on six real songs, 30 controlled tracks and 24 open-license tracks. The frozen rule wins on tone error in the tested songs; neural restoration did not; the raw-AAC low-band lead failed held-out and open-license tests.</p>
+    <p class="lead">A reference-free algorithm that blends lossy copies, tested on six real songs, 30 controlled tracks and {s["open_set"]["n_tracks"]} open-license tracks. The frozen rule wins on tone error in the tested songs; neural restoration did not; the raw-AAC low-band lead failed held-out and open-license tests.</p>
     <div class="paper-meta">
       <span>Alec McCutcheon</span><span>Updated 2026-12-26</span>
       <span>Base: snapshot <code>ff93fec</code> + review PRs #1–#8 + CLI split</span>
@@ -843,16 +921,48 @@ def build_experiments():
         ocat_rows = []
         for c in os["categories"]:
             ocat_rows.append([c["category"], str(c["n"]), signed(c["delta_snr_vs_best_mean"], 2), signed(c["delta_lsd_vs_best_mean"], 3), f"{c['both_wins']}/{c['n']}", signed(c["lowband_1000_delta_snr_mean"], 2), signed(c["lowband_1000_delta_lsd_mean"], 3), f"{c['lowband_1000_both_wins']}/{c['n']}"])
-        ocat_tbl = table([("Category", False), ("Tracks", True), ("Rule ΔSNR", True), ("Rule ΔEW-LSD", True), ("Rule both wins", True), ("Low-band 1000 ΔSNR", True), ("Low-band 1000 ΔEW-LSD", True), ("Low-band 1000 both wins", True)], ocat_rows, cls="table-compact", caption="Category means for the fixed-profile MP3+Opus rule and the 1000 Hz raw-AAC low-band variant.")
+        ocat_tbl = table([("Category", False), ("Tracks", True), ("Rule ΔSNR", True), ("Rule ΔEW-LSD", True), ("Rule both wins", True), ("Low-band 1000 ΔSNR", True), ("Low-band 1000 ΔEW-LSD", True), ("Low-band 1000 both wins", True)], ocat_rows, cls="table-compact", caption="Category means for the fixed-profile MP3+Opus rule and the 1000 Hz raw-AAC low-band variant. Most categories have 1–5 tracks, so category rows are descriptive only.")
+        def _gci(pair, nd=3):
+            return f"[{fmt(pair[0], nd)}, {fmt(pair[1], nd)}]" if pair else "—"
+        ob_rows = []
+        for bkey, blabel in [("initial", "Initial"), ("expansion", "Expansion")]:
+            bb = (os.get("batches") or {}).get(bkey)
+            if not bb:
+                continue
+            br = bb["rule_all_128"]
+            bpa = bb["rule_aac_ff_opus_128"]
+            blb = bb["lowband_primary"]
+            ob_rows.append([
+                f'<strong>{blabel}</strong>', f'{bb["n_tracks"]} / {bb.get("n_groups", 0)}',
+                f'{br["both_metrics_win_vs_best"]}/{bb["n_tracks"]}',
+                signed(br["delta_snr_vs_best_mean"], 2), signed(br["delta_lsd_vs_best_mean"], 3), _gci(br["delta_lsd_ci95_group"], 3),
+                f'{bpa["both_metrics_win_vs_best"]}/{bb["n_tracks"]}',
+                signed(bpa["delta_snr_vs_best_mean"], 2), signed(bpa["delta_lsd_vs_best_mean"], 3), _gci(bpa["delta_lsd_ci95_group"], 3),
+                f'{blb["both_wins"]}/{bb["n_tracks"]}', signed(blb["delta_lsd_db_mean"], 3),
+            ])
+        ob_tbl = table(
+            [("Batch", False), ("Tracks / groups", True), ("MP3+Opus both wins", True), ("Rule ΔSNR", True), ("Rule ΔLSD", True), ("Rule ΔLSD group CI", True), ("AAC+Opus both wins", True), ("Pair ΔSNR", True), ("Pair ΔLSD", True), ("Pair ΔLSD group CI", True), ("Low-band 1000 both", True), ("Low-band 1000 ΔLSD", True)],
+            ob_rows, cls="table-compact",
+            caption="Per-batch results. The initial 24 tracks were predeclared for the first open test; the expansion adds 26 tracks from 22 new recording groups. Δ is against the best member per metric; positive ΔSNR and negative ΔLSD are better. Track-clustered CIs are in the JSON.",
+        )
+        lic_bits = [f"{v} {k}" for k, v in sorted(os["licenses"].items(), key=lambda kv: (-kv[1], kv[0]))]
+        lic_note = ", ".join(lic_bits)
+        src_note = "; ".join(f'{sr["tracks"]} {sr["name"]} — {sr["license"]}' for sr in (os.get("sources") or []))
+        group_items = sorted((os.get("recording_groups") or {}).items(), key=lambda kv: (-kv[1], kv[0]))
+        top3_items = group_items[:3]
+        top3_n = sum(v for _, v in top3_items)
+        top3_desc = ", ".join(f"{k} {v}" for k, v in top3_items)
+        single_group_n = sum(1 for _, v in group_items if v == 1)
         open_set_html = f'''
     <div class="callout warn">
-      <span class="label">Independent open-license test: tentative tone gain, mixed SNR, clear low-band failure</span>
-      <p>On {os["n_tracks"]} independent open-license tracks in {os.get("n_groups", 0)} recording groups (20 s clips, fixed 30-track profiles), the rule selected MP3+Opus on {os["n_tracks"]}/{os["n_tracks"]} tracks. It beat the best member per metric on {or_all["both_metrics_win_vs_best"]}/{os["n_tracks"]} tracks. Mean tone error was lower (ΔEW-LSD {signed(or_all["delta_lsd_vs_best_mean"], 3)} dB; track CI {fmt(or_all["delta_lsd_ci95"][0], 3)} to {fmt(or_all["delta_lsd_ci95"][1], 3)}, but recording-group CI {fmt(or_all["delta_lsd_ci95_group"][0], 3)} to {fmt(or_all["delta_lsd_ci95_group"][1], 3)} includes zero), and mean ΔSNR was {signed(or_all["delta_snr_vs_best_mean"], 2)} dB (track CI {fmt(or_all["delta_snr_ci95"][0], 2)} to {fmt(or_all["delta_snr_ci95"][1], 2)}; group CI {fmt(or_all["delta_snr_ci95_group"][0], 2)} to {fmt(or_all["delta_snr_ci95_group"][1], 2)}; median {signed(or_all.get("delta_snr_vs_best_median"), 2)} dB), so neither mean gain is confirmed at group level. The AAC ffmpeg + Opus pair (same codec pairing as rule-v1, on 128k proxies) won both metrics on {or_aac["both_metrics_win_vs_best"]}/{os["n_tracks"]} tracks (ΔSNR {signed(or_aac["delta_snr_vs_best_mean"], 2)} dB, track CI {fmt(or_aac["delta_snr_ci95"][0], 2)} to {fmt(or_aac["delta_snr_ci95"][1], 2)}, group CI {fmt(or_aac["delta_snr_ci95_group"][0], 2)} to {fmt(or_aac["delta_snr_ci95_group"][1], 2)}; ΔEW-LSD {signed(or_aac["delta_lsd_vs_best_mean"], 3)} dB, group CI {fmt(or_aac["delta_lsd_ci95_group"][0], 3)} to {fmt(or_aac["delta_lsd_ci95_group"][1], 3)}). The predeclared 1000 Hz raw-AAC low band lost again: ΔSNR {signed(lbp["delta_snr_db_mean"], 2)} dB (track CI {fmt(lbp["delta_snr_ci95"][0], 2)} to {fmt(lbp["delta_snr_ci95"][1], 2)}; group CI {fmt(lbp["delta_snr_ci95_group"][0], 2)} to {fmt(lbp["delta_snr_ci95_group"][1], 2)}), ΔEW-LSD {signed(lbp["delta_lsd_db_mean"], 3)} dB (track CI {fmt(lbp["delta_lsd_ci95"][0], 3)} to {fmt(lbp["delta_lsd_ci95"][1], 3)}; group CI {fmt(lbp["delta_lsd_ci95_group"][0], 3)} to {fmt(lbp["delta_lsd_ci95_group"][1], 3)}), {lbp["both_wins"]}/{os["n_tracks"]} both-metric wins. Not promoted.</p>
+      <span class="label">Independent open-license test: mixed SNR, small average tone gain for the AAC + Opus pair, low-band tone loss</span>
+      <p>On {os["n_tracks"]} independent open-license tracks in {os.get("n_groups", 0)} recording groups (24 initial plus 26 expansion tracks from 22 new groups; 20 s clips, fixed 30-track profiles), the rule selected MP3+Opus on {os["n_tracks"]}/{os["n_tracks"]} tracks. It beat the best member per metric on {or_all["both_metrics_win_vs_best"]}/{os["n_tracks"]} tracks. Mean tone error was lower (ΔEW-LSD {signed(or_all["delta_lsd_vs_best_mean"], 3)} dB; track CI {fmt(or_all["delta_lsd_ci95"][0], 3)} to {fmt(or_all["delta_lsd_ci95"][1], 3)}, but recording-group CI {fmt(or_all["delta_lsd_ci95_group"][0], 3)} to {fmt(or_all["delta_lsd_ci95_group"][1], 3)} includes zero), and mean ΔSNR was {signed(or_all["delta_snr_vs_best_mean"], 2)} dB (track CI {fmt(or_all["delta_snr_ci95"][0], 2)} to {fmt(or_all["delta_snr_ci95"][1], 2)}; group CI {fmt(or_all["delta_snr_ci95_group"][0], 2)} to {fmt(or_all["delta_snr_ci95_group"][1], 2)}; median {signed(or_all.get("delta_snr_vs_best_median"), 2)} dB), so the generic MP3+Opus rule's mean SNR gain is not confirmed and its mean tone gain is not confirmed at group level; a few sparse tracks with very low Opus SNR pull the mean SNR down. The AAC ffmpeg + Opus pair (same codec pairing as rule-v1, on 128k proxies) won both metrics on {or_aac["both_metrics_win_vs_best"]}/{os["n_tracks"]} tracks (ΔSNR {signed(or_aac["delta_snr_vs_best_mean"], 2)} dB, track CI {fmt(or_aac["delta_snr_ci95"][0], 2)} to {fmt(or_aac["delta_snr_ci95"][1], 2)}, group CI {fmt(or_aac["delta_snr_ci95_group"][0], 2)} to {fmt(or_aac["delta_snr_ci95_group"][1], 2)}; ΔEW-LSD {signed(or_aac["delta_lsd_vs_best_mean"], 3)} dB, group CI {fmt(or_aac["delta_lsd_ci95_group"][0], 3)} to {fmt(or_aac["delta_lsd_ci95_group"][1], 3)}, so its tone gain holds at group level while its SNR gain is mixed). The predeclared 1000 Hz raw-AAC low band also failed on tone error: ΔSNR {signed(lbp["delta_snr_db_mean"], 2)} dB (track CI {fmt(lbp["delta_snr_ci95"][0], 2)} to {fmt(lbp["delta_snr_ci95"][1], 2)}; group CI {fmt(lbp["delta_snr_ci95_group"][0], 2)} to {fmt(lbp["delta_snr_ci95_group"][1], 2)}), ΔEW-LSD {signed(lbp["delta_lsd_db_mean"], 3)} dB (track CI {fmt(lbp["delta_lsd_ci95"][0], 3)} to {fmt(lbp["delta_lsd_ci95"][1], 3)}; group CI {fmt(lbp["delta_lsd_ci95_group"][0], 3)} to {fmt(lbp["delta_lsd_ci95_group"][1], 3)}), {lbp["both_wins"]}/{os["n_tracks"]} both-metric wins. Mean SNR change is near zero (both CIs include zero), while mean tone error is worse with both CIs excluding zero. The 26 new tracks alone gave the AAC + Opus pair {os["batches"]["expansion"]["rule_aac_ff_opus_128"]["both_metrics_win_vs_best"] if os.get("batches") and os["batches"].get("expansion") else "—"}/{os["batches"]["expansion"]["n_tracks"] if os.get("batches") and os["batches"].get("expansion") else "—"} both-metric wins. Not promoted.</p>
     </div>
+    {ob_tbl}
     {orule_tbl}
     {olb_tbl}
     {ocat_tbl}
-    <p class="table-note">Corpus: {os["n_tracks"]} FLAC tracks in {os.get("n_groups", 0)} recording groups — 8 public-domain Musopen Symphony orchestral recordings, 8 CC BY 4.0 Magenta Six band tracks, 4 Bach piano tracks by Kimiko Ishizaka (3 CC0, 1 public domain), 1 public-domain Satie guitar track (Michael Laucke), 1 CC BY-SA 3.0 pop/vocal track, 1 CC BY 4.0 vocal track and 1 CC BY-SA 4.0 dobro/folk track. Source URLs, creators, license URLs and SHA-256 hashes: <a href="{GH}research/open/open-corpus.json">open-corpus.json</a> · results: <a href="{GH}research/experiments/open-set-results.json">open-set-results.json</a>. No corpus audio is in the repo. The sample is small and skewed: 20/24 tracks come from three recording groups (Musopen Symphony 8, Magenta Six 8, Kimiko Ishizaka 4), so track-level CIs understate dependence; recording-group CIs are in the callout and JSON. One track (Red Wing, dobro) drives much of the SNR mean: its MP3 copy alone reaches 44.83 dB SNR versus 35.19 dB for the blend. An interim batch before the last six rate-limited files finished had a positive mean ΔSNR; it is not separately archived, and the full prelisted 24-track set is reported.</p>
+    <p class="table-note">Corpus: {os["n_tracks"]} FLAC tracks in {os.get("n_groups", 0)} recording groups — {src_note}. Licenses: {lic_note}. Source URLs, creators, license URLs and SHA-256 hashes: <a href="{GH}research/open/open-corpus.json">open-corpus.json</a> · results: <a href="{GH}research/experiments/open-set-results.json">open-set-results.json</a>. No corpus audio is in the repo. The sample is skewed: {top3_n}/{os["n_tracks"]} tracks come from three groups ({top3_desc}), and {single_group_n} of {os.get("n_groups", 0)} groups have one track, so track-level CIs understate dependence; recording-group CIs are in the callout and JSON. One initial track (Red Wing, dobro) and three expansion tracks (Circulatory System, Yukiga Futte Uresii, Lezet) have very low Opus SNR and pull down the mean rule SNR; median track ΔSNR is still positive. Results are reported for the combined set and separately for the initial 24-track and expansion 26-track batches.</p>
 '''
     else:
         open_set_html = ""
@@ -1103,7 +1213,7 @@ def build_experiments():
     {loso_tbl}
     <h3 id="low-band-heldout">Held-out test on 30 controlled tracks: the cutoff did not transfer</h3>
 {heldout_html}
-    <h3 id="open-set">Independent open-license test on 24 tracks: tone gain tentative, SNR mixed, low band fails</h3>
+    <h3 id="open-set">Independent open-license test on {os["n_tracks"]} tracks: mixed SNR, small tone gain for the AAC + Opus pair, low band fails</h3>
 {open_set_html}
     <div class="callout good">
       <span class="label">Gain-matching fix</span>
@@ -1710,12 +1820,12 @@ def build_reviews():
 def build_open_questions():
     limits = [
         ("Six real songs from one platform", "Every real-song mean is over six songs from one platform and often derived from the same platform master. Do not treat it as a population estimate. Soft limits: one genre mix, one master chain, one source of copies."),
-        ("The low-band cutoff failed held-out and open tests", "The six-song sweep picked 1000 Hz (+0.537 dB SNR), tuned on the same six songs. On 30 controlled tracks the predeclared 1000 Hz variant lost on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split −1.01 dB. On 24 independent open-license tracks it also lost: ΔSNR −1.21 dB (CI −1.63 to −0.69), ΔEW-LSD +0.057 dB (CI 0.039 to 0.077), 2/24 both-metric wins. The frozen rule stays in production."),
+        ("The low-band cutoff failed held-out and open tests", "The six-song sweep picked 1000 Hz (+0.537 dB SNR), tuned on the same six songs. On 30 controlled tracks the predeclared 1000 Hz variant lost on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split −1.01 dB. On 50 independent open-license tracks it also failed: mean ΔSNR was near zero at −0.13 dB (CI −0.97 to +0.97; group CI −1.02 to +1.35), mean ΔEW-LSD was worse at +0.039 dB (CI 0.012 to 0.059; group CI 0.005 to 0.062), and it won both metrics on 6/50 tracks. The frozen rule stays in production."),
         ("No listening test", "No listener responses exist. ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR and EW-LSD are not audibility scores. A metric gain can be inaudible or unpleasant."),
         ("Metric scope and headroom (MB-06)", "Rerunnable result files now record SNR ≤20 kHz beside EW-LSD ≤20 kHz, sample peak, 4x true peak and share of samples above 0.99. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; SNR/EW-LSD are gain-invariant. Orh carries a reference-glitch flag. Archived model rows cannot be rerun and still lack these fields; SNR ≤20 kHz shares the f32 STFT floor."),
         ("Alignment is sample-level only", "The aligner crops to overlap after integer/FFT lag search. Small clock drift, resampling differences and edits inside a song are not modelled. <code>RJzS9DuzalA</code> has a 2.34 s start offset."),
         ("Reference quality varies", "<code>OrhLn2XjMa8</code> has a FLAC decode error near 71.9 s. One song (<code>zbcwKVOpeKM</code>) was rejected because its reference looked derived from fmt251. Other references are assumed independent but not proven masters."),
-        ("Rule gains and family ordering are only partly confirmed outside the 30 tracks", "Rule choices replay with the target track removed from matched-128 family profiles: 150/150 rows match, family order is unchanged in 30/30 folds, and dev-only profiles reproduce 75/75 locked test-track choices. On 24 independent open-license tracks in 7 recording groups, fixed profiles still picked MP3+Opus on 24/24, but the rule's mean SNR gain did not hold (ΔSNR −0.22 dB, track CI −1.39 to +0.85, group CI −2.79 to +1.13; both-metric wins 15/24). Mean tone error was lower only at track level (ΔEW-LSD −0.033 dB, track CI −0.059 to −0.010; recording-group CI −0.074 to +0.005 includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both on 21/24. The open set is small and skewed (20/24 tracks from three groups); external confirmation remains partial."),
+        ("Rule gains and family ordering are only partly confirmed outside the 30 tracks", "Rule choices replay with the target track removed from matched-128 family profiles: 150/150 rows match, family order is unchanged in 30/30 folds, and dev-only profiles reproduce 75/75 locked test-track choices. On 50 independent open-license tracks in 29 recording groups (24 initial plus 26 expansion from 22 new groups), fixed profiles still picked MP3+Opus on 50/50, but the rule's mean SNR gain is not confirmed (ΔSNR −1.17 dB, track CI −2.86 to +0.21, group CI −3.40 to +0.37; median +0.44 dB; both-metric wins 30/50). Mean tone error was lower at track level (ΔEW-LSD −0.038 dB, track CI −0.070 to −0.001) but not at group level (group CI −0.078 to +0.005 includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both on 41/50; its tone gain holds at group level (ΔEW-LSD −0.050 dB, group CI −0.081 to −0.014) while its SNR gain is mixed (ΔSNR +0.51 dB, group CI −1.01 to +1.43). The set is skewed (20/50 tracks from three groups; 24/29 groups have one track) and a few sparse tracks with very low Opus SNR pull the mean SNR down; external confirmation remains partial."),
         ("Confidence intervals cluster by track", "Overall paired CIs now resample the 30 tracks: ΔSNR −0.31 dB (CI −0.35 to −0.27) and ΔEW-LSD −0.040 dB (CI −0.056 to −0.026) over 750 correlated pairs. Row-level CIs stay in JSON, labelled; per-set CIs are descriptive."),
         ("refblend windows differ from the main results", "The reference-free selector was evaluated on 30 s clips from 30 s (rule clip baseline 20.986 / 0.465 dB), not full songs. Keep those rows separate."),
         ("UnCodec evidence is archive-only", "One seed, an external model, four-second chunks, and no way to regenerate from this repo. No model code or checkpoints are part of the product, so the archived numbers can only be audited, not rerun, here."),
@@ -1734,13 +1844,13 @@ def build_open_questions():
         "refblend's real-song gain was tiny (+0.032 dB SNR, −0.005 dB EW-LSD, 3/6 both).",
         "ViSQOL differences between spectral and average were +0.02 MOS (controlled) and +0.05 MOS (real subset) — close to noise for 4–15 tracks.",
         "Plain average beats spectral weighting on SNR in 734/750 controlled pairs; spectral only wins tone error. There is no single metric winner.",
-        "Raw AAC below the predeclared 1000 Hz cutoff failed on 30 controlled tracks: ΔSNR −0.95 dB, ΔEW-LSD +0.059 dB, 0/30 both-metric wins (test split −1.01 dB). The six-song gain did not transfer. It also failed on 24 open-license tracks: ΔSNR −1.21 dB, ΔEW-LSD +0.057 dB, 2/24 both wins; both recording-group CIs exclude zero.",
-        "Fixed-profile MP3+Opus rule did not keep its mean SNR gain on 24 open-license tracks (ΔSNR −0.22 dB, track CI −1.39 to +0.85, group CI −2.79 to +1.13; 15/24 both wins). Mean tone error was lower at track level only (ΔEW-LSD −0.033 dB; track CI −0.059 to −0.010, 7-group CI −0.074 to +0.005). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both metrics on 21/24. One dobro track with a very strong MP3 single-copy result drives much of the negative SNR mean.",
+        "Raw AAC below the predeclared 1000 Hz cutoff failed on 30 controlled tracks: ΔSNR −0.95 dB, ΔEW-LSD +0.059 dB, 0/30 both-metric wins (test split −1.01 dB). The six-song gain did not transfer. On 50 open-license tracks it failed on tone error (ΔEW-LSD +0.039 dB, group CI 0.005 to 0.062), while mean SNR was near zero (ΔSNR −0.13 dB, group CI −1.02 to +1.35), 6/50 both wins.",
+        "Fixed-profile MP3+Opus rule did not keep a mean SNR gain on 50 open-license tracks (ΔSNR −1.17 dB, track CI −2.86 to +0.21, group CI −3.40 to +0.37; median +0.44 dB; 30/50 both wins). Mean tone error was lower at track level only (ΔEW-LSD −0.038 dB; track CI −0.070 to −0.001, 29-group CI −0.078 to +0.005 includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both metrics on 41/50: its tone gain holds at group level (ΔEW-LSD −0.050 dB, group CI −0.081 to −0.014) but its SNR gain is mixed (ΔSNR +0.51 dB, group CI −1.01 to +1.43). One initial dobro track and three expansion tracks with very low Opus SNR pull down the mean rule SNR; the expansion batch alone gave the pair 20/26 both wins with ΔEW-LSD −0.055 dB (group CI includes zero).",
     ]
     neg_items = "".join(f"<li>{esc(x)}</li>" for x in negative)
     retests = [
-        ("Open / cleared lossless test set", "Initial 24-track set from public-domain, CC0, CC BY and CC BY-SA archives is tested (Stage 11). Expand it with jazz, electronic and more vocal recordings plus independent real copies; keep audio hashed and out of git.", "open"),
-        ("Held-out rule confirmation on new tracks", "Initial 24-track open check is mixed: AAC+Opus wins both on 21/24 and fixed-profile MP3+Opus wins both on 15/24 with no mean SNR gain and only a track-level tone gain (group CI includes zero). Re-test on a larger predeclared open corpus with fixed profiles and recording-group clusters; the controlled LOTO replay (150/150 rows) and dev-only replay (75/75 choices) cover only the same 30 tracks.", "open"),
+        ("Open / cleared lossless test set", "50-track set in 29 recording groups from public-domain, CC0, CC BY and CC BY-SA archives is tested: 24 initial tracks plus 26 expansion tracks from 22 new groups (jazz, electronic, ambient, rock, hip-hop, pop, chamber, baroque and folk). Audio stays hashed and out of git. Next: independent real copies, more genres and listener responses.", "open"),
+        ("Held-out rule confirmation on new tracks", "Combined open check is mixed: AAC+Opus wins both on 41/50 and fixed-profile MP3+Opus wins both on 30/50 with no confirmed mean SNR gain and only a track-level tone gain (group CI includes zero). The 26 new tracks alone gave AAC+Opus 20/26 and MP3+Opus 15/26. Re-test on independent real copies and a larger, less skewed corpus; the controlled LOTO replay (150/150 rows) and dev-only replay (75/75 choices) cover only the same 30 tracks.", "open"),
         ("Blind listening study", "Collect responses for rule vs average vs blends on cleared audio. Metrics alone do not show audible benefit.", "planned"),
         ("Residual correlation and phase", "Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC errors; test H2–H4 (3 dB bound, frequency-dependent weights, transients) and H5 (Mid/Side blending).", "planned"),
         ("Independent real copies", "Test CD rips, different uploads, remasters and genres; check start-offset and clip-window sensitivity.", "planned"),
@@ -1800,7 +1910,7 @@ def build_open_questions():
     <div class="section-head">
       <p class="eyebrow blue">Next</p>
       <h2 id="retests">Planned retests</h2>
-      <p>In rough order. None of these has run yet on new data.</p>
+      <p>In rough order. The open-corpus expansion has run; the independent-copy, listening, residual and promotion retests are still open.</p>
     </div>
     <div class="q-list">{retest_cards}</div>
   </div>

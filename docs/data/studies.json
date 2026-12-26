@@ -1750,536 +1750,575 @@
  "open_set": {
   "source": "research/experiments/open-set-results.json",
   "corpus_source": "research/open/open-corpus.json",
-  "corpus": "WaveLoom open-license external corpus v1",
+  "corpus": "WaveLoom open-license external corpus v2",
   "audio_tracked": false,
-  "n_tracks": 24,
-  "n_groups": 7,
+  "n_tracks": 50,
+  "n_groups": 29,
   "recording_groups": {
-   "Kimiko Ishizaka": 4,
-   "Kitty": 1,
    "Magenta Six": 8,
-   "Michael Laucke": 1,
    "Musopen Symphony": 8,
+   "Kimiko Ishizaka": 4,
+   "Musopen String Quartet": 4,
+   "ESMUC Purcell Fairy Queen": 2,
+   "88 Diagrams": 1,
+   "Artificial.Music": 1,
+   "Chump Change": 1,
+   "Claude Reid": 1,
+   "Cyrille R W Chaussepied": 1,
+   "Dafuqex": 1,
+   "David Douglas Bunker": 1,
+   "Digi Hartatak": 1,
+   "Flopinot2012": 1,
+   "Grove of Whispers": 1,
+   "Gurdonark and Lee Rosevere": 1,
+   "Kitty": 1,
+   "Lezet": 1,
+   "Michael Laucke": 1,
+   "Pixel Nya": 1,
    "Ragesoss": 1,
-   "Yoon Do-hyun et al.": 1
+   "Sans Nom": 1,
+   "Tale Twist": 1,
+   "The Circulatory System": 1,
+   "The PRIME8s": 1,
+   "Tobias Peterson": 1,
+   "Yoon Do-hyun et al.": 1,
+   "Yukiga Futte Uresii": 1,
+   "Чокнутый Пропеллер": 1
   },
   "seconds_per_track": 20.0,
   "licenses": {
-   "CC BY 4.0": 9,
+   "CC BY 4.0": 19,
    "CC BY-SA 3.0": 1,
-   "CC0": 3,
-   "Public domain": 2,
-   "CC BY-SA 4.0": 1,
-   "Public Domain Mark 1.0": 8
+   "CC0": 4,
+   "Public domain": 3,
+   "CC BY-SA 4.0": 6,
+   "Public Domain Mark 1.0": 12,
+   "CC BY 3.0": 5
   },
   "sources": [
    {
     "name": "Musopen Collection as FLAC (Internet Archive)",
     "license": "Public Domain Mark 1.0",
     "page": "https://archive.org/details/MusopenCollectionAsFlac",
-    "tracks": 8
+    "tracks": 12
    },
    {
     "name": "Wikimedia Commons",
     "license": "CC0 / Public domain / CC BY / CC BY-SA (per file)",
     "page": "https://commons.wikimedia.org/",
-    "tracks": 8
+    "tracks": 14
    },
    {
-    "name": "Free Music Archive - Magenta Six (artist-linked Google Drive)",
+    "name": "Free Music Archive (artist-linked Google Drive)",
     "license": "CC BY 4.0",
     "page": "https://freemusicarchive.org/music/magenta-six",
     "tracks": 8
+   },
+   {
+    "name": "Internet Archive netlabels",
+    "license": "CC0 / CC BY 3.0 / CC BY 4.0 (per item)",
+    "page": "https://archive.org/details/netlabels",
+    "tracks": 16
    }
   ],
-  "total_bytes": 1074915774,
+  "total_bytes": 1638565951,
   "rule_all_128": {
    "chosen_counts": {
-    "mp3_128+opus_128": 24
+    "mp3_128+opus_128": 50
    },
-   "n": 24,
-   "n_groups": 7,
-   "snr_db_mean": 29.123,
-   "lsd_ew20_db_mean": 0.1995,
-   "delta_snr_vs_best_mean": -0.215,
-   "delta_snr_vs_best_median": 0.555,
+   "n": 50,
+   "n_groups": 29,
+   "snr_db_mean": 27.657,
+   "lsd_ew20_db_mean": 0.2468,
+   "delta_snr_vs_best_mean": -1.172,
+   "delta_snr_vs_best_median": 0.445,
    "delta_snr_ci95": [
-    -1.387,
-    0.851
+    -2.858,
+    0.211
    ],
    "delta_snr_ci95_group": [
-    -2.789,
-    1.129
+    -3.404,
+    0.365
    ],
-   "delta_lsd_vs_best_mean": -0.0329,
-   "delta_lsd_vs_best_median": -0.0235,
+   "delta_lsd_vs_best_mean": -0.0383,
+   "delta_lsd_vs_best_median": -0.0532,
    "delta_lsd_ci95": [
-    -0.0586,
-    -0.0096
+    -0.0704,
+    -0.001
    ],
    "delta_lsd_ci95_group": [
-    -0.0738,
-    0.0049
+    -0.0784,
+    0.0052
    ],
-   "snr_wins_vs_best": 15,
-   "lsd_wins_vs_best": 15,
-   "both_metrics_win_vs_best": 15,
-   "max_true_peak_dbfs": 1.185,
+   "snr_wins_vs_best": 31,
+   "lsd_wins_vs_best": 35,
+   "both_metrics_win_vs_best": 30,
+   "max_true_peak_dbfs": 2.28,
    "waveform_avg": {
-    "snr_db_mean": 29.478,
-    "lsd_ew20_db_mean": 0.2033,
-    "delta_snr_vs_best_mean": 0.14,
-    "delta_lsd_vs_best_mean": -0.0291,
-    "snr_wins_vs_best": 16,
-    "lsd_wins_vs_best": 15,
-    "both_metrics_win_vs_best": 15
+    "snr_db_mean": 27.843,
+    "lsd_ew20_db_mean": 0.3034,
+    "delta_snr_vs_best_mean": -0.986,
+    "delta_lsd_vs_best_mean": 0.0183,
+    "snr_wins_vs_best": 35,
+    "lsd_wins_vs_best": 32,
+    "both_metrics_win_vs_best": 30
    }
   },
   "rules": {
    "rule_aac_fdk_opus_128": {
     "chosen_counts": {
-     "aac_fdk_128+opus_128": 24
+     "aac_fdk_128+opus_128": 50
     },
-    "n": 24,
-    "n_groups": 7,
-    "snr_db_mean": 30.306,
-    "lsd_ew20_db_mean": 0.176,
-    "delta_snr_vs_best_mean": -2.483,
-    "delta_snr_vs_best_median": -2.352,
+    "n": 50,
+    "n_groups": 29,
+    "snr_db_mean": 28.739,
+    "lsd_ew20_db_mean": 0.2222,
+    "delta_snr_vs_best_mean": -3.307,
+    "delta_snr_vs_best_median": -2.078,
     "delta_snr_ci95": [
-     -3.34,
-     -1.605
+     -4.971,
+     -1.954
     ],
     "delta_snr_ci95_group": [
-     -3.817,
-     -1.169
+     -5.303,
+     -1.836
     ],
-    "delta_lsd_vs_best_mean": -0.0184,
-    "delta_lsd_vs_best_median": -0.0014,
+    "delta_lsd_vs_best_mean": -0.0371,
+    "delta_lsd_vs_best_median": -0.012,
     "delta_lsd_ci95": [
-     -0.0467,
-     0.0066
+     -0.0713,
+     0.0011
     ],
     "delta_lsd_ci95_group": [
-     -0.0693,
-     0.01
+     -0.0856,
+     0.0047
     ],
-    "snr_wins_vs_best": 3,
-    "lsd_wins_vs_best": 13,
-    "both_metrics_win_vs_best": 3,
-    "max_true_peak_dbfs": 1.155,
+    "snr_wins_vs_best": 8,
+    "lsd_wins_vs_best": 30,
+    "both_metrics_win_vs_best": 8,
+    "max_true_peak_dbfs": 2.192,
     "waveform_avg": {
-     "snr_db_mean": 30.591,
-     "lsd_ew20_db_mean": 0.183,
-     "delta_snr_vs_best_mean": -2.198,
-     "delta_lsd_vs_best_mean": -0.0114,
-     "snr_wins_vs_best": 4,
-     "lsd_wins_vs_best": 13,
-     "both_metrics_win_vs_best": 4
+     "snr_db_mean": 28.795,
+     "lsd_ew20_db_mean": 0.2872,
+     "delta_snr_vs_best_mean": -3.251,
+     "delta_lsd_vs_best_mean": 0.0278,
+     "snr_wins_vs_best": 11,
+     "lsd_wins_vs_best": 25,
+     "both_metrics_win_vs_best": 7
     }
    },
    "rule_aac_ff_opus_128": {
     "chosen_counts": {
-     "aac_ff_128+opus_128": 24
+     "aac_ff_128+opus_128": 50
     },
-    "n": 24,
-    "n_groups": 7,
-    "snr_db_mean": 28.378,
-    "lsd_ew20_db_mean": 0.2275,
-    "delta_snr_vs_best_mean": 1.242,
-    "delta_snr_vs_best_median": 1.424,
+    "n": 50,
+    "n_groups": 29,
+    "snr_db_mean": 26.955,
+    "lsd_ew20_db_mean": 0.2678,
+    "delta_snr_vs_best_mean": 0.508,
+    "delta_snr_vs_best_median": 1.582,
     "delta_snr_ci95": [
-     0.709,
-     1.69
+     -0.576,
+     1.385
     ],
     "delta_snr_ci95_group": [
-     -0.006,
-     1.729
+     -1.008,
+     1.432
     ],
-    "delta_lsd_vs_best_mean": -0.0447,
-    "delta_lsd_vs_best_median": -0.0505,
+    "delta_lsd_vs_best_mean": -0.0502,
+    "delta_lsd_vs_best_median": -0.0576,
     "delta_lsd_ci95": [
-     -0.0558,
-     -0.0332
+     -0.0772,
+     -0.0193
     ],
     "delta_lsd_ci95_group": [
-     -0.0556,
-     -0.0244
+     -0.0807,
+     -0.0143
     ],
-    "snr_wins_vs_best": 21,
-    "lsd_wins_vs_best": 23,
-    "both_metrics_win_vs_best": 21,
-    "max_true_peak_dbfs": 1.775,
+    "snr_wins_vs_best": 41,
+    "lsd_wins_vs_best": 44,
+    "both_metrics_win_vs_best": 41,
+    "max_true_peak_dbfs": 2.098,
     "waveform_avg": {
-     "snr_db_mean": 28.64,
-     "lsd_ew20_db_mean": 0.2364,
-     "delta_snr_vs_best_mean": 1.503,
-     "delta_lsd_vs_best_mean": -0.0357,
-     "snr_wins_vs_best": 21,
-     "lsd_wins_vs_best": 21,
-     "both_metrics_win_vs_best": 19
+     "snr_db_mean": 27.061,
+     "lsd_ew20_db_mean": 0.3304,
+     "delta_snr_vs_best_mean": 0.614,
+     "delta_lsd_vs_best_mean": 0.0125,
+     "snr_wins_vs_best": 41,
+     "lsd_wins_vs_best": 37,
+     "both_metrics_win_vs_best": 34
     }
    },
    "rule_all_128": {
     "chosen_counts": {
-     "mp3_128+opus_128": 24
+     "mp3_128+opus_128": 50
     },
-    "n": 24,
-    "n_groups": 7,
-    "snr_db_mean": 29.123,
-    "lsd_ew20_db_mean": 0.1995,
-    "delta_snr_vs_best_mean": -0.215,
-    "delta_snr_vs_best_median": 0.555,
+    "n": 50,
+    "n_groups": 29,
+    "snr_db_mean": 27.657,
+    "lsd_ew20_db_mean": 0.2468,
+    "delta_snr_vs_best_mean": -1.172,
+    "delta_snr_vs_best_median": 0.445,
     "delta_snr_ci95": [
-     -1.387,
-     0.851
+     -2.858,
+     0.211
     ],
     "delta_snr_ci95_group": [
-     -2.789,
-     1.129
+     -3.404,
+     0.365
     ],
-    "delta_lsd_vs_best_mean": -0.0329,
-    "delta_lsd_vs_best_median": -0.0235,
+    "delta_lsd_vs_best_mean": -0.0383,
+    "delta_lsd_vs_best_median": -0.0532,
     "delta_lsd_ci95": [
-     -0.0586,
-     -0.0096
+     -0.0704,
+     -0.001
     ],
     "delta_lsd_ci95_group": [
-     -0.0738,
-     0.0049
+     -0.0784,
+     0.0052
     ],
-    "snr_wins_vs_best": 15,
-    "lsd_wins_vs_best": 15,
-    "both_metrics_win_vs_best": 15,
-    "max_true_peak_dbfs": 1.185,
+    "snr_wins_vs_best": 31,
+    "lsd_wins_vs_best": 35,
+    "both_metrics_win_vs_best": 30,
+    "max_true_peak_dbfs": 2.28,
     "waveform_avg": {
-     "snr_db_mean": 29.478,
-     "lsd_ew20_db_mean": 0.2033,
-     "delta_snr_vs_best_mean": 0.14,
-     "delta_lsd_vs_best_mean": -0.0291,
-     "snr_wins_vs_best": 16,
-     "lsd_wins_vs_best": 15,
-     "both_metrics_win_vs_best": 15
+     "snr_db_mean": 27.843,
+     "lsd_ew20_db_mean": 0.3034,
+     "delta_snr_vs_best_mean": -0.986,
+     "delta_lsd_vs_best_mean": 0.0183,
+     "snr_wins_vs_best": 35,
+     "lsd_wins_vs_best": 32,
+     "both_metrics_win_vs_best": 30
     }
    },
    "rule_mp3_opus": {
     "chosen_counts": {
-     "mp3_128+opus_128": 24
+     "mp3_128+opus_128": 50
     },
-    "n": 24,
-    "n_groups": 7,
-    "snr_db_mean": 29.123,
-    "lsd_ew20_db_mean": 0.1995,
-    "delta_snr_vs_best_mean": -0.215,
-    "delta_snr_vs_best_median": 0.555,
+    "n": 50,
+    "n_groups": 29,
+    "snr_db_mean": 27.657,
+    "lsd_ew20_db_mean": 0.2468,
+    "delta_snr_vs_best_mean": -1.172,
+    "delta_snr_vs_best_median": 0.445,
     "delta_snr_ci95": [
-     -1.387,
-     0.851
+     -2.858,
+     0.211
     ],
     "delta_snr_ci95_group": [
-     -2.789,
-     1.129
+     -3.404,
+     0.365
     ],
-    "delta_lsd_vs_best_mean": -0.0329,
-    "delta_lsd_vs_best_median": -0.0235,
+    "delta_lsd_vs_best_mean": -0.0383,
+    "delta_lsd_vs_best_median": -0.0532,
     "delta_lsd_ci95": [
-     -0.0586,
-     -0.0096
+     -0.0704,
+     -0.001
     ],
     "delta_lsd_ci95_group": [
-     -0.0738,
-     0.0049
+     -0.0784,
+     0.0052
     ],
-    "snr_wins_vs_best": 15,
-    "lsd_wins_vs_best": 15,
-    "both_metrics_win_vs_best": 15,
-    "max_true_peak_dbfs": 1.185,
+    "snr_wins_vs_best": 31,
+    "lsd_wins_vs_best": 35,
+    "both_metrics_win_vs_best": 30,
+    "max_true_peak_dbfs": 2.28,
     "waveform_avg": {
-     "snr_db_mean": 29.478,
-     "lsd_ew20_db_mean": 0.2033,
-     "delta_snr_vs_best_mean": 0.14,
-     "delta_lsd_vs_best_mean": -0.0291,
-     "snr_wins_vs_best": 16,
-     "lsd_wins_vs_best": 15,
-     "both_metrics_win_vs_best": 15
+     "snr_db_mean": 27.843,
+     "lsd_ew20_db_mean": 0.3034,
+     "delta_snr_vs_best_mean": -0.986,
+     "delta_lsd_vs_best_mean": 0.0183,
+     "snr_wins_vs_best": 35,
+     "lsd_wins_vs_best": 32,
+     "both_metrics_win_vs_best": 30
     }
    },
    "rule_no_opus": {
     "chosen_counts": {
-     "mp3_128+vorbis_128": 24
+     "mp3_128+vorbis_128": 50
     },
-    "n": 24,
-    "n_groups": 7,
-    "snr_db_mean": 29.218,
-    "lsd_ew20_db_mean": 0.2284,
-    "delta_snr_vs_best_mean": -0.131,
-    "delta_snr_vs_best_median": 0.889,
+    "n": 50,
+    "n_groups": 29,
+    "snr_db_mean": 28.794,
+    "lsd_ew20_db_mean": 0.3006,
+    "delta_snr_vs_best_mean": -0.097,
+    "delta_snr_vs_best_median": 1.201,
     "delta_snr_ci95": [
-     -1.491,
-     0.962
+     -1.133,
+     0.795
     ],
     "delta_snr_ci95_group": [
-     -2.648,
-     1.349
+     -1.287,
+     0.92
     ],
-    "delta_lsd_vs_best_mean": -0.0295,
-    "delta_lsd_vs_best_median": -0.0198,
+    "delta_lsd_vs_best_mean": -0.0495,
+    "delta_lsd_vs_best_median": -0.0443,
     "delta_lsd_ci95": [
-     -0.0599,
-     -0.0017
+     -0.071,
+     -0.0296
     ],
     "delta_lsd_ci95_group": [
-     -0.0793,
-     0.0091
+     -0.0837,
+     -0.0234
     ],
-    "snr_wins_vs_best": 14,
-    "lsd_wins_vs_best": 14,
-    "both_metrics_win_vs_best": 14,
-    "max_true_peak_dbfs": 1.232,
+    "snr_wins_vs_best": 33,
+    "lsd_wins_vs_best": 32,
+    "both_metrics_win_vs_best": 31,
+    "max_true_peak_dbfs": 1.645,
     "waveform_avg": {
-     "snr_db_mean": 29.452,
-     "lsd_ew20_db_mean": 0.2371,
-     "delta_snr_vs_best_mean": 0.104,
-     "delta_lsd_vs_best_mean": -0.0207,
-     "snr_wins_vs_best": 15,
-     "lsd_wins_vs_best": 13,
-     "both_metrics_win_vs_best": 13
+     "snr_db_mean": 29.06,
+     "lsd_ew20_db_mean": 0.3197,
+     "delta_snr_vs_best_mean": 0.169,
+     "delta_lsd_vs_best_mean": -0.0304,
+     "snr_wins_vs_best": 34,
+     "lsd_wins_vs_best": 30,
+     "both_metrics_win_vs_best": 29
     }
    }
   },
   "variants": {
    "aac_fdk_128": {
-    "snr_db_mean": 32.789,
-    "lsd_ew20_db_mean": 0.346,
-    "n": 24
+    "snr_db_mean": 32.022,
+    "lsd_ew20_db_mean": 0.7431,
+    "n": 50
    },
    "aac_ff_128": {
-    "snr_db_mean": 26.358,
-    "lsd_ew20_db_mean": 0.4085,
-    "n": 24
+    "snr_db_mean": 25.707,
+    "lsd_ew20_db_mean": 0.6465,
+    "n": 50
    },
    "mp3_128": {
-    "snr_db_mean": 29.101,
-    "lsd_ew20_db_mean": 0.3548,
-    "n": 24
+    "snr_db_mean": 28.591,
+    "lsd_ew20_db_mean": 0.6951,
+    "n": 50
    },
    "opus_128": {
-    "snr_db_mean": 25.492,
-    "lsd_ew20_db_mean": 0.2938,
-    "n": 24
+    "snr_db_mean": 23.86,
+    "lsd_ew20_db_mean": 0.4406,
+    "n": 50
    },
    "vorbis_128": {
-    "snr_db_mean": 25.504,
-    "lsd_ew20_db_mean": 0.3524,
-    "n": 24
+    "snr_db_mean": 25.315,
+    "lsd_ew20_db_mean": 0.4197,
+    "n": 50
    }
   },
   "lowband_baseline": {
    "label": "raw AAC ffmpeg 128k + Opus 128k blended with presets/rule-v1.json",
-   "n_tracks": 24,
-   "snr_db_mean": 28.378,
-   "lsd_ew20_db_mean": 0.2275,
-   "max_true_peak_dbfs": 1.775
+   "n_tracks": 50,
+   "snr_db_mean": 26.955,
+   "lsd_ew20_db_mean": 0.2678,
+   "max_true_peak_dbfs": 2.098
   },
   "lowband_primary": {
    "cutoff_hz": 1000.0,
-   "n": 24,
-   "n_groups": 7,
-   "delta_snr_db_mean": -1.208,
+   "n": 50,
+   "n_groups": 29,
+   "delta_snr_db_mean": -0.134,
    "delta_snr_ci95": [
-    -1.632,
-    -0.688
+    -0.974,
+    0.966
    ],
    "delta_snr_ci95_group": [
-    -1.705,
-    -0.086
+    -1.015,
+    1.346
    ],
-   "delta_lsd_db_mean": 0.0568,
+   "delta_lsd_db_mean": 0.0392,
    "delta_lsd_ci95": [
-    0.0389,
-    0.0767
+    0.012,
+    0.0592
    ],
    "delta_lsd_ci95_group": [
-    0.0284,
-    0.0817
+    0.0052,
+    0.0615
    ],
-   "snr_wins": 3,
-   "lsd_wins": 2,
-   "both_wins": 2,
+   "snr_wins": 8,
+   "lsd_wins": 6,
+   "both_wins": 6,
    "max_true_peak_dbfs": 3.385,
-   "tracks_clipped": 2
+   "tracks_clipped": 14
   },
   "lowband_results": [
    {
     "cutoff_hz": 250.0,
-    "n": 24,
-    "n_groups": 7,
-    "delta_snr_db_mean": -0.089,
+    "n": 50,
+    "n_groups": 29,
+    "delta_snr_db_mean": 0.54,
     "delta_snr_ci95": [
-     -0.28,
-     0.126
+     0.004,
+     1.269
     ],
     "delta_snr_ci95_group": [
-     -0.3,
-     0.216
+     -0.015,
+     1.542
     ],
-    "delta_lsd_db_mean": 0.0166,
+    "delta_lsd_db_mean": 0.0061,
     "delta_lsd_ci95": [
-     0.0092,
-     0.0253
+     -0.014,
+     0.0194
     ],
     "delta_lsd_ci95_group": [
-     0.0082,
-     0.0292
+     -0.018,
+     0.0205
     ],
-    "snr_wins": 9,
-    "lsd_wins": 4,
-    "both_wins": 4,
+    "snr_wins": 22,
+    "lsd_wins": 11,
+    "both_wins": 11,
     "max_true_peak_dbfs": 3.183,
-    "tracks_clipped": 2
+    "tracks_clipped": 14
    },
    {
     "cutoff_hz": 500.0,
-    "n": 24,
-    "n_groups": 7,
-    "delta_snr_db_mean": -0.649,
+    "n": 50,
+    "n_groups": 29,
+    "delta_snr_db_mean": 0.21,
     "delta_snr_ci95": [
-     -0.957,
-     -0.264
+     -0.464,
+     1.06
     ],
     "delta_snr_ci95_group": [
-     -0.978,
-     0.038
+     -0.486,
+     1.41
     ],
-    "delta_lsd_db_mean": 0.0361,
+    "delta_lsd_db_mean": 0.0217,
     "delta_lsd_ci95": [
-     0.024,
-     0.0494
+     -0.0018,
+     0.0379
     ],
     "delta_lsd_ci95_group": [
-     0.0207,
-     0.054
+     -0.0068,
+     0.0396
     ],
-    "snr_wins": 6,
-    "lsd_wins": 3,
-    "both_wins": 3,
+    "snr_wins": 16,
+    "lsd_wins": 9,
+    "both_wins": 9,
     "max_true_peak_dbfs": 3.452,
-    "tracks_clipped": 2
+    "tracks_clipped": 14
    },
    {
     "cutoff_hz": 750.0,
-    "n": 24,
-    "n_groups": 7,
-    "delta_snr_db_mean": -1.054,
+    "n": 50,
+    "n_groups": 29,
+    "delta_snr_db_mean": -0.004,
     "delta_snr_ci95": [
-     -1.431,
-     -0.586
+     -0.821,
+     1.05
     ],
     "delta_snr_ci95_group": [
-     -1.485,
-     -0.11
+     -0.857,
+     1.434
     ],
-    "delta_lsd_db_mean": 0.0498,
+    "delta_lsd_db_mean": 0.0325,
     "delta_lsd_ci95": [
-     0.0345,
-     0.0667
+     0.0063,
+     0.051
     ],
     "delta_lsd_ci95_group": [
-     0.0274,
-     0.0709
+     -0.0,
+     0.0533
     ],
-    "snr_wins": 3,
-    "lsd_wins": 2,
-    "both_wins": 2,
+    "snr_wins": 8,
+    "lsd_wins": 7,
+    "both_wins": 7,
     "max_true_peak_dbfs": 3.396,
-    "tracks_clipped": 2
+    "tracks_clipped": 14
    },
    {
     "cutoff_hz": 1000.0,
-    "n": 24,
-    "n_groups": 7,
-    "delta_snr_db_mean": -1.208,
+    "n": 50,
+    "n_groups": 29,
+    "delta_snr_db_mean": -0.134,
     "delta_snr_ci95": [
-     -1.632,
-     -0.688
+     -0.974,
+     0.966
     ],
     "delta_snr_ci95_group": [
-     -1.705,
-     -0.086
+     -1.015,
+     1.346
     ],
-    "delta_lsd_db_mean": 0.0568,
+    "delta_lsd_db_mean": 0.0392,
     "delta_lsd_ci95": [
-     0.0389,
-     0.0767
+     0.012,
+     0.0592
     ],
     "delta_lsd_ci95_group": [
-     0.0284,
-     0.0817
+     0.0052,
+     0.0615
     ],
-    "snr_wins": 3,
-    "lsd_wins": 2,
-    "both_wins": 2,
+    "snr_wins": 8,
+    "lsd_wins": 6,
+    "both_wins": 6,
     "max_true_peak_dbfs": 3.385,
-    "tracks_clipped": 2
+    "tracks_clipped": 14
    },
    {
     "cutoff_hz": 1500.0,
-    "n": 24,
-    "n_groups": 7,
-    "delta_snr_db_mean": -1.365,
+    "n": 50,
+    "n_groups": 29,
+    "delta_snr_db_mean": -0.294,
     "delta_snr_ci95": [
-     -1.858,
-     -0.762
+     -1.154,
+     0.832
     ],
     "delta_snr_ci95_group": [
-     -1.956,
-     0.015
+     -1.225,
+     1.228
     ],
-    "delta_lsd_db_mean": 0.0664,
+    "delta_lsd_db_mean": 0.0488,
     "delta_lsd_ci95": [
-     0.0445,
-     0.0906
+     0.0197,
+     0.071
     ],
     "delta_lsd_ci95_group": [
-     0.0309,
-     0.0979
+     0.0126,
+     0.0744
     ],
-    "snr_wins": 3,
-    "lsd_wins": 1,
-    "both_wins": 1,
+    "snr_wins": 8,
+    "lsd_wins": 4,
+    "both_wins": 4,
     "max_true_peak_dbfs": 3.347,
-    "tracks_clipped": 2
+    "tracks_clipped": 13
    },
    {
     "cutoff_hz": 2000.0,
-    "n": 24,
-    "n_groups": 7,
-    "delta_snr_db_mean": -1.497,
+    "n": 50,
+    "n_groups": 29,
+    "delta_snr_db_mean": -0.42,
     "delta_snr_ci95": [
-     -2.033,
-     -0.858
+     -1.294,
+     0.704
     ],
     "delta_snr_ci95_group": [
-     -2.152,
-     -0.059
+     -1.364,
+     1.132
     ],
-    "delta_lsd_db_mean": 0.0744,
+    "delta_lsd_db_mean": 0.0564,
     "delta_lsd_ci95": [
-     0.0496,
-     0.1023
+     0.0261,
+     0.0804
     ],
     "delta_lsd_ci95_group": [
-     0.0339,
-     0.1115
+     0.0186,
+     0.0843
     ],
-    "snr_wins": 3,
-    "lsd_wins": 1,
-    "both_wins": 1,
+    "snr_wins": 8,
+    "lsd_wins": 4,
+    "both_wins": 4,
     "max_true_peak_dbfs": 3.357,
-    "tracks_clipped": 2
+    "tracks_clipped": 13
    }
   ],
   "categories": [
+   {
+    "category": "ambient",
+    "n": 2,
+    "delta_snr_vs_best_mean": -3.04,
+    "delta_lsd_vs_best_mean": -0.0165,
+    "both_wins": 1,
+    "lowband_1000_delta_snr_mean": -1.066,
+    "lowband_1000_delta_lsd_mean": 0.0373,
+    "lowband_1000_both_wins": 0
+   },
    {
     "category": "band",
     "n": 8,
@@ -2288,6 +2327,16 @@
     "both_wins": 5,
     "lowband_1000_delta_snr_mean": -1.071,
     "lowband_1000_delta_lsd_mean": 0.0469,
+    "lowband_1000_both_wins": 0
+   },
+   {
+    "category": "chamber",
+    "n": 5,
+    "delta_snr_vs_best_mean": 0.389,
+    "delta_lsd_vs_best_mean": -0.0153,
+    "both_wins": 2,
+    "lowband_1000_delta_snr_mean": -1.169,
+    "lowband_1000_delta_lsd_mean": 0.0416,
     "lowband_1000_both_wins": 0
    },
    {
@@ -2301,6 +2350,36 @@
     "lowband_1000_both_wins": 1
    },
    {
+    "category": "electronic",
+    "n": 6,
+    "delta_snr_vs_best_mean": 1.095,
+    "delta_lsd_vs_best_mean": -0.1271,
+    "both_wins": 4,
+    "lowband_1000_delta_snr_mean": -0.34,
+    "lowband_1000_delta_lsd_mean": 0.0606,
+    "lowband_1000_both_wins": 0
+   },
+   {
+    "category": "experimental",
+    "n": 1,
+    "delta_snr_vs_best_mean": -18.121,
+    "delta_lsd_vs_best_mean": 0.0554,
+    "both_wins": 0,
+    "lowband_1000_delta_snr_mean": 15.241,
+    "lowband_1000_delta_lsd_mean": -0.0686,
+    "lowband_1000_both_wins": 1
+   },
+   {
+    "category": "folk",
+    "n": 1,
+    "delta_snr_vs_best_mean": -0.05,
+    "delta_lsd_vs_best_mean": -0.073,
+    "both_wins": 0,
+    "lowband_1000_delta_snr_mean": -0.299,
+    "lowband_1000_delta_lsd_mean": 0.0344,
+    "lowband_1000_both_wins": 0
+   },
+   {
     "category": "guitar/classical",
     "n": 1,
     "delta_snr_vs_best_mean": -2.599,
@@ -2311,23 +2390,53 @@
     "lowband_1000_both_wins": 1
    },
    {
+    "category": "hip-hop",
+    "n": 1,
+    "delta_snr_vs_best_mean": 1.475,
+    "delta_lsd_vs_best_mean": -0.0609,
+    "both_wins": 1,
+    "lowband_1000_delta_snr_mean": -0.515,
+    "lowband_1000_delta_lsd_mean": 0.0609,
+    "lowband_1000_both_wins": 0
+   },
+   {
+    "category": "jazz",
+    "n": 3,
+    "delta_snr_vs_best_mean": -7.504,
+    "delta_lsd_vs_best_mean": 0.1665,
+    "both_wins": 2,
+    "lowband_1000_delta_snr_mean": 5.296,
+    "lowband_1000_delta_lsd_mean": -0.1394,
+    "lowband_1000_both_wins": 1
+   },
+   {
     "category": "orchestral",
-    "n": 8,
-    "delta_snr_vs_best_mean": 1.626,
-    "delta_lsd_vs_best_mean": -0.0726,
-    "both_wins": 8,
-    "lowband_1000_delta_snr_mean": -1.97,
-    "lowband_1000_delta_lsd_mean": 0.0797,
+    "n": 10,
+    "delta_snr_vs_best_mean": 1.462,
+    "delta_lsd_vs_best_mean": -0.0782,
+    "both_wins": 10,
+    "lowband_1000_delta_snr_mean": -1.765,
+    "lowband_1000_delta_lsd_mean": 0.0738,
     "lowband_1000_both_wins": 0
    },
    {
     "category": "piano",
-    "n": 4,
-    "delta_snr_vs_best_mean": -1.864,
-    "delta_lsd_vs_best_mean": 0.0159,
+    "n": 5,
+    "delta_snr_vs_best_mean": -5.997,
+    "delta_lsd_vs_best_mean": 0.0288,
     "both_wins": 0,
-    "lowband_1000_delta_snr_mean": -1.391,
-    "lowband_1000_delta_lsd_mean": 0.026,
+    "lowband_1000_delta_snr_mean": -0.184,
+    "lowband_1000_delta_lsd_mean": 0.0192,
+    "lowband_1000_both_wins": 1
+   },
+   {
+    "category": "rock",
+    "n": 2,
+    "delta_snr_vs_best_mean": 1.796,
+    "delta_lsd_vs_best_mean": -0.1289,
+    "both_wins": 2,
+    "lowband_1000_delta_snr_mean": -1.181,
+    "lowband_1000_delta_lsd_mean": 0.109,
     "lowband_1000_both_wins": 0
    },
    {
@@ -2342,16 +2451,30 @@
    },
    {
     "category": "vocal/pop",
-    "n": 1,
-    "delta_snr_vs_best_mean": 1.649,
-    "delta_lsd_vs_best_mean": -0.1192,
-    "both_wins": 1,
-    "lowband_1000_delta_snr_mean": -1.193,
-    "lowband_1000_delta_lsd_mean": 0.1232,
-    "lowband_1000_both_wins": 0
+    "n": 3,
+    "delta_snr_vs_best_mean": 0.768,
+    "delta_lsd_vs_best_mean": -0.138,
+    "both_wins": 2,
+    "lowband_1000_delta_snr_mean": 0.144,
+    "lowband_1000_delta_lsd_mean": 0.0517,
+    "lowband_1000_both_wins": 1
    }
   ],
   "tracks": [
+   {
+    "id": "commons_america_the_beautiful_duolectar",
+    "category": "folk",
+    "rule_all_128": {
+     "delta_snr_vs_best": -0.05,
+     "delta_lsd_vs_best": -0.073,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.299,
+     "delta_lsd_db": 0.0344,
+     "both_beat_base": false
+    }
+   },
    {
     "id": "commons_arirang_2021",
     "category": "vocal",
@@ -2437,6 +2560,76 @@
     }
    },
    {
+    "id": "commons_claude_reid_exploration_jazz",
+    "category": "jazz",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.428,
+     "delta_lsd_vs_best": -0.0629,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.058,
+     "delta_lsd_db": 0.0417,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "commons_nachtwaechterlied",
+    "category": "chamber",
+    "rule_all_128": {
+     "delta_snr_vs_best": -0.072,
+     "delta_lsd_vs_best": -0.0572,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.461,
+     "delta_lsd_db": 0.0227,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "commons_pteraxys_part1",
+    "category": "electronic",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.803,
+     "delta_lsd_vs_best": -0.1562,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.231,
+     "delta_lsd_db": 0.1756,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "commons_purcell_fairy_queen_aire",
+    "category": "orchestral",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.307,
+     "delta_lsd_vs_best": -0.1124,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.137,
+     "delta_lsd_db": 0.0609,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "commons_purcell_fairy_queen_overture",
+    "category": "orchestral",
+    "rule_all_128": {
+     "delta_snr_vs_best": 0.311,
+     "delta_lsd_vs_best": -0.0886,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.755,
+     "delta_lsd_db": 0.0394,
+     "both_beat_base": false
+    }
+   },
+   {
     "id": "commons_redwing_dobro",
     "category": "dobro/folk",
     "rule_all_128": {
@@ -2461,6 +2654,230 @@
     "lowband_1000": {
      "delta_snr_db": 2.26,
      "delta_lsd_db": -0.0065,
+     "both_beat_base": true
+    }
+   },
+   {
+    "id": "ia_88_diagrams_left_right",
+    "category": "hip-hop",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.475,
+     "delta_lsd_vs_best": -0.0609,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.515,
+     "delta_lsd_db": 0.0609,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_artificial_music_change_your_world",
+    "category": "electronic",
+    "rule_all_128": {
+     "delta_snr_vs_best": -0.015,
+     "delta_lsd_vs_best": -0.0733,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.173,
+     "delta_lsd_db": 0.077,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_choknuty_propeller_we_wanna_rock",
+    "category": "rock",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.909,
+     "delta_lsd_vs_best": -0.1985,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.264,
+     "delta_lsd_db": 0.1313,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_chump_change_footage",
+    "category": "electronic",
+    "rule_all_128": {
+     "delta_snr_vs_best": 2.522,
+     "delta_lsd_vs_best": -0.0826,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.908,
+     "delta_lsd_db": 0.0531,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_circulatory_system_0707",
+    "category": "jazz",
+    "rule_all_128": {
+     "delta_snr_vs_best": -24.124,
+     "delta_lsd_vs_best": 0.6759,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": 17.451,
+     "delta_lsd_db": -0.5114,
+     "both_beat_base": true
+    }
+   },
+   {
+    "id": "ia_dafuqex_maybe_later_ill_care",
+    "category": "electronic",
+    "rule_all_128": {
+     "delta_snr_vs_best": 0.369,
+     "delta_lsd_vs_best": -0.0116,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.442,
+     "delta_lsd_db": 0.0253,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_digi_hartatak_elevator_music",
+    "category": "jazz",
+    "rule_all_128": {
+     "delta_snr_vs_best": 0.186,
+     "delta_lsd_vs_best": -0.1134,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.506,
+     "delta_lsd_db": 0.0514,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_grove_of_whispers_light_and_shadow",
+    "category": "ambient",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.564,
+     "delta_lsd_vs_best": -0.0501,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.759,
+     "delta_lsd_db": 0.0197,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_gurdonark_rosevere_blooming_flower",
+    "category": "ambient",
+    "rule_all_128": {
+     "delta_snr_vs_best": -7.644,
+     "delta_lsd_vs_best": 0.0172,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.373,
+     "delta_lsd_db": 0.055,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_lezet_a_bubble_of_hostility",
+    "category": "experimental",
+    "rule_all_128": {
+     "delta_snr_vs_best": -18.121,
+     "delta_lsd_vs_best": 0.0554,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": 15.241,
+     "delta_lsd_db": -0.0686,
+     "both_beat_base": true
+    }
+   },
+   {
+    "id": "ia_pixel_nya_poofodeibohr",
+    "category": "vocal/pop",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.975,
+     "delta_lsd_vs_best": -0.0894,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.42,
+     "delta_lsd_db": 0.0397,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_prime8s_uyirin_vali",
+    "category": "vocal/pop",
+    "rule_all_128": {
+     "delta_snr_vs_best": -1.321,
+     "delta_lsd_vs_best": -0.2054,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": 2.045,
+     "delta_lsd_db": -0.0078,
+     "both_beat_base": true
+    }
+   },
+   {
+    "id": "ia_psychosid_lit",
+    "category": "electronic",
+    "rule_all_128": {
+     "delta_snr_vs_best": 2.028,
+     "delta_lsd_vs_best": -0.3501,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": 1.045,
+     "delta_lsd_db": 0.0032,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_sans_nom_unconscious_bliss",
+    "category": "rock",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.682,
+     "delta_lsd_vs_best": -0.0593,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.098,
+     "delta_lsd_db": 0.0867,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_tale_twist_road_to_marrocos",
+    "category": "electronic",
+    "rule_all_128": {
+     "delta_snr_vs_best": -0.136,
+     "delta_lsd_vs_best": -0.0886,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": -0.328,
+     "delta_lsd_db": 0.0295,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "ia_yukiga_futte_uresii_nuuoonnuo",
+    "category": "piano",
+    "rule_all_128": {
+     "delta_snr_vs_best": -22.531,
+     "delta_lsd_vs_best": 0.0804,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": 4.641,
+     "delta_lsd_db": -0.0082,
      "both_beat_base": true
     }
    },
@@ -2675,6 +3092,62 @@
     }
    },
    {
+    "id": "musopen_quartet_beethoven_op18no6_1",
+    "category": "chamber",
+    "rule_all_128": {
+     "delta_snr_vs_best": 0.358,
+     "delta_lsd_vs_best": -0.0051,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.325,
+     "delta_lsd_db": 0.0427,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "musopen_quartet_borodin_1_3",
+    "category": "chamber",
+    "rule_all_128": {
+     "delta_snr_vs_best": -0.1,
+     "delta_lsd_vs_best": 0.0249,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.317,
+     "delta_lsd_db": 0.0504,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "musopen_quartet_dvorak_american_3",
+    "category": "chamber",
+    "rule_all_128": {
+     "delta_snr_vs_best": 1.351,
+     "delta_lsd_vs_best": -0.0409,
+     "both_metrics_win_vs_best": true
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.401,
+     "delta_lsd_db": 0.0443,
+     "both_beat_base": false
+    }
+   },
+   {
+    "id": "musopen_quartet_haydn_lark_4",
+    "category": "chamber",
+    "rule_all_128": {
+     "delta_snr_vs_best": 0.41,
+     "delta_lsd_vs_best": 0.0019,
+     "both_metrics_win_vs_best": false
+    },
+    "lowband_1000": {
+     "delta_snr_db": -1.343,
+     "delta_lsd_db": 0.0478,
+     "both_beat_base": false
+    }
+   },
+   {
     "id": "musopen_smetana_vltava",
     "category": "orchestral",
     "rule_all_128": {
@@ -2689,8 +3162,733 @@
     }
    }
   ],
+  "batches": {
+   "expansion": {
+    "n_tracks": 26,
+    "n_groups": 22,
+    "rules": {
+     "rule_aac_fdk_opus_128": {
+      "chosen_counts": {
+       "aac_fdk_128+opus_128": 26
+      },
+      "n": 26,
+      "n_groups": 22,
+      "snr_db_mean": 27.292,
+      "lsd_ew20_db_mean": 0.2649,
+      "delta_snr_vs_best_mean": -4.068,
+      "delta_snr_vs_best_median": -1.978,
+      "delta_snr_ci95": [
+       -7.198,
+       -1.536
+      ],
+      "delta_snr_ci95_group": [
+       -7.62,
+       -1.533
+      ],
+      "delta_lsd_vs_best_mean": -0.0544,
+      "delta_lsd_vs_best_median": -0.0863,
+      "delta_lsd_ci95": [
+       -0.1116,
+       0.0189
+      ],
+      "delta_lsd_ci95_group": [
+       -0.1171,
+       0.0193
+      ],
+      "snr_wins_vs_best": 5,
+      "lsd_wins_vs_best": 17,
+      "both_metrics_win_vs_best": 5,
+      "max_true_peak_dbfs": 2.192,
+      "waveform_avg": {
+       "snr_db_mean": 27.138,
+       "lsd_ew20_db_mean": 0.3834,
+       "delta_snr_vs_best_mean": -4.223,
+       "delta_lsd_vs_best_mean": 0.064,
+       "snr_wins_vs_best": 7,
+       "lsd_wins_vs_best": 12,
+       "both_metrics_win_vs_best": 3
+      }
+     },
+     "rule_aac_ff_opus_128": {
+      "chosen_counts": {
+       "aac_ff_128+opus_128": 26
+      },
+      "n": 26,
+      "n_groups": 22,
+      "snr_db_mean": 25.642,
+      "lsd_ew20_db_mean": 0.305,
+      "delta_snr_vs_best_mean": -0.169,
+      "delta_snr_vs_best_median": 1.652,
+      "delta_snr_ci95": [
+       -2.33,
+       1.453
+      ],
+      "delta_snr_ci95_group": [
+       -2.611,
+       1.488
+      ],
+      "delta_lsd_vs_best_mean": -0.0553,
+      "delta_lsd_vs_best_median": -0.0686,
+      "delta_lsd_ci95": [
+       -0.1022,
+       0.0059
+      ],
+      "delta_lsd_ci95_group": [
+       -0.1063,
+       0.0079
+      ],
+      "snr_wins_vs_best": 20,
+      "lsd_wins_vs_best": 21,
+      "both_metrics_win_vs_best": 20,
+      "max_true_peak_dbfs": 2.098,
+      "waveform_avg": {
+       "snr_db_mean": 25.603,
+       "lsd_ew20_db_mean": 0.4172,
+       "delta_snr_vs_best_mean": -0.207,
+       "delta_lsd_vs_best_mean": 0.0569,
+       "snr_wins_vs_best": 20,
+       "lsd_wins_vs_best": 16,
+       "both_metrics_win_vs_best": 15
+      }
+     },
+     "rule_all_128": {
+      "chosen_counts": {
+       "mp3_128+opus_128": 26
+      },
+      "n": 26,
+      "n_groups": 22,
+      "snr_db_mean": 26.304,
+      "lsd_ew20_db_mean": 0.2905,
+      "delta_snr_vs_best_mean": -2.055,
+      "delta_snr_vs_best_median": 0.364,
+      "delta_snr_ci95": [
+       -5.253,
+       0.456
+      ],
+      "delta_snr_ci95_group": [
+       -5.507,
+       0.444
+      ],
+      "delta_lsd_vs_best_mean": -0.0432,
+      "delta_lsd_vs_best_median": -0.0619,
+      "delta_lsd_ci95": [
+       -0.0955,
+       0.0297
+      ],
+      "delta_lsd_ci95_group": [
+       -0.1014,
+       0.0295
+      ],
+      "snr_wins_vs_best": 16,
+      "lsd_wins_vs_best": 20,
+      "both_metrics_win_vs_best": 15,
+      "max_true_peak_dbfs": 2.28,
+      "waveform_avg": {
+       "snr_db_mean": 26.334,
+       "lsd_ew20_db_mean": 0.3957,
+       "delta_snr_vs_best_mean": -2.025,
+       "delta_lsd_vs_best_mean": 0.062,
+       "snr_wins_vs_best": 19,
+       "lsd_wins_vs_best": 17,
+       "both_metrics_win_vs_best": 15
+      }
+     },
+     "rule_mp3_opus": {
+      "chosen_counts": {
+       "mp3_128+opus_128": 26
+      },
+      "n": 26,
+      "n_groups": 22,
+      "snr_db_mean": 26.304,
+      "lsd_ew20_db_mean": 0.2905,
+      "delta_snr_vs_best_mean": -2.055,
+      "delta_snr_vs_best_median": 0.364,
+      "delta_snr_ci95": [
+       -5.253,
+       0.456
+      ],
+      "delta_snr_ci95_group": [
+       -5.507,
+       0.444
+      ],
+      "delta_lsd_vs_best_mean": -0.0432,
+      "delta_lsd_vs_best_median": -0.0619,
+      "delta_lsd_ci95": [
+       -0.0955,
+       0.0297
+      ],
+      "delta_lsd_ci95_group": [
+       -0.1014,
+       0.0295
+      ],
+      "snr_wins_vs_best": 16,
+      "lsd_wins_vs_best": 20,
+      "both_metrics_win_vs_best": 15,
+      "max_true_peak_dbfs": 2.28,
+      "waveform_avg": {
+       "snr_db_mean": 26.334,
+       "lsd_ew20_db_mean": 0.3957,
+       "delta_snr_vs_best_mean": -2.025,
+       "delta_lsd_vs_best_mean": 0.062,
+       "snr_wins_vs_best": 19,
+       "lsd_wins_vs_best": 17,
+       "both_metrics_win_vs_best": 15
+      }
+     },
+     "rule_no_opus": {
+      "chosen_counts": {
+       "mp3_128+vorbis_128": 26
+      },
+      "n": 26,
+      "n_groups": 22,
+      "snr_db_mean": 28.404,
+      "lsd_ew20_db_mean": 0.3673,
+      "delta_snr_vs_best_mean": -0.066,
+      "delta_snr_vs_best_median": 1.612,
+      "delta_snr_ci95": [
+       -1.742,
+       1.206
+      ],
+      "delta_snr_ci95_group": [
+       -1.82,
+       1.202
+      ],
+      "delta_lsd_vs_best_mean": -0.068,
+      "delta_lsd_vs_best_median": -0.0612,
+      "delta_lsd_ci95": [
+       -0.0965,
+       -0.0397
+      ],
+      "delta_lsd_ci95_group": [
+       -0.1039,
+       -0.0382
+      ],
+      "snr_wins_vs_best": 19,
+      "lsd_wins_vs_best": 18,
+      "both_metrics_win_vs_best": 17,
+      "max_true_peak_dbfs": 1.645,
+      "waveform_avg": {
+       "snr_db_mean": 28.699,
+       "lsd_ew20_db_mean": 0.396,
+       "delta_snr_vs_best_mean": 0.229,
+       "delta_lsd_vs_best_mean": -0.0394,
+       "snr_wins_vs_best": 19,
+       "lsd_wins_vs_best": 17,
+       "both_metrics_win_vs_best": 16
+      }
+     }
+    },
+    "rule_all_128": {
+     "chosen_counts": {
+      "mp3_128+opus_128": 26
+     },
+     "n": 26,
+     "n_groups": 22,
+     "snr_db_mean": 26.304,
+     "lsd_ew20_db_mean": 0.2905,
+     "delta_snr_vs_best_mean": -2.055,
+     "delta_snr_vs_best_median": 0.364,
+     "delta_snr_ci95": [
+      -5.253,
+      0.456
+     ],
+     "delta_snr_ci95_group": [
+      -5.507,
+      0.444
+     ],
+     "delta_lsd_vs_best_mean": -0.0432,
+     "delta_lsd_vs_best_median": -0.0619,
+     "delta_lsd_ci95": [
+      -0.0955,
+      0.0297
+     ],
+     "delta_lsd_ci95_group": [
+      -0.1014,
+      0.0295
+     ],
+     "snr_wins_vs_best": 16,
+     "lsd_wins_vs_best": 20,
+     "both_metrics_win_vs_best": 15,
+     "max_true_peak_dbfs": 2.28,
+     "waveform_avg": {
+      "snr_db_mean": 26.334,
+      "lsd_ew20_db_mean": 0.3957,
+      "delta_snr_vs_best_mean": -2.025,
+      "delta_lsd_vs_best_mean": 0.062,
+      "snr_wins_vs_best": 19,
+      "lsd_wins_vs_best": 17,
+      "both_metrics_win_vs_best": 15
+     }
+    },
+    "rule_aac_ff_opus_128": {
+     "chosen_counts": {
+      "aac_ff_128+opus_128": 26
+     },
+     "n": 26,
+     "n_groups": 22,
+     "snr_db_mean": 25.642,
+     "lsd_ew20_db_mean": 0.305,
+     "delta_snr_vs_best_mean": -0.169,
+     "delta_snr_vs_best_median": 1.652,
+     "delta_snr_ci95": [
+      -2.33,
+      1.453
+     ],
+     "delta_snr_ci95_group": [
+      -2.611,
+      1.488
+     ],
+     "delta_lsd_vs_best_mean": -0.0553,
+     "delta_lsd_vs_best_median": -0.0686,
+     "delta_lsd_ci95": [
+      -0.1022,
+      0.0059
+     ],
+     "delta_lsd_ci95_group": [
+      -0.1063,
+      0.0079
+     ],
+     "snr_wins_vs_best": 20,
+     "lsd_wins_vs_best": 21,
+     "both_metrics_win_vs_best": 20,
+     "max_true_peak_dbfs": 2.098,
+     "waveform_avg": {
+      "snr_db_mean": 25.603,
+      "lsd_ew20_db_mean": 0.4172,
+      "delta_snr_vs_best_mean": -0.207,
+      "delta_lsd_vs_best_mean": 0.0569,
+      "snr_wins_vs_best": 20,
+      "lsd_wins_vs_best": 16,
+      "both_metrics_win_vs_best": 15
+     }
+    },
+    "variants": {
+     "aac_fdk_128": {
+      "snr_db_mean": 31.314,
+      "lsd_ew20_db_mean": 1.1096,
+      "n": 26
+     },
+     "aac_ff_128": {
+      "snr_db_mean": 25.107,
+      "lsd_ew20_db_mean": 0.8662,
+      "n": 26
+     },
+     "mp3_128": {
+      "snr_db_mean": 28.12,
+      "lsd_ew20_db_mean": 1.0093,
+      "n": 26
+     },
+     "opus_128": {
+      "snr_db_mean": 22.354,
+      "lsd_ew20_db_mean": 0.5762,
+      "n": 26
+     },
+     "vorbis_128": {
+      "snr_db_mean": 25.14,
+      "lsd_ew20_db_mean": 0.4817,
+      "n": 26
+     }
+    },
+    "lowband_primary": {
+     "cutoff_hz": 1000.0,
+     "n": 26,
+     "n_groups": 22,
+     "delta_snr_db_mean": 0.858,
+     "delta_snr_ci95": [
+      -0.666,
+      2.88
+     ],
+     "delta_snr_ci95_group": [
+      -0.685,
+      3.19
+     ],
+     "delta_lsd_db_mean": 0.023,
+     "delta_lsd_ci95": [
+      -0.0281,
+      0.0578
+     ],
+     "delta_lsd_ci95_group": [
+      -0.0311,
+      0.0577
+     ],
+     "snr_wins": 5,
+     "lsd_wins": 4,
+     "both_wins": 4,
+     "max_true_peak_dbfs": 2.316,
+     "tracks_clipped": 12
+    },
+    "lowband_baseline": {
+     "label": "raw AAC ffmpeg 128k + Opus 128k blended with presets/rule-v1.json",
+     "n_tracks": 26,
+     "snr_db_mean": 25.642,
+     "lsd_ew20_db_mean": 0.305
+    }
+   },
+   "initial": {
+    "n_tracks": 24,
+    "n_groups": 7,
+    "rules": {
+     "rule_aac_fdk_opus_128": {
+      "chosen_counts": {
+       "aac_fdk_128+opus_128": 24
+      },
+      "n": 24,
+      "n_groups": 7,
+      "snr_db_mean": 30.306,
+      "lsd_ew20_db_mean": 0.176,
+      "delta_snr_vs_best_mean": -2.483,
+      "delta_snr_vs_best_median": -2.352,
+      "delta_snr_ci95": [
+       -3.34,
+       -1.605
+      ],
+      "delta_snr_ci95_group": [
+       -3.817,
+       -1.169
+      ],
+      "delta_lsd_vs_best_mean": -0.0184,
+      "delta_lsd_vs_best_median": -0.0014,
+      "delta_lsd_ci95": [
+       -0.0467,
+       0.0066
+      ],
+      "delta_lsd_ci95_group": [
+       -0.0693,
+       0.01
+      ],
+      "snr_wins_vs_best": 3,
+      "lsd_wins_vs_best": 13,
+      "both_metrics_win_vs_best": 3,
+      "max_true_peak_dbfs": 1.155,
+      "waveform_avg": {
+       "snr_db_mean": 30.591,
+       "lsd_ew20_db_mean": 0.183,
+       "delta_snr_vs_best_mean": -2.198,
+       "delta_lsd_vs_best_mean": -0.0114,
+       "snr_wins_vs_best": 4,
+       "lsd_wins_vs_best": 13,
+       "both_metrics_win_vs_best": 4
+      }
+     },
+     "rule_aac_ff_opus_128": {
+      "chosen_counts": {
+       "aac_ff_128+opus_128": 24
+      },
+      "n": 24,
+      "n_groups": 7,
+      "snr_db_mean": 28.378,
+      "lsd_ew20_db_mean": 0.2275,
+      "delta_snr_vs_best_mean": 1.242,
+      "delta_snr_vs_best_median": 1.424,
+      "delta_snr_ci95": [
+       0.709,
+       1.69
+      ],
+      "delta_snr_ci95_group": [
+       -0.006,
+       1.729
+      ],
+      "delta_lsd_vs_best_mean": -0.0447,
+      "delta_lsd_vs_best_median": -0.0505,
+      "delta_lsd_ci95": [
+       -0.0558,
+       -0.0332
+      ],
+      "delta_lsd_ci95_group": [
+       -0.0556,
+       -0.0244
+      ],
+      "snr_wins_vs_best": 21,
+      "lsd_wins_vs_best": 23,
+      "both_metrics_win_vs_best": 21,
+      "max_true_peak_dbfs": 1.775,
+      "waveform_avg": {
+       "snr_db_mean": 28.64,
+       "lsd_ew20_db_mean": 0.2364,
+       "delta_snr_vs_best_mean": 1.503,
+       "delta_lsd_vs_best_mean": -0.0357,
+       "snr_wins_vs_best": 21,
+       "lsd_wins_vs_best": 21,
+       "both_metrics_win_vs_best": 19
+      }
+     },
+     "rule_all_128": {
+      "chosen_counts": {
+       "mp3_128+opus_128": 24
+      },
+      "n": 24,
+      "n_groups": 7,
+      "snr_db_mean": 29.123,
+      "lsd_ew20_db_mean": 0.1995,
+      "delta_snr_vs_best_mean": -0.215,
+      "delta_snr_vs_best_median": 0.555,
+      "delta_snr_ci95": [
+       -1.387,
+       0.851
+      ],
+      "delta_snr_ci95_group": [
+       -2.789,
+       1.129
+      ],
+      "delta_lsd_vs_best_mean": -0.0329,
+      "delta_lsd_vs_best_median": -0.0235,
+      "delta_lsd_ci95": [
+       -0.0586,
+       -0.0096
+      ],
+      "delta_lsd_ci95_group": [
+       -0.0738,
+       0.0049
+      ],
+      "snr_wins_vs_best": 15,
+      "lsd_wins_vs_best": 15,
+      "both_metrics_win_vs_best": 15,
+      "max_true_peak_dbfs": 1.185,
+      "waveform_avg": {
+       "snr_db_mean": 29.478,
+       "lsd_ew20_db_mean": 0.2033,
+       "delta_snr_vs_best_mean": 0.14,
+       "delta_lsd_vs_best_mean": -0.0291,
+       "snr_wins_vs_best": 16,
+       "lsd_wins_vs_best": 15,
+       "both_metrics_win_vs_best": 15
+      }
+     },
+     "rule_mp3_opus": {
+      "chosen_counts": {
+       "mp3_128+opus_128": 24
+      },
+      "n": 24,
+      "n_groups": 7,
+      "snr_db_mean": 29.123,
+      "lsd_ew20_db_mean": 0.1995,
+      "delta_snr_vs_best_mean": -0.215,
+      "delta_snr_vs_best_median": 0.555,
+      "delta_snr_ci95": [
+       -1.387,
+       0.851
+      ],
+      "delta_snr_ci95_group": [
+       -2.789,
+       1.129
+      ],
+      "delta_lsd_vs_best_mean": -0.0329,
+      "delta_lsd_vs_best_median": -0.0235,
+      "delta_lsd_ci95": [
+       -0.0586,
+       -0.0096
+      ],
+      "delta_lsd_ci95_group": [
+       -0.0738,
+       0.0049
+      ],
+      "snr_wins_vs_best": 15,
+      "lsd_wins_vs_best": 15,
+      "both_metrics_win_vs_best": 15,
+      "max_true_peak_dbfs": 1.185,
+      "waveform_avg": {
+       "snr_db_mean": 29.478,
+       "lsd_ew20_db_mean": 0.2033,
+       "delta_snr_vs_best_mean": 0.14,
+       "delta_lsd_vs_best_mean": -0.0291,
+       "snr_wins_vs_best": 16,
+       "lsd_wins_vs_best": 15,
+       "both_metrics_win_vs_best": 15
+      }
+     },
+     "rule_no_opus": {
+      "chosen_counts": {
+       "mp3_128+vorbis_128": 24
+      },
+      "n": 24,
+      "n_groups": 7,
+      "snr_db_mean": 29.218,
+      "lsd_ew20_db_mean": 0.2284,
+      "delta_snr_vs_best_mean": -0.131,
+      "delta_snr_vs_best_median": 0.889,
+      "delta_snr_ci95": [
+       -1.491,
+       0.962
+      ],
+      "delta_snr_ci95_group": [
+       -2.648,
+       1.349
+      ],
+      "delta_lsd_vs_best_mean": -0.0295,
+      "delta_lsd_vs_best_median": -0.0198,
+      "delta_lsd_ci95": [
+       -0.0599,
+       -0.0017
+      ],
+      "delta_lsd_ci95_group": [
+       -0.0793,
+       0.0091
+      ],
+      "snr_wins_vs_best": 14,
+      "lsd_wins_vs_best": 14,
+      "both_metrics_win_vs_best": 14,
+      "max_true_peak_dbfs": 1.232,
+      "waveform_avg": {
+       "snr_db_mean": 29.452,
+       "lsd_ew20_db_mean": 0.2371,
+       "delta_snr_vs_best_mean": 0.104,
+       "delta_lsd_vs_best_mean": -0.0207,
+       "snr_wins_vs_best": 15,
+       "lsd_wins_vs_best": 13,
+       "both_metrics_win_vs_best": 13
+      }
+     }
+    },
+    "rule_all_128": {
+     "chosen_counts": {
+      "mp3_128+opus_128": 24
+     },
+     "n": 24,
+     "n_groups": 7,
+     "snr_db_mean": 29.123,
+     "lsd_ew20_db_mean": 0.1995,
+     "delta_snr_vs_best_mean": -0.215,
+     "delta_snr_vs_best_median": 0.555,
+     "delta_snr_ci95": [
+      -1.387,
+      0.851
+     ],
+     "delta_snr_ci95_group": [
+      -2.789,
+      1.129
+     ],
+     "delta_lsd_vs_best_mean": -0.0329,
+     "delta_lsd_vs_best_median": -0.0235,
+     "delta_lsd_ci95": [
+      -0.0586,
+      -0.0096
+     ],
+     "delta_lsd_ci95_group": [
+      -0.0738,
+      0.0049
+     ],
+     "snr_wins_vs_best": 15,
+     "lsd_wins_vs_best": 15,
+     "both_metrics_win_vs_best": 15,
+     "max_true_peak_dbfs": 1.185,
+     "waveform_avg": {
+      "snr_db_mean": 29.478,
+      "lsd_ew20_db_mean": 0.2033,
+      "delta_snr_vs_best_mean": 0.14,
+      "delta_lsd_vs_best_mean": -0.0291,
+      "snr_wins_vs_best": 16,
+      "lsd_wins_vs_best": 15,
+      "both_metrics_win_vs_best": 15
+     }
+    },
+    "rule_aac_ff_opus_128": {
+     "chosen_counts": {
+      "aac_ff_128+opus_128": 24
+     },
+     "n": 24,
+     "n_groups": 7,
+     "snr_db_mean": 28.378,
+     "lsd_ew20_db_mean": 0.2275,
+     "delta_snr_vs_best_mean": 1.242,
+     "delta_snr_vs_best_median": 1.424,
+     "delta_snr_ci95": [
+      0.709,
+      1.69
+     ],
+     "delta_snr_ci95_group": [
+      -0.006,
+      1.729
+     ],
+     "delta_lsd_vs_best_mean": -0.0447,
+     "delta_lsd_vs_best_median": -0.0505,
+     "delta_lsd_ci95": [
+      -0.0558,
+      -0.0332
+     ],
+     "delta_lsd_ci95_group": [
+      -0.0556,
+      -0.0244
+     ],
+     "snr_wins_vs_best": 21,
+     "lsd_wins_vs_best": 23,
+     "both_metrics_win_vs_best": 21,
+     "max_true_peak_dbfs": 1.775,
+     "waveform_avg": {
+      "snr_db_mean": 28.64,
+      "lsd_ew20_db_mean": 0.2364,
+      "delta_snr_vs_best_mean": 1.503,
+      "delta_lsd_vs_best_mean": -0.0357,
+      "snr_wins_vs_best": 21,
+      "lsd_wins_vs_best": 21,
+      "both_metrics_win_vs_best": 19
+     }
+    },
+    "variants": {
+     "aac_fdk_128": {
+      "snr_db_mean": 32.789,
+      "lsd_ew20_db_mean": 0.346,
+      "n": 24
+     },
+     "aac_ff_128": {
+      "snr_db_mean": 26.358,
+      "lsd_ew20_db_mean": 0.4085,
+      "n": 24
+     },
+     "mp3_128": {
+      "snr_db_mean": 29.101,
+      "lsd_ew20_db_mean": 0.3548,
+      "n": 24
+     },
+     "opus_128": {
+      "snr_db_mean": 25.492,
+      "lsd_ew20_db_mean": 0.2938,
+      "n": 24
+     },
+     "vorbis_128": {
+      "snr_db_mean": 25.504,
+      "lsd_ew20_db_mean": 0.3524,
+      "n": 24
+     }
+    },
+    "lowband_primary": {
+     "cutoff_hz": 1000.0,
+     "n": 24,
+     "n_groups": 7,
+     "delta_snr_db_mean": -1.208,
+     "delta_snr_ci95": [
+      -1.632,
+      -0.688
+     ],
+     "delta_snr_ci95_group": [
+      -1.705,
+      -0.086
+     ],
+     "delta_lsd_db_mean": 0.0568,
+     "delta_lsd_ci95": [
+      0.0389,
+      0.0767
+     ],
+     "delta_lsd_ci95_group": [
+      0.0284,
+      0.0817
+     ],
+     "snr_wins": 3,
+     "lsd_wins": 2,
+     "both_wins": 2,
+     "max_true_peak_dbfs": 3.385,
+     "tracks_clipped": 2
+    },
+    "lowband_baseline": {
+     "label": "raw AAC ffmpeg 128k + Opus 128k blended with presets/rule-v1.json",
+     "n_tracks": 24,
+     "snr_db_mean": 28.378,
+     "lsd_ew20_db_mean": 0.2275
+    }
+   }
+  },
+  "batch_policy": "The initial 24 tracks were predeclared for the first open test. The expansion adds 26 tracks from 22 new recording groups across jazz, electronic, ambient, rock, hip-hop, pop, chamber, baroque and folk. Results include combined, initial-batch and expansion-batch aggregates.",
   "ci_method": "percentile bootstrap, 2000 resamples; track-clustered CIs resample tracks (one observation per track), group-clustered CIs resample recording_group clusters and keep every track in a selected group.",
-  "note": "Independent open-license FLAC tracks (10 public domain, 3 CC0, 9 CC BY 4.0, 2 CC BY-SA; 7 recording groups). Audio is not tracked; download from the manifest URLs and verify SHA-256. Track-clustered and recording-group-clustered CIs are both reported."
+  "note": "Independent open-license FLAC tracks (50 tracks, 29 recording groups; initial 24 plus expansion 26). Audio is not tracked; download from the manifest URLs and verify SHA-256. Track-clustered, recording-group-clustered and per-batch CIs are reported."
  },
  "visqol": {
   "note": "ViSQOL is a perceptual estimate, not a listening test. Positive delta means the first-named method scored higher. Real ViSQOL subset updated after reference check: 4 valid songs, zbcwKVOpeKM excluded as bad reference; Y9CSY2Yu94Q and 9f0iRfOBb6A were restored after the external ViSQOL run and are not in this subset.",

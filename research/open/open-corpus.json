@@ -1,8 +1,9 @@
 {
   "corpus": {
-    "name": "WaveLoom open-license external corpus v1",
-    "description": "Independent real-music FLAC set (24 tracks) downloaded from open archives for frozen-rule and low-band confirmation. No audio is stored in this repository.",
+    "name": "WaveLoom open-license external corpus v2",
+    "description": "Independent open-license real-music FLAC set (50 tracks: 24 initial + 26 expansion) downloaded from open archives for frozen-rule and low-band confirmation. No audio is stored in this repository.",
     "collected_on": "2026-12-26",
+    "expanded_on": "2026-12-26",
     "audio_policy": "Download each file from its URL and verify sha256 before running audio-lab open-study --audio-root DIR. Downloaded and encoded audio stays outside the repo.",
     "license_policy": "Public domain, CC0, CC BY or CC BY-SA only; no NC or ND works. Attribution and source URLs are kept per track.",
     "sources": [
@@ -10,50 +11,92 @@
         "name": "Musopen Collection as FLAC (Internet Archive)",
         "license": "Public Domain Mark 1.0",
         "page": "https://archive.org/details/MusopenCollectionAsFlac",
-        "tracks": 8
+        "tracks": 12
       },
       {
         "name": "Wikimedia Commons",
         "license": "CC0 / Public domain / CC BY / CC BY-SA (per file)",
         "page": "https://commons.wikimedia.org/",
-        "tracks": 8
+        "tracks": 14
       },
       {
-        "name": "Free Music Archive - Magenta Six (artist-linked Google Drive)",
+        "name": "Free Music Archive (artist-linked Google Drive)",
         "license": "CC BY 4.0",
         "page": "https://freemusicarchive.org/music/magenta-six",
         "tracks": 8
+      },
+      {
+        "name": "Internet Archive netlabels",
+        "license": "CC0 / CC BY 3.0 / CC BY 4.0 (per item)",
+        "page": "https://archive.org/details/netlabels",
+        "tracks": 16
       }
     ],
-    "n_tracks": 24,
-    "total_bytes": 1074915774,
+    "n_tracks": 50,
+    "total_bytes": 1638565951,
     "licenses": {
-      "CC BY 4.0": 9,
-      "CC BY-SA 3.0": 1,
-      "CC BY-SA 4.0": 1,
-      "CC0": 3,
-      "Public Domain Mark 1.0": 8,
-      "Public domain": 2
+      "CC BY 4.0": 19,
+      "Public Domain Mark 1.0": 12,
+      "CC BY-SA 4.0": 6,
+      "CC BY 3.0": 5,
+      "CC0": 4,
+      "Public domain": 3,
+      "CC BY-SA 3.0": 1
     },
     "categories": {
+      "orchestral": 10,
       "band": 8,
+      "electronic": 6,
+      "chamber": 5,
+      "piano": 5,
+      "jazz": 3,
+      "vocal/pop": 3,
+      "ambient": 2,
+      "rock": 2,
       "dobro/folk": 1,
+      "experimental": 1,
+      "folk": 1,
       "guitar/classical": 1,
-      "orchestral": 8,
-      "piano": 4,
-      "vocal": 1,
-      "vocal/pop": 1
+      "hip-hop": 1,
+      "vocal": 1
     },
     "recording_group_policy": "Used for group-clustered bootstrap; tracks sharing a performer or recording group share one cluster; solo performers are singleton clusters.",
     "recording_groups": {
-      "Kimiko Ishizaka": 4,
-      "Kitty": 1,
       "Magenta Six": 8,
-      "Michael Laucke": 1,
       "Musopen Symphony": 8,
+      "Kimiko Ishizaka": 4,
+      "Musopen String Quartet": 4,
+      "ESMUC Purcell Fairy Queen": 2,
+      "88 Diagrams": 1,
+      "Artificial.Music": 1,
+      "Chump Change": 1,
+      "Claude Reid": 1,
+      "Cyrille R W Chaussepied": 1,
+      "Dafuqex": 1,
+      "David Douglas Bunker": 1,
+      "Digi Hartatak": 1,
+      "Flopinot2012": 1,
+      "Grove of Whispers": 1,
+      "Gurdonark and Lee Rosevere": 1,
+      "Kitty": 1,
+      "Lezet": 1,
+      "Michael Laucke": 1,
+      "Pixel Nya": 1,
       "Ragesoss": 1,
-      "Yoon Do-hyun et al.": 1
-    }
+      "Sans Nom": 1,
+      "Tale Twist": 1,
+      "The Circulatory System": 1,
+      "The PRIME8s": 1,
+      "Tobias Peterson": 1,
+      "Yoon Do-hyun et al.": 1,
+      "Yukiga Futte Uresii": 1,
+      "Чокнутый Пропеллер": 1
+    },
+    "batches": {
+      "expansion": 26,
+      "initial": 24
+    },
+    "batch_policy": "The initial 24 tracks were predeclared for the first open test. The expansion adds 26 tracks from 22 new recording groups across jazz, electronic, ambient, rock, hip-hop, pop, chamber, baroque and folk. Results include combined, initial-batch and expansion-batch aggregates."
   },
   "tracks": [
     {
@@ -73,7 +116,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Yoon Do-hyun et al."
+      "recording_group": "Yoon Do-hyun et al.",
+      "batch": "initial"
     },
     {
       "id": "commons_asari_love_song",
@@ -92,7 +136,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Kitty"
+      "recording_group": "Kitty",
+      "batch": "initial"
     },
     {
       "id": "commons_bach_goldberg_aria",
@@ -111,7 +156,8 @@
       "sample_rate": "96000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Kimiko Ishizaka"
+      "recording_group": "Kimiko Ishizaka",
+      "batch": "initial"
     },
     {
       "id": "commons_bach_goldberg_var18",
@@ -130,7 +176,8 @@
       "sample_rate": "96000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Kimiko Ishizaka"
+      "recording_group": "Kimiko Ishizaka",
+      "batch": "initial"
     },
     {
       "id": "commons_bach_goldberg_var3",
@@ -149,7 +196,8 @@
       "sample_rate": "96000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Kimiko Ishizaka"
+      "recording_group": "Kimiko Ishizaka",
+      "batch": "initial"
     },
     {
       "id": "commons_bach_wtc_prelude1",
@@ -168,7 +216,8 @@
       "sample_rate": "96000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Kimiko Ishizaka"
+      "recording_group": "Kimiko Ishizaka",
+      "batch": "initial"
     },
     {
       "id": "commons_redwing_dobro",
@@ -187,7 +236,8 @@
       "sample_rate": "44100",
       "channels": 1,
       "bit_depth": "24",
-      "recording_group": "Ragesoss"
+      "recording_group": "Ragesoss",
+      "batch": "initial"
     },
     {
       "id": "commons_satie_gymnopedie3",
@@ -206,7 +256,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Michael Laucke"
+      "recording_group": "Michael Laucke",
+      "batch": "initial"
     },
     {
       "id": "magenta_dream1",
@@ -225,7 +276,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "magenta_dream2",
@@ -244,7 +296,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "magenta_dream3",
@@ -263,7 +316,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "magenta_orchestra1",
@@ -282,7 +336,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "magenta_orchestra2",
@@ -301,7 +356,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "magenta_orchestra3",
@@ -320,7 +376,8 @@
       "sample_rate": "44100",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "magenta_orchestra4",
@@ -339,7 +396,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "magenta_orchestra5",
@@ -358,7 +416,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "16",
-      "recording_group": "Magenta Six"
+      "recording_group": "Magenta Six",
+      "batch": "initial"
     },
     {
       "id": "musopen_beethoven_coriolan",
@@ -377,7 +436,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
     },
     {
       "id": "musopen_beethoven_egmont",
@@ -396,7 +456,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
     },
     {
       "id": "musopen_borodin_steppes",
@@ -415,7 +476,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
     },
     {
       "id": "musopen_grieg_morning",
@@ -434,7 +496,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
     },
     {
       "id": "musopen_mozart_figaro",
@@ -453,7 +516,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
     },
     {
       "id": "musopen_mozart_magicflute",
@@ -472,7 +536,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
     },
     {
       "id": "musopen_mozart_sym40",
@@ -491,7 +556,8 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
     },
     {
       "id": "musopen_smetana_vltava",
@@ -510,7 +576,528 @@
       "sample_rate": "48000",
       "channels": 2,
       "bit_depth": "24",
-      "recording_group": "Musopen Symphony"
+      "recording_group": "Musopen Symphony",
+      "batch": "initial"
+    },
+    {
+      "id": "ia_artificial_music_change_your_world",
+      "title": "Change Your World",
+      "creator": "Artificial.Music",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/SRS16507",
+      "url": "https://archive.org/download/SRS16507/Artificial.Music%20-%20Change%20Your%20World.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "electronic",
+      "filename": "ia_artificial_music_change_your_world.flac",
+      "sha256": "42a3c2e2bc8551be6a9254d9a2412ea4d5ec5aba1c4b3c2b4ca089d349252108",
+      "size_bytes": 23381770,
+      "duration_s": 198.996,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Artificial.Music",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_chump_change_footage",
+      "title": "Footage (feat. Deserved)",
+      "creator": "Chump Change",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/yarn014",
+      "url": "https://archive.org/download/yarn014/01-Chump_Change-Footage_feat._Deserved.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "electronic",
+      "filename": "ia_chump_change_footage.flac",
+      "sha256": "d43014bbc6826b28f51c8dfef6f4281a9f0f97034bcdba7b7c5285b2e1dace9e",
+      "size_bytes": 14106658,
+      "duration_s": 193.5,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Chump Change",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_choknuty_propeller_we_wanna_rock",
+      "title": "We Wanna Rock",
+      "creator": "Чокнутый Пропеллер",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/SCL114",
+      "url": "https://archive.org/download/SCL114/Choknuty_Propeller_-_We_Wanna_Rock.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "rock",
+      "filename": "ia_choknuty_propeller_we_wanna_rock.flac",
+      "sha256": "ed8b49376bb695c86473e1664065313f29aeb494dc5dd001c1e3a2c6c7d4ae45",
+      "size_bytes": 47664599,
+      "duration_s": 207.724,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "24",
+      "recording_group": "Чокнутый Пропеллер",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_sans_nom_unconscious_bliss",
+      "title": "Unconscious Bliss",
+      "creator": "Sans Nom",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/SCL120",
+      "url": "https://archive.org/download/SCL120/SansNom_-_unconscious_bliss.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "rock",
+      "filename": "ia_sans_nom_unconscious_bliss.flac",
+      "sha256": "1e488a4263de2a382fcd2fed60850cfc29a0a47b461f8daa474b4ac7a54a4149",
+      "size_bytes": 48018754,
+      "duration_s": 221.333,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "24",
+      "recording_group": "Sans Nom",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_pixel_nya_poofodeibohr",
+      "title": "Poofodeibohr",
+      "creator": "Pixel Nya",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/nya5-pixel-nya-hindi-poofodeibohr",
+      "url": "https://archive.org/download/nya5-pixel-nya-hindi-poofodeibohr/nya5_02_poofodeibohr.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "vocal/pop",
+      "filename": "ia_pixel_nya_poofodeibohr.flac",
+      "sha256": "ae91fd8f81604314454c5d2739239b4419547333d4658f162d0fbe7859fe3295",
+      "size_bytes": 24700244,
+      "duration_s": 258.482,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Pixel Nya",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_88_diagrams_left_right",
+      "title": "Left Right Left Right",
+      "creator": "88 Diagrams",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/SRS05312",
+      "url": "https://archive.org/download/SRS05312/88%20Diagrams%20-%20A%20Ballad%20to%20AMD%20EP%20-%2002%20Left%20Right%20Left%20Right.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "hip-hop",
+      "filename": "ia_88_diagrams_left_right.flac",
+      "sha256": "e44f7b3344cc3d3760977f935079f0667756eb51c24433f4d41147522aa11948",
+      "size_bytes": 21418718,
+      "duration_s": 195.584,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "88 Diagrams",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_prime8s_uyirin_vali",
+      "title": "Uyirin Vali",
+      "creator": "The PRIME8s",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/uyirinvali",
+      "url": "https://archive.org/download/uyirinvali/uyirinvali.flac",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "category": "vocal/pop",
+      "filename": "ia_prime8s_uyirin_vali.flac",
+      "sha256": "a6a690266eb4bce1352574a5fdcc8f372758c1f7635a69cd06a38d43f32cae3a",
+      "size_bytes": 30651250,
+      "duration_s": 284.996,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "The PRIME8s",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_gurdonark_rosevere_blooming_flower",
+      "title": "Blooming Flower",
+      "creator": "Gurdonark and Lee Rosevere",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/Gurdonark_LeeRosevere_Harmony",
+      "url": "https://archive.org/download/Gurdonark_LeeRosevere_Harmony/02%20-%20LR%20-%20Blooming%20Flower.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "ambient",
+      "filename": "ia_gurdonark_rosevere_blooming_flower.flac",
+      "sha256": "f8f195b0aac2928ad3f28c805ef5d63f40c7f7706b67ed5f85685da8be667701",
+      "size_bytes": 8767430,
+      "duration_s": 157.588,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Gurdonark and Lee Rosevere",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_grove_of_whispers_light_and_shadow",
+      "title": "Light and Shadow",
+      "creator": "Grove of Whispers",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/bof060",
+      "url": "https://archive.org/download/bof060/01_Grove_of_Whispers_-_Light_and_Shadow.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "ambient",
+      "filename": "ia_grove_of_whispers_light_and_shadow.flac",
+      "sha256": "26a516bba70440d1f95c942ec139e06c75fe1e4f1ba08f858c2afd895108cfc5",
+      "size_bytes": 33974469,
+      "duration_s": 505.868,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Grove of Whispers",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_lezet_a_bubble_of_hostility",
+      "title": "A Bubble of Hostility",
+      "creator": "Lezet",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/bof066",
+      "url": "https://archive.org/download/bof066/01%20Lezet%20-%20A%20Bubble%20of%20Hostility.flac",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "category": "experimental",
+      "filename": "ia_lezet_a_bubble_of_hostility.flac",
+      "sha256": "4232ff8ac993096e57ee497d19ad7055ad0ea51582fb33326254c742cc2c49d8",
+      "size_bytes": 7047624,
+      "duration_s": 129.8,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Lezet",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_tale_twist_road_to_marrocos",
+      "title": "Road to Marrocos",
+      "creator": "Tale Twist",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/tranz060TaleTwist-WryWay",
+      "url": "https://archive.org/download/tranz060TaleTwist-WryWay/07.TaleTwist-RoadToMarrocos.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "electronic",
+      "filename": "ia_tale_twist_road_to_marrocos.flac",
+      "sha256": "d6365175b1ff3c73db7f52aec3b3824733c29b38819b9025f48170567b3de118",
+      "size_bytes": 16400282,
+      "duration_s": 156.0,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Tale Twist",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_circulatory_system_0707",
+      "title": "0707",
+      "creator": "The Circulatory System",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/gt462TheCirculatorySystem-JazzLoopsMalfunctioning",
+      "url": "https://archive.org/download/gt462TheCirculatorySystem-JazzLoopsMalfunctioning/0707.flac",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "category": "jazz",
+      "filename": "ia_circulatory_system_0707.flac",
+      "sha256": "e8d78be663745ea64dd632111cc1e729fefab875d522359c382f184447de50ec",
+      "size_bytes": 3057601,
+      "duration_s": 58.96,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "The Circulatory System",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_psychosid_lit",
+      "title": "LIT",
+      "creator": "Tobias Peterson",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/PS-ACIDplanetCollection",
+      "url": "https://archive.org/download/PS-ACIDplanetCollection/LIT.flac",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "category": "electronic",
+      "filename": "ia_psychosid_lit.flac",
+      "sha256": "981f28f6888724c9e33cf2af5e00c5f26bb9ad85a1e25db19ef0f0930cfad850",
+      "size_bytes": 26177713,
+      "duration_s": 225.985,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Tobias Peterson",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_digi_hartatak_elevator_music",
+      "title": "Elevator Music",
+      "creator": "Digi Hartatak",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/elevatormusic",
+      "url": "https://archive.org/download/elevatormusic/elevatormusic.flac",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "category": "jazz",
+      "filename": "ia_digi_hartatak_elevator_music.flac",
+      "sha256": "288fccaeef09eb39fa18de682c9e8ac48389112ce67d3d86c47670cb0e30040d",
+      "size_bytes": 20996293,
+      "duration_s": 178.179,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Digi Hartatak",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_dafuqex_maybe_later_ill_care",
+      "title": "Maybe Later, I'll Care",
+      "creator": "Dafuqex",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/SRS03206",
+      "url": "https://archive.org/download/SRS03206/Dafuqex%20-%20Nightwish%20-%2011%20Maybe%20Later%2C%20I%27ll%20Care.flac",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "category": "electronic",
+      "filename": "ia_dafuqex_maybe_later_ill_care.flac",
+      "sha256": "3fc53751b7e127b6176a4fcc9a8fe66c2a3f56ad289545daa91017e9beb8f70c",
+      "size_bytes": 13403174,
+      "duration_s": 139.729,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Dafuqex",
+      "batch": "expansion"
+    },
+    {
+      "id": "ia_yukiga_futte_uresii_nuuoonnuo",
+      "title": "Nuuoonnuo",
+      "creator": "Yukiga Futte Uresii",
+      "source": "Internet Archive netlabels",
+      "page_url": "https://archive.org/details/Unounoou",
+      "url": "https://archive.org/download/Unounoou/02_Nuuoonnuo.flac",
+      "license": "CC BY 3.0",
+      "license_url": "https://creativecommons.org/licenses/by/3.0/",
+      "category": "piano",
+      "filename": "ia_yukiga_futte_uresii_nuuoonnuo.flac",
+      "sha256": "f55d51abb6c64a4b75225984f412059a1983339911fe1887c788d34e30e4d2ec",
+      "size_bytes": 43328835,
+      "duration_s": 1123.149,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Yukiga Futte Uresii",
+      "batch": "expansion"
+    },
+    {
+      "id": "musopen_quartet_beethoven_op18no6_1",
+      "title": "String Quartet No. 6 in B-flat major, Op. 18 No. 6 - I. Allegro con brio",
+      "creator": "Ludwig van Beethoven; Musopen String Quartet",
+      "source": "Musopen Collection as FLAC (Internet Archive)",
+      "page_url": "https://archive.org/details/MusopenCollectionAsFlac",
+      "url": "https://archive.org/download/MusopenCollectionAsFlac/Beethoven_StringQuartetNo.6inBFlatMajorOp.18/LudwigVanBeethoven-StringQuartetNo.6InBFlatMajorOp.18No.6-01-AllegroConBrio.flac",
+      "license": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "category": "chamber",
+      "filename": "musopen_quartet_beethoven_op18no6_1.flac",
+      "sha256": "08c046f56ac87b26d66ec31c1bbd64f14e9b242bed8c22f343a90266a6686132",
+      "size_bytes": 44564991,
+      "duration_s": 281.119,
+      "sample_rate": "48000",
+      "channels": 2,
+      "bit_depth": "24",
+      "recording_group": "Musopen String Quartet",
+      "batch": "expansion"
+    },
+    {
+      "id": "musopen_quartet_dvorak_american_3",
+      "title": "String Quartet No. 12 in F major, Op. 96 'American' - III. Molto vivace",
+      "creator": "Antonín Dvořák; Musopen String Quartet",
+      "source": "Musopen Collection as FLAC (Internet Archive)",
+      "page_url": "https://archive.org/details/MusopenCollectionAsFlac",
+      "url": "https://archive.org/download/MusopenCollectionAsFlac/Dvorak_StringQuartetNo.12inFMajorOp.96/AntonnDvorak-StringQuartetNo.12InFMajorOp.96American-03-MoltoVivace.flac",
+      "license": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "category": "chamber",
+      "filename": "musopen_quartet_dvorak_american_3.flac",
+      "sha256": "7cecc875156fb7bc5c46ca3852cf6f4a534f19ff355d24d91185b124686e1f65",
+      "size_bytes": 38625555,
+      "duration_s": 250.027,
+      "sample_rate": "48000",
+      "channels": 2,
+      "bit_depth": "24",
+      "recording_group": "Musopen String Quartet",
+      "batch": "expansion"
+    },
+    {
+      "id": "musopen_quartet_borodin_1_3",
+      "title": "String Quartet No. 1 in A major - III. Scherzo: Prestissimo",
+      "creator": "Alexander Borodin; Musopen String Quartet",
+      "source": "Musopen Collection as FLAC (Internet Archive)",
+      "page_url": "https://archive.org/details/MusopenCollectionAsFlac",
+      "url": "https://archive.org/download/MusopenCollectionAsFlac/Borodin_StringQuartetNo.1inAMajor/AlexanderBorodin-StringQuartetNo.1InAMajor-03-ScherzoPrestissimo.flac",
+      "license": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "category": "chamber",
+      "filename": "musopen_quartet_borodin_1_3.flac",
+      "sha256": "72065126cd6e23cde69901e9bc07f36bf39c97571ef537f8a4e683abcb4799d1",
+      "size_bytes": 17623623,
+      "duration_s": 114.865,
+      "sample_rate": "48000",
+      "channels": 2,
+      "bit_depth": "24",
+      "recording_group": "Musopen String Quartet",
+      "batch": "expansion"
+    },
+    {
+      "id": "musopen_quartet_haydn_lark_4",
+      "title": "String Quartet in D major, Op. 64 No. 5 'The Lark' - IV. Finale: Vivace",
+      "creator": "Joseph Haydn; Musopen String Quartet",
+      "source": "Musopen Collection as FLAC (Internet Archive)",
+      "page_url": "https://archive.org/details/MusopenCollectionAsFlac",
+      "url": "https://archive.org/download/MusopenCollectionAsFlac/Haydn_StringQuartetInDMajorOp.64/JosephHaydn-StringQuartetInDOp.645H363Lark-04-FinaleVivace.flac",
+      "license": "Public Domain Mark 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "category": "chamber",
+      "filename": "musopen_quartet_haydn_lark_4.flac",
+      "sha256": "987f7cb9a4ea194e23e29efaea8c57a3a37685c4f117deee8a98b9219b24c16c",
+      "size_bytes": 14666229,
+      "duration_s": 91.499,
+      "sample_rate": "48000",
+      "channels": 2,
+      "bit_depth": "24",
+      "recording_group": "Musopen String Quartet",
+      "batch": "expansion"
+    },
+    {
+      "id": "commons_purcell_fairy_queen_overture",
+      "title": "The Fairy Queen, Z. 629 - Act I Overture",
+      "creator": "Henry Purcell; Escola Superior de Música de Catalunya (ESMUC)",
+      "source": "Wikimedia Commons",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_ActI_Overture_Z629_Esmuc.flac",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Purcell_TheFairyQueen_ActI_Overture_Z629_Esmuc.flac",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "category": "orchestral",
+      "filename": "commons_purcell_fairy_queen_overture.flac",
+      "sha256": "46a6045ad6e4f7d8e32fbae6ca36b337adea52abddfa976d1c3053a3d7713cba",
+      "size_bytes": 8002515,
+      "duration_s": 84.967,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "ESMUC Purcell Fairy Queen",
+      "batch": "expansion"
+    },
+    {
+      "id": "commons_purcell_fairy_queen_aire",
+      "title": "The Fairy Queen, Z. 629 - Second Music: Aire",
+      "creator": "Henry Purcell; Escola Superior de Música de Catalunya (ESMUC)",
+      "source": "Wikimedia Commons",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Purcell_TheFairyQueen_SecondMusic_Aire_Z629_Esmuc.flac",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Purcell_TheFairyQueen_SecondMusic_Aire_Z629_Esmuc.flac",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "category": "orchestral",
+      "filename": "commons_purcell_fairy_queen_aire.flac",
+      "sha256": "12ecdf4390aa5a2f3e7b710a46f3f1d6eeb9c0ea036e9d6178030d5d62e77cfb",
+      "size_bytes": 5409883,
+      "duration_s": 59.454,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "ESMUC Purcell Fairy Queen",
+      "batch": "expansion"
+    },
+    {
+      "id": "commons_claude_reid_exploration_jazz",
+      "title": "Exploration en do mineur jazz",
+      "creator": "Claude Reid",
+      "source": "Wikimedia Commons",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Exploration_en_do_mineur_jazz.flac",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Exploration_en_do_mineur_jazz.flac",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "category": "jazz",
+      "filename": "commons_claude_reid_exploration_jazz.flac",
+      "sha256": "17f3a1a981faa5d307569db9435bf764c63d3730e9332123c239f76d4e58e41f",
+      "size_bytes": 9357468,
+      "duration_s": 114.128,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Claude Reid",
+      "batch": "expansion"
+    },
+    {
+      "id": "commons_nachtwaechterlied",
+      "title": "Nachtwächterlied (Der Nachtwächter, 4th movement)",
+      "creator": "Heinrich Biber; Flopinot2012",
+      "source": "Wikimedia Commons",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Nachtw%C3%A4chterlied.flac",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/6/65/Nachtw%C3%A4chterlied.flac",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "category": "chamber",
+      "filename": "commons_nachtwaechterlied.flac",
+      "sha256": "70ad737eb3ea2467ad884d82e7ef119cfda70b82ac95e70c84c48310ffc7d414",
+      "size_bytes": 8185409,
+      "duration_s": 144.85,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "Flopinot2012",
+      "batch": "expansion"
+    },
+    {
+      "id": "commons_pteraxys_part1",
+      "title": "Pteraxys Part 1",
+      "creator": "Cyrille R W Chaussepied",
+      "source": "Wikimedia Commons",
+      "page_url": "https://commons.wikimedia.org/wiki/File:Pteraxys_Part1.flac",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Pteraxys_Part1.flac",
+      "license": "CC BY-SA 4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "category": "electronic",
+      "filename": "commons_pteraxys_part1.flac",
+      "sha256": "c9681527e4c61d7fecd8297f3cf78024a152b7ef619809ad0c525aeb5c861e1a",
+      "size_bytes": 19099976,
+      "duration_s": 95.1,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "24",
+      "recording_group": "Cyrille R W Chaussepied",
+      "batch": "expansion"
+    },
+    {
+      "id": "commons_america_the_beautiful_duolectar",
+      "title": "America the Beautiful (DuoLectar)",
+      "creator": "Samuel A. Ward; David Douglas Bunker",
+      "source": "Wikimedia Commons",
+      "page_url": "https://commons.wikimedia.org/wiki/File:America_the_Beautiful_on_DuoLectar.flac",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/e/e7/America_the_Beautiful_on_DuoLectar.flac",
+      "license": "Public domain",
+      "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "category": "folk",
+      "filename": "commons_america_the_beautiful_duolectar.flac",
+      "sha256": "323703b9f1e78132bce3fb1fd7c0452361385e30a2b3f6aa201cc43ca10e27b8",
+      "size_bytes": 15019114,
+      "duration_s": 184.0,
+      "sample_rate": "44100",
+      "channels": 2,
+      "bit_depth": "16",
+      "recording_group": "David Douglas Bunker",
+      "batch": "expansion"
     }
   ]
 }
