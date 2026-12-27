@@ -95,9 +95,33 @@ To test whether the basis model was under-trained, the same 115 Musopen clips we
 
 The extra examples left held-out clips flat (combined mean +0.834 vs +0.818 dB SNR, 34/41 vs 35/41 both wins) and made the real songs slightly worse (−0.208 dB SNR, SNR CI below zero; 1/6 both). Validation loss improved a little, but that set is also used for checkpoint choice and was not the failing set. More of the same direct-encode data does not close the domain gap.
 
+### Follow-up: multi-level fusion controls and a local fusion teacher (750 examples)
+
+To test whether the model lacked control over the fusion process, a new **RuleNetMulti** model gives the predictor several connected controls instead of one weight curve per track:
+
+- **Global level:** the same bounded smooth rule-basis curve as RuleNet-Basis (10 basis curves, ±1.5 log AAC/Opus weight ratio).
+- **Local level:** a small 2D convolution over 7 copy-only per-band features produces residual log-ratios for all 32 bands in 0.5 s blocks (47 STFT frames), bounded to ±0.75. The 7 local features are the same per-band copy features used globally (AAC energy, Opus energy, energy ratio, coherence, magnitude coherence, phase agreement, ratio variation).
+- **Blend-mode level:** the same local head outputs a per-band, per-block gate between spectral-weighted magnitudes and spectral-average (linear-magnitude) magnitudes. The phase stays the weighted complex sum. Mode 0 is the frozen rule; mode 1 is the existing spectral-average method.
+- **Trust gate:** a global scalar gate multiplies both the weight and mode outputs; gate 0 returns the frozen rule unchanged.
+- **Teacher:** on training batches only, a reference-guided local teacher scores seven fixed fusion levels from earlier work on each band/block: frozen rule, `meta5`, `fc4000`, equal-weight spectral average, AAC-only, Opus-only, and raw AAC below 1 kHz with the rule above. It picks the lowest local error (complex error plus 0.04 × energy-weighted log-magnitude error) and adds a small loss (smooth L1 on log-ratio plus 0.5 BCE on mode, weight 0.2). Validation and inference never read the reference or these target labels.
+
+The training data, feature scaler, 9 validation tracks and untouched tests are the same as the 750-example Basis run. RuleNetMulti trained for 10 epochs; validation loss was best at epoch 6 (−17.235 vs −16.989 for the 750-example Basis run and −16.803 for the 290-example run). Training history is in the results JSON.
+
+| RuleNetMulti (750 examples) | Set | n | ΔSNR dB [95% CI] | ΔLSD dB [95% CI] | Both wins |
+|---|---|---:|---|---|---:|
+| RuleNetMulti | Controlled test | 15 | +0.433 [+0.235, +0.649] | −0.0120 [−0.0180, −0.0066] | 12/15 |
+| RuleNetMulti | Open expansion | 26 | +1.665 [+0.873, +2.947] | −0.0397 [−0.0857, −0.0149] | 24/26 |
+| RuleNetMulti | Open validation (not trained) | 4 | +0.701 [+0.353, +1.157] | −0.0221 [−0.0352, −0.0083] | 4/4 |
+| RuleNetMulti | Combined held-out clips | 41 | +1.214 [+0.670, +2.019] | −0.0296 [−0.0562, −0.0133] | 36/41 |
+| RuleNetMulti | **Real full songs** | 6 | **+0.001 [−0.141, +0.144]** | **+0.0029 [−0.0003, +0.0062]** | **2/6** |
+
+The richer controls clearly improved the proxy clips: combined held-out gain rose from +0.834 dB SNR / −0.0204 dB EW-LSD (34/41 both) for the 750-example Basis model to +1.214 dB / −0.0296 dB (36/41 both), and open expansion won SNR on 26/26 clips. The model is still near-neutral on the six real songs: +0.001 dB mean SNR (CIs include zero), +0.0029 dB mean EW-LSD (slightly worse; CI includes zero), 3/6 SNR wins, 2/6 EW-LSD wins, 2/6 both wins. Worst real-song changes were −0.223 dB SNR and +0.0096 dB EW-LSD. The frozen rule is not beaten there, so the model is not promoted.
+
+Two controls did little. The blend-mode gate stayed near spectral-weighted: mean mode value was 0.013 on controlled test, 0.034 on open expansion, 0.015 on open validation and 0.0065 on real songs. The trust gate stayed open (mean 0.99 on every set), so it did not act as an abstention signal on the real platform copies. Most of the proxy gain therefore comes from the local time-frequency weights and the teacher/extra capacity, not from the mode switch or trust gate. The same platform-copy domain gap remains.
+
 ## Decision
 
-Production stays on the frozen rule (`presets/rule-v1.json`). The first promotion rule is unchanged: a candidate must beat the frozen rule on held-out data on both SNR and EW-LSD, with no bad per-song regressions. None of these models meets it on the real songs. Tripling the examples did not close the gap: held-out clips stayed flat and real songs became slightly worse. RuleNet-Basis remains the best candidate for a future run once platform-like training copies (or a reliable abstention/trust-region signal) are available.
+Production stays on the frozen rule (`presets/rule-v1.json`). The first promotion rule is unchanged: a candidate must beat the frozen rule on held-out data on both SNR and EW-LSD, with no bad per-song regressions. None of these models meets it on the real songs. Tripling the examples did not close the gap: held-out clips stayed flat and real songs became slightly worse. Adding local time-frequency weights, a mode gate, a trust gate and a local fusion teacher improved held-out clips (+1.214 dB SNR / −0.0296 dB EW-LSD, 36/41 both) but left real songs near-neutral with slightly worse tone error, so it is still not promoted. RuleNetMulti is the stronger proxy candidate; platform-like training copies are still needed before a real-song promotion test.
 
 ## Reproduce
 
@@ -114,6 +138,8 @@ python train_rulenet.py ... --arch basis --hidden 192 --noise 0.03 --epochs 14 -
 python train_rulenet.py ... --arch conv --hidden 192 --noise 0.03 --epochs 14 --alpha 25 --tag large_conv
 # Three non-overlapping 20 s windows per extra clip = 750 examples; best epoch 4 of 12
 python train_rulenet.py ... --arch basis --extra-windows 3 --epochs 12 --alpha 25 --tag more_basis
+# Multi-level fusion: local band weights, mode gate, trust gate and local teacher; best epoch 6 of 10
+python train_rulenet.py ... --arch multi --extra-windows 3 --epochs 10 --alpha 25 --teacher-weight 0.2 --teacher-stride 8 --tag multi_750
 python eval_rulenet.py --model /path/to/checkpoints/rulenet_large_basis.pt \
   --open-raw /path/to/open-flac-dir --open-cache /path/to/open-encoded-dir \
   --sets ctrl_test,open_expansion,open_val,real --out /path/to/eval.json
@@ -127,4 +153,4 @@ The original 30-track run is preserved in `research/experiments/rulenet.md` and 
 - `research/models/rulenet/eval_rulenet.py`: held-out evaluation summaries, bootstrap intervals, per-track rows.
 - `research/models/rulenet/README.md`: usage and summary.
 - `research/open/musopen-training-manifest.json`: 115 Musopen training files, source URLs, clip hashes and exclusions.
-- `research/experiments/rulenet-large-results.json`: summaries, rows and real-song diagnostics (no weights or audio), plus the `more_training_examples_followup` block for the 750-example run.
+- `research/experiments/rulenet-large-results.json`: summaries, rows and real-song diagnostics (no weights or audio), plus the `more_training_examples_followup` block for the 750-example run and the `multi_level_fusion_followup` block for RuleNetMulti.

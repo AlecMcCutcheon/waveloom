@@ -2,7 +2,9 @@
 """RuleNet: reference-free per-track rule-set predictor trained with SNR + EW-LSD-style loss.
 
 Input: copy-only features from AAC and Opus STFTs/time-domain audio.
-Output: 32 band weights (AAC/Opus ratio) used in spectral-weighted fusion.
+Output: 32 track-level band weights (AAC/Opus ratio) used in spectral-weighted fusion;
+the multi architecture adds local 0.5 s band residuals, a spectral-weighted/spectral-average
+mode gate, a trust gate and a reference-guided local fusion teacher during training only.
 Every output sample is a weighted combination of the two input copies.
 """
 import os, sys, json, math, time, random, argparse, subprocess, hashlib, re, glob
@@ -16,9 +18,12 @@ SR = 48000
 WIN = 2048
 HOP = 512
 N_BANDS = 32
+BLOCK_FRAMES = 47  # about 0.5 s per local fusion block
+LOCAL_FEATS = 7
 FLOOR = 1e-7
 BIN20 = int(np.floor(20000.0 * WIN / SR)) + 1
 WIN_T = None
+BAND_OF_BIN_T = None
 FREQS = np.arange(WIN // 2 + 1, dtype=np.float64) * SR / WIN
 EDGES = np.geomspace(20.0, 20000.0, N_BANDS + 1)
 BAND_OF_BIN = np.searchsorted(EDGES[1:-1], FREQS, side='right').astype(np.int64)  # 0..31
@@ -245,8 +250,7 @@ def fuse_torch(sa, so, r):
     unit = torch.where(pm > 1e-6, phase_vec / pm.clamp_min(1e-12), fb_unit)
     return unit * out_mag
 
-def metric_loss(sa, so, sr, r, alpha=25.0):
-    sf = fuse_torch(sa, so, r)
+def _snr_lsd(sr, sf):
     num = (sr.real * sf.real + sr.imag * sf.imag).sum(dim=(1, 2, 3))
     den = (sf.real ** 2 + sf.imag ** 2).sum(dim=(1, 2, 3)).clamp_min(1e-12)
     g = (num / den)[:, None, None, None]
@@ -261,8 +265,196 @@ def metric_loss(sa, so, sr, r, alpha=25.0):
     d = 20.0 * torch.log10(Mr.clamp_min(FLOOR) / Mf.clamp_min(FLOOR))
     w = Mr ** 2
     lsd = torch.sqrt((w * d * d).sum(dim=(1, 2)) / w.sum(dim=(1, 2)).clamp_min(1e-12))
+    return snr, lsd
+
+def metric_loss(sa, so, sr, r, alpha=25.0):
+    sf = fuse_torch(sa, so, r)
+    snr, lsd = _snr_lsd(sr, sf)
     loss = (-snr + alpha * lsd).mean()
     return loss, snr.detach(), lsd.detach()
+
+def _band_idx_t(device):
+    global BAND_OF_BIN_T
+    if BAND_OF_BIN_T is None or BAND_OF_BIN_T.device != device:
+        BAND_OF_BIN_T = torch.from_numpy(BAND_OF_BIN).to(device)
+    return BAND_OF_BIN_T
+
+def local_features_torch(sa, so, block_frames=BLOCK_FRAMES):
+    """Per-band copy features in time blocks. sa/so: complex [B,2,F,T] -> [B,7,Nb,K], K."""
+    B, C, Fq, T = sa.shape
+    K = (T + block_frames - 1) // block_frames
+    pad = K * block_frames - T
+    bidx = _band_idx_t(sa.device)
+    ma = sa.abs() + 1e-10
+    mo = so.abs() + 1e-10
+    pa = ma * ma
+    po = mo * mo
+    def bsum(x):  # [B,C,F,T] -> [B,C,Nb,T]
+        out = x.new_zeros((B, C, N_BANDS, T))
+        out.index_add_(2, bidx, x)
+        return out
+    ea = bsum(pa) + 1e-10
+    eo = bsum(po) + 1e-10
+    cc = sa * torch.conj(so)
+    cross = torch.complex(bsum(cc.real), bsum(cc.imag))
+    magcross = bsum(ma * mo)
+    def blockmean(x):  # [B,C,Nb,T] -> [B,C,Nb,K]
+        if pad:
+            x = F.pad(x, (0, pad))
+        return x.reshape(B, C, N_BANDS, K, block_frames).mean(dim=-1)
+    def blockmean_complex(z):
+        return torch.complex(blockmean(z.real), blockmean(z.imag))
+    ea_b = blockmean(ea)
+    eo_b = blockmean(eo)
+    cross_b = blockmean_complex(cross)
+    magcross_b = blockmean(magcross)
+    ea_m = ea_b.mean(dim=1)  # [B,Nb,K]
+    eo_m = eo_b.mean(dim=1)
+    logea = torch.log(ea_m)
+    logeo = torch.log(eo_m)
+    logratio = logea - logeo
+    denom = torch.sqrt(ea_m * eo_m).clamp_min(1e-12)
+    c_coh = cross_b.abs().mean(dim=1) / denom
+    m_coh = magcross_b.mean(dim=1) / denom
+    phase_cos = cross_b.real.mean(dim=1) / denom
+    lr_t = torch.log(ea / eo)  # [B,C,Nb,T]
+    if pad:
+        lr_t = F.pad(lr_t, (0, pad))
+    lr_std = lr_t.reshape(B, C, N_BANDS, K, block_frames).std(dim=-1, unbiased=False).mean(dim=1)
+    feats = torch.stack([logea, logeo, logratio, c_coh, m_coh, phase_cos, lr_std], dim=1)
+    return feats, K
+
+def standardize_local(x_loc, mean, std):
+    pm = mean[:LOCAL_FEATS * N_BANDS].reshape(LOCAL_FEATS, N_BANDS)
+    ps = std[:LOCAL_FEATS * N_BANDS].reshape(LOCAL_FEATS, N_BANDS)
+    return (x_loc - pm[None, :, :, None]) / ps[None, :, :, None]
+
+def _expand_band_time(x, T, block_frames=None, frame_block=None):
+    """x: [B,Nb] or [B,Nb,K] -> [B,Nb,T]."""
+    if x.dim() == 2:
+        x = x[:, :, None]
+    K = x.shape[-1]
+    if frame_block is None:
+        if K == 1:
+            idx = torch.zeros(T, dtype=torch.long, device=x.device)
+        else:
+            idx = torch.arange(T, device=x.device) // block_frames
+            idx = idx.clamp_max(K - 1)
+    else:
+        idx = frame_block.to(x.device)
+    return x[:, :, idx]
+
+def fuse_torch_multi(sa, so, r, beta=None, block_frames=BLOCK_FRAMES, frame_block=None):
+    """Blend of spectral-weighted and spectral-average magnitudes, with local weights.
+    r: [B,Nb] or [B,Nb,K] log AAC/Opus weight ratio; beta: same shape in [0,1].
+    """
+    B, C, Fq, T = sa.shape
+    bidx = _band_idx_t(sa.device)
+    r_t = _expand_band_time(r, T, block_frames, frame_block)
+    w1 = torch.exp(r_t.clamp(-2.5, 2.5))  # [B,Nb,T]
+    W1 = w1[:, bidx, :][:, None, :, :]  # [B,1,F,T]
+    m1 = sa.abs() + 1e-12
+    m2 = so.abs() + 1e-12
+    denom = W1 * m1 + m2
+    mag_sw = (W1 * m1 * m1 + m2 * m2) / denom.clamp_min(1e-12)
+    if beta is None:
+        out_mag = mag_sw
+    else:
+        bt = _expand_band_time(beta, T, block_frames, frame_block)  # [B,Nb,T]
+        Bt = bt[:, bidx, :][:, None, :, :]
+        mag_avg = (W1 * m1 + m2) / (W1 + 1.0)
+        out_mag = (1.0 - Bt) * mag_sw + Bt * mag_avg
+    phase_vec = W1 * sa + so
+    pm = phase_vec.abs()
+    fallback = torch.where(m1 >= m2, sa, so)
+    fb_unit = fallback / fallback.abs().clamp_min(1e-12)
+    unit = torch.where(pm > 1e-6, phase_vec / pm.clamp_min(1e-12), fb_unit)
+    return unit * out_mag
+
+def metric_loss_multi(sa, so, sr, r, beta, alpha=25.0, block_frames=BLOCK_FRAMES):
+    sf = fuse_torch_multi(sa, so, r, beta, block_frames=block_frames)
+    snr, lsd = _snr_lsd(sr, sf)
+    loss = (-snr + alpha * lsd).mean()
+    return loss, snr.detach(), lsd.detach()
+
+def fusion_ladder():
+    """Fixed fusion levels learned in earlier WaveLoom experiments, used as a local teacher."""
+    centers = np.sqrt(EDGES[:-1] * EDGES[1:])
+    f = np.maximum(centers, 1e-9)
+    t = np.clip((np.log2(f) - (np.log2(4000.0) - 0.5)) / 1.0, 0.0, 1.0)
+    t = t * t * (3.0 - 2.0 * t)
+    r_fc = np.log(1.0 - 0.5 * t)
+    meta_p = np.array([0.737, 0.473, 0.452, 0.268, 0.357], dtype=np.float64)
+    edges5 = np.array([0.0, 250.0, 1000.0, 4000.0, 10000.0, 20000.0])
+    r_meta = np.zeros(N_BANDS, dtype=np.float64)
+    for i in range(5):
+        m = (centers >= edges5[i]) & (centers < edges5[i + 1])
+        p = meta_p[i]
+        r_meta[m] = np.log(p / (1.0 - p))
+    r_meta[centers < 20.0] = 0.0
+    tlow = np.clip((centers - 940.0) / 120.0, 0.0, 1.0)
+    tlow = tlow * tlow * (3.0 - 2.0 * tlow)
+    r_low = 2.5 * (1.0 - tlow)
+    return [
+        ('rule', np.zeros(N_BANDS), 0.0),
+        ('meta5', r_meta, 0.0),
+        ('fc4000', r_fc, 0.0),
+        ('spectral_avg', np.zeros(N_BANDS), 1.0),
+        ('aac_only', np.full(N_BANDS, 2.5), 0.0),
+        ('opus_only', np.full(N_BANDS, -2.5), 0.0),
+        ('low_aac_rule', r_low, 0.0),
+    ]
+
+def fusion_teacher(sa, so, sr, block_frames=BLOCK_FRAMES, stride=4, tone_weight=0.04):
+    """Reference-guided local fusion teacher. Training only; returns (target_r, target_beta)."""
+    B, C, Fq, T = sa.shape
+    device = sa.device
+    idx = torch.arange(0, T, stride, device=device)
+    sa_s = sa.index_select(-1, idx)
+    so_s = so.index_select(-1, idx)
+    sr_s = sr.index_select(-1, idx)
+    T_s = len(idx)
+    K = (T + block_frames - 1) // block_frames
+    frame_block = (idx // block_frames).clamp_max(K - 1)
+    oh = torch.zeros(T_s, K, device=device, dtype=sa.real.dtype)
+    oh[torch.arange(T_s, device=device), frame_block] = 1.0
+    mb = _band_idx_t(device)
+    sr_mid = 0.5 * (sr_s[:, 0] + sr_s[:, 1])
+    mr = sr_mid.abs() + 1e-12
+    m2r = mr * mr
+    bin_mask = torch.zeros(Fq, device=device, dtype=sa.real.dtype)
+    bin_mask[1:min(BIN20, Fq)] = 1.0
+    log_mr = torch.log(mr.clamp_min(FLOOR))
+    log10 = math.log(10.0)
+    best_score = None
+    best_r = None
+    best_b = None
+    for _name, r_np, beta_val in fusion_ladder():
+        r = torch.tensor(r_np, device=device, dtype=sa.real.dtype)[None, :, None]
+        beta = torch.full((1, N_BANDS, 1), float(beta_val), device=device, dtype=sa.real.dtype)
+        zero_fb = torch.zeros(T_s, dtype=torch.long, device=device)
+        sf_s = fuse_torch_multi(sa_s, so_s, r, beta, frame_block=zero_fb)
+        err = (sr_s - sf_s).abs().pow(2).sum(dim=1)  # [B,F,T_s]
+        sf_mid = 0.5 * (sf_s[:, 0] + sf_s[:, 1])
+        ms = sf_mid.abs() + 1e-12
+        ld = (20.0 / log10) * (log_mr - torch.log(ms.clamp_min(FLOOR)))
+        tone = m2r * ld * ld * bin_mask[None, :, None]
+        cell = err + tone_weight * tone
+        be = cell.new_zeros((B, N_BANDS, T_s))
+        be.index_add_(1, mb, cell)
+        score = torch.einsum('bnt,tk->bnk', be, oh)  # [B,Nb,K]
+        if best_score is None:
+            best_score = score
+            best_r = torch.tensor(r_np, device=device, dtype=sa.real.dtype)[None, :, None].expand(B, N_BANDS, K).clone()
+            best_b = torch.full((B, N_BANDS, K), float(beta_val), device=device, dtype=sa.real.dtype)
+        else:
+            win = score < best_score
+            best_score = torch.where(win, score, best_score)
+            rr = torch.tensor(r_np, device=device, dtype=sa.real.dtype)[None, :, None].expand_as(best_r)
+            best_r = torch.where(win, rr, best_r)
+            bb = torch.full_like(best_b, float(beta_val))
+            best_b = torch.where(win, bb, best_b)
+    return best_r.detach(), best_b.detach()
 
 class RuleNet(nn.Module):
     def __init__(self, in_dim, n_bands=N_BANDS, hidden=128, dropout=0.15):
@@ -350,13 +542,63 @@ class RuleConvNet(nn.Module):
         out = self.head(h)[:, 0, :]
         return 3.0 * torch.tanh(out / 3.0)
 
-def make_arch(arch, in_dim, n_bands=N_BANDS, hidden=192, dropout=0.2):
+class RuleNetMulti(nn.Module):
+    """Multi-level fusion: track-level band curve, local band weights, mode gate, trust gate."""
+    def __init__(self, in_dim, n_bands=N_BANDS, hidden=96, dropout=0.2, amplitude=1.5,
+                 residual_amp=0.75, mode_bias=-6.0):
+        super().__init__()
+        x = np.linspace(0.0, 1.0, n_bands)
+        curves = [np.ones(n_bands), x - 0.5, x * x - 1 / 3]
+        for c, width in ((0.18, 0.18), (0.5, 0.2), (0.82, 0.18)):
+            curves.append(np.exp(-0.5 * ((x - c) / width) ** 2))
+        basis = []
+        for c in curves:
+            c = c - np.mean(c)
+            n = np.max(np.abs(c)) + 1e-9
+            c = c / n
+            basis.append(c); basis.append(-c)
+        self.register_buffer('basis', torch.tensor(np.stack(basis, 0), dtype=torch.float32))
+        self.amplitude = amplitude
+        self.residual_amp = residual_amp
+        self.body = nn.Sequential(
+            nn.Linear(in_dim, hidden), nn.GELU(), nn.Dropout(dropout),
+            nn.Linear(hidden, hidden // 2), nn.GELU(), nn.Dropout(dropout),
+        )
+        self.head = nn.Linear(hidden // 2, len(basis))
+        nn.init.zeros_(self.head.weight); nn.init.zeros_(self.head.bias)
+        self.gate_head = nn.Linear(hidden // 2, 1)
+        nn.init.zeros_(self.gate_head.weight); nn.init.constant_(self.gate_head.bias, 2.0)
+        self.local = nn.Sequential(
+            nn.Conv2d(LOCAL_FEATS, 24, kernel_size=(1, 3), padding=(0, 1)), nn.GELU(), nn.Dropout(dropout),
+            nn.Conv2d(24, 24, kernel_size=(3, 1), padding=(1, 0)), nn.GELU(), nn.Dropout(dropout),
+            nn.Conv2d(24, 2, kernel_size=1),
+        )
+        nn.init.zeros_(self.local[-1].weight)
+        with torch.no_grad():
+            self.local[-1].bias.zero_()
+            self.local[-1].bias[1] = mode_bias
+    def forward(self, x, x_loc):
+        z = self.body(x)
+        logits = self.head(z)
+        mix = torch.softmax(logits, dim=1)
+        r_global = self.amplitude * (mix @ self.basis)  # [B,Nb]
+        gate = torch.sigmoid(self.gate_head(z))[:, 0]  # [B]
+        out = self.local(x_loc)  # [B,2,Nb,K]
+        r_local = self.residual_amp * torch.tanh(out[:, 0] / self.residual_amp)
+        beta_local = torch.sigmoid(out[:, 1])
+        r = gate[:, None, None] * (r_global[:, :, None] + r_local)
+        beta = gate[:, None, None] * beta_local
+        return r, beta, gate
+
+def make_arch(arch, in_dim, n_bands=N_BANDS, hidden=192, dropout=0.2, **kw):
     if arch == 'mlp':
         return RuleNet(in_dim, n_bands=n_bands, hidden=hidden, dropout=dropout)
     if arch == 'basis':
         return RuleNetBasis(in_dim, n_bands=n_bands, hidden=max(96, hidden // 2), dropout=dropout)
     if arch == 'conv':
         return RuleConvNet(in_dim, n_bands=n_bands, channels=max(32, hidden // 4), dropout=dropout)
+    if arch == 'multi':
+        return RuleNetMulti(in_dim, n_bands=n_bands, hidden=max(96, hidden // 2), dropout=dropout, **kw)
     raise ValueError(arch)
 
 def build_data(seed=20261226, context_s=20.0, extra_windows=1):
@@ -457,7 +699,7 @@ def fit_scaler(train_entries):
 def _ctx_float(e, key, st, L):
     return e[key][st:st + L].astype(np.float32) / 32768.0
 
-def make_batch(entries, mean, std, crop_s=6.0, full=False):
+def make_batch(entries, mean, std, crop_s=6.0, full=False, with_local=False):
     sas, sos, srs, fs = [], [], [], []
     for e in entries:
         n = len(e['ref'])
@@ -466,12 +708,29 @@ def make_batch(entries, mean, std, crop_s=6.0, full=False):
         ref = _ctx_float(e, 'ref', st, L); aac = _ctx_float(e, 'aac', st, L); opus = _ctx_float(e, 'opus', st, L)
         sas.append(stft_t(aac)[None]); sos.append(stft_t(opus)[None]); srs.append(stft_t(ref)[None])
         fs.append((e['feat_raw'] - mean) / std)
-    return torch.cat(sas), torch.cat(sos), torch.cat(srs), torch.stack(fs, 0)
+    sa, so, sr, f = torch.cat(sas), torch.cat(sos), torch.cat(srs), torch.stack(fs, 0)
+    if not with_local:
+        return sa, so, sr, f
+    with torch.no_grad():
+        x_loc, K = local_features_torch(sa, so)
+        x_loc = standardize_local(x_loc, mean, std)
+    return sa, so, sr, f, x_loc
 
-def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max_epochs=24, batch_size=8, seed=20261226, tag='joint', hidden=192, noise=0.03, arch='mlp'):
+def _multi_reg(r, beta):
+    reg = 0.0015 * (r ** 2).mean() + 0.02 * ((r[:, 1:, :] - r[:, :-1, :]) ** 2).mean()
+    reg = reg + 0.01 * ((r[:, :, 1:] - r[:, :, :-1]) ** 2).mean()
+    reg = reg + 0.0015 * (beta ** 2).mean()
+    reg = reg + 0.02 * ((beta[:, 1:, :] - beta[:, :-1, :]) ** 2).mean()
+    reg = reg + 0.01 * ((beta[:, :, 1:] - beta[:, :, :-1]) ** 2).mean()
+    return reg
+
+def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max_epochs=24, batch_size=8,
+                seed=20261226, tag='joint', hidden=192, noise=0.03, arch='mlp', teacher_weight=0.2,
+                teacher_stride=4, block_frames=BLOCK_FRAMES):
     torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)
     in_dim = train_entries[0]['feat_raw'].shape[0]
     model = make_arch(arch, in_dim, n_bands=N_BANDS, hidden=hidden, dropout=0.2)
+    multi = (arch == 'multi')
     opt = torch.optim.AdamW(model.parameters(), lr=1.2e-3, weight_decay=2e-3)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max_epochs)
     best = {'val': 1e9, 'epoch': -1, 'state': None}
@@ -480,15 +739,29 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
         model.train()
         order = list(range(len(train_entries))); random.shuffle(order)
         tr_losses = []
+        tr_aux = []
         for i in range(0, len(order), batch_size):
             batch = [train_entries[j] for j in order[i:i+batch_size]]
-            sa, so, sr, f = make_batch(batch, mean, std, crop_s=6.0)
-            if noise > 0:
-                f = f + noise * torch.randn_like(f)
-            r = model(f)
-            loss, snr, lsd = metric_loss(sa, so, sr, r, alpha=alpha)
-            reg = 0.0015 * (r ** 2).mean() + 0.02 * ((r[:, 1:] - r[:, :-1]) ** 2).mean()
-            total = loss + reg
+            if multi:
+                sa, so, sr, f, x_loc = make_batch(batch, mean, std, crop_s=6.0, with_local=True)
+                if noise > 0:
+                    f = f + noise * torch.randn_like(f)
+                    x_loc = x_loc + noise * 0.5 * torch.randn_like(x_loc)
+                r, beta, gate = model(f, x_loc)
+                loss, snr, lsd = metric_loss_multi(sa, so, sr, r, beta, alpha=alpha, block_frames=block_frames)
+                teacher_r, teacher_b = fusion_teacher(sa, so, sr, block_frames=block_frames, stride=teacher_stride)
+                aux = F.smooth_l1_loss(r, teacher_r) + 0.5 * F.binary_cross_entropy(beta.clamp(1e-4, 1 - 1e-4), teacher_b)
+                reg = _multi_reg(r, beta)
+                total = loss + reg + teacher_weight * aux
+                tr_aux.append(float(aux.detach()))
+            else:
+                sa, so, sr, f = make_batch(batch, mean, std, crop_s=6.0)
+                if noise > 0:
+                    f = f + noise * torch.randn_like(f)
+                r = model(f)
+                loss, snr, lsd = metric_loss(sa, so, sr, r, alpha=alpha)
+                reg = 0.0015 * (r ** 2).mean() + 0.02 * ((r[:, 1:] - r[:, :-1]) ** 2).mean()
+                total = loss + reg
             opt.zero_grad(); total.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
             opt.step()
@@ -496,17 +769,35 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
         sched.step()
         model.eval()
         with torch.no_grad():
-            sa, so, sr, f = make_batch(val_entries, mean, std, full=True)
-            r = model(f)
-            vloss, vsnr, vlsd = metric_loss(sa, so, sr, r, alpha=alpha)
-            vscore = float(vloss)
-        hist.append({'epoch': ep, 'train_loss': float(np.mean(tr_losses)), 'val_loss': vscore, 'val_snr': float(vsnr.mean()), 'val_lsd': float(vlsd.mean())})
-        log(tag, 'epoch', ep, 'train', round(float(np.mean(tr_losses)), 4), 'val', round(vscore, 4), 'val_snr', round(float(vsnr.mean()), 3), 'val_lsd', round(float(vlsd.mean()), 5))
+            if multi:
+                sa, so, sr, f, x_loc = make_batch(val_entries, mean, std, full=True, with_local=True)
+                r, beta, gate = model(f, x_loc)
+                vloss, vsnr, vlsd = metric_loss_multi(sa, so, sr, r, beta, alpha=alpha, block_frames=block_frames)
+                vscore = float(vloss)
+                vbeta = float(beta.mean()); vgate = float(gate.mean())
+            else:
+                sa, so, sr, f = make_batch(val_entries, mean, std, full=True)
+                r = model(f)
+                vloss, vsnr, vlsd = metric_loss(sa, so, sr, r, alpha=alpha)
+                vscore = float(vloss)
+                vbeta = 0.0; vgate = 1.0
+        rec = {'epoch': ep, 'train_loss': float(np.mean(tr_losses)), 'val_loss': vscore,
+               'val_snr': float(vsnr.mean()), 'val_lsd': float(vlsd.mean()),
+               'val_beta': vbeta, 'val_gate': vgate}
+        if tr_aux:
+            rec['train_teacher_aux'] = float(np.mean(tr_aux))
+        hist.append(rec)
+        extra_log = f' aux {np.mean(tr_aux):.3f}' if tr_aux else ''
+        extra_log += f' beta {vbeta:.3f} gate {vgate:.3f}' if multi else ''
+        log(tag, 'epoch', ep, 'train', round(float(np.mean(tr_losses)), 4), extra_log,
+            'val', round(vscore, 4), 'val_snr', round(float(vsnr.mean()), 3), 'val_lsd', round(float(vlsd.mean()), 5))
         if vscore < best['val']:
             best = {'val': vscore, 'epoch': ep, 'state': {k: v.detach().clone() for k, v in model.state_dict().items()}}
     model.load_state_dict(best['state'])
-    torch.save({'state_dict': best['state'], 'mean': mean, 'std': std, 'in_dim': in_dim, 'n_bands': N_BANDS, 'hidden': hidden, 'arch': arch, 'alpha': alpha,
-                'best_epoch': best['epoch'], 'val_loss': best['val'], 'history': hist, 'tag': tag}, out_path)
+    ckpt = {'state_dict': best['state'], 'mean': mean, 'std': std, 'in_dim': in_dim, 'n_bands': N_BANDS,
+            'hidden': hidden, 'arch': arch, 'alpha': alpha, 'block_frames': block_frames,
+            'best_epoch': best['epoch'], 'val_loss': best['val'], 'history': hist, 'tag': tag}
+    torch.save(ckpt, out_path)
     log(tag, 'best epoch', best['epoch'], 'val', round(best['val'], 4), 'saved', out_path)
     return model
 
@@ -562,8 +853,10 @@ if __name__ == '__main__':
     ap.add_argument('--extra-cache', default=None, help='Local cache for encoded extra clips')
     ap.add_argument('--extra-windows', type=int, default=1, help='Non-overlapping context windows per extra clip (more examples)')
     ap.add_argument('--hidden', type=int, default=192)
-    ap.add_argument('--arch', choices=['mlp', 'basis', 'conv'], default='mlp')
+    ap.add_argument('--arch', choices=['mlp', 'basis', 'conv', 'multi'], default='mlp', help='Model design (multi adds local weights, mode gate, trust gate and teacher)')
     ap.add_argument('--noise', type=float, default=0.03, help='Gaussian feature noise during training')
+    ap.add_argument('--teacher-weight', type=float, default=0.2, help='Auxiliary local fusion-teacher loss weight (multi only)')
+    ap.add_argument('--teacher-stride', type=int, default=4, help='Frame stride for the local fusion teacher (multi only)')
     ap.add_argument('--seed', type=int, default=20261226)
     args = ap.parse_args()
     configure_paths(args.open_raw, args.open_cache, args.work_dir)
@@ -573,4 +866,4 @@ if __name__ == '__main__':
     mean, std = fit_scaler(train_entries)
     log('scaler done; feature dim', len(mean))
     log('train entries', len(train_entries), 'val entries', len(val_entries))
-    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag, hidden=args.hidden, noise=args.noise, arch=args.arch)
+    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag, hidden=args.hidden, noise=args.noise, arch=args.arch, teacher_weight=args.teacher_weight, teacher_stride=args.teacher_stride)

@@ -13,6 +13,8 @@ def load_model(path):
     ck = torch.load(path, map_location='cpu', weights_only=False)
     m = TR.make_arch(ck.get('arch', 'mlp'), ck['in_dim'], n_bands=ck['n_bands'], hidden=ck.get('hidden', 128), dropout=0.0)
     m.load_state_dict(ck['state_dict']); m.eval()
+    if isinstance(m, TR.RuleNetMulti):
+        m.block_frames = ck.get('block_frames', TR.BLOCK_FRAMES)
     return m, ck['mean'], ck['std'], ck
 
 def summarize(rows, groups=None):
@@ -52,6 +54,9 @@ def summarize(rows, groups=None):
         'worst_snr_delta': float(np.min(d_snr)),
         'worst_lsd_delta': float(np.max(d_lsd)),
     }
+    if rows and 'beta_mean' in rows[0]:
+        out['beta_mean'] = float(np.mean([r['beta_mean'] for r in rows]))
+        out['gate_mean'] = float(np.mean([r['gate'] for r in rows]))
     if groups is not None:
         uniq = sorted(set(groups))
         idx_by_group = []
@@ -63,18 +68,39 @@ def summarize(rows, groups=None):
     return out
 
 def eval_track(tid, ref, aac, opus, model, mean, std, group=None, batch=None):
-    r = TR.predict_r(model, mean, std, aac, opus)
     td = AE.TrackData(tid, ref, aac, opus, {'group': group or tid, 'batch': batch})
-    bs, bl = td.blend_spectral(np.ones(td.sp1.shape[2], np.float32), np.ones(td.sp1.shape[2], np.float32))
-    w1, w2 = TR.bin_weights(r)
-    if len(w1) != td.sp1.shape[2]:
-        w1 = np.exp(np.clip(r, -2.5, 2.5))[TR.BAND_OF_BIN[:td.sp1.shape[2]]].astype(np.float32)
-        w2 = np.ones_like(w1)
-    snr, lsd = td.blend_spectral(w1, w2)
-    return {'track_id': tid, 'group': group or tid, 'batch': batch,
-            'base_snr': bs, 'base_lsd': bl, 'snr': snr, 'lsd': lsd,
-            'r_bands': [round(float(x), 4) for x in r],
-            'band_ratio_aac_over_opus': [round(float(np.exp(np.clip(x, -2.5, 2.5))), 4) for x in r]}, td
+    n_bins = td.sp1.shape[2]
+    bs, bl = td.blend_spectral(np.ones(n_bins, np.float32), np.ones(n_bins, np.float32))
+    extra = {}
+    if isinstance(model, TR.RuleNetMulti):
+        block_frames = getattr(model, 'block_frames', TR.BLOCK_FRAMES)
+        f = TR.features_for_audio(td.aac, td.opus)
+        f = (f - mean) / std
+        sa_t = torch.from_numpy(td.sp1).permute(0, 2, 1)[None]
+        so_t = torch.from_numpy(td.sp2).permute(0, 2, 1)[None]
+        with torch.no_grad():
+            x_loc, K = TR.local_features_torch(sa_t, so_t, block_frames=block_frames)
+            x_loc = TR.standardize_local(x_loc, mean, std)
+            r_t, beta_t, gate = model(f, x_loc)
+        r_blocks = r_t[0].numpy().astype(np.float64)
+        beta_blocks = beta_t[0].numpy().astype(np.float32)
+        snr, lsd = td.blend_spectral_multi(r_blocks, beta_blocks, block_frames)
+        r_report = r_blocks.mean(axis=1)
+        extra = {'beta_mean': float(beta_blocks.mean()), 'gate': float(gate[0]), 'n_blocks': int(K)}
+    else:
+        r = TR.predict_r(model, mean, std, aac, opus)
+        w1, w2 = TR.bin_weights(r)
+        if len(w1) != n_bins:
+            w1 = np.exp(np.clip(r, -2.5, 2.5))[TR.BAND_OF_BIN[:n_bins]].astype(np.float32)
+            w2 = np.ones_like(w1)
+        snr, lsd = td.blend_spectral(w1, w2)
+        r_report = r
+    row = {'track_id': tid, 'group': group or tid, 'batch': batch,
+           'base_snr': bs, 'base_lsd': bl, 'snr': snr, 'lsd': lsd,
+           'r_bands': [round(float(x), 4) for x in r_report],
+           'band_ratio_aac_over_opus': [round(float(np.exp(np.clip(x, -2.5, 2.5))), 4) for x in r_report]}
+    row.update(extra)
+    return row, td
 
 def main():
     ap = argparse.ArgumentParser(description='Evaluate RuleNet with WaveLoom-style SNR and EW-LSD metrics.')
@@ -105,7 +131,7 @@ def main():
         if len(val_open_ids) == 4: break
     val_open = set(val_open_ids)
     sets = args.sets.split(',')
-    res = {'model': args.model, 'checkpoint_info': {'tag': ck.get('tag'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss')}, 'sets': {}}
+    res = {'model': args.model, 'checkpoint_info': {'tag': ck.get('tag'), 'arch': ck.get('arch', 'mlp'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss')}, 'sets': {}}
     t0 = time.time()
     for sname in sets:
         rows = []; groups = []

@@ -2,7 +2,8 @@
 """Evaluation helpers for RuleNet, following WaveLoom's Rust metrics.
 
 Decode is 48 kHz stereo float. Alignment and gain match follow src/dsp.rs and
-src/metrics.rs. Spectral-weighted fusion follows src/fuse.rs.
+src/metrics.rs. Spectral-weighted fusion follows src/fuse.rs; multi fusion adds
+time-varying weights and a spectral-weighted/spectral-average mode gate.
 """
 import math
 import subprocess
@@ -14,6 +15,9 @@ HOP = 512
 FLOOR = 1e-7
 BIN20 = int(math.floor(20000.0 * WIN / SR)) + 1
 FREQS = np.arange(WIN // 2 + 1, dtype=np.float64) * SR / WIN
+N_BANDS = 32
+EDGES = np.geomspace(20.0, 20000.0, N_BANDS + 1)
+BAND_OF_BIN = np.searchsorted(EDGES[1:-1], FREQS, side='right').astype(np.int64)
 WIN_HANN = (0.5 - 0.5 * np.cos(2.0 * np.pi * np.arange(WIN) / WIN)).astype(np.float32)
 
 
@@ -113,6 +117,43 @@ def fuse_spectral_weighted(spec1, spec2, w1_bins, w2_bins):
     fb_unit = fallback / np.maximum(np.abs(fallback), 1e-12)
     unit = np.where(pm > 1e-6, phase_vec / np.maximum(pm, 1e-12), fb_unit)
     return (unit * out_mag).astype(np.complex64)
+
+def _fuse_mode_tile(s1, s2, W1, beta):
+    """One time tile. s1/s2: [2,tile,F]; W1/beta: [tile,F] float32."""
+    m1 = np.abs(s1)
+    m2 = np.abs(s2)
+    W1b = W1[None, :, :]
+    denom = W1b * m1 + m2
+    mag_sw = np.where(denom > 1e-12, (W1b * m1 * m1 + m2 * m2) / np.maximum(denom, 1e-12), 0.0)
+    mag_avg = (W1b * m1 + m2) / (W1b + 1.0)
+    Bt = beta[None, :, :]
+    out_mag = ((1.0 - Bt) * mag_sw + Bt * mag_avg).astype(np.float32)
+    phase_vec = W1b * s1 + s2
+    pm = np.abs(phase_vec)
+    fallback = np.where(m1 >= m2, s1, s2)
+    fb_unit = fallback / np.maximum(np.abs(fallback), 1e-12)
+    unit = np.where(pm > 1e-6, phase_vec / np.maximum(pm, 1e-12), fb_unit)
+    return (unit * out_mag).astype(np.complex64)
+
+def fuse_spectral_mode(r_blocks, beta_blocks, sp1, sp2, block_frames):
+    """Time-varying spectral-weighted/spectral-average fusion.
+    r_blocks/beta_blocks: [Nb,K]; sp1/sp2: [2,T,F]. Memory stays bounded by tiles.
+    """
+    nf = sp1.shape[1]
+    Fq = sp1.shape[2]
+    K = r_blocks.shape[1]
+    bidx = BAND_OF_BIN[:Fq]
+    w1_band = np.exp(np.clip(r_blocks, -2.5, 2.5)).astype(np.float32)  # [Nb,K]
+    beta_band = np.clip(beta_blocks, 0.0, 1.0).astype(np.float32)
+    out = np.empty((2, nf, Fq), dtype=np.complex64)
+    tile = 256
+    for st in range(0, nf, tile):
+        en = min(nf, st + tile)
+        blocks = np.minimum(np.arange(st, en) // block_frames, K - 1)
+        W1 = w1_band[:, blocks].T[:, bidx]  # [tile,F]
+        Bt = beta_band[:, blocks].T[:, bidx]
+        out[:, st:en, :] = _fuse_mode_tile(sp1[:, st:en, :], sp2[:, st:en, :], W1, Bt)
+    return out
 
 
 class TrackData:
@@ -218,4 +259,8 @@ class TrackData:
 
     def blend_spectral(self, w1, w2):
         spec = fuse_spectral_weighted(self.sp1, self.sp2, w1, w2)
+        return self.evaluate_spec(spec)
+
+    def blend_spectral_multi(self, r_blocks, beta_blocks, block_frames):
+        spec = fuse_spectral_mode(r_blocks, beta_blocks, self.sp1, self.sp2, block_frames)
         return self.evaluate_spec(spec)
