@@ -11,7 +11,9 @@ TR.BAND_OF_BIN_T = torch.from_numpy(TR.BAND_OF_BIN)
 
 def load_model(path):
     ck = torch.load(path, map_location='cpu', weights_only=False)
-    m = TR.make_arch(ck.get('arch', 'mlp'), ck['in_dim'], n_bands=ck['n_bands'], hidden=ck.get('hidden', 128), dropout=0.0)
+    arch = ck.get('arch', 'mlp')
+    kw = {'residual_amp': ck.get('residual_amp', 0.75)} if arch == 'multi' else {}
+    m = TR.make_arch(arch, ck['in_dim'], n_bands=ck['n_bands'], hidden=ck.get('hidden', 128), dropout=0.0, **kw)
     m.load_state_dict(ck['state_dict']); m.eval()
     if isinstance(m, TR.RuleNetMulti):
         m.block_frames = ck.get('block_frames', TR.BLOCK_FRAMES)
@@ -67,7 +69,7 @@ def summarize(rows, groups=None):
         out['delta_lsd_ci95_group'] = boot(d_lsd, idx_by_group)
     return out
 
-def eval_track(tid, ref, aac, opus, model, mean, std, group=None, batch=None):
+def eval_track(tid, ref, aac, opus, model, mean, std, group=None, batch=None, r_scale=1.0):
     td = AE.TrackData(tid, ref, aac, opus, {'group': group or tid, 'batch': batch})
     n_bins = td.sp1.shape[2]
     bs, bl = td.blend_spectral(np.ones(n_bins, np.float32), np.ones(n_bins, np.float32))
@@ -82,13 +84,13 @@ def eval_track(tid, ref, aac, opus, model, mean, std, group=None, batch=None):
             x_loc, K = TR.local_features_torch(sa_t, so_t, block_frames=block_frames)
             x_loc = TR.standardize_local(x_loc, mean, std)
             r_t, beta_t, gate = model(f, x_loc)
-        r_blocks = r_t[0].numpy().astype(np.float64)
+        r_blocks = r_t[0].numpy().astype(np.float64) * r_scale
         beta_blocks = beta_t[0].numpy().astype(np.float32)
         snr, lsd = td.blend_spectral_multi(r_blocks, beta_blocks, block_frames)
         r_report = r_blocks.mean(axis=1)
         extra = {'beta_mean': float(beta_blocks.mean()), 'gate': float(gate[0]), 'n_blocks': int(K)}
     else:
-        r = TR.predict_r(model, mean, std, aac, opus)
+        r = TR.predict_r(model, mean, std, aac, opus) * r_scale
         w1, w2 = TR.bin_weights(r)
         if len(w1) != n_bins:
             w1 = np.exp(np.clip(r, -2.5, 2.5))[TR.BAND_OF_BIN[:n_bins]].astype(np.float32)
@@ -108,6 +110,8 @@ def main():
     ap.add_argument('--out', required=True, help='Output JSON path')
     ap.add_argument('--sets', default='ctrl_test,open_expansion,open_val')
     ap.add_argument('--max-tracks', type=int, default=0)
+    ap.add_argument('--global-only', action='store_true', help='Disable the local residual branch (multi only) for ablations')
+    ap.add_argument('--r-scale', type=float, default=1.0, help='Multiply predicted log-ratio by this factor for shrink diagnostics')
     ap.add_argument('--open-raw', default=None, help='Local open-corpus FLAC directory (needed for open sets)')
     ap.add_argument('--open-cache', default=None, help='Directory for encoded open clips (optional)')
     ap.add_argument('--work-dir', default=None, help='Directory under which open-cache is created if --open-cache is omitted')
@@ -117,6 +121,12 @@ def main():
     elif any(s.startswith('open') for s in args.sets.split(',')):
         raise SystemExit('Pass --open-raw (and --open-cache or --work-dir) to evaluate open sets')
     model, mean, std, ck = load_model(args.model)
+    variant = 'full'
+    if args.global_only and isinstance(model, TR.RuleNetMulti):
+        model.residual_amp = 0.0
+        variant = 'global_only'
+    if args.r_scale != 1.0:
+        variant += f'_rscale{args.r_scale:g}'
     splits = json.load(open(os.path.join(TR.CONTROL, 'splits.json')))
     man = TR.load_manifest()
     # reconstruct val split exactly as training script
@@ -131,7 +141,7 @@ def main():
         if len(val_open_ids) == 4: break
     val_open = set(val_open_ids)
     sets = args.sets.split(',')
-    res = {'model': args.model, 'checkpoint_info': {'tag': ck.get('tag'), 'arch': ck.get('arch', 'mlp'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss')}, 'sets': {}}
+    res = {'model': args.model, 'variant': variant, 'r_scale': args.r_scale, 'checkpoint_info': {'tag': ck.get('tag'), 'arch': ck.get('arch', 'mlp'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss'), 'residual_amp': ck.get('residual_amp'), 'teacher_include_lowband': ck.get('teacher_include_lowband')}, 'sets': {}}
     t0 = time.time()
     for sname in sets:
         rows = []; groups = []
@@ -173,9 +183,9 @@ def main():
             grp = groups[i] if groups else tid
             if sname == 'real':
                 # full-song track-level prediction via chunked features
-                row, td = eval_track(tid, ref, aac, opus, model, mean, std, group=grp, batch=batch)
+                row, td = eval_track(tid, ref, aac, opus, model, mean, std, group=grp, batch=batch, r_scale=args.r_scale)
             else:
-                row, td = eval_track(tid, ref, aac, opus, model, mean, std, group=grp, batch=batch)
+                row, td = eval_track(tid, ref, aac, opus, model, mean, std, group=grp, batch=batch, r_scale=args.r_scale)
             rows.append(row)
             TR.log(' ', sname, i+1, '/', len(items), tid, 'dSNR', round(row['snr']-row['base_snr'], 3), 'dLSD', round(row['lsd']-row['base_lsd'], 4))
             del td

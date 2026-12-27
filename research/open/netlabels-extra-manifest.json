@@ -32,7 +32,7 @@
     },
     "download_failures": 2
   },
-  "note": "Metadata only for a collected open-license training set; not yet used for training. Recorded 2026-12-27.",
+  "note": "Metadata only for the collected open-license training set; used for the net259 RuleNetMulti training run on 2026-12-27. Audio clips are local-only.",
   "tracks": [
     {
       "id": "xm001",

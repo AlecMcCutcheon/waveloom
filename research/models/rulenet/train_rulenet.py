@@ -377,7 +377,7 @@ def metric_loss_multi(sa, so, sr, r, beta, alpha=25.0, block_frames=BLOCK_FRAMES
     loss = (-snr + alpha * lsd).mean()
     return loss, snr.detach(), lsd.detach()
 
-def fusion_ladder():
+def fusion_ladder(include_lowband=True):
     """Fixed fusion levels learned in earlier WaveLoom experiments, used as a local teacher."""
     centers = np.sqrt(EDGES[:-1] * EDGES[1:])
     f = np.maximum(centers, 1e-9)
@@ -398,17 +398,19 @@ def fusion_ladder():
     # Audit note: aac_only/opus_only use r=+/-2.5, which reaches about 92%/8% weight
     # (not a true single-copy selection). low_aac_rule reuses the 1 kHz cutoff from
     # the earlier six-real-song sweep, so it is a design-level influence from them.
-    return [
+    ladder = [
         ('rule', np.zeros(N_BANDS), 0.0),
         ('meta5', r_meta, 0.0),
         ('fc4000', r_fc, 0.0),
         ('spectral_avg', np.zeros(N_BANDS), 1.0),
         ('aac_only', np.full(N_BANDS, 2.5), 0.0),
         ('opus_only', np.full(N_BANDS, -2.5), 0.0),
-        ('low_aac_rule', r_low, 0.0),
     ]
+    if include_lowband:
+        ladder.append(('low_aac_rule', r_low, 0.0))
+    return ladder
 
-def fusion_teacher(sa, so, sr, block_frames=BLOCK_FRAMES, stride=4, tone_weight=0.04):
+def fusion_teacher(sa, so, sr, block_frames=BLOCK_FRAMES, stride=4, tone_weight=0.04, include_lowband=True):
     """Reference-guided local fusion teacher. Training only; returns (target_r, target_beta)."""
     B, C, Fq, T = sa.shape
     device = sa.device
@@ -432,7 +434,7 @@ def fusion_teacher(sa, so, sr, block_frames=BLOCK_FRAMES, stride=4, tone_weight=
     best_score = None
     best_r = None
     best_b = None
-    for _name, r_np, beta_val in fusion_ladder():
+    for _name, r_np, beta_val in fusion_ladder(include_lowband=include_lowband):
         r = torch.tensor(r_np, device=device, dtype=sa.real.dtype)[None, :, None]
         beta = torch.full((1, N_BANDS, 1), float(beta_val), device=device, dtype=sa.real.dtype)
         zero_fb = torch.zeros(T_s, dtype=torch.long, device=device)
@@ -549,6 +551,9 @@ class RuleNetMulti(nn.Module):
     """Multi-level fusion: track-level band curve, local band weights, mode gate, trust gate."""
     def __init__(self, in_dim, n_bands=N_BANDS, hidden=96, dropout=0.2, amplitude=1.5,
                  residual_amp=0.75, mode_bias=-6.0):
+        residual_amp = float(residual_amp)
+        if residual_amp < 0:
+            raise ValueError('residual_amp must be >= 0')
         super().__init__()
         x = np.linspace(0.0, 1.0, n_bands)
         curves = [np.ones(n_bands), x - 0.5, x * x - 1 / 3]
@@ -587,7 +592,10 @@ class RuleNetMulti(nn.Module):
         r_global = self.amplitude * (mix @ self.basis)  # [B,Nb]
         gate = torch.sigmoid(self.gate_head(z))[:, 0]  # [B]
         out = self.local(x_loc)  # [B,2,Nb,K]
-        r_local = self.residual_amp * torch.tanh(out[:, 0] / self.residual_amp)
+        if self.residual_amp > 0:
+            r_local = self.residual_amp * torch.tanh(out[:, 0] / self.residual_amp)
+        else:
+            r_local = torch.zeros_like(out[:, 0])
         beta_local = torch.sigmoid(out[:, 1])
         r = gate[:, None, None] * (r_global[:, :, None] + r_local)
         beta = gate[:, None, None] * beta_local
@@ -732,10 +740,11 @@ def _multi_reg(r, beta):
 
 def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max_epochs=24, batch_size=8,
                 seed=20261226, tag='joint', hidden=192, noise=0.03, arch='mlp', teacher_weight=0.2,
-                teacher_stride=4, block_frames=BLOCK_FRAMES):
+                teacher_stride=4, block_frames=BLOCK_FRAMES, residual_amp=0.75, teacher_include_lowband=True):
     torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)
     in_dim = train_entries[0]['feat_raw'].shape[0]
-    model = make_arch(arch, in_dim, n_bands=N_BANDS, hidden=hidden, dropout=0.2)
+    arch_kw = {'residual_amp': residual_amp} if arch == 'multi' else {}
+    model = make_arch(arch, in_dim, n_bands=N_BANDS, hidden=hidden, dropout=0.2, **arch_kw)
     multi = (arch == 'multi')
     opt = torch.optim.AdamW(model.parameters(), lr=1.2e-3, weight_decay=2e-3)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max_epochs)
@@ -755,7 +764,8 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
                     x_loc = x_loc + noise * 0.5 * torch.randn_like(x_loc)
                 r, beta, gate = model(f, x_loc)
                 loss, snr, lsd = metric_loss_multi(sa, so, sr, r, beta, alpha=alpha, block_frames=block_frames)
-                teacher_r, teacher_b = fusion_teacher(sa, so, sr, block_frames=block_frames, stride=teacher_stride)
+                teacher_r, teacher_b = fusion_teacher(sa, so, sr, block_frames=block_frames, stride=teacher_stride,
+                                                        include_lowband=teacher_include_lowband)
                 aux = F.smooth_l1_loss(r, teacher_r) + 0.5 * F.binary_cross_entropy(beta.clamp(1e-4, 1 - 1e-4), teacher_b)
                 reg = _multi_reg(r, beta)
                 total = loss + reg + teacher_weight * aux
@@ -802,6 +812,7 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
     model.load_state_dict(best['state'])
     ckpt = {'state_dict': best['state'], 'mean': mean, 'std': std, 'in_dim': in_dim, 'n_bands': N_BANDS,
             'hidden': hidden, 'arch': arch, 'alpha': alpha, 'block_frames': block_frames,
+            'residual_amp': residual_amp, 'teacher_include_lowband': teacher_include_lowband,
             'best_epoch': best['epoch'], 'val_loss': best['val'], 'history': hist, 'tag': tag}
     torch.save(ckpt, out_path)
     log(tag, 'best epoch', best['epoch'], 'val', round(best['val'], 4), 'saved', out_path)
@@ -863,6 +874,8 @@ if __name__ == '__main__':
     ap.add_argument('--noise', type=float, default=0.03, help='Gaussian feature noise during training')
     ap.add_argument('--teacher-weight', type=float, default=0.2, help='Auxiliary local fusion-teacher loss weight (multi only)')
     ap.add_argument('--teacher-stride', type=int, default=4, help='Frame stride for the local fusion teacher (multi only)')
+    ap.add_argument('--teacher-no-lowband', action='store_true', help='Drop the real-song-tuned low-band candidate from the teacher (multi only)')
+    ap.add_argument('--residual-amp', type=float, default=0.75, help='Max local residual weight magnitude (multi only)')
     ap.add_argument('--seed', type=int, default=20261226)
     args = ap.parse_args()
     configure_paths(args.open_raw, args.open_cache, args.work_dir)
@@ -872,4 +885,4 @@ if __name__ == '__main__':
     mean, std = fit_scaler(train_entries)
     log('scaler done; feature dim', len(mean))
     log('train entries', len(train_entries), 'val entries', len(val_entries))
-    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag, hidden=args.hidden, noise=args.noise, arch=args.arch, teacher_weight=args.teacher_weight, teacher_stride=args.teacher_stride)
+    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag, hidden=args.hidden, noise=args.noise, arch=args.arch, teacher_weight=args.teacher_weight, teacher_stride=args.teacher_stride, residual_amp=args.residual_amp, teacher_include_lowband=not args.teacher_no_lowband)
