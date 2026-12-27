@@ -10,12 +10,12 @@ The six real songs have been seen in earlier rounds, so they remain an external 
 
 ## Fixed data split
 
-- Validation (27 entries from 18 recordings/groups; group-clean):
+- Validation (25 entries from 19 groups; group-clean): 5 controlled dev tracks + 4 open-initial validation tracks + 16 extra validation tracks (from 18 held-out extra files in 10 extra groups; one deterministic clip per selected netlabel group is evaluated, all clips in the two selected Musopen groups are evaluated).
   - 5 controlled dev tracks (deterministic every-third split of controlled dev, unchanged).
   - 4 open-initial validation tracks: `commons_arirang_2021`, `commons_asari_love_song`, `commons_bach_goldberg_aria`, `commons_redwing_dobro`.
-  - Extra validation: all 8 clips in Musopen groups `Brahms_SymphonyNo.1inCMinor` and `Mozart_StringQuartetNo.15inDMinorK421`, plus one deterministic clip from each of 8 netlabel groups: `"Chiaki Nanami"`, `Club Sonoro Deportivo`, `Hama Yoko & Ethnomite Pux`, `Justin Wierbonski`, `Northrhine Westphalia`, `Sherman M4`, `WG01`, `ky green`.
+  - Extra validation (16 evaluated clips): all 8 clips in Musopen groups `Brahms_SymphonyNo.1inCMinor` and `Mozart_StringQuartetNo.15inDMinorK421`, plus one deterministic clip from each of 8 netlabel groups: `"Chiaki Nanami"`, `Club Sonoro Deportivo`, `Hama Yoko & Ethnomite Pux`, `Justin Wierbonski`, `Northrhine Westphalia`, `Sherman M4`, `WG01`, `ky green`.
 - Every clip whose group is in validation is excluded from all training sources by `split_spec()` in `train_rulenet.py`; the code raises an error on any training/validation group overlap or extra clip without manifest provenance.
-- Excluded from extra training: 40 Musopen clips (32 Kimiko Ishizaka Goldberg clips + 8 new validation clips) and 10 netlabel clips from the 8 new validation groups. Remaining extra training clips: 75 Musopen + 134 netlabel = 209, giving 775 training entries (controlled 40 + open-initial 17 + extra 718).
+- Excluded from extra training: 40 Musopen clips (32 Kimiko Ishizaka Goldberg clips + 8 new validation clips) and 10 netlabel clips from the 8 new validation groups. Remaining extra training clips: 75 Musopen + 134 netlabel = 209, giving 718 extra training entries. The `base` arm has 775 training entries (controlled 40 + open-initial 17 + extra 718). The `aug` and `aug_reg` arms have 792 entries (controlled 40 + open-initial 34 + extra 718): the 17 extra open-initial entries are two augmented pairs per open-initial clip instead of one direct pair, and are part of the augmentation treatment.
 - Locked final test sets: controlled test (15), open expansion (26), and the six real full songs (6). Open validation is now part of validation, not a test. The combined held-out clip test is controlled test + open expansion (41 clips; 38 without the three previously noted outliers).
 - Extra clip groups come from `research/open/musopen-training-manifest.json` (`group` field) and `research/open/netlabels-extra-manifest.json`. Validation clips use only their existing direct 128/128 pair, first 20 s, fixed start 0.
 
@@ -44,7 +44,7 @@ Recipe assignment is deterministic: for extra clip sorted index `i` and window `
 
 ## Predeclared selection rule
 
-1. Train all three arms on the fixed split. Checkpoint selection uses mean validation metric loss `-SNR + 25 * LSD` on the 27 validation entries, as in earlier runs.
+1. Train all three arms on the fixed split. Checkpoint selection uses mean validation metric loss `-SNR + 25 * LSD` on the 25 validation entries, as in earlier runs.
 2. For each arm, evaluate the saved checkpoint on the validation set with output shrink grid `r_scale ∈ {1.0, 0.75, 0.5, 0.35, 0.25}` (multiply predicted log-ratio by `r_scale`; no parameter change). Allowed inputs: validation only, no test or real-song results.
 3. Validation score = mean `(-delta_SNR + 25 * delta_LSD)` = change in metric loss versus the frozen rule; lower is better. Pick the single lowest `(arm, r_scale)`. Ties go to the smaller `r_scale`, then arm order `base`, `aug`, `aug_reg`.
 4. Freeze the selected arm and scale. Run one final evaluation on `ctrl_test`, `open_expansion` and `real` with that checkpoint and scale. No post-hoc shrink, global-only ablation, outlier removal or threshold changes are allowed in this selection. Report per-set means, 95% track CIs, group CIs where available, both-metric wins and worst cases.

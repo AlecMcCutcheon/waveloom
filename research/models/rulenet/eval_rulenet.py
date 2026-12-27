@@ -138,16 +138,16 @@ def main():
     sp = TR.split_spec(man=man, extra_meta=TR.load_extra_metadata() if TR.EXTRA_RAW else None)
     val_open = sp['val_open']
     initial = sp['initial']
-    res = {'model': args.model, 'variant': variant, 'r_scale': args.r_scale, 'checkpoint_info': {'tag': ck.get('tag'), 'arch': ck.get('arch', 'mlp'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss'), 'residual_amp': ck.get('residual_amp'), 'teacher_include_lowband': ck.get('teacher_include_lowband')}, 'sets': {}}
+    res = {'model': args.model, 'variant': variant, 'r_scale': args.r_scale, 'checkpoint_info': {'tag': ck.get('tag'), 'arch': ck.get('arch', 'mlp'), 'hidden': ck.get('hidden'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss'), 'residual_amp': ck.get('residual_amp'), 'teacher_include_lowband': ck.get('teacher_include_lowband'), 'dropout': ck.get('dropout'), 'weight_decay': ck.get('weight_decay'), 'r_l2': ck.get('r_l2'), 'augment': ck.get('augment')}, 'sets': {}}
     t0 = time.time()
     for sname in sets:
         rows = []; groups = []
         if sname == 'ctrl_test':
-            ids = splits['test']
+            ids = sp['splits']['test']
             items = [(tid, lambda tid=tid: TR.controlled_track(tid, 20.0)) for tid in ids]
             batch = None
         elif sname == 'ctrl_dev_all':
-            ids = splits['dev']
+            ids = sp['splits']['dev']
             items = [(tid, lambda tid=tid: TR.controlled_track(tid, 20.0)) for tid in ids]
             batch = None
         elif sname == 'open_expansion':
