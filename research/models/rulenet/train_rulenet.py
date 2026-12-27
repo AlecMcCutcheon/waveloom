@@ -145,7 +145,7 @@ def ensure_aug_encoded(src, cache_dir, rid, max_seconds=None):
             cmd = ['ffmpeg', '-y', '-v', 'error']
             if max_seconds is not None:
                 cmd += ['-t', f'{max_seconds:.6f}']
-            cmd += ['-i', src] + opts + [tmp]
+            cmd += ['-i', src, '-vn'] + opts + [tmp]
             subprocess.check_call(cmd)
             os.replace(tmp, out)
         outs.append(out)
@@ -181,7 +181,7 @@ def ensure_extra_encoded(src, key):
         out = os.path.join(d, name)
         if not (os.path.exists(out) and os.path.getsize(out) > 1000):
             tmp = out + '.part' + os.path.splitext(out)[1]
-            subprocess.check_call(['ffmpeg', '-y', '-v', 'error', '-i', src] + opts + [tmp])
+            subprocess.check_call(['ffmpeg', '-y', '-v', 'error', '-i', src, '-vn'] + opts + [tmp])
             os.replace(tmp, out)
         paths[name] = out
     return paths
