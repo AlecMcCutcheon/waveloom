@@ -149,9 +149,29 @@ The extra diverse tracks improved robustness on held-out clips: both-metric wins
 
 **Post-hoc output shrink (exploratory, not promoted):** Multiplying the predicted log-ratio by 0.25 or 0.5 was tested after seeing the six real songs. It changes no model parameters. At 0.25 the model gave held-out clips +0.361 [+0.234, +0.531] / −0.0110 [−0.0193, −0.0058] (40/41 both; 37/38 without outliers), open validation +0.175 / −0.0071 (4/4 both), and real songs **+0.090 dB SNR [+0.013, +0.164] / −0.0027 dB EW-LSD [−0.0037, −0.0010] (5/6 both; worst −0.046 dB SNR / +0.0010 dB EW-LSD)**. At 0.5 real songs gave +0.116 [−0.012, +0.247] / −0.0026 [−0.0042, −0.0005] (5/6 both). This is the first both-metric real-song result, but the shrink factor was chosen after seeing those songs. Treat it as exploratory evidence that smaller deviations are safer on platform copies. It needs validation on independent real platform copies, or a shrink rule predeclared before a new test, before any promotion.
 
+### Capacity check: wider RuleNetMulti (hidden 384)
+
+To test whether the model needed more capacity, the same 259-track run was repeated with `--hidden 384`: the multi body width rose from 96 to 192 and parameter count from 31,431 to 69,735. All other settings and the seed were the same. Validation improved: best epoch 5, validation loss −17.112 vs −17.075. Evaluations used the same sets.
+
+| RuleNetMulti-net259 wide (h384) | Set | n | ΔSNR dB [95% CI] | ΔLSD dB [95% CI] | Both wins |
+|---|---|---:|---|---|---:|
+| Full | Controlled test | 15 | +0.403 [+0.179, +0.635] | −0.0095 [−0.0156, −0.0039] | 13/15 |
+| Full | Open expansion | 26 | +1.431 [+0.752, +2.509] | −0.0355 [−0.0769, −0.0130] | 25/26 |
+| Full | Open validation (group-clean) | 4 | +0.493 [+0.303, +0.684] | −0.0175 [−0.0288, −0.0061] | 4/4 |
+| Full | Combined held-out clips | 41 | +1.055 [+0.589, +1.726] | −0.0260 [−0.0500, −0.0112] | 38/41 |
+| Full | Combined without 3 known outliers | 38 | +0.656 [+0.445, +0.895] | −0.0149 [−0.0214, −0.0094] | 35/38 |
+| Full | **Real full songs** | 6 | **+0.004 [−0.174, +0.188]** | **+0.0054 [+0.0012, +0.0100]** | **1/6** |
+| Global-only (post-hoc) | Combined held-out clips | 41 | +0.907 [+0.493, +1.513] | −0.0223 [−0.0442, −0.0089] | 37/41 |
+| Global-only (post-hoc) | **Real full songs** | 6 | **+0.036 [−0.098, +0.166]** | **+0.0031 [+0.0007, +0.0054]** | **2/6** |
+| 0.25× shrink (post-hoc) | Combined held-out clips | 41 | +0.356 [+0.226, +0.532] | −0.0113 [−0.0200, −0.0059] | 40/41 |
+| 0.25× shrink (post-hoc) | Open validation (group-clean) | 4 | +0.176 [+0.124, +0.242] | −0.0076 [−0.0133, −0.0019] | 4/4 |
+| 0.25× shrink (post-hoc) | **Real full songs** | 6 | **+0.079 [+0.008, +0.151]** | **−0.0025 [−0.0032, −0.0013]** | **5/6** |
+
+The wider network is modestly better on validation and held-out both-metric wins (38/41 vs 37/41; 35/38 vs 34/38 without outliers). Its mean gain is slightly lower (+1.055 vs +1.067 dB SNR) and its worst controlled-test SNR regression is larger (−0.533 vs −0.325 dB). Real songs still fail full-model tone (+0.0054 dB EW-LSD worse, 1/6 both; worst −0.256 dB SNR / +0.0151 dB EW-LSD). Global-only helps tone less than the local weights hurt; the 0.25× shrink again gives 5/6 both on real songs (+0.079 / −0.0025 dB) and 40/41 held-out both, but that shrink remains exploratory because it was chosen after seeing the real songs in the earlier run. More capacity is not the main wall; the platform-copy domain gap is. No promotion.
+
 ## Decision
 
-Production stays on the frozen rule (`presets/rule-v1.json`). The promotion rule is unchanged: a candidate must beat the frozen rule on held-out data on both SNR and EW-LSD, with no bad per-song regressions. None of these models meets it on the real songs with a predeclared setting. Tripling the examples did not close the gap. RuleNetMulti with local weights raised the held-out mean, and the 259-track run with 144 more open-license recordings raised held-out both-metric wins to 37/41 (34/38 without outliers) with a group-clean split; real songs stayed worse on tone (+0.0052 dB EW-LSD, 1/6 both). Post-hoc shrinking the predicted log-ratio to 0.25 gave +0.090 dB SNR / −0.0027 dB EW-LSD on the six real songs (5/6 both; both CIs exclude zero) and 40/41 both on held-out clips, but that shrink was chosen after seeing the real songs and is exploratory only. Next steps: get true platform copies of open-license recordings (not only direct ffmpeg encodes), test encoder/platform augmentation, and validate a predeclared shrink or regularized model on independent real copies. No promotion until a real-song test wins both metrics.
+Production stays on the frozen rule (`presets/rule-v1.json`). The promotion rule is unchanged: a candidate must beat the frozen rule on held-out data on both SNR and EW-LSD, with no bad per-song regressions. None of these models meets it on the real songs with a predeclared setting. Tripling the examples did not close the gap. RuleNetMulti with local weights raised the held-out mean, and the 259-track run with 144 more open-license recordings raised held-out both-metric wins to 37/41 (34/38 without outliers) with a group-clean split; real songs stayed worse on tone (+0.0052 dB EW-LSD, 1/6 both). Post-hoc shrinking the predicted log-ratio to 0.25 gave +0.090 dB SNR / −0.0027 dB EW-LSD on the six real songs (5/6 both; both CIs exclude zero) and 40/41 both on held-out clips, but that shrink was chosen after seeing the real songs and is exploratory only. A wider network (hidden 384, 69,735 parameters vs 31,431) improved validation (−17.112 vs −17.075) and held-out both-metric wins (38/41; 35/38 without outliers) but still lost real-song tone full-model (+0.0054 dB EW-LSD, 1/6 both); under the same post-hoc 0.25× shrink it gave 5/6 both on real songs (+0.079 / −0.0025 dB). More capacity is not the wall. Next steps: get true platform copies of open-license recordings (not only direct ffmpeg encodes), test encoder/platform augmentation, and validate a predeclared shrink or regularized model on independent real copies. No promotion until a real-song test wins both metrics.
 
 ## Reproduce
 
@@ -172,6 +192,8 @@ python train_rulenet.py ... --arch basis --extra-windows 3 --epochs 12 --alpha 2
 python train_rulenet.py ... --arch multi --extra-windows 3 --epochs 10 --alpha 25 --teacher-weight 0.2 --teacher-stride 8 --tag multi_750
 # 259 extra recordings (Musopen + netlabel), group-clean validation, residual ±0.25, six teacher candidates; best epoch 6 of 7
 python train_rulenet.py ... --arch multi --extra-windows 3 --epochs 7 --alpha 25 --teacher-weight 0.2 --teacher-stride 16 --residual-amp 0.25 --teacher-no-lowband --tag multi_net259
+# Wider body (hidden 384, 69,735 params); best epoch 5 of 7
+python train_rulenet.py ... --arch multi --hidden 384 --extra-windows 3 --epochs 7 --alpha 25 --teacher-weight 0.2 --teacher-stride 16 --residual-amp 0.25 --teacher-no-lowband --tag multi_net259_h384
 python eval_rulenet.py --model /path/to/checkpoints/rulenet_large_basis.pt \
   --open-raw /path/to/open-flac-dir --open-cache /path/to/open-encoded-dir \
   --sets ctrl_test,open_expansion,open_val,real --out /path/to/eval.json
