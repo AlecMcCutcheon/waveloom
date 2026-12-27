@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "project": "WaveLoom",
  "policy": "Playable audio on this site is limited to project-generated synthetic audio (CC0 1.0). No real-song audio, clips or residuals are hosted.",
  "allowed_extensions": [

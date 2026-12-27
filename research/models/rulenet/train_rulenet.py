@@ -280,12 +280,14 @@ class RuleNet(nn.Module):
 def _q16(x):
     return np.clip(np.rint(x * 32767.0), -32768, 32767).astype(np.int16)
 
-def make_entry(name, group, source, tag, ref, aac, opus, context_s, window_seed):
+def make_entry(name, group, source, tag, ref, aac, opus, context_s, window_seed, start=None):
     """Cut a context window, compute reference-free features once, and keep int16 audio."""
     n = min(len(ref), len(aac), len(opus))
     L = min(n, int(context_s * SR))
     if n <= L:
         st = 0
+    elif start is not None:
+        st = min(max(0, int(start)), n - L)
     else:
         st = random.Random(window_seed).randint(0, n - L)
     ref = ref[st:st + L]; aac = aac[st:st + L]; opus = opus[st:st + L]
@@ -357,7 +359,7 @@ def make_arch(arch, in_dim, n_bands=N_BANDS, hidden=192, dropout=0.2):
         return RuleConvNet(in_dim, n_bands=n_bands, channels=max(32, hidden // 4), dropout=dropout)
     raise ValueError(arch)
 
-def build_data(seed=20261226, context_s=20.0):
+def build_data(seed=20261226, context_s=20.0, extra_windows=1):
     rng = random.Random(seed)
     splits = json.load(open(os.path.join(CONTROL, 'splits.json')))
     man = load_manifest()
@@ -404,14 +406,20 @@ def build_data(seed=20261226, context_s=20.0):
             ref = decode(src)
             aac128 = decode(enc['aac_ff_128.m4a'])
             opus128 = decode(enc['opus_128.opus'])
-            ws += 1
-            train_entries.append(make_entry(f'{key}|128/128', key, 'extra', '128/128', ref, aac128, opus128, context_s, ws))
             if i % 2 == 0:
                 aac2 = decode(enc['aac_ff_96.m4a']); opus2 = opus128; tag = '96/128'
             else:
                 aac2 = aac128; opus2 = decode(enc['opus_160.opus']); tag = '128/160'
-            ws += 1
-            train_entries.append(make_entry(f'{key}|{tag}', key, 'extra', tag, ref, aac2, opus2, context_s, ws))
+            if extra_windows > 1:
+                starts = [w * int(context_s * SR) for w in range(extra_windows)]
+            else:
+                starts = [None]
+            for w, st in enumerate(starts):
+                wtag = f'|w{w}' if extra_windows > 1 else ''
+                ws += 1
+                train_entries.append(make_entry(f'{key}{wtag}|128/128', key, 'extra', '128/128', ref, aac128, opus128, context_s, ws, start=st))
+                ws += 1
+                train_entries.append(make_entry(f'{key}{wtag}|{tag}', key, 'extra', tag, ref, aac2, opus2, context_s, ws, start=st))
             if (i + 1) % 20 == 0:
                 log('  extra built', i + 1, '/', len(extra_files), 'entries', len(train_entries))
     val_entries = []
@@ -552,6 +560,7 @@ if __name__ == '__main__':
     ap.add_argument('--work-dir', default=None, help='Directory under which open-cache is created if --open-cache is omitted')
     ap.add_argument('--extra-lossless-dir', default=None, help='Optional local directory of extra lossless training clips')
     ap.add_argument('--extra-cache', default=None, help='Local cache for encoded extra clips')
+    ap.add_argument('--extra-windows', type=int, default=1, help='Non-overlapping context windows per extra clip (more examples)')
     ap.add_argument('--hidden', type=int, default=192)
     ap.add_argument('--arch', choices=['mlp', 'basis', 'conv'], default='mlp')
     ap.add_argument('--noise', type=float, default=0.03, help='Gaussian feature noise during training')
@@ -560,7 +569,7 @@ if __name__ == '__main__':
     configure_paths(args.open_raw, args.open_cache, args.work_dir)
     configure_extra(args.extra_lossless_dir, args.extra_cache)
     os.makedirs(args.out, exist_ok=True)
-    train_entries, val_entries, splits, man, val_open = build_data()
+    train_entries, val_entries, splits, man, val_open = build_data(extra_windows=args.extra_windows)
     mean, std = fit_scaler(train_entries)
     log('scaler done; feature dim', len(mean))
     log('train entries', len(train_entries), 'val entries', len(val_entries))

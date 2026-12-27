@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-26",
+ "generated": "2026-12-27",
  "source": "experiments/real/results.json",
  "note": "Six full real songs from one platform. Metrics are full-song after alignment and one least-squares gain. Real audio is not hosted.",
  "rule": "available family with highest matched-128 low-band SNR + different available family with lowest matched-128 EW-LSD <=20k; highest-bitrate copy in each family; spectral-weighted fusion",

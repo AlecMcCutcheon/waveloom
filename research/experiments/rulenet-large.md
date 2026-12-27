@@ -78,9 +78,26 @@ Frozen-rule baselines: controlled test 25.268 dB SNR / 0.2957 dB EW-LSD; open ex
 
 The basis model's bounded output already gives a similar conservative effect without a hand-tuned shrink factor. The remaining gap is data, not capacity: the extra Musopen tracks are mostly Classical orchestral/chamber/piano recordings with direct ffmpeg encodes, not modern platform copies with unknown encoder, rate-control, and processing differences. More of the same data improves 128k proxies but does not make the model trustworthy on the six real platform songs.
 
+### Follow-up: three times the examples (750) without new audio
+
+To test whether the basis model was under-trained, the same 115 Musopen clips were cut into three non-overlapping 20 s windows each (`--extra-windows 3`), with the same two bitrate pairs per track. This gives 750 training examples from the same 163 tracks (+690 extra); validation is unchanged. RuleNet-Basis trained for 12 epochs; validation loss was best at epoch 4 (−16.99, versus −16.80 at epoch 7 with 290 examples). Training longer on the 290-example set had already flattened: validation loss in the three earlier runs was best at epochs 4–10 and did not improve afterwards.
+
+| RuleNet-Basis training | Set | n | ΔSNR dB [95% CI] | ΔLSD dB [95% CI] | Both wins |
+|---|---|---:|---|---|---:|
+| 290 examples | Controlled test | 15 | +0.303 [+0.108, +0.489] | −0.0072 [−0.0126, −0.0024] | 12/15 |
+| 750 examples | Controlled test | 15 | +0.291 [+0.105, +0.473] | −0.0067 [−0.0118, −0.0019] | 13/15 |
+| 290 examples | Open expansion | 26 | +1.115 [+0.491, +2.098] | −0.0291 [−0.0648, −0.0097] | 23/26 |
+| 750 examples | Open expansion | 26 | +1.147 [+0.519, +2.159] | −0.0282 [−0.0642, −0.0087] | 21/26 |
+| 290 examples | Combined held-out clips | 41 | +0.818 [+0.392, +1.411] | −0.0211 [−0.0423, −0.0082] | 35/41 |
+| 750 examples | Combined held-out clips | 41 | +0.834 [+0.403, +1.438] | −0.0204 [−0.0421, −0.0073] | 34/41 |
+| 290 examples | **Real full songs** | 6 | **+0.036 [−0.078, +0.153]** | **+0.0024 [−0.0014, +0.0057]** | **2/6** |
+| 750 examples | **Real full songs** | 6 | **−0.208 [−0.421, −0.016]** | **+0.0055 [−0.0008, +0.0113]** | **1/6** |
+
+The extra examples left held-out clips flat (combined mean +0.834 vs +0.818 dB SNR, 34/41 vs 35/41 both wins) and made the real songs slightly worse (−0.208 dB SNR, SNR CI below zero; 1/6 both). Validation loss improved a little, but that set is also used for checkpoint choice and was not the failing set. More of the same direct-encode data does not close the domain gap.
+
 ## Decision
 
-Production stays on the frozen rule (`presets/rule-v1.json`). The first promotion rule is unchanged: a candidate must beat the frozen rule on held-out data on both SNR and EW-LSD, with no bad per-song regressions. None of these models meets it on the real songs. RuleNet-Basis is the best candidate for a future run once platform-like training copies (or a reliable abstention/trust-region signal) are available.
+Production stays on the frozen rule (`presets/rule-v1.json`). The first promotion rule is unchanged: a candidate must beat the frozen rule on held-out data on both SNR and EW-LSD, with no bad per-song regressions. None of these models meets it on the real songs. Tripling the examples did not close the gap: held-out clips stayed flat and real songs became slightly worse. RuleNet-Basis remains the best candidate for a future run once platform-like training copies (or a reliable abstention/trust-region signal) are available.
 
 ## Reproduce
 
@@ -95,6 +112,8 @@ python train_rulenet.py --out /path/to/checkpoints \
   --arch mlp --hidden 192 --noise 0.03 --epochs 16 --alpha 25 --tag large_joint
 python train_rulenet.py ... --arch basis --hidden 192 --noise 0.03 --epochs 14 --alpha 25 --tag large_basis
 python train_rulenet.py ... --arch conv --hidden 192 --noise 0.03 --epochs 14 --alpha 25 --tag large_conv
+# Three non-overlapping 20 s windows per extra clip = 750 examples; best epoch 4 of 12
+python train_rulenet.py ... --arch basis --extra-windows 3 --epochs 12 --alpha 25 --tag more_basis
 python eval_rulenet.py --model /path/to/checkpoints/rulenet_large_basis.pt \
   --open-raw /path/to/open-flac-dir --open-cache /path/to/open-encoded-dir \
   --sets ctrl_test,open_expansion,open_val,real --out /path/to/eval.json
@@ -108,4 +127,4 @@ The original 30-track run is preserved in `research/experiments/rulenet.md` and 
 - `research/models/rulenet/eval_rulenet.py`: held-out evaluation summaries, bootstrap intervals, per-track rows.
 - `research/models/rulenet/README.md`: usage and summary.
 - `research/open/musopen-training-manifest.json`: 115 Musopen training files, source URLs, clip hashes and exclusions.
-- `research/experiments/rulenet-large-results.json`: summaries, rows and real-song diagnostics (no weights or audio).
+- `research/experiments/rulenet-large-results.json`: summaries, rows and real-song diagnostics (no weights or audio), plus the `more_training_examples_followup` block for the 750-example run.
