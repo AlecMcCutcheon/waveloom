@@ -395,6 +395,9 @@ def fusion_ladder():
     tlow = np.clip((centers - 940.0) / 120.0, 0.0, 1.0)
     tlow = tlow * tlow * (3.0 - 2.0 * tlow)
     r_low = 2.5 * (1.0 - tlow)
+    # Audit note: aac_only/opus_only use r=+/-2.5, which reaches about 92%/8% weight
+    # (not a true single-copy selection). low_aac_rule reuses the 1 kHz cutoff from
+    # the earlier six-real-song sweep, so it is a design-level influence from them.
     return [
         ('rule', np.zeros(N_BANDS), 0.0),
         ('meta5', r_meta, 0.0),
@@ -611,14 +614,15 @@ def build_data(seed=20261226, context_s=20.0, extra_windows=1):
     train_ctrl = [t for t in dev if t not in val_ctrl]
     initial = [t for t in man['tracks'] if t.get('batch', 'initial') == 'initial']
     initial_sorted = sorted(initial, key=lambda t: t['id'])
-    seen = set(); val_open_ids = []
+    seen = set(); val_open_ids = []; val_open_groups = set()
     for t in initial_sorted:
         g = t.get('recording_group', t['id'])
         if g in seen: continue
-        seen.add(g); val_open_ids.append(t['id'])
+        seen.add(g); val_open_ids.append(t['id']); val_open_groups.add(g)
         if len(val_open_ids) == 4: break
     val_open = set(val_open_ids)
-    train_open = [t for t in initial if t['id'] not in val_open]
+    # Keep every recording group in validation out of training (group-clean split).
+    train_open = [t for t in initial if t.get('recording_group', t['id']) not in val_open_groups]
     log('split: train ctrl', len(train_ctrl), 'open', len(train_open), '| val ctrl', sorted(val_ctrl), 'open', sorted(val_open))
 
     pairs = [('aac_ff_128.m4a', 'opus_128.opus', '128/128'), ('aac_ff_96.m4a', 'opus_128.opus', '96/128'),
@@ -652,12 +656,14 @@ def build_data(seed=20261226, context_s=20.0, extra_windows=1):
                 aac2 = decode(enc['aac_ff_96.m4a']); opus2 = opus128; tag = '96/128'
             else:
                 aac2 = aac128; opus2 = decode(enc['opus_160.opus']); tag = '128/160'
-            if extra_windows > 1:
-                starts = [w * int(context_s * SR) for w in range(extra_windows)]
+            L = int(context_s * SR)
+            nw = max(1, min(extra_windows, len(ref) // L)) if extra_windows > 1 else 1
+            if nw > 1:
+                starts = [w * L for w in range(nw)]
             else:
                 starts = [None]
             for w, st in enumerate(starts):
-                wtag = f'|w{w}' if extra_windows > 1 else ''
+                wtag = f'|w{w}' if nw > 1 else ''
                 ws += 1
                 train_entries.append(make_entry(f'{key}{wtag}|128/128', key, 'extra', '128/128', ref, aac128, opus128, context_s, ws, start=st))
                 ws += 1
@@ -851,7 +857,7 @@ if __name__ == '__main__':
     ap.add_argument('--work-dir', default=None, help='Directory under which open-cache is created if --open-cache is omitted')
     ap.add_argument('--extra-lossless-dir', default=None, help='Optional local directory of extra lossless training clips')
     ap.add_argument('--extra-cache', default=None, help='Local cache for encoded extra clips')
-    ap.add_argument('--extra-windows', type=int, default=1, help='Non-overlapping context windows per extra clip (more examples)')
+    ap.add_argument('--extra-windows', type=int, default=1, help='Non-overlapping context windows per extra clip (capped by clip length)')
     ap.add_argument('--hidden', type=int, default=192)
     ap.add_argument('--arch', choices=['mlp', 'basis', 'conv', 'multi'], default='mlp', help='Model design (multi adds local weights, mode gate, trust gate and teacher)')
     ap.add_argument('--noise', type=float, default=0.03, help='Gaussian feature noise during training')
