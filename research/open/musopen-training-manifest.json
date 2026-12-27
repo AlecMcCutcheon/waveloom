@@ -13,7 +13,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-01-GoldbergVariationsBwv.988-Aria.flac",
    "clip_seconds": 60,
    "clip_sha256": "bb62fa5fc4edfb6a449316a1ba2e8dae88205f3c1e470b10b51668f1dccac1fe",
-   "source_size_bytes": 13519283
+   "source_size_bytes": 13519283,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m001",
@@ -22,7 +23,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-02-GoldbergVariationsBwv.988-Variation1.flac",
    "clip_seconds": 60,
    "clip_sha256": "b379057da2a9f440b00f6b4c9760b13e5b6013bc4d840f0b96677e08b809cf60",
-   "source_size_bytes": 6273290
+   "source_size_bytes": 6273290,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m002",
@@ -31,7 +33,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-03-GoldbergVariationsBwv.988-Variation2.flac",
    "clip_seconds": 60,
    "clip_sha256": "fd987fbe15e87a000a88a62ffd19e82f98a9490d02793365ea19332a05cb675a",
-   "source_size_bytes": 4569446
+   "source_size_bytes": 4569446,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m003",
@@ -40,7 +43,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-04-GoldbergVariationsBwv.988-Variation3.CanonOnTheUnison.flac",
    "clip_seconds": 60,
    "clip_sha256": "ec8466b09315052751bf1a1bba911d9266d2b364c56c230009d4a5802401b1d3",
-   "source_size_bytes": 6053073
+   "source_size_bytes": 6053073,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m004",
@@ -49,7 +53,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-05-GoldbergVariationsBwv.988-Variation4.flac",
    "clip_seconds": 60,
    "clip_sha256": "34a98b103165f58a422dc599c134674bec4570d73b2669770e51ba1cf9c17995",
-   "source_size_bytes": 3015744
+   "source_size_bytes": 3015744,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m005",
@@ -58,7 +63,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-06-GoldbergVariationsBwv.988-Variation5.flac",
    "clip_seconds": 60,
    "clip_sha256": "60475f353c7dafc605771638f0377a92d08ed688a2235ede977e23e30addfa5a",
-   "source_size_bytes": 4745762
+   "source_size_bytes": 4745762,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m006",
@@ -67,7 +73,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-07-GoldbergVariationsBwv.988-Variation6.CanonOnTheSecond.flac",
    "clip_seconds": 60,
    "clip_sha256": "a4f8daf4533e4f08e9848ae0f63a6ad78e4b20b09c671b98751db1da367f482f",
-   "source_size_bytes": 3361539
+   "source_size_bytes": 3361539,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m007",
@@ -76,7 +83,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-08-GoldbergVariationsBwv.988-Variation7.flac",
    "clip_seconds": 60,
    "clip_sha256": "2cd99547a641282d55c0a0f22074ba250e9ef9e3c4ddeca20f70db21437bd49c",
-   "source_size_bytes": 7588122
+   "source_size_bytes": 7588122,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m008",
@@ -85,7 +93,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-09-GoldbergVariationsBwv.988-Variation8.flac",
    "clip_seconds": 60,
    "clip_sha256": "5b1eadc76c2986b4c44ef8cdd58b56af0cad62c3748be9fb20f5fbb2dfc71daf",
-   "source_size_bytes": 6109516
+   "source_size_bytes": 6109516,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m009",
@@ -94,7 +103,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-10-GoldbergVariationsBwv.988-Variation9.CanonOnTheThird.flac",
    "clip_seconds": 60,
    "clip_sha256": "01187959677812bb03ae448350e15c892c064af66aafe79cd2f113b5eeacf382",
-   "source_size_bytes": 5122474
+   "source_size_bytes": 5122474,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m010",
@@ -103,7 +113,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-11-GoldbergVariationsBwv.988-Variation10.Fughetta.flac",
    "clip_seconds": 60,
    "clip_sha256": "835acb3bbebcb32e2a7753931058d8997d2f28ee4f97267c0145b7668253c91c",
-   "source_size_bytes": 5843886
+   "source_size_bytes": 5843886,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m011",
@@ -112,7 +123,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-12-GoldbergVariationsBwv.988-Variation11.flac",
    "clip_seconds": 60,
    "clip_sha256": "fc7b5876366a261f3f1a8ed9df87f93c44318735a9ea84eab53df56ed3aa8d6a",
-   "source_size_bytes": 5501269
+   "source_size_bytes": 5501269,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m012",
@@ -121,7 +133,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-13-GoldbergVariationsBwv.988-Variation12.CanonOnTheFourth.flac",
    "clip_seconds": 60,
    "clip_sha256": "47cc56605f09b851fd8f800bef568ac6dafc765674479848a5da960300e97e9d",
-   "source_size_bytes": 7961873
+   "source_size_bytes": 7961873,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m013",
@@ -130,7 +143,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-14-GoldbergVariationsBwv.988-Variation13.flac",
    "clip_seconds": 60,
    "clip_sha256": "edd6e2355323df10561fd2d7f3aac7f5baac4c91f9432d3cc018a12f46ccc198",
-   "source_size_bytes": 14125815
+   "source_size_bytes": 14125815,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m014",
@@ -139,7 +153,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-15-GoldbergVariationsBwv.988-Variation14.flac",
    "clip_seconds": 60,
    "clip_sha256": "ef2e9f2b91cf6f304073247fe4aa232dceaa9864c86564ed3e76e483eff62986",
-   "source_size_bytes": 8003048
+   "source_size_bytes": 8003048,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m015",
@@ -148,7 +163,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-16-GoldbergVariationsBwv.988-Variation15.CanonOnTheFifth.flac",
    "clip_seconds": 60,
    "clip_sha256": "f2a4bc535d296f019c3f10d487ac61dfb6fa73ddcdfd3e84af5da17b81f6892a",
-   "source_size_bytes": 12733953
+   "source_size_bytes": 12733953,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m016",
@@ -157,7 +173,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-17-GoldbergVariationsBwv.988-Variation16.Overture.flac",
    "clip_seconds": 60,
    "clip_sha256": "5559ee47d07749d6cbd2484468d1e1fb1984b429a3e81f7a2e494f9692231916",
-   "source_size_bytes": 6501964
+   "source_size_bytes": 6501964,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m017",
@@ -166,7 +183,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-18-GoldbergVariationsBwv.988-Variation17.flac",
    "clip_seconds": 60,
    "clip_sha256": "52c600b2cbed371dfbc83f3d105a73b29408babf268ff3a5ba64638b98e58716",
-   "source_size_bytes": 5581570
+   "source_size_bytes": 5581570,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m018",
@@ -175,7 +193,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-19-GoldbergVariationsBwv.988-Variation18.CanonOnTheSixth.flac",
    "clip_seconds": 60,
    "clip_sha256": "bb1820bd9118aa1d34c80ee5d6ebcbccb1107c79e1c0c91c920f751318c685fe",
-   "source_size_bytes": 4245288
+   "source_size_bytes": 4245288,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m019",
@@ -184,7 +203,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-20-GoldbergVariationsBwv.988-Variation19.flac",
    "clip_seconds": 60,
    "clip_sha256": "c981ba2c3b522848ddd6aa27382e48015c26d60c3d96c351d0f93ee161bde8b7",
-   "source_size_bytes": 3689944
+   "source_size_bytes": 3689944,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m020",
@@ -193,7 +213,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-21-GoldbergVariationsBwv.988-Variation20.flac",
    "clip_seconds": 60,
    "clip_sha256": "1e18605592020e240746996de296bc7ef9d9f6bee66b41fdca34d2a2883094b4",
-   "source_size_bytes": 6867248
+   "source_size_bytes": 6867248,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m021",
@@ -202,7 +223,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-22-GoldbergVariationsBwv.988-Variation21.CanonOnTheSeventh.flac",
    "clip_seconds": 60,
    "clip_sha256": "2ded65d490cefb569e21dd0bdf6d34cbd099335ece251dc91da953b327647323",
-   "source_size_bytes": 5156464
+   "source_size_bytes": 5156464,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m022",
@@ -211,7 +233,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-23-GoldbergVariationsBwv.988-Variation22.flac",
    "clip_seconds": 60,
    "clip_sha256": "b5b72fe8ee22d8aaec51328652ecc952b66fd43a9bd9695ccce7efc69cbca0c0",
-   "source_size_bytes": 5079882
+   "source_size_bytes": 5079882,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m023",
@@ -220,7 +243,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-24-GoldbergVariationsBwv.988-Variation23.flac",
    "clip_seconds": 60,
    "clip_sha256": "fdc41b5bc8c5781f9dbf66f21772d66bc1feb8b8378b7837f633ec70b5ff7df9",
-   "source_size_bytes": 6970521
+   "source_size_bytes": 6970521,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m024",
@@ -229,7 +253,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-25-GoldbergVariationsBwv.988-Variation24.CanonOnTheOctave.flac",
    "clip_seconds": 60,
    "clip_sha256": "fa840de3725215d36e2bd5a05f09539ef08bb75767afc3136eaffb534ea5359c",
-   "source_size_bytes": 8372759
+   "source_size_bytes": 8372759,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m025",
@@ -238,7 +263,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-26-GoldbergVariationsBwv.988-Variation25.flac",
    "clip_seconds": 60,
    "clip_sha256": "ce018cb376bbf2c68271a440beabdcf392d0f36f4d284b7369fdc8839c0139d4",
-   "source_size_bytes": 17916122
+   "source_size_bytes": 17916122,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m026",
@@ -247,7 +273,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-27-GoldbergVariationsBwv.988-Variation26.flac",
    "clip_seconds": 60,
    "clip_sha256": "f0526931b31a15f0726f1baf64a1760cde43c0aec28c8fecacb9971bc161fb85",
-   "source_size_bytes": 7370923
+   "source_size_bytes": 7370923,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m027",
@@ -256,7 +283,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-28-GoldbergVariationsBwv.988-Variation27.CanonOnTheNinth.flac",
    "clip_seconds": 60,
    "clip_sha256": "9fe4b6c0a778cf9bd1ca9cd5059e365f720a6ac5f3915fdd13b965fc33f7cbe0",
-   "source_size_bytes": 5432743
+   "source_size_bytes": 5432743,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m028",
@@ -265,7 +293,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-29-GoldbergVariationsBwv.988-Variation28.flac",
    "clip_seconds": 60,
    "clip_sha256": "87925fe0b6aab71cb3d045ca224b02c52a754cd46d49aac0797b1dee5f299522",
-   "source_size_bytes": 7355796
+   "source_size_bytes": 7355796,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m029",
@@ -274,7 +303,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-30-GoldbergVariationsBwv.988-Variation29.flac",
    "clip_seconds": 60,
    "clip_sha256": "5b9c79f6ecb84d2745f2ab02cc60ff6b990825f36c3afec82dc7afe809c8ce56",
-   "source_size_bytes": 7877807
+   "source_size_bytes": 7877807,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m030",
@@ -283,7 +313,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-31-GoldbergVariationsBwv.988-Variation30.Quodlibet.flac",
    "clip_seconds": 60,
    "clip_sha256": "9a2aef35e44073630df6acfdc7e12141d9bd06796acb13280647f5c347c259d9",
-   "source_size_bytes": 6102617
+   "source_size_bytes": 6102617,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m031",
@@ -292,7 +323,8 @@
    "clip_file": "Bach_GoldbergVariations__JohannSebastianBach-32-GoldbergVariationsBwv.988-AriaDaCapo.flac",
    "clip_seconds": 60,
    "clip_sha256": "0899163f660dd8187f2dd1c9d49446e6a834be1c256d50dbe03b2efe5da870fc",
-   "source_size_bytes": 13085948
+   "source_size_bytes": 13085948,
+   "group": "Kimiko Ishizaka"
   },
   {
    "id": "m032",
@@ -301,7 +333,8 @@
    "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-01-AllegroConBrio.flac",
    "clip_seconds": 60,
    "clip_sha256": "8e868996070c76a2c6b05a43387eda44ab7bd095f3941f6c45488c081b88e835",
-   "source_size_bytes": 159115806
+   "source_size_bytes": 159115806,
+   "group": "Beethoven_SymphonyNo.3Eroica"
   },
   {
    "id": "m033",
@@ -310,7 +343,8 @@
    "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-02-MarciaFunebreAdagioAssai.flac",
    "clip_seconds": 60,
    "clip_sha256": "7a7ae7eeb0464c30ac058f78dc65e1a96a31c99915eb493881e6f6e7622d6655",
-   "source_size_bytes": 150441484
+   "source_size_bytes": 150441484,
+   "group": "Beethoven_SymphonyNo.3Eroica"
   },
   {
    "id": "m034",
@@ -319,7 +353,8 @@
    "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-03-ScherzoAllegroVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "85d300acd74b79528cb4b8d0e4f2b4bd6f6be91721becd8650c0524452e47372",
-   "source_size_bytes": 56950797
+   "source_size_bytes": 56950797,
+   "group": "Beethoven_SymphonyNo.3Eroica"
   },
   {
    "id": "m035",
@@ -328,7 +363,8 @@
    "clip_file": "Beethoven_SymphonyNo.3Eroica__LudwigVanBeethoven-SymphonyNo.3InEFlatMajorEroicaOp.55-04-FinaleAllegroMolto.flac",
    "clip_seconds": 60,
    "clip_sha256": "de778614a7e3d0f6c4146977b38127e4b5eaf9a25b2d55333ac0e03ba5cfd7b5",
-   "source_size_bytes": 121351486
+   "source_size_bytes": 121351486,
+   "group": "Beethoven_SymphonyNo.3Eroica"
   },
   {
    "id": "m036",
@@ -337,7 +373,8 @@
    "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-01-AllegroModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "2652c87b7be1a73e20ff698f455214f145a702acc8caa1430d235c6b536b7a0b",
-   "source_size_bytes": 90242936
+   "source_size_bytes": 90242936,
+   "group": "Borodin_StringQuartetNo.2inDMajor"
   },
   {
    "id": "m037",
@@ -346,7 +383,8 @@
    "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-02-ScherzoAllegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "8d90a6de4bfb1ef62e12f363e4ac6b94e43e6ab181728c38681aca1409941e65",
-   "source_size_bytes": 55826382
+   "source_size_bytes": 55826382,
+   "group": "Borodin_StringQuartetNo.2inDMajor"
   },
   {
    "id": "m038",
@@ -355,7 +393,8 @@
    "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-03-NocturneAndante.flac",
    "clip_seconds": 60,
    "clip_sha256": "4dbfa964f8dee83d795a903d89a9cb0ff3ec91056a5e733b3c8fd9cdbf5a9d5c",
-   "source_size_bytes": 89501570
+   "source_size_bytes": 89501570,
+   "group": "Borodin_StringQuartetNo.2inDMajor"
   },
   {
    "id": "m039",
@@ -364,7 +403,8 @@
    "clip_file": "Borodin_StringQuartetNo.2inDMajor__AlexanderBorodin-StringQuartetNo.2InDMajor-04-FinaleAndante-Vivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "a2d4ce83f7b263d17e8bc6b5631d9cad9c0bd8beae1be5747270e0b00b156303",
-   "source_size_bytes": 70025343
+   "source_size_bytes": 70025343,
+   "group": "Borodin_StringQuartetNo.2inDMajor"
   },
   {
    "id": "m040",
@@ -373,7 +413,8 @@
    "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-01-UnPocoSostenuto-Allegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "a335764098a09c890e059d93b3448241089a8f252b90f52eff27619bbb012ee8",
-   "source_size_bytes": 140673511
+   "source_size_bytes": 140673511,
+   "group": "Brahms_SymphonyNo.1inCMinor"
   },
   {
    "id": "m041",
@@ -382,7 +423,8 @@
    "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-02-AndanteSostenuto.flac",
    "clip_seconds": 60,
    "clip_sha256": "25d0ae47994d1170c52d1f186199205a0fa6484a83606bb44936d72a48a1ed9e",
-   "source_size_bytes": 78251360
+   "source_size_bytes": 78251360,
+   "group": "Brahms_SymphonyNo.1inCMinor"
   },
   {
    "id": "m042",
@@ -391,7 +433,8 @@
    "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-03-UnPocoAllegrettoEGrazioso.flac",
    "clip_seconds": 60,
    "clip_sha256": "1906541d8988ffb37797c405c7fe0b925232f4365c63aa60fd74069bb1264570",
-   "source_size_bytes": 46687877
+   "source_size_bytes": 46687877,
+   "group": "Brahms_SymphonyNo.1inCMinor"
   },
   {
    "id": "m043",
@@ -400,7 +443,8 @@
    "clip_file": "Brahms_SymphonyNo.1inCMinor__JohannesBrahms-SymphonyNo.1InCMinorOp.68-04-Adagio-PiAndante-AllegroNonTroppoMaConBrio.flac",
    "clip_seconds": 60,
    "clip_sha256": "60789b1e02000fc5d84c56537787aeff38f71ca39110101d82933afc7a8357bc",
-   "source_size_bytes": 166468316
+   "source_size_bytes": 166468316,
+   "group": "Brahms_SymphonyNo.1inCMinor"
   },
   {
    "id": "m044",
@@ -409,7 +453,8 @@
    "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-01-AllegroNonTroppo.flac",
    "clip_seconds": 60,
    "clip_sha256": "7919f63e737a065e1e4da43bbfcfd5ff7cc2a2e95cf2245d06cd20a646d051e2",
-   "source_size_bytes": 158019140
+   "source_size_bytes": 158019140,
+   "group": "Brahms_SymphonyNo.2inDMajor"
   },
   {
    "id": "m045",
@@ -418,7 +463,8 @@
    "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-02-AdagioNonToppo.flac",
    "clip_seconds": 60,
    "clip_sha256": "ec82f187c1200e72ffac403cf4cf26f7e054e8e1be66ed77d5df724c7cc3ab56",
-   "source_size_bytes": 87241267
+   "source_size_bytes": 87241267,
+   "group": "Brahms_SymphonyNo.2inDMajor"
   },
   {
    "id": "m046",
@@ -427,7 +473,8 @@
    "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake1.flac",
    "clip_seconds": 60,
    "clip_sha256": "4e19782fa5d4225f4dbd435e616666bb9c3ad4aa5829da99f8ca6182d35afe11",
-   "source_size_bytes": 43769872
+   "source_size_bytes": 43769872,
+   "group": "Brahms_SymphonyNo.2inDMajor"
   },
   {
    "id": "m047",
@@ -436,7 +483,8 @@
    "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-03-AllegrettoGraziosotake2.flac",
    "clip_seconds": 60,
    "clip_sha256": "8f175beeb0bf2fd8d8f4bb4041d983f8b49d6f2baab0494984fbb969714df938",
-   "source_size_bytes": 43551290
+   "source_size_bytes": 43551290,
+   "group": "Brahms_SymphonyNo.2inDMajor"
   },
   {
    "id": "m048",
@@ -445,7 +493,8 @@
    "clip_file": "Brahms_SymphonyNo.2inDMajor__JohannesBrahms-SymphonyNo.2InDMajorOp.73-04-AllegroConSpirito.flac",
    "clip_seconds": 60,
    "clip_sha256": "1623d41cd2d523ccf328fe9923de2b12d54daf849b31b9d2d0ab4f11bf10aa2a",
-   "source_size_bytes": 96974400
+   "source_size_bytes": 96974400,
+   "group": "Brahms_SymphonyNo.2inDMajor"
   },
   {
    "id": "m049",
@@ -454,7 +503,8 @@
    "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-01-AllegroConBrio.flac",
    "clip_seconds": 60,
    "clip_sha256": "84edace7bdc5a108a2f40a69ecda234101256453aae2ef07f5f078ff7f96652b",
-   "source_size_bytes": 93111879
+   "source_size_bytes": 93111879,
+   "group": "Brahms_SymphonyNo.3inFMajor"
   },
   {
    "id": "m050",
@@ -463,7 +513,8 @@
    "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-02-Andante.flac",
    "clip_seconds": 60,
    "clip_sha256": "3e2ba9ffff437e4505c5086304e3f7d80dc51db949c3f74421244229449590c3",
-   "source_size_bytes": 74458296
+   "source_size_bytes": 74458296,
+   "group": "Brahms_SymphonyNo.3inFMajor"
   },
   {
    "id": "m051",
@@ -472,7 +523,8 @@
    "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-03-PocoAllegretto.flac",
    "clip_seconds": 60,
    "clip_sha256": "e7fb73963163e733b7a5a5b85296db6a07bf47ae33736e23f75e1b4a1ac0be6b",
-   "source_size_bytes": 52705826
+   "source_size_bytes": 52705826,
+   "group": "Brahms_SymphonyNo.3inFMajor"
   },
   {
    "id": "m052",
@@ -481,7 +533,8 @@
    "clip_file": "Brahms_SymphonyNo.3inFMajor__JohannesBrahms-SymphonyNo.3InFMajorOp.90-04-Allegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "2adabfba3d6b9d9e81d3f9b9298454dedb98f2a975375a213966232238822063",
-   "source_size_bytes": 91371893
+   "source_size_bytes": 91371893,
+   "group": "Brahms_SymphonyNo.3inFMajor"
   },
   {
    "id": "m053",
@@ -490,7 +543,8 @@
    "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-01-AllegroNonTroppo.flac",
    "clip_seconds": 60,
    "clip_sha256": "bf9d3a9a51b70f53cf5a8551aef862fae31efbb8a9ee889fad481f92e5271ef4",
-   "source_size_bytes": 125892314
+   "source_size_bytes": 125892314,
+   "group": "Brahms_SymphonyNo.4inEMinor"
   },
   {
    "id": "m054",
@@ -499,7 +553,8 @@
    "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-02-AndanteModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "c84078090798b0f8473a4ab80b76de04efd49873f41e07fa9649148810d0f393",
-   "source_size_bytes": 103707971
+   "source_size_bytes": 103707971,
+   "group": "Brahms_SymphonyNo.4inEMinor"
   },
   {
    "id": "m055",
@@ -508,7 +563,8 @@
    "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-03-AllegroGiocoso.flac",
    "clip_seconds": 60,
    "clip_sha256": "c933dbd1c442ddc59ec742d35dd4ef92dbfd7081dc32cd56b1d9590db9121390",
-   "source_size_bytes": 63381927
+   "source_size_bytes": 63381927,
+   "group": "Brahms_SymphonyNo.4inEMinor"
   },
   {
    "id": "m056",
@@ -517,7 +573,8 @@
    "clip_file": "Brahms_SymphonyNo.4inEMinor__JohannesBrahms-SymphonyNo.4InEMinorOp.98-04-AllegroEnergicoEPassionato.flac",
    "clip_seconds": 60,
    "clip_sha256": "e6871e0200623072ba7743e0e282c30a782fdb3c5d7c60414cc2dbf1a1b26db8",
-   "source_size_bytes": 107058979
+   "source_size_bytes": 107058979,
+   "group": "Brahms_SymphonyNo.4inEMinor"
   },
   {
    "id": "m057",
@@ -526,7 +583,8 @@
    "clip_file": "Brahms_TragicOverture__JohannesBrahms-TragicOverture.flac",
    "clip_seconds": 60,
    "clip_sha256": "384d16938ab60acd69c6a26988de0247664e2d3eb21c1ed6cec1ea9f46299e10",
-   "source_size_bytes": 134270870
+   "source_size_bytes": 134270870,
+   "group": "Brahms_TragicOverture"
   },
   {
    "id": "m058",
@@ -535,7 +593,8 @@
    "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-01-AllegroMaNonTroppo.flac",
    "clip_seconds": 60,
    "clip_sha256": "6d2ef75c7083fc2a968b9e17a81c6eed0dc35323a3753aaacf790e3cf562a6de",
-   "source_size_bytes": 109185802
+   "source_size_bytes": 109185802,
+   "group": "Dvorak_StringQuartetNo.10inEFlatOp.51"
   },
   {
    "id": "m059",
@@ -544,7 +603,8 @@
    "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-02-Dumka.flac",
    "clip_seconds": 60,
    "clip_sha256": "f364836758b4f7161ed2928f0daf341c4d54c2f35fc1c08e0260a48d4cfb1047",
-   "source_size_bytes": 73182454
+   "source_size_bytes": 73182454,
+   "group": "Dvorak_StringQuartetNo.10inEFlatOp.51"
   },
   {
    "id": "m060",
@@ -553,7 +613,8 @@
    "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-03-Romanza.flac",
    "clip_seconds": 60,
    "clip_sha256": "b95c202e381ef5719da19deb69aca0643249fe05e4b56beedb73def5adecb130",
-   "source_size_bytes": 56985407
+   "source_size_bytes": 56985407,
+   "group": "Dvorak_StringQuartetNo.10inEFlatOp.51"
   },
   {
    "id": "m061",
@@ -562,7 +623,8 @@
    "clip_file": "Dvorak_StringQuartetNo.10inEFlatOp.51__AntonnDvorak-StringQuartetNo.10InEFlatOp.51-04-FinaleAllegroAssai.flac",
    "clip_seconds": 60,
    "clip_sha256": "6ca2c50b6be5d946b51f2f7695558a6bf3c475e1a31e5f55a92dab25dc9b4969",
-   "source_size_bytes": 70820388
+   "source_size_bytes": 70820388,
+   "group": "Dvorak_StringQuartetNo.10inEFlatOp.51"
   },
   {
    "id": "m062",
@@ -571,7 +633,8 @@
    "clip_file": "Mendelssohn_Hebrides__FelixMendelssohn-HebridesOvertureFingalsCave.flac",
    "clip_seconds": 60,
    "clip_sha256": "dfa7c50ba80550352605cf81b76d1e0827a6507abefc1abfd443ead4372c54b5",
-   "source_size_bytes": 104081780
+   "source_size_bytes": 104081780,
+   "group": "Mendelssohn_Hebrides"
   },
   {
    "id": "m063",
@@ -580,7 +643,8 @@
    "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-01-AllegroVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "eacaf6be5c4c8e5bb8e5dbed7ceffa4d9f00aa77ef7c76b37a15f5b13f284f9d",
-   "source_size_bytes": 73828214
+   "source_size_bytes": 73828214,
+   "group": "Mendelssohn_ItalianSymphony"
   },
   {
    "id": "m064",
@@ -589,7 +653,8 @@
    "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-02-AndanteConMoto.flac",
    "clip_seconds": 60,
    "clip_sha256": "925bd7c2acb4195e803b94362a1d09294fa35e41cf42c69c414303d993d851e0",
-   "source_size_bytes": 51532576
+   "source_size_bytes": 51532576,
+   "group": "Mendelssohn_ItalianSymphony"
   },
   {
    "id": "m065",
@@ -598,7 +663,8 @@
    "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-03-ConMotoModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "f6381a8656dd049efe71d46dc5c010d56c278d2424cd858eb429549313a4c5a6",
-   "source_size_bytes": 65043430
+   "source_size_bytes": 65043430,
+   "group": "Mendelssohn_ItalianSymphony"
   },
   {
    "id": "m066",
@@ -607,7 +673,8 @@
    "clip_file": "Mendelssohn_ItalianSymphony__FelixMendelssohn-SymphonyNo.4InAMajorOp.90italian-04-Saltarellopresto.flac",
    "clip_seconds": 60,
    "clip_sha256": "dd1e095a1886832baaa3c4a63388b787c9f600151f671ab03dfd9c41e4c5b1ac",
-   "source_size_bytes": 57948023
+   "source_size_bytes": 57948023,
+   "group": "Mendelssohn_ItalianSymphony"
   },
   {
    "id": "m067",
@@ -616,7 +683,8 @@
    "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-01-AndanteConMoto.flac",
    "clip_seconds": 60,
    "clip_sha256": "d846e1716093a6c09165d04c23877bcab29b6db84e6debf6c3f9cfb7483297a3",
-   "source_size_bytes": 127834276
+   "source_size_bytes": 127834276,
+   "group": "Mendelssohn_ScottishSymphony"
   },
   {
    "id": "m068",
@@ -625,7 +693,8 @@
    "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-02-VivaceNonTroppo.flac",
    "clip_seconds": 60,
    "clip_sha256": "6cdecff248180b59b4d38d142d5da77d3381584b71046e06a274fa5888d3c4bb",
-   "source_size_bytes": 38319188
+   "source_size_bytes": 38319188,
+   "group": "Mendelssohn_ScottishSymphony"
   },
   {
    "id": "m069",
@@ -634,7 +703,8 @@
    "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-03-Adagio.flac",
    "clip_seconds": 60,
    "clip_sha256": "e413d063c53d637cb4d74655452a6ef14791aaf544930b935733614fba4be5a5",
-   "source_size_bytes": 82606968
+   "source_size_bytes": 82606968,
+   "group": "Mendelssohn_ScottishSymphony"
   },
   {
    "id": "m070",
@@ -643,7 +713,8 @@
    "clip_file": "Mendelssohn_ScottishSymphony__FelixMendelssohn-SymphonyNo.3InAMinorscottishOp.56-04-AllegroVivacissimo.flac",
    "clip_seconds": 60,
    "clip_sha256": "8bbb52b75e33c792915eaedd4c8ceded78847cc5928d62b639a9f78d755ce793",
-   "source_size_bytes": 105883052
+   "source_size_bytes": 105883052,
+   "group": "Mendelssohn_ScottishSymphony"
   },
   {
    "id": "m071",
@@ -652,7 +723,8 @@
    "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-01-AllegroVivaceAssai.flac",
    "clip_seconds": 60,
    "clip_sha256": "104c6ef4dde09b93e7c37d7eab358fc934bdbed021d1e5737151e64d54e88165",
-   "source_size_bytes": 76738307
+   "source_size_bytes": 76738307,
+   "group": "Mendelssohn_StringQuartetNo.6inFMinorOp.80"
   },
   {
    "id": "m072",
@@ -661,7 +733,8 @@
    "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-02-AllegroAssai.flac",
    "clip_seconds": 60,
    "clip_sha256": "7e88533b901d5b9b92912c3fe9cdbb518cc31ce6780c7728f10c734515326d06",
-   "source_size_bytes": 48120299
+   "source_size_bytes": 48120299,
+   "group": "Mendelssohn_StringQuartetNo.6inFMinorOp.80"
   },
   {
    "id": "m073",
@@ -670,7 +743,8 @@
    "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-03-Adagio.flac",
    "clip_seconds": 60,
    "clip_sha256": "bfd15839138d35421b4f4ba9265f93d916441a66eb11c8a4b3a7ba70d743ccf0",
-   "source_size_bytes": 77347176
+   "source_size_bytes": 77347176,
+   "group": "Mendelssohn_StringQuartetNo.6inFMinorOp.80"
   },
   {
    "id": "m074",
@@ -679,7 +753,8 @@
    "clip_file": "Mendelssohn_StringQuartetNo.6inFMinorOp.80__FelixMendelssohn-StringQuartetNo.6InFMinorOp.80-04-Fuga.flac",
    "clip_seconds": 60,
    "clip_sha256": "7e01fa552587a9162363ae2290d79bf3df7d422ca208fc186155cc31f1e81eba",
-   "source_size_bytes": 62990665
+   "source_size_bytes": 62990665,
+   "group": "Mendelssohn_StringQuartetNo.6inFMinorOp.80"
   },
   {
    "id": "m075",
@@ -688,7 +763,8 @@
    "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-01-AllegroModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "9ffe7bebe2e4107fbcda87ce7ef56d52ff648d71b6cd2a808e1fe118293404dd",
-   "source_size_bytes": 71122696
+   "source_size_bytes": 71122696,
+   "group": "Mozart_StringQuartetNo.15inDMinorK421"
   },
   {
    "id": "m076",
@@ -697,7 +773,8 @@
    "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-02-Andante.flac",
    "clip_seconds": 60,
    "clip_sha256": "a6747d082ba5a459e6c67f2d53e37a96b5e1456a04bf4ab3e90a487189c28b13",
-   "source_size_bytes": 45814596
+   "source_size_bytes": 45814596,
+   "group": "Mozart_StringQuartetNo.15inDMinorK421"
   },
   {
    "id": "m077",
@@ -706,7 +783,8 @@
    "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-03-Minuetto.flac",
    "clip_seconds": 60,
    "clip_sha256": "ae5d3b06931f8fa02ffa22651c15e02243706f14d7d6c87b97276a04b392c4d2",
-   "source_size_bytes": 38277849
+   "source_size_bytes": 38277849,
+   "group": "Mozart_StringQuartetNo.15inDMinorK421"
   },
   {
    "id": "m078",
@@ -715,7 +793,8 @@
    "clip_file": "Mozart_StringQuartetNo.15inDMinorK421__WolfgangAmadeusMozart-StringQuartetNo.15InDMinorK421-04-AllegroMaNonTroppo.flac",
    "clip_seconds": 60,
    "clip_sha256": "5acda63baac5139bd8983fe78d16a012b4e03a1917213f3f7978a3b89f611af9",
-   "source_size_bytes": 60886240
+   "source_size_bytes": 60886240,
+   "group": "Mozart_StringQuartetNo.15inDMinorK421"
   },
   {
    "id": "m079",
@@ -724,7 +803,8 @@
    "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-01-AdagioAllegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "edda5670ef018665c87453a1b577c1de7e92730cb534403384be417d509fb47b",
-   "source_size_bytes": 83398705
+   "source_size_bytes": 83398705,
+   "group": "Mozart_StringQuartetNo.19inCMajorK465"
   },
   {
    "id": "m080",
@@ -733,7 +813,8 @@
    "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-02-AndanteCantabile.flac",
    "clip_seconds": 60,
    "clip_sha256": "bca52bc1a1bebca4be858730ca013a2167b2fc7228669f61006d2a6a1c8232a8",
-   "source_size_bytes": 72104295
+   "source_size_bytes": 72104295,
+   "group": "Mozart_StringQuartetNo.19inCMajorK465"
   },
   {
    "id": "m081",
@@ -742,7 +823,8 @@
    "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-03-MinuettoAllegretto.flac",
    "clip_seconds": 60,
    "clip_sha256": "e346659ba909bf0524a96cbc793a7b6ff0a62905f98d73996e797d9d52e1b3b3",
-   "source_size_bytes": 51487779
+   "source_size_bytes": 51487779,
+   "group": "Mozart_StringQuartetNo.19inCMajorK465"
   },
   {
    "id": "m082",
@@ -751,7 +833,8 @@
    "clip_file": "Mozart_StringQuartetNo.19inCMajorK465__WolfgangAmadeusMozart-StringQuartetNo.19InCK465Dissonance-04-AllegroVolto.flac",
    "clip_seconds": 60,
    "clip_sha256": "3342d8da4b63972b882e100594abf1e8831023a3bd27b384a6e74c74d9ef2f77",
-   "source_size_bytes": 56831055
+   "source_size_bytes": 56831055,
+   "group": "Mozart_StringQuartetNo.19inCMajorK465"
   },
   {
    "id": "m083",
@@ -760,7 +843,8 @@
    "clip_file": "Rimsky-Korsakov_RussianOverture__NikolaiRimsky-korsakov-RussianEasterFestivalOvertureOp.36.flac",
    "clip_seconds": 60,
    "clip_sha256": "4f2dcb95cae4c4223c4aa91e8a950950e49a254e8452f13cfd6b3836ff412834",
-   "source_size_bytes": 162994552
+   "source_size_bytes": 162994552,
+   "group": "Rimsky-Korsakov_RussianOverture"
   },
   {
    "id": "m084",
@@ -769,7 +853,8 @@
    "clip_file": "Schubert_SonataInAMajorD.664__FranzSchubert-SonataInAMajorD.664-01-AllegroModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "fceb76dcab36eef05aa208635df79f54f3afadcf0efce2b04a803bcc09a16c83",
-   "source_size_bytes": 26756850
+   "source_size_bytes": 26756850,
+   "group": "Schubert_SonataInAMajorD.664"
   },
   {
    "id": "m085",
@@ -778,7 +863,8 @@
    "clip_file": "Schubert_SonataInAMajorD.664__FranzSchubert-SonataInAMajorD.664-02-Andante.flac",
    "clip_seconds": 60,
    "clip_sha256": "8585e15c6cc0cfda19508acb49d860d5da924d4f7686adfb0fa2df2ab46c1e15",
-   "source_size_bytes": 15055413
+   "source_size_bytes": 15055413,
+   "group": "Schubert_SonataInAMajorD.664"
   },
   {
    "id": "m086",
@@ -787,7 +873,8 @@
    "clip_file": "Schubert_SonataInAMajorD.664__FranzSchubert-SonataInAMajorD.664-03-Allegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "c8286a91f7f58d3795b32fe16d7e768787f9af1874d423595e3182e61781a914",
-   "source_size_bytes": 21142011
+   "source_size_bytes": 21142011,
+   "group": "Schubert_SonataInAMajorD.664"
   },
   {
    "id": "m087",
@@ -796,7 +883,8 @@
    "clip_file": "Schubert_SonataInAMinorD.784__FranzSchubert-SonataInAMinorD.784-01-AllegroGiusto.flac",
    "clip_seconds": 60,
    "clip_sha256": "a8a74c7ea4e0e0dbd45d55ebf3323de83c2bab3e26a1d95d5ca2cd4d9d434cd1",
-   "source_size_bytes": 30391918
+   "source_size_bytes": 30391918,
+   "group": "Schubert_SonataInAMinorD.784"
   },
   {
    "id": "m088",
@@ -805,7 +893,8 @@
    "clip_file": "Schubert_SonataInAMinorD.784__FranzSchubert-SonataInAMinorD.784-02-Andante.flac",
    "clip_seconds": 60,
    "clip_sha256": "420815239232c611787c9192be7065e4caaa18816a802947e0a21ec09657bf87",
-   "source_size_bytes": 12222732
+   "source_size_bytes": 12222732,
+   "group": "Schubert_SonataInAMinorD.784"
   },
   {
    "id": "m089",
@@ -814,7 +903,8 @@
    "clip_file": "Schubert_SonataInAMinorD.784__FranzSchubert-SonataInAMinorD.784-03-AllegroVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "0506fbd0a1f8ee9980683ba8bf94fa4c05091304e2ff4b1a96c1a7c0a223407a",
-   "source_size_bytes": 22322128
+   "source_size_bytes": 22322128,
+   "group": "Schubert_SonataInAMinorD.784"
   },
   {
    "id": "m090",
@@ -823,7 +913,8 @@
    "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-01-Moderato.flac",
    "clip_seconds": 60,
    "clip_sha256": "699f39af37b03241e69b6b2cdff1b0f3f0d168075df34d8337134398332c58fc",
-   "source_size_bytes": 37249111
+   "source_size_bytes": 37249111,
+   "group": "Schubert_SonataInAMinorD.845"
   },
   {
    "id": "m091",
@@ -832,7 +923,8 @@
    "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-02-AndantePocoMosso.flac",
    "clip_seconds": 60,
    "clip_sha256": "b31553f4cdaf01a37b5e39f105b60f728078bcf953efe310d3cd076e7d1e940d",
-   "source_size_bytes": 41670217
+   "source_size_bytes": 41670217,
+   "group": "Schubert_SonataInAMinorD.845"
   },
   {
    "id": "m092",
@@ -841,7 +933,8 @@
    "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-03-Scherzo.AllegroVivace-Trio.UnPocoPiuLento.flac",
    "clip_seconds": 60,
    "clip_sha256": "37ab4be34be82d14866445800eef5ea831d01e9fd02f3c5e3fe53736be309da9",
-   "source_size_bytes": 24853042
+   "source_size_bytes": 24853042,
+   "group": "Schubert_SonataInAMinorD.845"
   },
   {
    "id": "m093",
@@ -850,7 +943,8 @@
    "clip_file": "Schubert_SonataInAMinorD.845__FranzSchubert-SonataInAMinorD.845-04-Rondo.AllegroVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "d5aac4a6ba3f548f1a96debc5a0a6285986c8c88be9395bb09340ac8b8a9e93f",
-   "source_size_bytes": 21014756
+   "source_size_bytes": 21014756,
+   "group": "Schubert_SonataInAMinorD.845"
   },
   {
    "id": "m094",
@@ -859,7 +953,8 @@
    "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-01-Allegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "2672701220027e652a63be90c16c705f30ff1597045fd9ae00d67f12a9982d82",
-   "source_size_bytes": 41196743
+   "source_size_bytes": 41196743,
+   "group": "Schubert_SonataInAMinorD.959"
   },
   {
    "id": "m095",
@@ -868,7 +963,8 @@
    "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-02-Andantino.flac",
    "clip_seconds": 60,
    "clip_sha256": "987e2cebca4fe531bf32b980a508550af4a3df13de2a1ec10fb7cd5983752399",
-   "source_size_bytes": 29286217
+   "source_size_bytes": 29286217,
+   "group": "Schubert_SonataInAMinorD.959"
   },
   {
    "id": "m096",
@@ -877,7 +973,8 @@
    "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-03-Scherzo.AllegroVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "b4f88e528f965b4d4afa3c7bd4903e155f5cf7c545d24c71137f2d4475b2ed18",
-   "source_size_bytes": 19098848
+   "source_size_bytes": 19098848,
+   "group": "Schubert_SonataInAMinorD.959"
   },
   {
    "id": "m097",
@@ -886,7 +983,8 @@
    "clip_file": "Schubert_SonataInAMinorD.959__FranzSchubert-SonataInAMinorD.959-04-Rondo.Allegretto.flac",
    "clip_seconds": 60,
    "clip_sha256": "028cfc42bad8e59c969beeb1773da1a954c7cc7c6076e276121f0c5ab6c625a6",
-   "source_size_bytes": 44612440
+   "source_size_bytes": 44612440,
+   "group": "Schubert_SonataInAMinorD.959"
   },
   {
    "id": "m098",
@@ -895,7 +993,8 @@
    "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-01-Allegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "af7c5cc9dcbd3d22e008cbcc7c1b2c0e59815b4bf9907ffc54db61cf910492bc",
-   "source_size_bytes": 40766329
+   "source_size_bytes": 40766329,
+   "group": "Schubert_SonataInCMinorD.958"
   },
   {
    "id": "m099",
@@ -904,7 +1003,8 @@
    "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-02-Adagio.flac",
    "clip_seconds": 60,
    "clip_sha256": "e8744410c4b4085dd8a95207fa4d1779706313cb10865a99c874ff47b7282fb8",
-   "source_size_bytes": 23477591
+   "source_size_bytes": 23477591,
+   "group": "Schubert_SonataInCMinorD.958"
   },
   {
    "id": "m100",
@@ -913,7 +1013,8 @@
    "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-03-MenuettoAllegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "8e63e33eb5694f2ca8bad4471a25f410f3feb27788faa5d66d5543c9befd1f79",
-   "source_size_bytes": 10805637
+   "source_size_bytes": 10805637,
+   "group": "Schubert_SonataInCMinorD.958"
   },
   {
    "id": "m101",
@@ -922,7 +1023,8 @@
    "clip_file": "Schubert_SonataInCMinorD.958__FranzSchubert-SonataInCMinorD.958-04-Allegro.flac",
    "clip_seconds": 60,
    "clip_sha256": "8756faaa0164b160914e1727ef632fbd36c6109f1f36b0518f362b55508c34e8",
-   "source_size_bytes": 39817784
+   "source_size_bytes": 39817784,
+   "group": "Schubert_SonataInCMinorD.958"
   },
   {
    "id": "m102",
@@ -931,7 +1033,8 @@
    "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-01-AllegroVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "1079f1beff7ea660a4307f8c0b68a08fea091c90bda387df638cab448308a7d4",
-   "source_size_bytes": 34342244
+   "source_size_bytes": 34342244,
+   "group": "Schubert_SonataInDMajorD.850"
   },
   {
    "id": "m103",
@@ -940,7 +1043,8 @@
    "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-02-ConMoto.flac",
    "clip_seconds": 60,
    "clip_sha256": "5e819ef559f1739e0233b29eb199f9b1afb02180e4adf94013fc0437beb34a1b",
-   "source_size_bytes": 35537786
+   "source_size_bytes": 35537786,
+   "group": "Schubert_SonataInDMajorD.850"
   },
   {
    "id": "m104",
@@ -949,7 +1053,8 @@
    "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-03-Scherzo.AllegroVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "6bde5d92238f977b739a8a2ba7462431b6e64f6b93bd5b8075a044aa38c619db",
-   "source_size_bytes": 33279299
+   "source_size_bytes": 33279299,
+   "group": "Schubert_SonataInDMajorD.850"
   },
   {
    "id": "m105",
@@ -958,7 +1063,8 @@
    "clip_file": "Schubert_SonataInDMajorD.850__FranzSchubert-SonataInDMajorD.850-04-Rondo.AllegroModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "e1a25ba7086e172328888046278a03fab6c4a3a1ffb17916eeebd0940667679b",
-   "source_size_bytes": 28096432
+   "source_size_bytes": 28096432,
+   "group": "Schubert_SonataInDMajorD.850"
   },
   {
    "id": "m106",
@@ -967,7 +1073,8 @@
    "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-01-AllegroModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "2707648c843ae8d64cd4ee612a7bed4e44fc129a01aec9cfdfdd7641740dfad9",
-   "source_size_bytes": 35882878
+   "source_size_bytes": 35882878,
+   "group": "Schubert_SonataInEFlatMajorD.568"
   },
   {
    "id": "m107",
@@ -976,7 +1083,8 @@
    "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-02-AndanteMolto.flac",
    "clip_seconds": 60,
    "clip_sha256": "2826c9a7ea64ff683cb4133704f9c8be7d0c9f095a23d1b57cd97394471a7fca",
-   "source_size_bytes": 20534028
+   "source_size_bytes": 20534028,
+   "group": "Schubert_SonataInEFlatMajorD.568"
   },
   {
    "id": "m108",
@@ -985,7 +1093,8 @@
    "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-03-MenuettoAllegretto.flac",
    "clip_seconds": 60,
    "clip_sha256": "cfd6103005fbd858546b2ffc8c1443dc02ebf0a4f65698edfcf1fb8092f1464c",
-   "source_size_bytes": 15019468
+   "source_size_bytes": 15019468,
+   "group": "Schubert_SonataInEFlatMajorD.568"
   },
   {
    "id": "m109",
@@ -994,7 +1103,8 @@
    "clip_file": "Schubert_SonataInEFlatMajorD.568__FranzSchubert-SonataInEFlatMajorD.568-04-AllegroModerato.flac",
    "clip_seconds": 60,
    "clip_sha256": "d106e44e9c209555f2d385a4cc01257cc963c8e9cb100631beb103695123430d",
-   "source_size_bytes": 27591115
+   "source_size_bytes": 27591115,
+   "group": "Schubert_SonataInEFlatMajorD.568"
   },
   {
    "id": "m110",
@@ -1003,7 +1113,8 @@
    "clip_file": "Suk_Meditation__JosefSuk-Meditation.flac",
    "clip_seconds": 60,
    "clip_sha256": "583ae712eb81603e3d61ec2b86e06ade4c445aff660607765ce29fdde3f89671",
-   "source_size_bytes": 65797149
+   "source_size_bytes": 65797149,
+   "group": "Suk_Meditation"
   },
   {
    "id": "m111",
@@ -1012,7 +1123,8 @@
    "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-01-AdagioAllegroNonTroppo.flac",
    "clip_seconds": 60,
    "clip_sha256": "1be2fa54653927ed48baa26780ccaad1c284156b1ec1035e68efdc302f4e356a",
-   "source_size_bytes": 147106209
+   "source_size_bytes": 147106209,
+   "group": "Tchaikovsky_SymphonyPathetique"
   },
   {
    "id": "m112",
@@ -1021,7 +1133,8 @@
    "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-02-AllegroConGracia.flac",
    "clip_seconds": 60,
    "clip_sha256": "41daa41a11d878535a7633a2f3530f6250ec233314bcb55d9ebdd6e5e8cf6f28",
-   "source_size_bytes": 72084637
+   "source_size_bytes": 72084637,
+   "group": "Tchaikovsky_SymphonyPathetique"
   },
   {
    "id": "m113",
@@ -1030,7 +1143,8 @@
    "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-03-AllegroMoltoVivace.flac",
    "clip_seconds": 60,
    "clip_sha256": "ad157018e104126e89bd45ec8dd404fd056eb71ef547b40b0e7de38ba5e12c01",
-   "source_size_bytes": 90689821
+   "source_size_bytes": 90689821,
+   "group": "Tchaikovsky_SymphonyPathetique"
   },
   {
    "id": "m114",
@@ -1039,7 +1153,9 @@
    "clip_file": "Tchaikovsky_SymphonyPathetique__PyotrIlyichTchaikovsky-SymphonyNo.6InBMinorOp.74pathtique-04-FinaleAdagioLamentoso.flac",
    "clip_seconds": 60,
    "clip_sha256": "7d076971953abefc967f83f183a2079b40fb657e7d0f8617bbd1daeeb2f7878d",
-   "source_size_bytes": 84418166
+   "source_size_bytes": 84418166,
+   "group": "Tchaikovsky_SymphonyPathetique"
   }
- ]
+ ],
+ "group_note": "group is the recording group used for group-clean validation; Bach_GoldbergVariations clips are by Kimiko Ishizaka, whose open-corpus tracks are held out from training. Other albums use the album directory name as their group."
 }

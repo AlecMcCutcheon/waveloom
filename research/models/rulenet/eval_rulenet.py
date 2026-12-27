@@ -115,11 +115,18 @@ def main():
     ap.add_argument('--open-raw', default=None, help='Local open-corpus FLAC directory (needed for open sets)')
     ap.add_argument('--open-cache', default=None, help='Directory for encoded open clips (optional)')
     ap.add_argument('--work-dir', default=None, help='Directory under which open-cache is created if --open-cache is omitted')
+    ap.add_argument('--extra-lossless-dir', default=None, help='Local directory of extra lossless training clips (for extra_val/val_all)')
+    ap.add_argument('--extra-cache', default=None, help='Local cache for encoded extra clips')
     args = ap.parse_args()
     if args.open_raw or args.open_cache or args.work_dir:
         TR.configure_paths(args.open_raw, args.open_cache, args.work_dir)
     elif any(s.startswith('open') for s in args.sets.split(',')):
         raise SystemExit('Pass --open-raw (and --open-cache or --work-dir) to evaluate open sets')
+    if args.extra_lossless_dir or args.extra_cache:
+        TR.configure_extra(args.extra_lossless_dir, args.extra_cache)
+    sets = args.sets.split(',')
+    if any(s in ('extra_val', 'val_all') for s in sets) and not TR.EXTRA_RAW:
+        raise SystemExit('Pass --extra-lossless-dir and --extra-cache to evaluate extra_val/val_all')
     model, mean, std, ck = load_model(args.model)
     variant = 'full'
     if args.global_only and isinstance(model, TR.RuleNetMulti):
@@ -127,20 +134,10 @@ def main():
         variant = 'global_only'
     if args.r_scale != 1.0:
         variant += f'_rscale{args.r_scale:g}'
-    splits = json.load(open(os.path.join(TR.CONTROL, 'splits.json')))
     man = TR.load_manifest()
-    # reconstruct val split exactly as training script
-    dev = sorted(splits['dev']); val_ctrl = set(dev[::3])
-    initial = [t for t in man['tracks'] if t.get('batch', 'initial') == 'initial']
-    initial_sorted = sorted(initial, key=lambda t: t['id'])
-    seen = set(); val_open_ids = []
-    for t in initial_sorted:
-        g = t.get('recording_group', t['id'])
-        if g in seen: continue
-        seen.add(g); val_open_ids.append(t['id'])
-        if len(val_open_ids) == 4: break
-    val_open = set(val_open_ids)
-    sets = args.sets.split(',')
+    sp = TR.split_spec(man=man, extra_meta=TR.load_extra_metadata() if TR.EXTRA_RAW else None)
+    val_open = sp['val_open']
+    initial = sp['initial']
     res = {'model': args.model, 'variant': variant, 'r_scale': args.r_scale, 'checkpoint_info': {'tag': ck.get('tag'), 'arch': ck.get('arch', 'mlp'), 'alpha': ck.get('alpha'), 'best_epoch': ck.get('best_epoch'), 'val_loss': ck.get('val_loss'), 'residual_amp': ck.get('residual_amp'), 'teacher_include_lowband': ck.get('teacher_include_lowband')}, 'sets': {}}
     t0 = time.time()
     for sname in sets:
@@ -163,6 +160,27 @@ def main():
             items = [(t['id'], lambda t=t: TR.open_track(t, 20.0)) for t in ts]
             groups = [t.get('recording_group', t['id']) for t in ts]
             batch = 'initial_val'
+        elif sname in ('extra_val', 'val_all'):
+            extra_meta = TR.load_extra_metadata()
+            def extra_items(fs):
+                out = []
+                for f in fs:
+                    src = os.path.join(TR.EXTRA_RAW, f)
+                    key = TR.extra_cache_key(src)
+                    out.append((f'extra_{extra_meta[f]["id"]}', lambda src=src, key=key: TR.extra_direct_track(src, key, seconds=20.0),
+                                extra_meta[f]['group'], 'extra_val'))
+                return out
+            if sname == 'extra_val':
+                rows_spec = extra_items(sp['extra_val_eval'])
+            else:
+                rows_spec = [(tid, (lambda tid=tid: TR.controlled_track(tid, 20.0)), tid, 'controlled_val') for tid in sorted(sp['val_ctrl'])]
+                rows_spec += [(t['id'], (lambda t=t: TR.open_track(t, 20.0)), t.get('recording_group', t['id']), 'initial_val')
+                              for t in initial if t['id'] in val_open]
+                rows_spec += extra_items(sp['extra_val_eval'])
+            items = [(tid, loader) for tid, loader, _, _ in rows_spec]
+            groups = [g for _, _, g, _ in rows_spec]
+            batches = [b for _, _, _, b in rows_spec]
+            batch = 'val_all'
         elif sname == 'open_all':
             ts = man['tracks']
             items = [(t['id'], lambda t=t: TR.open_track(t, 20.0)) for t in ts]
@@ -181,6 +199,8 @@ def main():
         for i, (tid, loader) in enumerate(items):
             ref, aac, opus = loader()
             grp = groups[i] if groups else tid
+            if sname in ('extra_val', 'val_all'):
+                batch = batches[i]
             if sname == 'real':
                 # full-song track-level prediction via chunked features
                 row, td = eval_track(tid, ref, aac, opus, model, mean, std, group=grp, batch=batch, r_scale=args.r_scale)

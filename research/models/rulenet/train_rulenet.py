@@ -37,6 +37,7 @@ OPEN_RAW = None
 OPEN_CACHE = None
 EXTRA_RAW = None
 EXTRA_CACHE = None
+_EXTRA_META = None
 
 def configure_paths(open_raw, open_cache=None, work_dir=None):
     """Set local-only open-corpus directories. Audio is never stored in the repo."""
@@ -114,6 +115,61 @@ EXTRA_SPECS = {
     'opus_160.opus': ['-c:a', 'libopus', '-b:a', '160k', '-vbr', 'on', '-application', 'audio'],
 }
 
+# Encoder/platform augmentation recipes. These are used only for open-license training
+# entries; validation and test pairs stay fixed. Copy gains emulate small level offsets
+# between independently encoded platform streams.
+AUG_RECIPES = [
+    {'aac': ['-c:a', 'aac', '-b:a', '128k', '-ar', '44100'],
+     'opus': ['-c:a', 'libopus', '-b:a', '128k', '-vbr', 'on', '-application', 'audio'], 'aac_gain': 1.0, 'opus_gain': 1.0},
+    {'aac': ['-c:a', 'libfdk_aac', '-b:a', '96k', '-ar', '44100'],
+     'opus': ['-c:a', 'libopus', '-b:a', '96k', '-vbr', 'constrained', '-application', 'audio'], 'aac_gain': 1.0, 'opus_gain': 0.93},
+    {'aac': ['-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-cutoff', '16000'],
+     'opus': ['-c:a', 'libopus', '-b:a', '160k', '-vbr', 'on', '-application', 'audio'], 'aac_gain': 1.07, 'opus_gain': 1.0},
+    {'aac': ['-c:a', 'libfdk_aac', '-b:a', '128k', '-ar', '44100'],
+     'opus': ['-c:a', 'libopus', '-b:a', '128k', '-vbr', 'on', '-application', 'voip'], 'aac_gain': 1.0, 'opus_gain': 1.06},
+    {'aac': ['-c:a', 'aac', '-b:a', '96k', '-ar', '44100', '-cutoff', '15000'],
+     'opus': ['-c:a', 'libopus', '-b:a', '128k', '-vbr', 'constrained', '-application', 'audio'], 'aac_gain': 0.94, 'opus_gain': 1.0},
+    {'aac': ['-c:a', 'libfdk_aac', '-b:a', '160k', '-ar', '48000'],
+     'opus': ['-c:a', 'libopus', '-b:a', '160k', '-vbr', 'off', '-application', 'audio'], 'aac_gain': 1.0, 'opus_gain': 1.0},
+]
+
+def ensure_aug_encoded(src, cache_dir, rid, max_seconds=None):
+    """Encode one augmentation recipe lazily into the local cache."""
+    recipe = AUG_RECIPES[rid]
+    os.makedirs(cache_dir, exist_ok=True)
+    outs = []
+    for label, opts, ext in (('aac', recipe['aac'], '.m4a'), ('opus', recipe['opus'], '.opus')):
+        out = os.path.join(cache_dir, f'aug{rid}_{label}{ext}')
+        if not (os.path.exists(out) and os.path.getsize(out) > 1000):
+            tmp = out + '.part' + ext
+            cmd = ['ffmpeg', '-y', '-v', 'error']
+            if max_seconds is not None:
+                cmd += ['-t', f'{max_seconds:.6f}']
+            cmd += ['-i', src] + opts + [tmp]
+            subprocess.check_call(cmd)
+            os.replace(tmp, out)
+        outs.append(out)
+    return outs[0], outs[1]
+
+def load_extra_metadata():
+    """Map extra clip filename to recording group and source manifest id."""
+    global _EXTRA_META
+    if _EXTRA_META is not None:
+        return _EXTRA_META
+    meta = {}
+    mu = json.load(open(os.path.join(REPO, 'research/open/musopen-training-manifest.json')))
+    for t in mu['tracks']:
+        g = t.get('group')
+        if not g:
+            d = t['source_file'].split('/')[0]
+            g = 'Kimiko Ishizaka' if d == 'Bach_GoldbergVariations' else d
+        meta[t['clip_file']] = {'group': g, 'source': 'musopen', 'id': t['id']}
+    nl = json.load(open(os.path.join(REPO, 'research/open/netlabels-extra-manifest.json')))
+    for t in nl['tracks']:
+        meta[t['clip_file']] = {'group': t['group'], 'source': 'netlabel', 'id': t['id']}
+    _EXTRA_META = meta
+    return meta
+
 def extra_cache_key(src):
     return re.sub(r'[^A-Za-z0-9_.-]+', '_', Path(src).stem)
 
@@ -141,6 +197,13 @@ def real_track(tid):
     ref = decode(os.path.join(REAL, tid, 'reference.flac'))
     aac = decode(os.path.join(REAL, tid, 'copies', f'{tid}.fmt140.m4a'))
     opus = decode(os.path.join(REAL, tid, 'copies', f'{tid}.fmt251.webm'))
+    return ref, aac, opus
+
+def extra_direct_track(src, key, seconds=None):
+    enc = ensure_extra_encoded(src, key)
+    ref = decode(src, seconds)
+    aac = decode(enc['aac_ff_128.m4a'], seconds)
+    opus = decode(enc['opus_128.opus'], seconds)
     return ref, aac, opus
 
 # ---------------- features ----------------
@@ -612,11 +675,11 @@ def make_arch(arch, in_dim, n_bands=N_BANDS, hidden=192, dropout=0.2, **kw):
         return RuleNetMulti(in_dim, n_bands=n_bands, hidden=max(96, hidden // 2), dropout=dropout, **kw)
     raise ValueError(arch)
 
-def build_data(seed=20261226, context_s=20.0, extra_windows=1):
-    rng = random.Random(seed)
+def split_spec(man=None, extra_meta=None):
+    """Deterministic group-clean train/validation split shared by training and eval."""
     splits = json.load(open(os.path.join(CONTROL, 'splits.json')))
-    man = load_manifest()
-    # val: 5 controlled dev tracks + 4 open initial tracks (deterministic, before tests)
+    if man is None:
+        man = load_manifest()
     dev = sorted(splits['dev'])
     val_ctrl = set(dev[::3])  # 5 tracks
     train_ctrl = [t for t in dev if t not in val_ctrl]
@@ -625,13 +688,45 @@ def build_data(seed=20261226, context_s=20.0, extra_windows=1):
     seen = set(); val_open_ids = []; val_open_groups = set()
     for t in initial_sorted:
         g = t.get('recording_group', t['id'])
-        if g in seen: continue
+        if g in seen:
+            continue
         seen.add(g); val_open_ids.append(t['id']); val_open_groups.add(g)
-        if len(val_open_ids) == 4: break
+        if len(val_open_ids) == 4:
+            break
     val_open = set(val_open_ids)
-    # Keep every recording group in validation out of training (group-clean split).
     train_open = [t for t in initial if t.get('recording_group', t['id']) not in val_open_groups]
-    log('split: train ctrl', len(train_ctrl), 'open', len(train_open), '| val ctrl', sorted(val_ctrl), 'open', sorted(val_open))
+    extra_val_groups = set(); extra_val_files = []; extra_val_eval = []
+    if extra_meta:
+        mus_groups = sorted({v['group'] for v in extra_meta.values()
+                             if v['source'] == 'musopen' and v['group'] not in val_open_groups})
+        net_groups = sorted({v['group'] for v in extra_meta.values()
+                             if v['source'] == 'netlabel' and v['group'] not in val_open_groups})
+        mus_val = {mus_groups[2], mus_groups[len(mus_groups) // 2]}
+        net_val = {net_groups[round(k * (len(net_groups) - 1) / 8)] for k in range(8)}
+        extra_val_groups = mus_val | net_val
+        for g in sorted(extra_val_groups):
+            fs = sorted(fn for fn, v in extra_meta.items() if v['group'] == g)
+            extra_val_files.extend(fs)
+            extra_val_eval.extend(fs[:1] if g in net_val else fs)
+    extra_val_files = sorted(extra_val_files)
+    extra_val_eval = sorted(extra_val_eval)
+    return {'splits': splits, 'man': man, 'val_ctrl': val_ctrl, 'train_ctrl': train_ctrl,
+            'initial': initial, 'train_open': train_open, 'val_open': val_open,
+            'val_open_groups': val_open_groups, 'extra_val_groups': extra_val_groups,
+            'extra_val_files': extra_val_files, 'extra_val_eval': extra_val_eval}
+
+def build_data(seed=20261226, context_s=20.0, extra_windows=1, augment=False):
+    rng = random.Random(seed)
+    extra_meta = load_extra_metadata() if EXTRA_RAW else None
+    sp = split_spec(extra_meta=extra_meta)
+    splits, man = sp['splits'], sp['man']
+    val_ctrl, train_ctrl = sp['val_ctrl'], sp['train_ctrl']
+    initial, train_open, val_open = sp['initial'], sp['train_open'], sp['val_open']
+    log('split: train ctrl', len(train_ctrl), 'open', len(train_open),
+        '| val ctrl', sorted(val_ctrl), 'open', sorted(val_open))
+    if extra_meta:
+        log('extra val groups:', sorted(sp['extra_val_groups']),
+            'files held out', len(sp['extra_val_files']), 'eval', len(sp['extra_val_eval']))
 
     pairs = [('aac_ff_128.m4a', 'opus_128.opus', '128/128'), ('aac_ff_96.m4a', 'opus_128.opus', '96/128'),
              ('aac_ff_128.m4a', 'opus_96.opus', '128/96'), ('aac_ff_160.m4a', 'opus_160.opus', '160/160')]
@@ -644,40 +739,75 @@ def build_data(seed=20261226, context_s=20.0, extra_windows=1):
         for ap, op, tag in pairs:
             ws += 1
             train_entries.append(make_entry(f'{tid}|{tag}', tid, 'controlled', tag, ref, apaths[ap], opaths[op], context_s, ws))
-    for t in train_open:
-        ref, aac, opus = open_track(t, context_s)
-        ws += 1
-        train_entries.append(make_entry(f"{t['id']}|128/128", t.get('recording_group', t['id']), 'open', '128/128', ref, aac, opus, context_s, ws))
+    R = len(AUG_RECIPES)
+    for oi, t in enumerate(sorted(train_open, key=lambda t: t['id'])):
+        g = t.get('recording_group', t['id'])
+        if augment:
+            ref = decode(os.path.join(OPEN_RAW, t['filename']), context_s)
+            for rid in ((2 * oi) % R, (2 * oi + 1) % R):
+                rec = AUG_RECIPES[rid]
+                ap, op = ensure_aug_encoded(os.path.join(OPEN_RAW, t['filename']),
+                                            os.path.join(OPEN_CACHE, t['id']), rid, max_seconds=context_s)
+                aac = decode(ap, context_s) * rec['aac_gain']
+                opus = decode(op, context_s) * rec['opus_gain']
+                ws += 1
+                train_entries.append(make_entry(f"{t['id']}|aug{rid}", g, 'open', f'aug{rid}', ref, aac, opus, context_s, ws))
+        else:
+            ref, aac, opus = open_track(t, context_s)
+            ws += 1
+            train_entries.append(make_entry(f"{t['id']}|128/128", g, 'open', '128/128', ref, aac, opus, context_s, ws))
     extra_files = []
     if EXTRA_RAW:
         for ext in ('*.flac', '*.wav'):
             extra_files.extend(glob.glob(os.path.join(EXTRA_RAW, ext)))
         extra_files = sorted(extra_files)
-        log('extra lossless clips', len(extra_files), 'from', EXTRA_RAW)
+        log('extra lossless clips', len(extra_files), 'from', EXTRA_RAW, 'augment', augment)
+        skipped = 0
         for i, src in enumerate(extra_files):
+            base = os.path.basename(src)
+            if base not in extra_meta:
+                raise ValueError(f'extra clip has no manifest provenance: {base}')
+            meta = extra_meta[base]; group = meta['group']
+            if group in sp['val_open_groups'] or group in sp['extra_val_groups']:
+                skipped += 1
+                continue
             key = extra_cache_key(src)
-            enc = ensure_extra_encoded(src, key)
             ref = decode(src)
-            aac128 = decode(enc['aac_ff_128.m4a'])
-            opus128 = decode(enc['opus_128.opus'])
-            if i % 2 == 0:
-                aac2 = decode(enc['aac_ff_96.m4a']); opus2 = opus128; tag = '96/128'
-            else:
-                aac2 = aac128; opus2 = decode(enc['opus_160.opus']); tag = '128/160'
             L = int(context_s * SR)
             nw = max(1, min(extra_windows, len(ref) // L)) if extra_windows > 1 else 1
-            if nw > 1:
-                starts = [w * L for w in range(nw)]
+            starts = [w * L for w in range(nw)] if nw > 1 else [None]
+            if augment:
+                rids_by_w = [((2 * i + w) % R, (2 * i + w + 1) % R) for w in range(nw)]
+                needed = sorted({r for pair in rids_by_w for r in pair})
+                aud = {}
+                for rid in needed:
+                    rec = AUG_RECIPES[rid]
+                    ap, op = ensure_aug_encoded(src, os.path.join(EXTRA_CACHE, key), rid)
+                    aud[rid] = (decode(ap) * rec['aac_gain'], decode(op) * rec['opus_gain'])
+                for w, st in enumerate(starts):
+                    wtag = f'|w{w}' if nw > 1 else ''
+                    for rid in rids_by_w[w]:
+                        aac, opus = aud[rid]
+                        ws += 1
+                        tag = f'aug{rid}'
+                        train_entries.append(make_entry(f'{key}{wtag}|{tag}', group, 'extra', tag, ref, aac, opus, context_s, ws, start=st))
             else:
-                starts = [None]
-            for w, st in enumerate(starts):
-                wtag = f'|w{w}' if nw > 1 else ''
-                ws += 1
-                train_entries.append(make_entry(f'{key}{wtag}|128/128', key, 'extra', '128/128', ref, aac128, opus128, context_s, ws, start=st))
-                ws += 1
-                train_entries.append(make_entry(f'{key}{wtag}|{tag}', key, 'extra', tag, ref, aac2, opus2, context_s, ws, start=st))
+                enc = ensure_extra_encoded(src, key)
+                aac128 = decode(enc['aac_ff_128.m4a'])
+                opus128 = decode(enc['opus_128.opus'])
+                if i % 2 == 0:
+                    aac2 = decode(enc['aac_ff_96.m4a']); opus2 = opus128; tag = '96/128'
+                else:
+                    aac2 = aac128; opus2 = decode(enc['opus_160.opus']); tag = '128/160'
+                for w, st in enumerate(starts):
+                    wtag = f'|w{w}' if nw > 1 else ''
+                    ws += 1
+                    train_entries.append(make_entry(f'{key}{wtag}|128/128', group, 'extra', '128/128', ref, aac128, opus128, context_s, ws, start=st))
+                    ws += 1
+                    train_entries.append(make_entry(f'{key}{wtag}|{tag}', group, 'extra', tag, ref, aac2, opus2, context_s, ws, start=st))
             if (i + 1) % 20 == 0:
                 log('  extra built', i + 1, '/', len(extra_files), 'entries', len(train_entries))
+        log('extra skipped (held-out groups)', skipped, 'of', len(extra_files))
     val_entries = []
     for tid in sorted(val_ctrl):
         ref = decode(os.path.join(CONTROL, 'refs', tid, 'mixture.wav'), context_s)
@@ -690,6 +820,16 @@ def build_data(seed=20261226, context_s=20.0, extra_windows=1):
         ref, aac, opus = open_track(t, context_s)
         ws += 1
         val_entries.append(make_entry(f"{tid}|128/128", t.get('recording_group', tid), 'open', '128/128', ref, aac, opus, context_s, ws))
+    if EXTRA_RAW:
+        for fname in sp['extra_val_eval']:
+            src = os.path.join(EXTRA_RAW, fname)
+            meta = extra_meta[fname]; key = extra_cache_key(src)
+            ref, aac, opus = extra_direct_track(src, key, seconds=context_s)
+            ws += 1
+            val_entries.append(make_entry(f'{key}|val|128/128', meta['group'], 'extra_val', '128/128', ref, aac, opus, context_s, ws, start=0))
+    leak = {e['group'] for e in train_entries if e['source'] in ('open', 'extra')} & (sp['val_open_groups'] | sp['extra_val_groups'])
+    if leak:
+        raise RuntimeError(f'validation group leak in training data: {sorted(leak)}')
     log('entries: train', len(train_entries), 'val', len(val_entries), 'context_s', context_s)
     return train_entries, val_entries, splits, man, val_open
 
@@ -730,8 +870,8 @@ def make_batch(entries, mean, std, crop_s=6.0, full=False, with_local=False):
         x_loc = standardize_local(x_loc, mean, std)
     return sa, so, sr, f, x_loc
 
-def _multi_reg(r, beta):
-    reg = 0.0015 * (r ** 2).mean() + 0.02 * ((r[:, 1:, :] - r[:, :-1, :]) ** 2).mean()
+def _multi_reg(r, beta, r_l2=0.0015):
+    reg = r_l2 * (r ** 2).mean() + 0.02 * ((r[:, 1:, :] - r[:, :-1, :]) ** 2).mean()
     reg = reg + 0.01 * ((r[:, :, 1:] - r[:, :, :-1]) ** 2).mean()
     reg = reg + 0.0015 * (beta ** 2).mean()
     reg = reg + 0.02 * ((beta[:, 1:, :] - beta[:, :-1, :]) ** 2).mean()
@@ -740,13 +880,14 @@ def _multi_reg(r, beta):
 
 def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max_epochs=24, batch_size=8,
                 seed=20261226, tag='joint', hidden=192, noise=0.03, arch='mlp', teacher_weight=0.2,
-                teacher_stride=4, block_frames=BLOCK_FRAMES, residual_amp=0.75, teacher_include_lowband=True):
+                teacher_stride=4, block_frames=BLOCK_FRAMES, residual_amp=0.75, teacher_include_lowband=True,
+                dropout=0.2, weight_decay=2e-3, r_l2=0.0015, augment=False):
     torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)
     in_dim = train_entries[0]['feat_raw'].shape[0]
     arch_kw = {'residual_amp': residual_amp} if arch == 'multi' else {}
-    model = make_arch(arch, in_dim, n_bands=N_BANDS, hidden=hidden, dropout=0.2, **arch_kw)
+    model = make_arch(arch, in_dim, n_bands=N_BANDS, hidden=hidden, dropout=dropout, **arch_kw)
     multi = (arch == 'multi')
-    opt = torch.optim.AdamW(model.parameters(), lr=1.2e-3, weight_decay=2e-3)
+    opt = torch.optim.AdamW(model.parameters(), lr=1.2e-3, weight_decay=weight_decay)
     sched = torch.optim.lr_scheduler.CosineAnnealingLR(opt, T_max=max_epochs)
     best = {'val': 1e9, 'epoch': -1, 'state': None}
     hist = []
@@ -767,7 +908,7 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
                 teacher_r, teacher_b = fusion_teacher(sa, so, sr, block_frames=block_frames, stride=teacher_stride,
                                                         include_lowband=teacher_include_lowband)
                 aux = F.smooth_l1_loss(r, teacher_r) + 0.5 * F.binary_cross_entropy(beta.clamp(1e-4, 1 - 1e-4), teacher_b)
-                reg = _multi_reg(r, beta)
+                reg = _multi_reg(r, beta, r_l2=r_l2)
                 total = loss + reg + teacher_weight * aux
                 tr_aux.append(float(aux.detach()))
             else:
@@ -776,7 +917,7 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
                     f = f + noise * torch.randn_like(f)
                 r = model(f)
                 loss, snr, lsd = metric_loss(sa, so, sr, r, alpha=alpha)
-                reg = 0.0015 * (r ** 2).mean() + 0.02 * ((r[:, 1:] - r[:, :-1]) ** 2).mean()
+                reg = r_l2 * (r ** 2).mean() + 0.02 * ((r[:, 1:] - r[:, :-1]) ** 2).mean()
                 total = loss + reg
             opt.zero_grad(); total.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 2.0)
@@ -813,6 +954,7 @@ def train_model(train_entries, val_entries, mean, std, out_path, alpha=25.0, max
     ckpt = {'state_dict': best['state'], 'mean': mean, 'std': std, 'in_dim': in_dim, 'n_bands': N_BANDS,
             'hidden': hidden, 'arch': arch, 'alpha': alpha, 'block_frames': block_frames,
             'residual_amp': residual_amp, 'teacher_include_lowband': teacher_include_lowband,
+            'dropout': dropout, 'weight_decay': weight_decay, 'r_l2': r_l2, 'augment': augment,
             'best_epoch': best['epoch'], 'val_loss': best['val'], 'history': hist, 'tag': tag}
     torch.save(ckpt, out_path)
     log(tag, 'best epoch', best['epoch'], 'val', round(best['val'], 4), 'saved', out_path)
@@ -876,13 +1018,17 @@ if __name__ == '__main__':
     ap.add_argument('--teacher-stride', type=int, default=4, help='Frame stride for the local fusion teacher (multi only)')
     ap.add_argument('--teacher-no-lowband', action='store_true', help='Drop the real-song-tuned low-band candidate from the teacher (multi only)')
     ap.add_argument('--residual-amp', type=float, default=0.75, help='Max local residual weight magnitude (multi only)')
+    ap.add_argument('--dropout', type=float, default=0.2, help='Dropout rate for model bodies')
+    ap.add_argument('--weight-decay', type=float, default=2e-3, help='AdamW weight decay')
+    ap.add_argument('--r-l2', type=float, default=0.0015, help='Mean squared predicted log-ratio penalty')
+    ap.add_argument('--augment', action='store_true', help='Use encoder/platform augmentation on open-license training clips')
     ap.add_argument('--seed', type=int, default=20261226)
     args = ap.parse_args()
     configure_paths(args.open_raw, args.open_cache, args.work_dir)
     configure_extra(args.extra_lossless_dir, args.extra_cache)
     os.makedirs(args.out, exist_ok=True)
-    train_entries, val_entries, splits, man, val_open = build_data(extra_windows=args.extra_windows)
+    train_entries, val_entries, splits, man, val_open = build_data(extra_windows=args.extra_windows, augment=args.augment)
     mean, std = fit_scaler(train_entries)
     log('scaler done; feature dim', len(mean))
     log('train entries', len(train_entries), 'val entries', len(val_entries))
-    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag, hidden=args.hidden, noise=args.noise, arch=args.arch, teacher_weight=args.teacher_weight, teacher_stride=args.teacher_stride, residual_amp=args.residual_amp, teacher_include_lowband=not args.teacher_no_lowband)
+    model = train_model(train_entries, val_entries, mean, std, os.path.join(args.out, f'rulenet_{args.tag}.pt'), alpha=args.alpha, max_epochs=args.epochs, seed=args.seed, tag=args.tag, hidden=args.hidden, noise=args.noise, arch=args.arch, teacher_weight=args.teacher_weight, teacher_stride=args.teacher_stride, residual_amp=args.residual_amp, teacher_include_lowband=not args.teacher_no_lowband, dropout=args.dropout, weight_decay=args.weight_decay, r_l2=args.r_l2, augment=args.augment)
