@@ -1,0 +1,438 @@
+{
+ "schema_version": 1,
+ "date": "2026-12-28",
+ "protocol": "research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md",
+ "git_commit": "5e97a5bf05efc92dbc340b65fa2e99f9e7b50d4b",
+ "python": "3.12.13",
+ "torch": "2.16.0+cpu",
+ "split_audit": {
+  "train_entries": 775,
+  "train_groups": 148,
+  "val_entries": 25,
+  "val_groups": 19,
+  "group_overlap": 0,
+  "expected": {
+   "train_entries": 775,
+   "train_groups": 148,
+   "val_entries": 25,
+   "val_groups": 19,
+   "group_overlap": 0
+  },
+  "passed": true
+ },
+ "D1": {
+  "description": "K = ceil(STFT frames / BF), not bin count; no pad/truncate block alignment",
+  "source_frames_20s": 1876,
+  "source_blocks_bf47": 40,
+  "grid_blocks_entry0": 40,
+  "eval_frames_entry0": 1880,
+  "eval_blocks_bf47": 40,
+  "protocol_check_k_is_40": true,
+  "all_val_grid_blocks_match_source_frames": true,
+  "all_val_eval_blocks_match_grid_blocks": true,
+  "eval_block_alignment": "assert grid blocks == ceil(eval frames / BF); no truncation/repeat",
+  "passed": true
+ },
+ "D2": {
+  "description": "all blocks applied and time-aligned; no repeated earlier block",
+  "frames": 1880,
+  "block_frames": 47,
+  "K": 40,
+  "block_list_is_0_to_K_minus_1": true,
+  "block_frame_counts": [
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47,
+   47
+  ],
+  "middle_block": {
+   "block": 20,
+   "expected_frames": 47,
+   "expected_first_last": [
+    940,
+    986
+   ],
+   "changed_frames": 47,
+   "only_this_block": true,
+   "changed_any": true
+  },
+  "last_block": {
+   "block": 39,
+   "expected_frames": 47,
+   "expected_first_last": [
+    1833,
+    1879
+   ],
+   "changed_frames": 47,
+   "only_this_block": true,
+   "changed_any": true
+  },
+  "passed": true
+ },
+ "D3": {
+  "description": "changing r in one band changes only bins belonging to that band",
+  "bands_tested": 32,
+  "nonempty_bands": 28,
+  "empty_bands": 4,
+  "nonempty_bands_with_change": 28,
+  "bands_with_changes_outside_own_band": 0,
+  "per_band": [
+   {
+    "band": 0,
+    "bins": 2,
+    "changed_bins": 2,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 1,
+    "bins": 0,
+    "changed_bins": 0,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 2,
+    "bins": 0,
+    "changed_bins": 0,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 3,
+    "bins": 1,
+    "changed_bins": 1,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 4,
+    "bins": 0,
+    "changed_bins": 0,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 5,
+    "bins": 1,
+    "changed_bins": 1,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 6,
+    "bins": 0,
+    "changed_bins": 0,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 7,
+    "bins": 1,
+    "changed_bins": 1,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 8,
+    "bins": 1,
+    "changed_bins": 1,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 9,
+    "bins": 2,
+    "changed_bins": 2,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 10,
+    "bins": 2,
+    "changed_bins": 2,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 11,
+    "bins": 2,
+    "changed_bins": 2,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 12,
+    "bins": 3,
+    "changed_bins": 3,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 13,
+    "bins": 3,
+    "changed_bins": 3,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 14,
+    "bins": 4,
+    "changed_bins": 4,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 15,
+    "bins": 5,
+    "changed_bins": 5,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 16,
+    "bins": 7,
+    "changed_bins": 7,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 17,
+    "bins": 8,
+    "changed_bins": 8,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 18,
+    "bins": 10,
+    "changed_bins": 10,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 19,
+    "bins": 12,
+    "changed_bins": 12,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 20,
+    "bins": 16,
+    "changed_bins": 16,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 21,
+    "bins": 19,
+    "changed_bins": 19,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 22,
+    "bins": 24,
+    "changed_bins": 24,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 23,
+    "bins": 29,
+    "changed_bins": 29,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 24,
+    "bins": 37,
+    "changed_bins": 37,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 25,
+    "bins": 45,
+    "changed_bins": 45,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 26,
+    "bins": 56,
+    "changed_bins": 56,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 27,
+    "bins": 70,
+    "changed_bins": 70,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 28,
+    "bins": 87,
+    "changed_bins": 87,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 29,
+    "bins": 108,
+    "changed_bins": 108,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 30,
+    "bins": 133,
+    "changed_bins": 133,
+    "only_own_band": true,
+    "nonempty_changed": true
+   },
+   {
+    "band": 31,
+    "bins": 337,
+    "changed_bins": 337,
+    "only_own_band": true,
+    "nonempty_changed": true
+   }
+  ],
+  "passed": true
+ },
+ "D4": {
+  "description": "training feature cache equals inference grid builder for one training entry",
+  "entry": "cand_train_faces-on-film-waiting-for-ga|128/128",
+  "shape": [
+   40,
+   32,
+   38
+  ],
+  "max_abs_diff": 0.0,
+  "tolerance": 1e-05,
+  "passed": true
+ },
+ "D5": {
+  "description": "no-generation bounds (existing C8 safety check)",
+  "max_magnitude_excess": 1.1641532182693481e-10,
+  "max_blend_abs_error": 0.0,
+  "passed": true
+ },
+ "D6": {
+  "description": "zero baseline through candidate fusion path matches B0 (existing C7)",
+  "snr": 21.92027908040282,
+  "lsd": 0.37598931853852885,
+  "B0_snr": 21.92027908040282,
+  "B0_lsd": 0.37598931853852885,
+  "abs_diff": {
+   "snr": 0.0,
+   "lsd": 0.0
+  },
+  "passed": true
+ },
+ "D7": {
+  "description": "archived TVLocal-38 candidate reproduces saved validation results under corrected loop",
+  "archived": {
+   "mean_d_snr": 0.7636726097335185,
+   "mean_d_lsd": -0.016707951035136743,
+   "both_wins": 24
+  },
+  "recomputed": {
+   "mean_d_snr": 0.7636726139101511,
+   "mean_d_lsd": -0.01670795182906453,
+   "both_wins": 24
+  },
+  "abs_diff_snr_db": 4.176632595331853e-09,
+  "abs_diff_lsd_db": 7.939277880952833e-10,
+  "tolerance_db": 0.001,
+  "passed": true
+ },
+ "extra_block_duration_shapes": {
+  "description": "non-47 BF grid block counts derive from STFT frames and BF",
+  "arms": [
+   {
+    "bf": 12,
+    "block_seconds": 0.128,
+    "source_frames": 1876,
+    "expected_blocks": 157,
+    "grid_blocks": 157,
+    "crop_frames": 563,
+    "crop_blocks": 47,
+    "passed": true
+   },
+   {
+    "bf": 23,
+    "block_seconds": 0.245333,
+    "source_frames": 1876,
+    "expected_blocks": 82,
+    "grid_blocks": 82,
+    "crop_frames": 563,
+    "crop_blocks": 25,
+    "passed": true
+   },
+   {
+    "bf": 94,
+    "block_seconds": 1.002667,
+    "source_frames": 1876,
+    "expected_blocks": 20,
+    "grid_blocks": 20,
+    "crop_frames": 563,
+    "crop_blocks": 6,
+    "passed": true
+   },
+   {
+    "bf": 188,
+    "block_seconds": 2.005333,
+    "source_frames": 1876,
+    "expected_blocks": 10,
+    "grid_blocks": 10,
+    "crop_frames": 563,
+    "crop_blocks": 3,
+    "passed": true
+   }
+  ],
+  "passed": true
+ },
+ "runtime_seconds": 40.0,
+ "passed": true
+}
