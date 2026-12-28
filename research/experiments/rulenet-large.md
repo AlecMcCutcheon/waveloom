@@ -247,4 +247,5 @@ The original 30-track run is preserved in `research/experiments/rulenet.md` and 
 - `research/open/musopen-training-manifest.json`: 115 Musopen training files, source URLs, clip hashes and exclusions.
 - `research/open/netlabels-extra-manifest.json`: metadata and hashes for 144 open-license netlabel tracks used in the 259-track run (audio local-only).
 - `research/experiments/codec-damage-map.md`, `codec-damage-map-results.json`: exploratory codec-damage map diagnostic and results (no audio, residuals or weights).
+- `research/experiments/rulenet-timevarying-predeclared-20261228.md`: locked protocol for the next time-varying weight candidate and untouched test requirements (no training started).
 - `research/experiments/rulenet-large-results.json`: summaries, rows and real-song diagnostics (no weights or audio), plus the `more_training_examples_followup` block for the 750-example run and the `multi_level_fusion_followup` block for RuleNetMulti.
