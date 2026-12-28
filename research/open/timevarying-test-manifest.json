@@ -1,0 +1,3008 @@
+{
+ "protocol": "research/experiments/rulenet-timevarying-predeclared-20261228.md",
+ "test_manifest_version": 1,
+ "date": "2026-12-28",
+ "status": "locked before any TVLocal candidate/control training or test-set metric/feature access",
+ "ffmpeg_version": "ffmpeg version 9.0.3 Copyright (c) 2000-2026 the FFmpeg developers",
+ "direct_encoders": {
+  "aac": "ffmpeg native aac 128k 44.1 kHz stereo from 48 kHz stereo first 20 s",
+  "opus": "libopus 128k VBR application=audio at 48 kHz stereo from 48 kHz stereo first 20 s"
+ },
+ "strata_note": "U_direct: new open-license lossless references, first 20 s, direct ffmpeg 9.0.3 AAC/Opus pairs. U_platform: no untouched independent platform AAC+Opus copies could be verified before training; left empty. A direct-only test pass is diagnostic only and cannot promote the candidate.",
+ "counts": {
+  "U_direct_tracks": 30,
+  "U_direct_groups": 20,
+  "U_platform_tracks": 0,
+  "U_platform_groups": 0
+ },
+ "U_platform_status": {
+  "available": false,
+  "reason": "No untouched open-license recording with independent platform AAC and Opus copies plus lossless reference was verified before training; direct-only run cannot promote."
+ },
+ "audit": {
+  "group_creator_album_url_hash_overlap_errors": 0,
+  "metadata_errors": [],
+  "new_groups": 20,
+  "new_creators": 20,
+  "new_albums": 20,
+  "group_creator_token_overlaps_for_review": [
+   {
+    "new_id": "new_hr083__hr083_nemosia_02_equilibrios",
+    "field": "recording_group",
+    "new_value": "Pablo Martín Coble - Víctor Sequí",
+    "existing_kind": "group",
+    "existing_value": "pelayo f arrizabalaga agust mart nez",
+    "shared_tokens": [
+     "mart"
+    ]
+   },
+   {
+    "new_id": "new_hr083__hr083_nemosia_02_equilibrios",
+    "field": "recording_group",
+    "new_value": "Pablo Martín Coble - Víctor Sequí",
+    "existing_kind": "group",
+    "existing_value": "lautaro barcelo pablo mati as vidal pablo la ferrara german pasalagua juan bautista barcellandi",
+    "shared_tokens": [
+     "pablo"
+    ]
+   },
+   {
+    "new_id": "new_hr076__hr076_05_terricolari",
+    "field": "creator",
+    "new_value": "David Paredes / Javier Piñango",
+    "existing_kind": "group",
+    "existing_value": "thomas park with brian eno and david byrne",
+    "shared_tokens": [
+     "david"
+    ]
+   },
+   {
+    "new_id": "new_hr076__hr076_05_terricolari",
+    "field": "creator",
+    "new_value": "David Paredes / Javier Piñango",
+    "existing_kind": "group",
+    "existing_value": "david douglas bunker",
+    "shared_tokens": [
+     "david"
+    ]
+   },
+   {
+    "new_id": "new_hr076__hr076_05_terricolari",
+    "field": "creator",
+    "new_value": "David Paredes / Javier Piñango",
+    "existing_kind": "creator",
+    "existing_value": "samuel a ward david douglas bunker",
+    "shared_tokens": [
+     "david"
+    ]
+   }
+  ],
+  "fingerprint": {
+   "method": "20 s mono 16 kHz, 32 log bands 60-7600 Hz x 40 time-block log-energy vector, mean-centered cosine similarity",
+   "existing_refs_compared": 339,
+   "threshold_flag": 0.97,
+   "new_vs_existing_max": [
+    {
+     "id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+     "max_similarity": 0.9737,
+     "nearest": "netlabel:xm050"
+    },
+    {
+     "id": "new_hr083__hr083_nemosia_02_equilibrios",
+     "max_similarity": 0.8834,
+     "nearest": "open:ia_tale_twist_road_to_marrocos"
+    },
+    {
+     "id": "new_hr095__hr095_01_Solo1",
+     "max_similarity": 0.9802,
+     "nearest": "controlled:train_hop-along-sister-cities"
+    },
+    {
+     "id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+     "max_similarity": 0.9712,
+     "nearest": "netlabel:xm080"
+    },
+    {
+     "id": "new_hr085__hr085_jdh_musique_d_ameublement",
+     "max_similarity": 0.9799,
+     "nearest": "netlabel:xm145"
+    },
+    {
+     "id": "new_hr076__hr076_05_terricolari",
+     "max_similarity": 0.8331,
+     "nearest": "netlabel:xm037"
+    },
+    {
+     "id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+     "max_similarity": 0.8756,
+     "nearest": "controlled:train_music-delta-country1"
+    },
+    {
+     "id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+     "max_similarity": 0.9716,
+     "nearest": "netlabel:xm029"
+    },
+    {
+     "id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+     "max_similarity": 0.98,
+     "nearest": "netlabel:xm035"
+    },
+    {
+     "id": "new_SRS15313__Ash_Electric_-_Wendigo",
+     "max_similarity": 0.9468,
+     "nearest": "netlabel:xm083"
+    },
+    {
+     "id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+     "max_similarity": 0.9801,
+     "nearest": "netlabel:xm120"
+    },
+    {
+     "id": "new_woodenpeople__h-sciurid-Lenses",
+     "max_similarity": 0.9663,
+     "nearest": "netlabel:xm050"
+    },
+    {
+     "id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+     "max_similarity": 0.8991,
+     "nearest": "netlabel:xm140"
+    },
+    {
+     "id": "new_Meho-Siberiacz019__Irkutsk",
+     "max_similarity": 0.9646,
+     "nearest": "netlabel:xm024"
+    },
+    {
+     "id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+     "max_similarity": 0.8501,
+     "nearest": "musopen:m075"
+    },
+    {
+     "id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+     "max_similarity": 0.8225,
+     "nearest": "open:ia_tale_twist_road_to_marrocos"
+    },
+    {
+     "id": "new_PILOTELEVEN_012__3_workhaus",
+     "max_similarity": 0.9723,
+     "nearest": "open:magenta_orchestra4"
+    },
+    {
+     "id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+     "max_similarity": 0.9654,
+     "nearest": "netlabel:xm100"
+    },
+    {
+     "id": "new_PILOTELEVEN_015__01_fortitude_a1",
+     "max_similarity": 0.73,
+     "nearest": "netlabel:xm033"
+    },
+    {
+     "id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+     "max_similarity": 0.9597,
+     "nearest": "netlabel:xm023"
+    },
+    {
+     "id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+     "max_similarity": 0.8739,
+     "nearest": "netlabel:xm099"
+    },
+    {
+     "id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+     "max_similarity": 0.9706,
+     "nearest": "netlabel:xm093"
+    },
+    {
+     "id": "new_hr076__hr076_01_despegue",
+     "max_similarity": 0.9457,
+     "nearest": "open:ia_prime8s_uyirin_vali"
+    },
+    {
+     "id": "new_woodenpeople__g-sciurid-Activities",
+     "max_similarity": 0.9684,
+     "nearest": "netlabel:xm050"
+    },
+    {
+     "id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+     "max_similarity": 0.9522,
+     "nearest": "netlabel:xm038"
+    },
+    {
+     "id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+     "max_similarity": 0.971,
+     "nearest": "netlabel:xm100"
+    },
+    {
+     "id": "new_Meho-Siberiacz019__Novosibirsk",
+     "max_similarity": 0.9579,
+     "nearest": "netlabel:xm091"
+    },
+    {
+     "id": "new_hr083__hr083_nemosia_06_ricercada",
+     "max_similarity": 0.8533,
+     "nearest": "netlabel:xm066"
+    },
+    {
+     "id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+     "max_similarity": 0.8438,
+     "nearest": "open:commons_arirang_2021"
+    },
+    {
+     "id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+     "max_similarity": 0.954,
+     "nearest": "open:commons_pteraxys_part1"
+    }
+   ],
+   "new_vs_new_max": [
+    {
+     "id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+     "max_similarity": 0.9665,
+     "nearest": "new_hr095__hr095_01_Solo1"
+    },
+    {
+     "id": "new_hr083__hr083_nemosia_02_equilibrios",
+     "max_similarity": 0.8847,
+     "nearest": "new_Meho-Siberiacz019__Irkutsk"
+    },
+    {
+     "id": "new_hr095__hr095_01_Solo1",
+     "max_similarity": 0.9665,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece"
+    },
+    {
+     "id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+     "max_similarity": 0.9642,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece"
+    },
+    {
+     "id": "new_hr085__hr085_jdh_musique_d_ameublement",
+     "max_similarity": 0.9573,
+     "nearest": "new_PILOTELEVEN_013__3-hoffnungsschimmer"
+    },
+    {
+     "id": "new_hr076__hr076_05_terricolari",
+     "max_similarity": 0.8321,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece"
+    },
+    {
+     "id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+     "max_similarity": 0.8723,
+     "nearest": "new_hr095__hr095_01_Solo1"
+    },
+    {
+     "id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+     "max_similarity": 0.9795,
+     "nearest": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me"
+    },
+    {
+     "id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+     "max_similarity": 0.9623,
+     "nearest": "new_hr095__hr095_01_Solo1"
+    },
+    {
+     "id": "new_SRS15313__Ash_Electric_-_Wendigo",
+     "max_similarity": 0.9168,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece"
+    },
+    {
+     "id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+     "max_similarity": 0.965,
+     "nearest": "new_hr095__hr095_01_Solo1"
+    },
+    {
+     "id": "new_woodenpeople__h-sciurid-Lenses",
+     "max_similarity": 0.9527,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece"
+    },
+    {
+     "id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+     "max_similarity": 0.9018,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece"
+    },
+    {
+     "id": "new_Meho-Siberiacz019__Irkutsk",
+     "max_similarity": 0.9586,
+     "nearest": "new_Meho-Siberiacz019__Novosibirsk"
+    },
+    {
+     "id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+     "max_similarity": 0.8615,
+     "nearest": "new_PILOTELEVEN_012__3_workhaus"
+    },
+    {
+     "id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+     "max_similarity": 0.8177,
+     "nearest": "new_Meho-Siberiacz019__Irkutsk"
+    },
+    {
+     "id": "new_PILOTELEVEN_012__3_workhaus",
+     "max_similarity": 0.8731,
+     "nearest": "new_UT7_Opportunity_Knocks__01_Opportunity"
+    },
+    {
+     "id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+     "max_similarity": 0.9891,
+     "nearest": "new_PILOTELEVEN_013__4-bauchgefuhl"
+    },
+    {
+     "id": "new_PILOTELEVEN_015__01_fortitude_a1",
+     "max_similarity": 0.75,
+     "nearest": "new_hr083__hr083_nemosia_02_equilibrios"
+    },
+    {
+     "id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+     "max_similarity": 0.955,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece"
+    },
+    {
+     "id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+     "max_similarity": 0.8677,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece"
+    },
+    {
+     "id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+     "max_similarity": 0.9795,
+     "nearest": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum"
+    },
+    {
+     "id": "new_hr076__hr076_01_despegue",
+     "max_similarity": 0.9538,
+     "nearest": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece"
+    },
+    {
+     "id": "new_woodenpeople__g-sciurid-Activities",
+     "max_similarity": 0.9603,
+     "nearest": "new_hr095__hr095_01_Solo1"
+    },
+    {
+     "id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+     "max_similarity": 0.955,
+     "nearest": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a"
+    },
+    {
+     "id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+     "max_similarity": 0.9891,
+     "nearest": "new_PILOTELEVEN_013__3-hoffnungsschimmer"
+    },
+    {
+     "id": "new_Meho-Siberiacz019__Novosibirsk",
+     "max_similarity": 0.9802,
+     "nearest": "new_PILOTELEVEN_013__3-hoffnungsschimmer"
+    },
+    {
+     "id": "new_hr083__hr083_nemosia_06_ricercada",
+     "max_similarity": 0.8099,
+     "nearest": "new_UT7_Opportunity_Knocks__01_Opportunity"
+    },
+    {
+     "id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+     "max_similarity": 0.8411,
+     "nearest": "new_PILOTELEVEN_012__3_workhaus"
+    },
+    {
+     "id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+     "max_similarity": 0.9362,
+     "nearest": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a"
+    }
+   ],
+   "flags": [
+    [
+     "existing",
+     "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+     "netlabel:xm050",
+     0.9737106561660767
+    ],
+    [
+     "existing",
+     "new_hr095__hr095_01_Solo1",
+     "controlled:train_hop-along-sister-cities",
+     0.9802276492118835
+    ],
+    [
+     "existing",
+     "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+     "netlabel:xm080",
+     0.9711568355560303
+    ],
+    [
+     "existing",
+     "new_hr085__hr085_jdh_musique_d_ameublement",
+     "netlabel:xm145",
+     0.9798645973205566
+    ],
+    [
+     "existing",
+     "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+     "netlabel:xm029",
+     0.9716278314590454
+    ],
+    [
+     "new",
+     "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+     "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+     0.9794716835021973
+    ],
+    [
+     "existing",
+     "new_SRS10111__Nycto_-_Sister_of_Sin",
+     "netlabel:xm035",
+     0.9800103902816772
+    ],
+    [
+     "existing",
+     "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+     "netlabel:xm120",
+     0.9801346063613892
+    ],
+    [
+     "existing",
+     "new_PILOTELEVEN_012__3_workhaus",
+     "open:magenta_orchestra4",
+     0.9723073244094849
+    ],
+    [
+     "new",
+     "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+     "new_PILOTELEVEN_013__4-bauchgefuhl",
+     0.989130973815918
+    ],
+    [
+     "existing",
+     "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+     "netlabel:xm093",
+     0.9706343412399292
+    ],
+    [
+     "new",
+     "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+     "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+     0.9794716835021973
+    ],
+    [
+     "existing",
+     "new_PILOTELEVEN_013__4-bauchgefuhl",
+     "netlabel:xm100",
+     0.971007764339447
+    ],
+    [
+     "new",
+     "new_PILOTELEVEN_013__4-bauchgefuhl",
+     "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+     0.989130973815918
+    ],
+    [
+     "new",
+     "new_Meho-Siberiacz019__Novosibirsk",
+     "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+     0.9802271127700806
+    ]
+   ]
+  },
+  "notes": "Existing manifests and seen results were compared by normalized group, creator, album, title, source/page URL and hashes. Audio fingerprints were compared against all 50 open, 259 extra, and 30 controlled local references; flagged similarities >= 0.97: 15",
+  "split_audit": {
+   "training_entries": 775,
+   "training_groups": 148,
+   "validation_entries": 25,
+   "validation_groups": 19,
+   "train_val_group_overlap": [],
+   "test_train_val_group_overlap": [],
+   "extra_training_entries_breakdown": {
+    "controlled": 40,
+    "open_initial": 17,
+    "extra_musopen_3windows_x2": 450,
+    "extra_netlabel_1window_x2": 268
+   }
+  },
+  "waveform_duplicate_check": {
+   "method": "20 s mono 4 kHz normalized zero-mean waveform max absolute cross-correlation over +/-3 s lag (FFT); duplicates should be >=0.7, unrelated near 0",
+   "threshold_flag": 0.7,
+   "compared_existing_refs": 30,
+   "max_corr_vs_existing": 0.1885,
+   "max_corr_new_vs_new": 0.1313,
+   "flagged_pairs": [],
+   "result": "no near-duplicate at >=0.70; all new-vs-existing <=0.19 and new-vs-new <=0.14"
+  },
+  "coarse_log_energy_fingerprint": {
+   "method": "20 s mono 16 kHz, 32 log bands 60-7600 Hz x 40 time-block log-energy vector, mean-centered cosine similarity",
+   "note": "This coarse 32-band log-energy pattern is a secondary descriptor and is not discriminative for quiet/drone material: 15 pairs exceeded an arbitrary 0.97 threshold even though waveform cross-correlation is <=0.19. The waveform check above is the decisive duplicate check.",
+   "max_similarity_vs_existing": 0.9802,
+   "max_similarity_new_vs_new": 0.9891,
+   "flagged_at_0.97_count": 15
+  }
+ },
+ "strata": {
+  "U_direct": [
+   {
+    "id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+    "title": "hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+    "item_title": "Antoni Robert - Train Pieces (Final Mix)",
+    "album_title": "Antoni Robert - Train Pieces (Final Mix)",
+    "creator": "Antoni Robert",
+    "recording_group": "Antoni Robert",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr089",
+    "source_url": "https://archive.org/download/hr089/hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece.flac",
+    "source_item_id": "hr089",
+    "source_file": "hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 14137077,
+    "source_duration_s": 179.32,
+    "reference_sha256": "fb641542f63f2fe0603e16db346bc26b3af1430d3109ccdb2862c0993a2f1920",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 179.317959,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "62d6903b5b7dbeef3f893ecb60ef952f39219466b96adafd76e8e3bbc6e33a6a",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "b63cf6f9e3c595ad6caf1081a46f16d48123c1f9909ec8d91acb014c6711ff72",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "127821",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "b8573a2d4c4ac429d6664072b38742671f5a61ca9be59e7f83ae2b332bdb4bf9",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "105114"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr083__hr083_nemosia_02_equilibrios",
+    "title": "hr083_nemosia_02_equilibrios",
+    "item_title": "PABLO MARTÍN COBLE / VÍCTOR SEQUÍ - NEMOSÍA",
+    "album_title": "PABLO MARTÍN COBLE / VÍCTOR SEQUÍ - NEMOSÍA",
+    "creator": "Pablo Martín Coble - Víctor Sequí",
+    "recording_group": "Pablo Martín Coble - Víctor Sequí",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr083",
+    "source_url": "https://archive.org/download/hr083/hr083_nemosia_02_equilibrios.flac",
+    "source_item_id": "hr083",
+    "source_file": "hr083_nemosia_02_equilibrios.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 25041853,
+    "source_duration_s": 309.74,
+    "reference_sha256": "e3019f50963f2ce8e326f17ffe0f251516272b478cb805b1c4d0f5690571d365",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 309.740499,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "1342be7c178e851ea2c34d34ddda4ac0376b1abbca7a18aff4568674af19e1ed",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "3166d13b89c7e5abbf55b92c96d67b660c4fbbff62ce949aedf642cf1f8bd1b1",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128584",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "5a18d1e98bd964d55f3af15d7a41c8e392b54d45a0ce228e5ac42b2c51088a03",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "128354"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr095__hr095_01_Solo1",
+    "title": "hr095_01_Solo1",
+    "item_title": "DEMO - My Broken Juno",
+    "album_title": "DEMO - My Broken Juno",
+    "creator": "Demo",
+    "recording_group": "Demo",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr095",
+    "source_url": "https://archive.org/download/hr095/hr095_01_Solo1.flac",
+    "source_item_id": "hr095",
+    "source_file": "hr095_01_Solo1.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 51599916,
+    "source_duration_s": 312.24,
+    "reference_sha256": "88f7f254e21c744d3c149f34bfed00deb26ac58322dfa2ba0a612b5b37d109ac",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 312.244943,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "2a21402bde5836ec7ff6f883faa8b47802ea6f5c825ac19aa4b2c07f22ff83d1",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "af42ab28c4c0fdeb147ef8e28348588af37cfe4eebe3fbc7b05700ab6f5c097d",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "154009",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "207dc1e339a8ad05efd17740c0a3e56872515e31fe8870fb68db892f1b72d5e9",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "136681"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+    "title": "hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+    "item_title": "nadia spier vs. nad spiro - eXtensions of you (vol. 1)",
+    "album_title": "nadia spier vs. nad spiro - eXtensions of you (vol. 1)",
+    "creator": "nadia spier vs. nad spiro",
+    "recording_group": "nadia spier vs. nad spiro",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr084",
+    "source_url": "https://archive.org/download/hr084/hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS.flac",
+    "source_item_id": "hr084",
+    "source_file": "hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 30547233,
+    "source_duration_s": 313.53,
+    "reference_sha256": "54ae738e2245e04d178d53c68d9e96aa7854fc3716e347250b48ef18812b859b",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 313.531315,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "fa3cc673d4dfc87507a543155742fffd585f0ed83d1d341aafca82f14ced8045",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "7ee16e4975ac816e139df142b0439782d87684fd638452bcfd5f6179ef1ee742",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128213",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "c4f97b65a8ae1bb6e009f07adfb5947d77e74b116df978c7f54c5855d1770875",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "120598"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr085__hr085_jdh_musique_d_ameublement",
+    "title": "hr085_jdh_musique_d_ameublement",
+    "item_title": "Jakob Draminsky Højmark -  Musique d'ameublement",
+    "album_title": "Jakob Draminsky Højmark -  Musique d'ameublement",
+    "creator": "Jakob Draminsky Højmark",
+    "recording_group": "Jakob Draminsky Højmark",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr085",
+    "source_url": "https://archive.org/download/hr085/hr085_jdh_musique_d_ameublement.flac",
+    "source_item_id": "hr085",
+    "source_file": "hr085_jdh_musique_d_ameublement.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 270857275,
+    "source_duration_s": 4504.56,
+    "reference_sha256": "d6bdc80558a2eff99989ed6fe2ab3f2a72447175e1cac8d0ba91964239b960d7",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 4504.555601,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "e274e76cac1919bc5a06bf94e784518af065971000f3c414870c7f1bde61732d",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "1ff943e2d6d4e760cc1b8997dc94a713e1fca990a33232eef50955b931a99e65",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128165",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "8e08dd4a4326abb323272c53019498cf0e12e2a8d109a4612fe47339c64bc7d5",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "108266"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr076__hr076_05_terricolari",
+    "title": "hr076_05_terricolari",
+    "item_title": "David Paredes / Javier Piñango - tRAVEL",
+    "album_title": "David Paredes / Javier Piñango - tRAVEL",
+    "creator": "David Paredes / Javier Piñango",
+    "recording_group": "Javier Piñango",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr076",
+    "source_url": "https://archive.org/download/hr076/hr076_05_terricolari.flac",
+    "source_item_id": "hr076",
+    "source_file": "hr076_05_terricolari.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 9280647,
+    "source_duration_s": 113.37,
+    "reference_sha256": "6db0a28295971a3b3cfbcf34d4e28c9e44fc3a8dbffd588bb497a228a16713e3",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 113.369977,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "d3e3b137adf0f41814651ec87102899e6fb6941e1da712f4dace1a97429e508e",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "4a924b4d53c602ea969ea888049f734a1192111ef085a96874041eba16ff6153",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128765",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "0500d3a15c2a7a66c5bc25ded69fb7ae0db2e3c0415aac793cce5da28de5f43b",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "124830"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+    "title": "Recurrent STP Violation",
+    "item_title": "[SR044] COM Surrogate - Recurrent STP Violation",
+    "album_title": "[SR044] COM Surrogate - Recurrent STP Violation",
+    "creator": "COM Surrogate",
+    "recording_group": "COM Surrogate",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/SPUTNIKRECORDS044",
+    "source_url": "https://archive.org/download/SPUTNIKRECORDS044/Recurrent%20STP%20Violation.flac",
+    "source_item_id": "SPUTNIKRECORDS044",
+    "source_file": "Recurrent STP Violation.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 16665302,
+    "source_duration_s": 181.0,
+    "reference_sha256": "ee1d6f0d7bae60ed7024c2b931e6763c11d97521eb2873525a1d2ab1e38c30b6",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 181.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "cdae8459f5cfee138cf657e5cb6459ebfafc0457ebaf477b2d8770735e79f32f",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "17801273bf32412ec8b78e3d4e2062b47139ad7f27c87b0ee258530f51e422cc",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128997",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "9c1a0e31533277b90155d89527ae22257a2005acfb237761e9fdf002235e0a54",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "127963"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+    "title": "01. Corpses Covered with Chewing Gum",
+    "item_title": "[SR040] Chainsaw Penetration - Anthropocene (2018)",
+    "album_title": "[SR040] Chainsaw Penetration - Anthropocene (2018)",
+    "creator": "Chainsaw Penetration",
+    "recording_group": "Chainsaw Penetration",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/SPUTNIKRECORDS040",
+    "source_url": "https://archive.org/download/SPUTNIKRECORDS040/01.%20Corpses%20Covered%20with%20Chewing%20Gum.flac",
+    "source_item_id": "SPUTNIKRECORDS040",
+    "source_file": "01. Corpses Covered with Chewing Gum.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 7559288,
+    "source_duration_s": 102.95,
+    "reference_sha256": "355f8eb673a9822e2d1ab694f249bf06d113ca8ae83f78c565ca157a616ca21c",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 102.94542,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "5800a3deab90656e3df938ca52e7652b354f5782751795c02fde279518be41ba",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "2f1bc57adb9594d4f0f19032363dad78f66abe03f3ef368c90cf667128f7ede2",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128225",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "74b30348df1ef1c214bb12aabfba08b57b75f458f306d8ff5e25d7c095f89beb",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "95587"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+    "title": "Nycto - Sister of Sin",
+    "item_title": "Nycto - Sister Of Sin",
+    "album_title": "Nycto - Sister Of Sin",
+    "creator": "Nycto",
+    "recording_group": "Nycto",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/SRS10111",
+    "source_url": "https://archive.org/download/SRS10111/Nycto%20-%20Sister%20of%20Sin.flac",
+    "source_item_id": "SRS10111",
+    "source_file": "Nycto - Sister of Sin.flac",
+    "source_format": "24bit Flac",
+    "source_size_bytes": 60717329,
+    "source_duration_s": 260.3,
+    "reference_sha256": "a3132fefa8c1cea8e5122745aa70ec7c2aa23727da13bbbe49476e3a94aaa8d7",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 260.299864,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "7e18971ff9f79724aa7dc878f4e5841aebcb039c3ecd817b605b2ba48dae2d4b",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "cf96cd04276ebe8409beb9dacbcc8da465878719110cc1b76a836c53e7e92c1c",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "130713",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "59cbe80e923d7db0590e97b73312066032ac78cf58b60a5b5565feb72e6e9146",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "129726"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_SRS15313__Ash_Electric_-_Wendigo",
+    "title": "Ash Electric - Wendigo",
+    "item_title": "Ash Electric - Wendigo",
+    "album_title": "Ash Electric - Wendigo",
+    "creator": "Ash Electric",
+    "recording_group": "Ash Electric",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/SRS15313",
+    "source_url": "https://archive.org/download/SRS15313/Ash%20Electric%20-%20Wendigo.flac",
+    "source_item_id": "SRS15313",
+    "source_file": "Ash Electric - Wendigo.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 32512951,
+    "source_duration_s": 259.34,
+    "reference_sha256": "c2c366993d5fc87801aac5038e715aedd2a38d58001b74440a0fdc4ffa84e51b",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 259.337506,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "7bc7e5751c36a0170a5439625f28e49f02f1145c1946178e8fc7b171d121fcbf",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "914a6b3acc3642abaaa36d412ce6039e4d34fd4630ed6410fd5c4f01097b5d1e",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128718",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "fc4d08926bf2f84a413e74beca873c32601d83106964c02b7f51760c98cae2d2",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "132109"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+    "title": "03_belorukov-kostyrko-criss-cross",
+    "item_title": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova - Split",
+    "album_title": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova - Split",
+    "creator": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+    "recording_group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+    "license": "CC BY 4.0",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/PILOTELEVEN_10",
+    "source_url": "https://archive.org/download/PILOTELEVEN_10/03_belorukov-kostyrko-criss-cross.flac",
+    "source_item_id": "PILOTELEVEN_10",
+    "source_file": "03_belorukov-kostyrko-criss-cross.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 34275457,
+    "source_duration_s": 384.0,
+    "reference_sha256": "788de76c0b4e6794b19972788e0a41752388b3b009ccf4979c51215dafbace20",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 384.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "161dd4fa269a9a00a68657873e97d9d603cb9a756458c95b810db127a873da9a",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "08ff8f1e71fc5d084a5007c00e04adf2cccfc03005672ba7ceeb008caea4c7f3",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "143446",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "5f7b9086426f647cdbb195c4f6131f39247af3aafca0b334e5704434f44ad78b",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "174660"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_woodenpeople__h-sciurid-Lenses",
+    "title": "h-sciurid-Lenses",
+    "item_title": "Wooden People",
+    "album_title": "Wooden People",
+    "creator": "Sciurid",
+    "recording_group": "Sciurid",
+    "license": "CC BY 4.0",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/woodenpeople",
+    "source_url": "https://archive.org/download/woodenpeople/h-sciurid-Lenses.flac",
+    "source_item_id": "woodenpeople",
+    "source_file": "h-sciurid-Lenses.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 14831413,
+    "source_duration_s": 224.0,
+    "reference_sha256": "34b6a931b0ff077ed0c29b9143c6fe33f2fbe372af99baaf8c80fe80cb17ae52",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 224.0,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "38041ad79c0a1392a8ece8be9728fb5b38765d608f050623b7df722d21594afe",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "6b4b892cd09bba40674aa64d43a2a9cdf5c2f3b091042d518ccd2fa607a5c323",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128021",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "2ed34613af923eca5a7d3bb71657e40a6bb4598874cbc1cf40a4d68acded4233",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "142254"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+    "title": "01 Opportunity",
+    "item_title": "(UT 7) Gang Stalker - Opportunity Knocks",
+    "album_title": "(UT 7) Gang Stalker - Opportunity Knocks",
+    "creator": "Gang Stalker",
+    "recording_group": "Gang Stalker",
+    "license": "CC BY 4.0",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/UT7_Opportunity_Knocks",
+    "source_url": "https://archive.org/download/UT7_Opportunity_Knocks/01%20Opportunity.flac",
+    "source_item_id": "UT7_Opportunity_Knocks",
+    "source_file": "01 Opportunity.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 85355431,
+    "source_duration_s": 650.45,
+    "reference_sha256": "87ce75151e988006ef61fa2eff2452465a1ad52a74611a7027b6d95a66699cd7",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 650.44678,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "0c1b2430ec4fd3b0828abea9186b04a837262dd25d9ac4339d0ef6e0423dcc22",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "e0c1d159f84900cb5834427e39f5f4f7b05070eb93dee37d01434f8d0a03926b",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "130299",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "a5a722b6e7d6d45ec860933cf6429eddfeb46e530362c0935800cb9c061952af",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "114307"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_Meho-Siberiacz019__Irkutsk",
+    "title": "Irkutsk",
+    "item_title": "Meho - Siberia : [cz019]",
+    "album_title": "Meho - Siberia : [cz019]",
+    "creator": "Meho",
+    "recording_group": "Meho",
+    "license": "CC BY 4.0",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/Meho-Siberiacz019",
+    "source_url": "https://archive.org/download/Meho-Siberiacz019/Irkutsk.flac",
+    "source_item_id": "Meho-Siberiacz019",
+    "source_file": "Irkutsk.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 18968851,
+    "source_duration_s": 252.19,
+    "reference_sha256": "20a5356feb7709d01bb563ea0a13a75b6e50c27b9de24af551c6655b3a0518ab",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 252.187506,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "3675b8c39d4037384d95328e59c61b795a9fe3d426bcaca29bfad6745a98a944",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "2fb086b3170c32762ad9bf04146ab8afb8c162150ab6e4900256cdadf61f5e78",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128073",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "156914c87a60894dbe9362dc1613243b1aea59123de4ea7120d4e59dc8fa5700",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "151471"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+    "title": "TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+    "item_title": "Spengg - it is meant to mean nothing [TPZ08]",
+    "album_title": "Spengg - it is meant to mean nothing [TPZ08]",
+    "creator": "Spengg",
+    "recording_group": "Spengg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/TPZ08",
+    "source_url": "https://archive.org/download/TPZ08/TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious.flac",
+    "source_item_id": "TPZ08",
+    "source_file": "TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 5945263,
+    "source_duration_s": 76.33,
+    "reference_sha256": "d507381ee3d32096bdb704f322bbc0916dd46cf0e95078dcff9308d467f1c8ef",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 76.327324,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "816c08f037823ad85236a6c1d3b7f69cd809b88583471fae80bed3b5f9387ea7",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "a8f62ce84cb68768c23b9697e1e90d02d878a2c2c8e7dcfc6f11dd2d29a94cb8",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "129068",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "40a881630dfaa384a96f9c43deaf2fe79982a8683ef05dc868d4a11f91f674f7",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "128267"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+    "title": "[monokrak214] FloatingMind_Acid_Swimm",
+    "item_title": "[monoKraK214] Floating Mind \"Hidden Passion\"",
+    "album_title": "[monoKraK214] Floating Mind \"Hidden Passion\"",
+    "creator": "Floating Mind",
+    "recording_group": "Floating Mind",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/Monokrak214FloatingMind_Hidden_Passion",
+    "source_url": "https://archive.org/download/Monokrak214FloatingMind_Hidden_Passion/%5Bmonokrak214%5D%20FloatingMind_Acid_Swimm.flac",
+    "source_item_id": "Monokrak214FloatingMind_Hidden_Passion",
+    "source_file": "[monokrak214] FloatingMind_Acid_Swimm.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 27408212,
+    "source_duration_s": 380.89,
+    "reference_sha256": "ae6b50dfa8233bc44e5dc1e0571da1de26d96b1d6b4ae46d5262de2cc311376d",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 380.887823,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "2d3fd143a48ded2bf7cdb2912b2c66dba31d0d012ed55fa1d022ba83380bc69b",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "fdd1e937f71e409648ea3ddc2f70335b42d4060cc5289aff2ac047a2da26c1ee",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128351",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "c7d22e3d346f60e1a036c4bee34647d67f656a15e56edb918cfba6d771505e2a",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "146070"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_PILOTELEVEN_012__3_workhaus",
+    "title": "3_workhaus",
+    "item_title": "Robin Rochdale - Candygram",
+    "album_title": "Robin Rochdale - Candygram",
+    "creator": "Robin Rochdale",
+    "recording_group": "Robin Rochdale",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/PILOTELEVEN_012",
+    "source_url": "https://archive.org/download/PILOTELEVEN_012/3_workhaus.flac",
+    "source_item_id": "PILOTELEVEN_012",
+    "source_file": "3_workhaus.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 6358509,
+    "source_duration_s": 112.48,
+    "reference_sha256": "0021cb93aa5af81050d694336b5693584b9256b4fb265b8a199c1108309d7280",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 112.481814,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "89b2f8b3a3172aeaf55c66467ab6d4e936ed14c254b9e6bf2aec28781bbb598a",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "0bcc1ec343a435cad619a676256442841b1d486a766a9c3fd8e1681f07c8331b",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "119410",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "a1a4894c850576b6c7b8bc0d3ed82b7cdd3f2ed67cb7905d5e3235e17492779a",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "90103"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+    "title": "3-hoffnungsschimmer",
+    "item_title": "DR - Sehnsucht",
+    "album_title": "DR - Sehnsucht",
+    "creator": "DR",
+    "recording_group": "DR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/PILOTELEVEN_013",
+    "source_url": "https://archive.org/download/PILOTELEVEN_013/3-hoffnungsschimmer.flac",
+    "source_item_id": "PILOTELEVEN_013",
+    "source_file": "3-hoffnungsschimmer.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 12932724,
+    "source_duration_s": 215.43,
+    "reference_sha256": "ba5b9efc37845017711ae7f99e80acd7e66ccb89606ee799abf2b47f3bc3b2ee",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 215.428345,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "d8c488030edcb9bbfc1f92d0646fc578e6ef57af7e9f35c2dd4aa29ec97cb41e",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "adfa73f35e9c2cda439d09c7578f0ee2f8b6d192bf40a0a54eb6c58334960d0f",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "126683",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "6354df8acba93a0c66b7fb1a3e6784a78c044f325ae056744aa017d345ebf001",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "117553"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_PILOTELEVEN_015__01_fortitude_a1",
+    "title": "01_fortitude_a1",
+    "item_title": "Jared Sagar - Fortitude",
+    "album_title": "Jared Sagar - Fortitude",
+    "creator": "Jared Sagar",
+    "recording_group": "Jared Sagar",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/PILOTELEVEN_015",
+    "source_url": "https://archive.org/download/PILOTELEVEN_015/01_fortitude_a1.flac",
+    "source_item_id": "PILOTELEVEN_015",
+    "source_file": "01_fortitude_a1.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 65756208,
+    "source_duration_s": 910.82,
+    "reference_sha256": "403d23f4e7677470fc1be5e682ac2dc157827bd123799f7afb3b890434b9e88d",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 910.819093,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "4f65eab6f4b7b0b0c9167835a29ef313243a16e1f1736d107ff21eb03ea4f1aa",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "de8477fca17d0e2fb98440addb334112761e621f8259eed9a9b3da2dad6e223c",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "127993",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "767354e625debefa32f2fdbef85e88a39b1792e4a7857a358ae3299030c29842",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "129071"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+    "title": "[monokrak218] Exthausiva_Abjoy_a",
+    "item_title": "[monoKraK218] Exthausiva \"Abjoy 2108 EP\" ",
+    "album_title": "[monoKraK218] Exthausiva \"Abjoy 2108 EP\" ",
+    "creator": "Exthausiva",
+    "recording_group": "Exthausiva",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/Monokrak218Exthausiva_Abjoy2108_EP",
+    "source_url": "https://archive.org/download/Monokrak218Exthausiva_Abjoy2108_EP/%5Bmonokrak218%5D%20Exthausiva_Abjoy_a.flac",
+    "source_item_id": "Monokrak218Exthausiva_Abjoy2108_EP",
+    "source_file": "[monokrak218] Exthausiva_Abjoy_a.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 35078260,
+    "source_duration_s": 424.0,
+    "reference_sha256": "ad01921ea228d575c4e3140129580d874fe607881b877424cc57c8179d9428bd",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 424.000045,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "39b58edefab6b3f0ee6f74c9d171c81b1cdb291713fb17b8351cae77ec6dbd40",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "6080b0a18c5878da879f80fdc79a90c2d5a84d0568972c602c339485418e5316",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128255",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "b514112c1dd242d1c38e4abc936933bc069436b2c37de017219255f83027cf4c",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "122710"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+    "title": "TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+    "item_title": "Spengg - it is meant to mean nothing [TPZ08]",
+    "album_title": "Spengg - it is meant to mean nothing [TPZ08]",
+    "creator": "Spengg",
+    "recording_group": "Spengg",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/TPZ08",
+    "source_url": "https://archive.org/download/TPZ08/TPZ08_09_-_Spengg_-_IIMTMN_-_fui.flac",
+    "source_item_id": "TPZ08",
+    "source_file": "TPZ08_09_-_Spengg_-_IIMTMN_-_fui.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 6491400,
+    "source_duration_s": 91.96,
+    "reference_sha256": "f8d42b043b892ed3e3430120a23bfda4b3b0dd8d78973e2333f3fcf2ab534b84",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 91.963719,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "eda51aac18b39088663e7f930ccfb9346542a3c4fae4234f27204ac136bf09a6",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "2b2c39a59535508e6a907e42a4e6f71de7b394630359e3f5437ece7b7ef3d363",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128392",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "37313c6328793155e287cc3a672884a867d4414a18f7c3fefc5c910e24ada7a0",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "134828"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+    "title": "03. …Me if You Love Me",
+    "item_title": "[SR040] Chainsaw Penetration - Anthropocene (2018)",
+    "album_title": "[SR040] Chainsaw Penetration - Anthropocene (2018)",
+    "creator": "Chainsaw Penetration",
+    "recording_group": "Chainsaw Penetration",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/SPUTNIKRECORDS040",
+    "source_url": "https://archive.org/download/SPUTNIKRECORDS040/03.%20%E2%80%A6Me%20if%20You%20Love%20Me.flac",
+    "source_item_id": "SPUTNIKRECORDS040",
+    "source_file": "03. …Me if You Love Me.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 8260645,
+    "source_duration_s": 119.15,
+    "reference_sha256": "c2024a9368d4f2c596ab3b18f9afbe4a5d0c2f12be683829b0f811434bbf3459",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 119.151837,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "ee962fbb89775a384e2d7def6cbf5c4e45fc9f97f13b15746fcc92f9b993999e",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "237473372eb9f48fee7f99d0dadd95bc21de4a794d04bb9a099639995a23abe2",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128046",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "55bb9c7737dc75693d9b9adbb275e86e224ab794bccabee8d4bc44685274fce8",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "90777"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr076__hr076_01_despegue",
+    "title": "hr076_01_despegue",
+    "item_title": "David Paredes / Javier Piñango - tRAVEL",
+    "album_title": "David Paredes / Javier Piñango - tRAVEL",
+    "creator": "David Paredes / Javier Piñango",
+    "recording_group": "Javier Piñango",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr076",
+    "source_url": "https://archive.org/download/hr076/hr076_01_despegue.flac",
+    "source_item_id": "hr076",
+    "source_file": "hr076_01_despegue.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 10349288,
+    "source_duration_s": 168.43,
+    "reference_sha256": "81fb65fc3225e6e36a07426762e98ae7dd8562759d18f4ce7ce5bb74751f56dd",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 168.429932,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "cfbc80427a2287467b86c3cb5ded4ab47fb4a211075b223aa0e502fc2ecd035d",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "afc8f97bac2152604c9683db6630601dafc4844ad3ee5c9cb2ab4dfdf39696e1",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "140095",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "28d86205d321e5ea9c7b7041aeb8c9b66d8622ea740b25a2dc6e352b674eb61b",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "136084"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_woodenpeople__g-sciurid-Activities",
+    "title": "g-sciurid-Activities",
+    "item_title": "Wooden People",
+    "album_title": "Wooden People",
+    "creator": "Sciurid",
+    "recording_group": "Sciurid",
+    "license": "CC BY 4.0",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/woodenpeople",
+    "source_url": "https://archive.org/download/woodenpeople/g-sciurid-Activities.flac",
+    "source_item_id": "woodenpeople",
+    "source_file": "g-sciurid-Activities.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 15213504,
+    "source_duration_s": 223.58,
+    "reference_sha256": "8f5d5c7e2ecd496e4af10b2f942693829e222965c30ec8aa47e379c7b1979c6b",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 223.580635,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "fd0b67c5b0e4b148753bcccfaa78ca569c5645f52dc314996c4d1bc55a21752c",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "e6742292f57902da10fe2cabb31104ca0f1a83caf0bb39a154fc7e7559226d46",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "127768",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "a8d6b6a20c8072fa0affcc94c8493a4a3526b746f9b19f345869594f0a484ed5",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "128178"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+    "title": "hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+    "item_title": "Antoni Robert - Train Pieces (Final Mix)",
+    "album_title": "Antoni Robert - Train Pieces (Final Mix)",
+    "creator": "Antoni Robert",
+    "recording_group": "Antoni Robert",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr089",
+    "source_url": "https://archive.org/download/hr089/hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece.flac",
+    "source_item_id": "hr089",
+    "source_file": "hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 15991525,
+    "source_duration_s": 163.76,
+    "reference_sha256": "54db4122d066f0394dcae31b208f2f16722fca6d4bac964a996abea0b16e2227",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 163.76068,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "f8bfe2a0f71e5cf92d1be46de23147981238a6d29df772c8c281795abfe5748b",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "0f3f7b805af430304c7a24f953ad93e975cb9db663c0b6a0fd53ea997309099e",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128268",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "453e0a3e20d200b8b215d836b4eef476ee5ec36b03f2207628e2c82b2efd6ff8",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "121440"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+    "title": "4-bauchgefuhl",
+    "item_title": "DR - Sehnsucht",
+    "album_title": "DR - Sehnsucht",
+    "creator": "DR",
+    "recording_group": "DR",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/PILOTELEVEN_013",
+    "source_url": "https://archive.org/download/PILOTELEVEN_013/4-bauchgefuhl.flac",
+    "source_item_id": "PILOTELEVEN_013",
+    "source_file": "4-bauchgefuhl.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 16387621,
+    "source_duration_s": 284.19,
+    "reference_sha256": "f654b998f8f1095122ad2f94415f5d6beb79634aebd6e3a681c947d00edfa831",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 284.193515,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "22379270b8b945e45535880a52f8aa0a468b632c699d1aab8fd00b1c90ab929c",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "09d40d745256be70a5134f2ac287c35af8a2634d939154936947ad23d997ad5d",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128979",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "5db817024ffe7a6202a8c63561284eb02a6d0121889fddf812d2909a552ce393",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "119485"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_Meho-Siberiacz019__Novosibirsk",
+    "title": "Novosibirsk",
+    "item_title": "Meho - Siberia : [cz019]",
+    "album_title": "Meho - Siberia : [cz019]",
+    "creator": "Meho",
+    "recording_group": "Meho",
+    "license": "CC BY 4.0",
+    "license_url": "http://creativecommons.org/licenses/by/4.0/",
+    "page_url": "https://archive.org/details/Meho-Siberiacz019",
+    "source_url": "https://archive.org/download/Meho-Siberiacz019/Novosibirsk.flac",
+    "source_item_id": "Meho-Siberiacz019",
+    "source_file": "Novosibirsk.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 19772129,
+    "source_duration_s": 289.69,
+    "reference_sha256": "766bc919c78b176a8dcccfeca79f9d52507867616a4bd994299e3cca1f8eec77",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 289.687506,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "83620d4060e19392f852cccecde2d3f57acbea3bee1ea6744060c1c03feeeb15",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "fd2364a8f928dac7f3728ddb911bae0af0b80cd467077ae0a84a8c2509709779",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "127918",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "3c0e632083a440158e50275454a8521565efed312bce92960e1a2ca231bd4dfe",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "152423"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr083__hr083_nemosia_06_ricercada",
+    "title": "hr083_nemosia_06_ricercada",
+    "item_title": "PABLO MARTÍN COBLE / VÍCTOR SEQUÍ - NEMOSÍA",
+    "album_title": "PABLO MARTÍN COBLE / VÍCTOR SEQUÍ - NEMOSÍA",
+    "creator": "Pablo Martín Coble - Víctor Sequí",
+    "recording_group": "Pablo Martín Coble - Víctor Sequí",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr083",
+    "source_url": "https://archive.org/download/hr083/hr083_nemosia_06_ricercada.flac",
+    "source_item_id": "hr083",
+    "source_file": "hr083_nemosia_06_ricercada.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 27898380,
+    "source_duration_s": 304.12,
+    "reference_sha256": "13dc76366eb60b665ea5ebe53df1ea4519ba13550c36ca8d69978a14877bd866",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 304.117755,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "15e1457e824e26805f311d4fa14811cbdb63ec364807db6e9d5bc20c2cdfb506",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "f863f4cb0777dd15e004f6a148e71ba963dbcfbff9df407781516e37e2875a71",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "129157",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "2c162fe529e1dbbe4c74f36b9b5fcd32a847cdcc5905a31a2efde27ed71a2aae",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "171225"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+    "title": "4_halifax_epiphany",
+    "item_title": "Robin Rochdale - Candygram",
+    "album_title": "Robin Rochdale - Candygram",
+    "creator": "Robin Rochdale",
+    "recording_group": "Robin Rochdale",
+    "license": "CC BY-SA 4.0",
+    "license_url": "http://creativecommons.org/licenses/by-sa/4.0/",
+    "page_url": "https://archive.org/details/PILOTELEVEN_012",
+    "source_url": "https://archive.org/download/PILOTELEVEN_012/4_halifax_epiphany.flac",
+    "source_item_id": "PILOTELEVEN_012",
+    "source_file": "4_halifax_epiphany.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 27985049,
+    "source_duration_s": 397.27,
+    "reference_sha256": "4ceaf4f49b59c73848a41bbf62c828855d5eb71dfb265a8294166c0a08eec71a",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 397.271655,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "2cea56257761d2a113240259aec470c447cedf5a0cc243195cdea987b0d777bf",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "141d2d582f966504f296ea44f592e379bbf0b51ffad514b5fe6384e645bd79e1",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "122645",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "aef7b819cc43fd559b0bbecebf10d24eaeabc746c4c0e7285bb41db83212e863",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "139455"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   },
+   {
+    "id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+    "title": "hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+    "item_title": "nadia spier vs. nad spiro - eXtensions of you (vol. 1)",
+    "album_title": "nadia spier vs. nad spiro - eXtensions of you (vol. 1)",
+    "creator": "nadia spier vs. nad spiro",
+    "recording_group": "nadia spier vs. nad spiro",
+    "license": "CC0 1.0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "page_url": "https://archive.org/details/hr084",
+    "source_url": "https://archive.org/download/hr084/hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX.flac",
+    "source_item_id": "hr084",
+    "source_file": "hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX.flac",
+    "source_format": "Flac",
+    "source_size_bytes": 36104168,
+    "source_duration_s": 321.97,
+    "reference_sha256": "8b3e5c1e48fac6cf519e6cc180de1cab72aa7bb5fe4648663a4e9203e9234fc3",
+    "reference_format": "flac",
+    "reference_codec": "flac",
+    "duration_s": 321.969116,
+    "sample_rate": 44100,
+    "channels": 2,
+    "first_20s_reference_sha256": "637049098b070503b5ada162e34baf9f3403da88800e3fd5eeef1e9574e07655",
+    "stratum": "U_direct",
+    "prep_command": "ffmpeg -y -v error -i <reference> -t 20 -ar 48000 -ac 2 -c:a pcm_f32le ref20.wav",
+    "copies": {
+     "aac": {
+      "file": "aac_ff_128.m4a",
+      "format": "m4a",
+      "codec": "aac",
+      "bitrate_nominal": "128k",
+      "sample_rate_hz": 44100,
+      "channels": 2,
+      "sha256": "086c2db00641796e687b55de7902cd7d841ccf3c1511f9a3db95c48c583c9cf8",
+      "probe": {
+       "format": {},
+       "streams": [
+        {
+         "codec_name": "aac",
+         "codec_long_name": "AAC (Advanced Audio Coding)",
+         "profile": "LC",
+         "sample_rate": "44100",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.000000",
+         "bit_rate": "128035",
+         "nb_frames": "863"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a aac -b:a 128k -ar 44100 aac_ff_128.m4a",
+      "source": "direct_ffmpeg"
+     },
+     "opus": {
+      "file": "opus_128.opus",
+      "format": "opus",
+      "codec": "opus",
+      "bitrate_nominal": "128k VBR",
+      "sample_rate_hz": 48000,
+      "channels": 2,
+      "sha256": "646b4727b8c29d2980d38c7f760807b469291f4550fee258b23c1ce2a2660223",
+      "probe": {
+       "format": {
+        "format_name": "ogg",
+        "duration": "20.006500",
+        "bit_rate": "97543"
+       },
+       "streams": [
+        {
+         "codec_name": "opus",
+         "codec_long_name": "Opus (Opus Interactive Audio Codec)",
+         "sample_rate": "48000",
+         "channels": 2,
+         "channel_layout": "stereo",
+         "duration": "20.006500"
+        }
+       ]
+      },
+      "encode_command": "ffmpeg -y -v error -i ref20.wav -c:a libopus -b:a 128k -vbr on -application audio opus_128.opus",
+      "source": "direct_ffmpeg"
+     }
+    }
+   }
+  ],
+  "U_platform": []
+ }
+}
