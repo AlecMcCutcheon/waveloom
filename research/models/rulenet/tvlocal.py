@@ -1483,8 +1483,8 @@ def run_eval_test(args):
         b11_lsd = min(methods[x]['lsd'] for x in ('B0_frozen_rule', 'B1_raw_aac', 'B2_raw_opus', 'B3_waveform_average'))
         methods['B11_best_single_oracle'] = {'snr': float(b11_snr), 'lsd': float(b11_lsd),
                                               'diagnostic_only': True}
-        # features on aligned copies (project inference)
-        grid = grid_cell_features(td.aac, td.opus, aacp, opusp, offset_s=0.0)
+        # features on raw decoded copies (same as training); fusion/metrics use aligned copies
+        grid = grid_cell_features(aac, opus, aacp, opusp, offset_s=0.0)
         if grid.shape[0] != K:
             # align K to evaluation frames by repeating last block if needed
             if grid.shape[0] < K:

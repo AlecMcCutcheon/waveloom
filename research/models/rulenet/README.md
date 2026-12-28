@@ -98,6 +98,9 @@ Controlled data is read from `experiments/validation/dataset/musdb_cc30/`. Real 
 - `research/experiments/rulenet-large.md`, `rulenet-large-results.json`: larger-data report, alternative model results, real-song diagnostics, the 750-example follow-up, the RuleNetMulti follow-up, the 259-track netlabel follow-up, the wider-network capacity check and the corrected predeclared shrink/augmentation test.
 - `research/experiments/rulenet-predeclared-20261227.md`: locked protocol for the group-clean split, three arms and validation-only shrink selection.
 - `research/experiments/codec-damage-map.md`, `codec-damage-map-results.json`: exploratory reference-free codec-damage map diagnostic on the 50 open clips (scripts were local-only; summary and per-track metrics only, no audio, residuals or weights).
-- `research/experiments/rulenet-timevarying-predeclared-20261228.md`: locked protocol for the next bounded time-varying candidate (TVLocal), including untouched test-set requirements, success rule, failure margin, baselines and controls; no training started.
+- `research/experiments/rulenet-timevarying-predeclared-20261228.md`: locked protocol for the bounded time-varying candidate (TVLocal), including untouched test-set requirements, success rule, failure margin, baselines and controls.
+- `research/experiments/rulenet-timevarying.md`, `rulenet-timevarying-results.json`: TVLocal-38 predeclared validation and locked U_direct test results (validation gate passed; test met mean/CI/both-win thresholds but failed one group tone failure-margin limit at +0.01088 dB vs +0.010 dB; not promoted; U_platform unavailable).
+- `research/models/rulenet/tvlocal.py`: TVLocal-38 feature builder, model, controls, validation gate and locked test evaluator.
+- `research/open/timevarying-test-manifest.json`: locked 30-track/20-group U_direct test manifest with hashes, probes, licenses and audit (U_platform empty).
 - `research/open/musopen-training-manifest.json`: local training-data provenance (no audio).
 - `research/open/netlabels-extra-manifest.json`: metadata and hashes for 144 open-license netlabel training tracks (audio local-only).
