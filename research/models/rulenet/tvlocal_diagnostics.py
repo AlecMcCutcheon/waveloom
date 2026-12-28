@@ -7,6 +7,11 @@ No locked test audio is read or scored. No diagnostic arm is trained by the
 of tracked output except the results/report/checks JSON.
 """
 import os, sys, json, math, time, random, argparse, subprocess, traceback
+# Keep the parent single-threaded until after fork: OpenMP/BLAS pools created
+# before fork can deadlock child workers. Workers set their own torch threads.
+for _env in ('OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'OPENBLAS_NUM_THREADS',
+             'NUMEXPR_NUM_THREADS', 'VECLIB_MAXIMUM_THREADS'):
+    os.environ[_env] = '1'
 from concurrent.futures import ThreadPoolExecutor
 import numpy as np
 import torch
