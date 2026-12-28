@@ -25,7 +25,7 @@ NAV = [
     ("spectrograms.html", "Spectrograms"),
     ("data.html", "Data"),
     ("audio.html", "Audio"),
-    ("reviews.html", "Reviews"),
+    ("reviews.html", "Agent reviews"),
     ("open-questions.html", "Open questions"),
 ]
 
@@ -137,7 +137,7 @@ def table(headers, rows, cls="", caption=None, numeric_from=1) -> str:
 def fix_link(href: str) -> str:
     if not href:
         return "#"
-    if href.endswith(".html") or href.startswith("#") or href.startswith("http://") or href.startswith("https://"):
+    if href.endswith(".html") or ".html#" in href or href.startswith("#") or href.startswith("http://") or href.startswith("https://"):
         return href
     if href.startswith("../"):
         return GH + href[3:]
@@ -345,7 +345,7 @@ def layout(page: str, title: str, description: str, body: str) -> str:
           <li><a href="spectrograms.html">Spectrogram gallery</a></li>
           <li><a href="data.html">Data and definitions</a></li>
           <li><a href="audio.html">Synthetic audio only</a></li>
-          <li><a href="reviews.html">Reviewer reports</a></li>
+          <li><a href="reviews.html">Agent reviews</a></li>
           <li><a href="open-questions.html">Limits and retests</a></li>
         </ul>
       </div>
@@ -737,7 +737,7 @@ audio-reconstruct blend --config presets/rule-v1.json song.fmt140.m4a song.fmt25
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow violet">What we learned</p>
-      <h2 id="learned">Six findings, including the failures</h2>
+      <h2 id="learned">Findings, including the failures</h2>
     </div>
     <div class="grid grid-2">{findings}</div>
   </div>
@@ -751,11 +751,11 @@ audio-reconstruct blend --config presets/rule-v1.json song.fmt140.m4a song.fmt25
     </div>
     <div class="grid grid-3">
       <a class="card card-link" href="paper.html"><h3>Research paper</h3><p class="muted">The full narrative: datasets, methods, progression of findings, tables, threats to validity and open questions.</p></a>
-      <a class="card card-link" href="experiments.html"><h3>Experiments and timeline</h3><p class="muted">Every stage with question, change and result. Deep dives on the low-band sweep and its failed held-out test, band heatmaps, UnCodec, refblend, null tests and ViSQOL.</p></a>
-      <a class="card card-link" href="spectrograms.html"><h3>Spectrogram gallery</h3><p class="muted">Reference, raw AAC, raw Opus and rule blend images for each song. Same scale and color map. Images only; no real-song audio.</p></a>
+      <a class="card card-link" href="experiments.html"><h3>Experiments and timeline</h3><p class="muted">Every stage with question, change and result, from the low-band sweep to RuleNet, TVLocal-38, codec-damage maps and residual diagnostics.</p></a>
+      <a class="card card-link" href="spectrograms.html"><h3>Spectrogram gallery</h3><p class="muted">Reference, raw AAC, raw Opus and rule blend images plus gain-matched residual panels for each song. Same scale and color map. Images only; no real-song audio.</p></a>
       <a class="card card-link" href="data.html"><h3>Data and definitions</h3><p class="muted">Sanitized JSON downloads, metric definitions, codec matrices and every per-song table. No raw audio paths.</p></a>
       <a class="card card-link" href="audio.html"><h3>Cleared audio only</h3><p class="muted">Listen to the 12 s synthetic reference, four lossy copies and two blends. CC0. Real songs are never playable here.</p></a>
-      <a class="card card-link" href="reviews.html"><h3>Reviews and open questions</h3><p class="muted">Seven reviewer reports with fixes, unresolved issues, limits and planned retests.</p></a>
+      <a class="card card-link" href="reviews.html"><h3>Agent reviews and open questions</h3><p class="muted">Eight agent review passes with fixes, unresolved issues, limits and planned retests.</p></a>
     </div>
   </div>
 </section>
@@ -780,9 +780,9 @@ def build_paper():
   <div class="wrap">
     <p class="eyebrow">Research paper · public snapshot</p>
     <h1>{esc(paper_title)}</h1>
-    <p class="lead">A reference-free algorithm that blends lossy copies, tested on six real songs, 30 controlled tracks and {s["open_set"]["n_tracks"]} open-license tracks. The frozen rule wins on tone error in the tested songs; neural restoration did not; the raw-AAC low-band lead failed held-out and open-license tests.</p>
+    <p class="lead">A reference-free algorithm that blends lossy copies, tested on six real songs, 30 controlled tracks and {s["open_set"]["n_tracks"]} open-license tracks. The frozen rule stays in production; UnCodec, RuleNet, TVLocal-38 and the raw-AAC low-band lead did not beat it on real songs. Residual, stereo and extra-metric studies are exploratory.</p>
     <div class="paper-meta">
-      <span>Alec McCutcheon</span><span>Updated 2026-12-26</span>
+      <span>Alec McCutcheon</span><span>Updated 2026-12-28</span>
       <span>Base: snapshot <code>ff93fec</code> + review PRs #1–#8 + CLI split</span>
       <span><a href="{GH}research/paper.md">Markdown source</a></span>
       <span><a href="{GH}research/codec-literature.md">Codec literature</a></span>
@@ -1275,7 +1275,34 @@ def build_experiments():
       <span class="label">Post-test code audit</span>
       <p>A block-count bug in the locked test loop truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block for later frames. The locked protocol forbids a re-run after seeing test results, so the recorded numbers stand; the candidate already failed the automatic failure margin. The loop is fixed for future runs. B0–B4, B7–B11, the oracles and constant-time baselines are unaffected; candidate and C1–C6 are affected.</p>
     </div>
-    <p class="table-note">Follow-up: <a href="{GH}research/reviews/tvlocal-review.md">R7 review</a> · <a href="{GH}research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">predeclared diagnostics protocol</a> (feature ablation, block duration, weight smoothness; validation-only, not run yet).</p>
+    <p class="table-note">Follow-up: <a href="{GH}research/reviews/tvlocal-review.md">R7 agent review</a> · <a href="{GH}research/reviews/research-direction-review.md">R8 research-direction review</a> · <a href="{GH}research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">predeclared diagnostics protocol</a> (feature ablation, block duration, weight smoothness; validation-only, not run yet).</p>
+  </div>
+</section>
+"""
+
+    diagnostics_section = f"""
+<section class="section" id="diagnostics" aria-labelledby="diagnostics-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow teal">Exploratory diagnostics · 2026-12-28</p>
+      <h2 id="diagnostics-h">Residuals, stereo, extra metrics and an external codec-damage check</h2>
+      <p>Four exploratory studies ask why blending helps and where it fails. None is a listening test and none promotes a model; production stays on <code>rule-v1</code>.</p>
+    </div>
+    <div class="grid grid-2">
+      <article class="card"><h3>Residual correlation (H2-H4)</h3>
+        <p>On 50 open clips the complex AAC-Opus residual correlation is +0.0229 overall (CI +0.0151 to +0.0347) and +0.0417 per band (CI +0.0379 to +0.0474), positive in every non-empty band. It is lowest below 500 Hz (+0.015), higher above 4 kHz (+0.085) and +0.377 in 16-20 kHz, the reverse of H3 as stated. The equal-power bound is +2.90 dB; the constrained scalar optimum is +1.88 dB [1.58, 2.09]. Transient-minus-steady correlation is -0.0016 (CI -0.0073 to +0.0033, includes zero). Six real songs give a descriptive mean of +0.229, driven by two songs. Reference-informed diagnostic only.</p>
+        <p class="small"><a href="{GH}research/experiments/residual-correlation.md">Report</a> · <a href="{GH}research/experiments/residual-correlation-results.json">Results JSON</a></p></article>
+      <article class="card"><h3>Mid/Side fusion (H5)</h3>
+        <p>Applying the same frozen rule independently to Mid and Side channels does not beat Left/Right. Real songs (n=6): delta SNR -0.057 dB, delta EW-LSD -0.0060 dB, 0/6 both-metric wins. Open clips (n=50, 29 groups): delta SNR -0.084 dB (group CI -0.155 to -0.044), delta EW-LSD -0.0074 dB (CI -0.0115 to -0.0047), 13/50 both, 48/50 tone wins. Simple M/S is not supported; the L/R baseline reproduced tracked metrics to 1e-6 dB.</p>
+        <p class="small"><a href="{GH}research/experiments/midside-blend.md">Report</a> · <a href="{GH}research/experiments/midside-blend-results.json">Results JSON</a></p></article>
+      <article class="card"><h3>Extra objective metrics</h3>
+        <p>SI-SDR agrees with SNR. Rule gains are larger on transient frames than steady frames (+1.39 vs +0.95 dB on real songs versus raw AAC; +1.88 vs +1.24 dB on open clips). Stereo is the weakest dimension: raw Opus has lower L/R correlation and side/mid error on 41/50 open clips. Raw rule output exceeds full scale on 6/6 real songs (worst true peak +2.92 dBFS) and 14/50 open clips; the production 0.98 guard removes clipping with SNR and EW-LSD unchanged. One open clip differs slightly from tracked values (disclosed).</p>
+        <p class="small"><a href="{GH}research/experiments/extra-metrics.md">Report</a> · <a href="{GH}research/experiments/extra-metrics-results.json">Results JSON</a></p></article>
+      <article class="card"><h3>Codec-damage map external check</h3>
+        <p>A fixed ridge map trained on the 50 open clips was scored on the 30 already-open U_direct tracks (20 groups), using the diagnostic STFT-domain metric, not the production time-domain metric. At k=0.5, cap=0.75 it gained +0.4487 dB SNR [0.3069, 0.6136] / -0.0306 dB EW-LSD [-0.0572, -0.0113], 29/30 both; a sign-flipped map won 0/30 both and the zero control equals B0. The diagnostic B0 is 24.1800 / 0.4346 versus tracked time-domain 24.5569 / 0.3569. These tracks were already open from TVLocal, so this is not a clean held-out test.</p>
+        <p class="small"><a href="{GH}research/experiments/codec-damage-external.md">Report</a> · <a href="{GH}research/experiments/codec-damage-external-results.json">Results JSON</a></p></article>
+    </div>
+    <p class="table-note">See <a href="open-questions.html#hypotheses">hypotheses H2-H5</a>, <a href="spectrograms.html">residual spectrogram panels</a> and the <a href="{GH}research/experiments/residual-spectrograms.md">residual spectrogram report</a>. None of these studies is promotion evidence or a listening test.</p>
   </div>
 </section>
 """
@@ -1284,14 +1311,16 @@ def build_experiments():
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Experiments</p>
-    <h1>Twelve stages, including what failed</h1>
-    <p class="lead">From raw copies to the raw-AAC low-band sweep. Each card states the question, what changed and what the numbers showed. Negative and shelved work stays in the record.</p>
+    <h1>The full timeline, including what failed</h1>
+    <p class="lead">From raw copies to RuleNet, TVLocal-38, codec-damage maps and residual diagnostics. Each card states the question, what changed and what the numbers showed. Negative, shelved and exploratory work stays in the record.</p>
     <div class="pill-row">
       <a class="btn btn-ghost" href="#low-band">Low-band sweep</a>
       <a class="btn btn-ghost" href="#bands">Band profiles</a>
       <a class="btn btn-ghost" href="#uncodec">UnCodec</a>
       <a class="btn btn-ghost" href="#refblend">refblend and mix study</a>
-      <a class="btn btn-ghost" href="#validation">Null tests and ViSQOL</a>
+      <a class="btn btn-ghost" href="#rulenet">RuleNet</a>
+      <a class="btn btn-ghost" href="#tvlocal">TVLocal-38</a>
+      <a class="btn btn-ghost" href="#diagnostics">Residual and stereo diagnostics</a>
     </div>
   </div>
 </section>
@@ -1365,6 +1394,7 @@ def build_experiments():
   </div>
 </section>
 {tvlocal_section}
+{diagnostics_section}
 <section class="section" id="bands" aria-labelledby="bands-h">
   <div class="wrap">
     <div class="section-head">
@@ -1505,6 +1535,18 @@ def build_spectrograms():
                 f'alt="{esc(alt)}" width="1244" height="528" loading="lazy" decoding="async">'
                 f'<figcaption><strong>{esc(label)}</strong><span>{esc(cap)}</span></figcaption></figure>'
             )
+        res_title = s["title"]
+        res_figs = "".join(
+            f'<figure class="spec-panel"><img src="assets/spectrograms/{sid}-residual-{slug}.webp" '
+            f'alt="Residual magnitude spectrogram for {esc(res_title)} ({sid}): {esc(label)}, fixed 0 to -100 dBFS scale." '
+            f'width="1244" height="528" loading="lazy" decoding="async">'
+            f'<figcaption><strong>{esc(label)}</strong><span>Gain-matched · fixed 0 to −100 dBFS</span></figcaption></figure>'
+            for slug, label in [
+                ("aac", "Residual: raw AAC − reference"),
+                ("opus", "Residual: raw Opus − reference"),
+                ("rule", "Residual: rule blend − reference"),
+            ]
+        )
         cav = caveats.get(sid)
         cav_html = f'<p class="small" style="color:var(--amber)"><strong>Known caveat:</strong> {esc(cav)}</p>' if cav else ""
         cards.append(f"""
@@ -1515,6 +1557,9 @@ def build_spectrograms():
   </div>
   {cav_html}
   <div class="spec-grid">{''.join(figs)}</div>
+  <h4 class="mt-1">Residual magnitude (copy − reference)</h4>
+  <p class="small muted">Gain-matched residual spectrograms on the same fixed 0 to −100 dBFS scale. Brighter means more remaining error energy. This is magnitude only, not signed error phase; it does not show which copy contributed.</p>
+  <div class="spec-grid">{res_figs}</div>
   {details("What to look for in " + s["title"], "<ul>"
            "<li><strong>Raw AAC (fmt140):</strong> the top of the image ends near its measured cutoff; content above is gone, not just quieter.</li>"
            "<li><strong>Raw Opus (fmt251):</strong> energy continues higher, but the top band is partly rebuilt by the codec, so a filled-in spectrogram does not mean the waveform is exact.</li>"
@@ -1542,7 +1587,7 @@ def build_spectrograms():
   <div class="wrap">
     <p class="eyebrow">Spectrogram gallery · images only</p>
     <h1>Seeing where codecs differ</h1>
-    <p class="lead">Each song shows the lossless reference, the raw AAC copy, the raw Opus copy and the frozen rule blend on the same frequency scale, color map and dynamic range. These are derived images. <strong>Real-song audio is not hosted.</strong></p>
+    <p class="lead">Each song shows the lossless reference, the raw AAC copy, the raw Opus copy and the frozen rule blend on the same frequency scale, color map and dynamic range, plus gain-matched residual magnitude panels (copy minus reference). These are derived images. <strong>Real-song audio is not hosted.</strong></p>
     <div class="callout warn">
       <span class="label">Publication rule</span>
       <p>No <code>&lt;audio&gt;</code> element, download link or clip exists on this page for any real song. Playable audio is limited to the project-generated synthetic sample on <a href="audio.html">the audio page</a>.</p>
@@ -1550,7 +1595,7 @@ def build_spectrograms():
     <div class="spec-legend">
       <span class="spec-scale"><span>Quiet (−100 dBFS)</span><span class="grad" aria-hidden="true"></span><span>Loud (0 dBFS)</span></span>
       <span>Hann window · linear 0–22 kHz · log display scale · 100 dB range · magma colormap</span>
-      <span>48 kHz stereo mixdown · same settings for every panel</span>
+      <span>48 kHz stereo mixdown · same settings for every panel · residual panels: gain-matched copy − reference, fixed 0 to −100 dBFS magnitude</span>
     </div>
   </div>
 </section>
@@ -1567,13 +1612,13 @@ def build_spectrograms():
       <p>The same four views for the cleared synthetic reference. You can listen to these files on <a href="audio.html">the audio page</a> because the project generated them (CC0 1.0).</p>
     </div>
     <div class="spec-grid four">{syn_figs}</div>
-    <p class="table-note">How these images were made: <code>ffmpeg</code> <code>showspectrumpic</code>, plot size 960×400 (1244×528 px output including axes and legend), <code>aresample=48000</code>, <code>color=magma</code>, <code>scale=log</code>, <code>fscale=lin</code>, <code>win_func=hann</code>, <code>start=0</code>, <code>stop=22000</code>, <code>drange=100</code>. Rule-blend WAVs were generated with <code>audio-reconstruct blend --config presets/rule-v1.json</code> and then rendered to images; the audio files were deleted after rendering and never committed.</p>
+    <p class="table-note">How these images were made: <code>ffmpeg</code> <code>showspectrumpic</code>, plot size 960×400 (1244×528 px output including axes and legend), <code>aresample=48000</code>, <code>color=magma</code>, <code>scale=log</code>, <code>fscale=lin</code>, <code>win_func=hann</code>, <code>start=0</code>, <code>stop=22000</code>, <code>drange=100</code>. Rule-blend WAVs were generated with <code>audio-reconstruct blend --config presets/rule-v1.json</code> and then rendered to images; the audio files were deleted after rendering and never committed. Residual panels use the same aligned, gain-matched items minus the reference on a fixed magnitude scale; method and checks: <a href="{GH}research/experiments/residual-spectrograms.md">residual spectrograms report</a>.</p>
   </div>
 </section>
 """
     return layout(
         "spectrograms.html", "Spectrogram gallery",
-        "Spectrograms of six real songs: reference FLAC, raw AAC, raw Opus and the WaveLoom rule blend. Images only; no real-song audio is hosted.",
+        "Spectrograms of six real songs: reference FLAC, raw AAC, raw Opus, the WaveLoom rule blend and gain-matched residual magnitude panels. Images only; no real-song audio is hosted.",
         body,
     )
 
@@ -1592,7 +1637,7 @@ def build_data():
         "bands.json": ("Per-band SNR and EW-LSD means: real songs and controlled 128 kbps codecs", "heatmaps"),
         "codec-profiles.json": ("Controlled codec matrix (19 lossy variants + 10 FLAC anchors) and family profiles", "codec charts and tables"),
         "studies.json": ("UnCodec variants, filtered hybrids, refblend, mix study, ViSQOL, null tests", "studies and validation"),
-        "reviews.json": ("Seven reviewer passes with issue lists and site update status", "reviews page"),
+        "reviews.json": ("Eight agent review passes with issue lists and site update status", "reviews page"),
         "audio-tests.json": ("50 synthetic-sample rows (one 12 s track, 25 sets × 2 methods)", "synthetic sample"),
     }
     data_rows = []
@@ -1931,14 +1976,14 @@ def build_reviews():
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Reviews</p>
-    <h1>Seven reviewers, including the uncomfortable findings</h1>
-    <p class="lead">Independent review passes checked arithmetic, leakage, tuning bias, architecture, publication risk and reproducibility on the public snapshot. Status notes say what changed for this site and what is still open. Nothing is hidden because it is negative.</p>
+    <h1>Eight agent reviews, including the uncomfortable findings</h1>
+    <p class="lead">Eight agent review passes checked arithmetic, leakage, tuning bias, architecture, publication risk, reproducibility, the TVLocal-38 follow-up and the full research direction of the public atlas. <strong>All review passes R1–R8 are agent reviews (AI sub-agents), not human peer review.</strong> Status notes say what changed for this site and what is still open. Nothing is hidden because it is negative.</p>
     <div class="grid grid-3 mt-1">
-      <div class="card metric-card"><span class="kicker">Issues recorded</span><span class="value">{total}</span><span class="unit">across seven reports</span></div>
+      <div class="card metric-card"><span class="kicker">Issues recorded</span><span class="value">{total}</span><span class="unit">across eight agent reports</span></div>
       <div class="card metric-card"><span class="kicker">Addressed for the public site</span><span class="value">{addressed}</span><span class="unit">documented, fixed or clarified</span></div>
-      <div class="card metric-card"><span class="kicker">Open or partly open</span><span class="value">{openish}</span><span class="unit">mostly held-out tests and tooling</span></div>
+      <div class="card metric-card"><span class="kicker">Open or partly open</span><span class="value">{openish}</span><span class="unit">mostly tests, listening and tooling</span></div>
     </div>
-    <p class="small muted mt-1">Statuses were assigned after the public-site fixes. R1/R2/R4/R6/R7 issue lists come from their JSON files; R3 comes from the low-band report; R5 comes from the audio inventory. R7 is the 2026-12-28 follow-up review of TVLocal-38. “Addressed” means the public docs/site handle the issue — it does not mean a held-out experiment has run.</p>
+    <p class="small muted mt-1">Statuses were assigned after the public-site fixes. <strong>All review passes R1–R8 are agent reviews (AI sub-agents), not human peer review.</strong> R1/R2/R4/R6/R7/R8 issue lists come from their JSON files; R3 comes from the low-band report; R5 comes from the audio inventory. R7 is the 2026-12-28 TVLocal-38 follow-up; R8 is the 2026-12-28 research-direction and full-atlas review. “Addressed” means the public docs/site handle the issue — it does not mean a held-out experiment has run.</p>
   </div>
 </section>
 <section class="section-tight">
@@ -1946,14 +1991,14 @@ def build_reviews():
     {''.join(cards)}
     <div class="callout">
       <span class="label">Reports on GitHub</span>
-      <p><a href="{GH}research/reviews/data-integrity.md">R1 data integrity</a> · <a href="{GH}research/reviews/methods-bias.md">R2 methods and bias</a> · <a href="{GH}research/reviews/low-band-experiments.md">R3 low-band experiment</a> · <a href="{GH}research/reviews/architecture.md">R4 architecture</a> · <a href="{GH}research/reviews/publication-audio.md">R5 publication and audio</a> · <a href="{GH}research/reviews/reproducibility.md">R6 reproducibility</a> · <a href="{GH}research/reviews/tvlocal-review.md">R7 TVLocal-38 follow-up</a> · <a href="{GH}research/reviews/site-outline.md">R5 site outline</a>.</p>
+      <p><a href="{GH}research/reviews/data-integrity.md">R1 data integrity</a> · <a href="{GH}research/reviews/methods-bias.md">R2 methods and bias</a> · <a href="{GH}research/reviews/low-band-experiments.md">R3 low-band experiment</a> · <a href="{GH}research/reviews/architecture.md">R4 architecture</a> · <a href="{GH}research/reviews/publication-audio.md">R5 publication and audio</a> · <a href="{GH}research/reviews/reproducibility.md">R6 reproducibility</a> · <a href="{GH}research/reviews/tvlocal-review.md">R7 TVLocal-38 follow-up</a> · <a href="{GH}research/reviews/research-direction-review.md">R8 research direction and full atlas</a> · <a href="{GH}research/reviews/site-outline.md">R5 site outline</a>.</p>
     </div>
   </div>
 </section>
 """
     return layout(
-        "reviews.html", "Reviewer reports",
-        "WaveLoom reviewer reports: data integrity, methods and bias, low-band experiment, architecture, publication/audio, reproducibility and the TVLocal-38 follow-up, with fixes and open issues.",
+        "reviews.html", "Agent reviews",
+        "WaveLoom agent reviews: eight agent review passes (R1-R8) covering data integrity, methods and bias, low-band experiments, architecture, publication/audio, reproducibility, the TVLocal-38 follow-up and the full research direction. Not human peer review.",
         body,
     )
 
@@ -1962,8 +2007,10 @@ def build_open_questions():
     limits = [
         ("Six real songs from one platform", "Every real-song mean is over six songs from one platform and often derived from the same platform master. Do not treat it as a population estimate. Soft limits: one genre mix, one master chain, one source of copies."),
         ("The low-band cutoff failed held-out and open tests", "The six-song sweep picked 1000 Hz (+0.537 dB SNR), tuned on the same six songs. On 30 controlled tracks the predeclared 1000 Hz variant lost on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split −1.01 dB. On 50 independent open-license tracks it also failed: mean ΔSNR was near zero at −0.13 dB (CI −0.97 to +0.97; group CI −1.02 to +1.35), mean ΔEW-LSD was worse at +0.039 dB (CI 0.012 to 0.059; group CI 0.005 to 0.062), and it won both metrics on 6/50 tracks. The frozen rule stays in production."),
-        ("No listening test", "No listener responses exist. ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR and EW-LSD are not audibility scores. A metric gain can be inaudible or unpleasant."),
-        ("Metric scope and headroom (MB-06)", "Rerunnable result files now record SNR ≤20 kHz beside EW-LSD ≤20 kHz, sample peak, 4x true peak and share of samples above 0.99. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS) and rely on the production 0.98 peak guard; SNR/EW-LSD are gain-invariant. Orh carries a reference-glitch flag. Archived model rows cannot be rerun and still lack these fields; SNR ≤20 kHz shares the f32 STFT floor."),
+        ("No listening test", "No listener responses exist. ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR, EW-LSD, SI-SDR and other objective metrics are not audibility scores. A metric gain can be inaudible or unpleasant. R8 recommends a loudness-matched blind study with randomized order and separate bass, transient, vocal and stereo comparisons, including rule vs best single copy."),
+        ("Metric scope and headroom (MB-06)", "Rerunnable result files record SNR ≤20 kHz beside EW-LSD ≤20 kHz, sample peak, 4x true peak and share of samples above 0.99. An extra-metrics study adds SI-SDR, transient vs steady frame SNR and stereo preservation: SI-SDR agrees with SNR, rule gains are larger on transient frames than steady frames, and stereo is the weakest dimension. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS; 6/6 real and 14/50 open clips) and rely on the production 0.98 peak guard, which removes clipping without changing SNR or EW-LSD. Orh carries a reference-glitch flag. Archived model rows cannot be rerun and still lack these fields."),
+        ("Learned weights have a domain gap (RuleNet and TVLocal-38)", "RuleNet variants improved held-out 128k clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 model passed validation and all locked U_direct mean thresholds (+0.9813 dB SNR, group CI +0.598 to +1.398; −0.02757 dB EW-LSD, CI −0.0508 to −0.0124; 24/30 both), but failed the automatic failure margin on one group (Jared Sagar: ΔEW-LSD +0.01088 dB above the +0.010 dB limit). A post-test audit found a block-count bug in the locked test loop; it is fixed in main, the locked test is not re-run, and the corrected loop is not validated on locked data. Shuffled-feature controls retain much of the gain, pre_base is stronger but different, U_platform is empty and the validation-only diagnostics protocol is not run. Production stays on rule-v1."),
+        ("Residual and stereo diagnostics are exploratory", "On 50 open clips the complex AAC–Opus residual correlation is +0.0229 overall and +0.0417 per band, but +0.377 in 16–20 kHz, the reverse of H3 as stated. The H2 equal-power bound is +2.90 dB and the constrained scalar optimum is +1.88 dB. H4 transient-minus-steady correlation includes zero. Simple Mid/Side blending lost to L/R on both metrics on the open set (ΔSNR −0.084 dB, 13/50 both) and on real songs (0/6 both). A codec-damage external check on 30 already-open U_direct tracks is exploratory (STFT-domain diagnostic metric, not clean held-out). These are reference-informed or exploratory diagnostics, not promotion evidence."),
         ("Alignment is sample-level only", "The aligner crops to overlap after integer/FFT lag search. Small clock drift, resampling differences and edits inside a song are not modelled. <code>RJzS9DuzalA</code> has a 2.34 s start offset."),
         ("Reference quality varies", "<code>OrhLn2XjMa8</code> has a FLAC decode error near 71.9 s. One song (<code>zbcwKVOpeKM</code>) was rejected because its reference looked derived from fmt251. Other references are assumed independent but not proven masters."),
         ("Rule gains and family ordering are only partly confirmed outside the 30 tracks", "Rule choices replay with the target track removed from matched-128 family profiles: 150/150 rows match, family order is unchanged in 30/30 folds, and dev-only profiles reproduce 75/75 locked test-track choices. On 50 independent open-license tracks in 29 recording groups (24 initial plus 26 expansion from 22 new groups), fixed profiles still picked MP3+Opus on 50/50, but the rule's mean SNR gain is not confirmed (ΔSNR −1.17 dB, track CI −2.86 to +0.21, group CI −3.40 to +0.37; median +0.44 dB; both-metric wins 30/50). Mean tone error was lower at track level (ΔEW-LSD −0.038 dB, track CI −0.070 to −0.001) but not at group level (group CI −0.078 to +0.005 includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both on 41/50; its tone gain holds at group level (ΔEW-LSD −0.050 dB, group CI −0.081 to −0.014) while its SNR gain is mixed (ΔSNR +0.51 dB, group CI −1.01 to +1.43). The set is skewed (20/50 tracks from three groups; 24/29 groups have one track) and a few tracks where the Opus copy is much weaker than the best copy pull the mean SNR down; external confirmation remains partial."),
@@ -1987,13 +2034,17 @@ def build_open_questions():
         "Plain average beats spectral weighting on SNR in 734/750 controlled pairs; spectral only wins tone error. There is no single metric winner.",
         "Raw AAC below the predeclared 1000 Hz cutoff failed on 30 controlled tracks: ΔSNR −0.95 dB, ΔEW-LSD +0.059 dB, 0/30 both-metric wins (test split −1.01 dB). The six-song gain did not transfer. On 50 open-license tracks it failed on tone error (ΔEW-LSD +0.039 dB, group CI 0.005 to 0.062), while mean SNR was near zero (ΔSNR −0.13 dB, group CI −1.02 to +1.35), 6/50 both wins.",
         "Fixed-profile MP3+Opus rule did not keep a mean SNR gain on 50 open-license tracks (ΔSNR −1.17 dB, track CI −2.86 to +0.21, group CI −3.40 to +0.37; median +0.44 dB; 30/50 both wins). Mean tone error was lower at track level only (ΔEW-LSD −0.038 dB; track CI −0.070 to −0.001, 29-group CI −0.078 to +0.005 includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both metrics on 41/50: its tone gain holds at group level (ΔEW-LSD −0.050 dB, group CI −0.081 to −0.014) but its SNR gain is mixed (ΔSNR +0.51 dB, group CI −1.01 to +1.43). One initial dobro track and three expansion tracks where the Opus copy is much weaker than the best copy pull down the mean rule SNR; the expansion batch alone gave the pair 20/26 both wins with ΔEW-LSD −0.055 dB (group CI includes zero).",
+        "TVLocal-38 failed the automatic group tone failure margin on the locked U_direct test (Jared Sagar: ΔEW-LSD +0.01088 dB above +0.010 dB) and is not promoted. A post-test audit found a locked-test block-count bug; the test is not re-run, and shuffled-feature controls keep much of the gain, so the 38 features are not shown responsible.",
+        "RuleNet and its larger, bounded and multi-level variants did not beat the frozen rule on real platform songs; the final predeclared clean baseline lost real-song tone (+0.0035 dB EW-LSD, 1/6 both). RuleNetMulti's local weights hurt real-song tone, and its mode and trust gates were barely used.",
+        "Simple Mid/Side fusion lost to Left/Right on both metrics: open delta SNR −0.084 dB (group CI −0.155 to −0.044), 13/50 both; real delta SNR −0.057 dB, 0/6 both. H3's predicted residual-correlation direction was reversed (+0.377 in 16–20 kHz), and H4 transient-minus-steady correlation includes zero.",
+        "A reference-informed codec-damage oracle reached +2.146 dB SNR / −0.0603 dB EW-LSD on 50 open clips, but the best blind map captured only +0.211 dB / −0.0109 dB; the same 50 clips chose features and scored it, so it is not independent validation.",
     ]
     neg_items = "".join(f"<li>{esc(x)}</li>" for x in negative)
     retests = [
         ("Open / cleared lossless test set", "50-track set in 29 recording groups from public-domain, CC0, CC BY and CC BY-SA archives is tested: 24 initial tracks plus 26 expansion tracks from 22 new groups (jazz, electronic, ambient, rock, hip-hop, pop, chamber, baroque and folk). Audio stays hashed and out of git. Next: independent real copies, more genres and listener responses.", "open"),
         ("Held-out rule confirmation on new tracks", "Combined open check is mixed: AAC+Opus wins both on 41/50 and fixed-profile MP3+Opus wins both on 30/50 with no confirmed mean SNR gain and only a track-level tone gain (group CI includes zero). The 26 new tracks alone gave AAC+Opus 20/26 and MP3+Opus 15/26. Re-test on independent real copies and a larger, less skewed corpus; the controlled LOTO replay (150/150 rows) and dev-only replay (75/75 choices) cover only the same 30 tracks.", "open"),
-        ("Blind listening study", "Collect responses for rule vs average vs blends on cleared audio. Metrics alone do not show audible benefit.", "planned"),
-        ("Residual correlation and phase", "Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC errors; test H2–H4 (3 dB bound, frequency-dependent weights, transients) and H5 (Mid/Side blending).", "planned"),
+        ("Blind listening study", "No listener responses exist. Run loudness-matched A/B comparisons in randomized blind order across genres, with separate bass, transient, vocal and stereo-imaging questions, and test whether listeners can distinguish the frozen rule from the best single copy. Metrics alone do not show audible benefit.", "planned"),
+        ("TVLocal diagnostics, fresh platform copies and candidate ladder", "Run the predeclared validation-only diagnostics (feature ablation, block duration, weight smoothness) before any new TVLocal test. Build fresh untouched platform-copy records with independent masters; predeclare a small safe candidate ladder with a conservative fallback to the frozen rule when no adjustment is confidently better.", "open"),
         ("Independent real copies", "Test CD rips, different uploads, remasters and genres; check start-offset and clip-window sensitivity.", "planned"),
         ("Promotion rule", "Promote a config to production only if it beats the frozen rule on both metrics on held-out data with no song losing badly on tone or waveform. Otherwise keep it as a study result.", "open"),
     ]
@@ -2003,10 +2054,10 @@ def build_open_questions():
     )
     hypotheses = [
         ("H1 — Bandwidth complementarity", "Most gain should appear above the AAC cutoff. Opus 16–20 kHz is largely folded or noise-filled, so lower EW-LSD there may mean plausible content, not exact recovery. Status: untested directly."),
-        ("H2 — Residual correlation sets the SNR bound", "Averaging equal-power uncorrelated errors can give at most +3 dB. Measure per-band correlation ρ between AAC−FLAC and Opus−FLAC. Status: untested."),
-        ("H3 — Optimal weights depend on frequency", "ρ should be high where both codecs are transparent (low bands) and lower where AAC makes holes and Opus folds spectra (high bands). Status: direction supported by band profiles; not measured yet."),
-        ("H4 — Transients are the hard case", "Pre-echo is window-shaped and correlated. Test per-frame weighting and compare steady versus transient frames. Status: untested."),
-        ("H5 — Mid/Side domain", "Stereo side channels are starved differently by AAC and Opus; L/R blending risks phase cancellation. Compare L/R with M/S blending. Status: untested."),
+        ("H2 — Residual correlation sets the SNR bound", "Averaging equal-power uncorrelated errors can give at most +3 dB. Measured on 50 open clips: mean complex residual correlation +0.0229 overall (group CI +0.0151 to +0.0347), per-band +0.0417 (+0.0379 to +0.0474), positive in every non-empty band. The equal-power bound is +2.90 dB; the constrained scalar optimum is +1.88 dB [1.58, 2.09]. Status: reference-informed diagnostic done; correlation is small and positive, so headroom is below +3 dB."),
+        ("H3 — Optimal weights depend on frequency", "ρ should be high where both codecs are transparent (low bands) and lower where AAC makes holes and Opus folds spectra (high bands). Measured mean ρ: +0.015 below 500 Hz, +0.013 at 500 Hz–4 kHz, +0.085 above 4 kHz, +0.377 at 16–20 kHz. Status: direction not supported; the top band has the highest correlation, the reverse of the prediction."),
+        ("H4 — Transients are the hard case", "Pre-echo is window-shaped and correlated. Test per-frame weighting and compare steady versus transient frames. Measured transient-minus-steady residual correlation −0.0016 (CI −0.0073 to +0.0033, includes zero); extra metrics show rule gains are larger on transient frames than steady frames (+1.39 vs +0.95 dB real vs raw AAC; +1.88 vs +1.24 dB open). Status: no evidence that transient errors are more correlated; transients still benefit more from the rule."),
+        ("H5 — Mid/Side domain", "Stereo side channels are starved differently by AAC and Opus; L/R blending risks phase cancellation. Compare L/R with M/S blending. Same frozen rule in M/S lost to L/R: open ΔSNR −0.084 dB (group CI −0.155 to −0.044), ΔEW-LSD −0.0074 dB, 13/50 both; real ΔSNR −0.057 dB, 0/6 both. Status: simple M/S not supported; not promoted."),
     ]
     hyp_cards = "".join(
         f'<div class="q-item"><div class="pill-row">{badge("Hypothesis", "no-dot study")}</div><h3>{esc(t)}</h3><p>{esc(d)}</p></div>'
@@ -2020,7 +2071,7 @@ def build_open_questions():
     <p class="lead">This page is not marketing. It lists what the evidence cannot support yet, what lost, and what would change our mind.</p>
     <div class="callout good">
       <span class="label">Current decision</span>
-      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band branch failed held-out tests on 30 controlled tracks and 50 open-license tracks, and is closed. A clear “no” with numbers is still a result.</p>
+      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band branch failed held-out tests on 30 controlled tracks and 50 open-license tracks, and is closed. RuleNet and TVLocal-38 are not promoted; exploratory residual, Mid/Side and extra-metric studies enter no promotion decision. A clear “no” with numbers is still a result.</p>
     </div>
   </div>
 </section>
@@ -2051,7 +2102,7 @@ def build_open_questions():
     <div class="section-head">
       <p class="eyebrow blue">Next</p>
       <h2 id="retests">Planned retests</h2>
-      <p>In rough order. The open-corpus expansion has run; the independent-copy, listening, residual and promotion retests are still open.</p>
+      <p>In rough order. The open-corpus expansion and exploratory residual, Mid/Side, extra-metric and codec-damage diagnostics have run. Blind listening, fresh platform copies, TVLocal validation-only diagnostics and a conservative candidate ladder remain open.</p>
     </div>
     <div class="q-list">{retest_cards}</div>
   </div>
@@ -2062,7 +2113,7 @@ def build_open_questions():
     <div class="section-head">
       <p class="eyebrow violet">Codec hypotheses</p>
       <h2 id="hypotheses">Five testable explanations from the literature</h2>
-      <p>From the companion <a href="{GH}research/codec-literature.md">codec literature review</a>. Each has a source and a confidence label there.</p>
+      <p>From the companion <a href="{GH}research/codec-literature.md">codec literature review</a>. Each has a source and a confidence label there. H2–H5 now have exploratory diagnostics; H1 is still untested directly. None is promotion evidence.</p>
     </div>
     <div class="q-list">{hyp_cards}</div>
   </div>
@@ -2080,14 +2131,14 @@ def build_open_questions():
       <a class="card card-link" href="{GH}research/reviews/low-band-experiments.md"><h3>R3 low-band report</h3><p class="muted">The cutoff sweep method, gain bug and leave-one-song-out analysis.</p></a>
       <a class="card card-link" href="{GH}research/codec-literature.md"><h3>Codec literature review</h3><p class="muted">AAC, Opus, MP3 and Vorbis artifacts with citations, source quality labels and hypotheses H1–H5.</p></a>
       <a class="card card-link" href="{GH}PLAN.md"><h3>Project plan</h3><p class="muted">Reviewer roles, site rules, licenses and the promotion decision rule.</p></a>
-      <a class="card card-link" href="reviews.html"><h3>All reviewer reports</h3><p class="muted">Seven reviews with issue lists, fixes applied and open items.</p></a>
+      <a class="card card-link" href="reviews.html"><h3>All agent reviews</h3><p class="muted">Eight agent reviews with issue lists, fixes applied and open items. Not human peer review.</p></a>
     </div>
   </div>
 </section>
 """
     return layout(
         "open-questions.html", "Limits, failed ideas and retests",
-        "WaveLoom limits, negative results and planned retests: six-song sample, tuning risk, no listening test, archived model evidence and held-out validation plans.",
+        "WaveLoom limits, negative results and planned retests: six-song sample, tuning risk, no listening test, learned-weight domain gap, exploratory residual and stereo diagnostics, and held-out validation plans.",
         body,
     )
 

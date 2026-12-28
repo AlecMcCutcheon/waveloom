@@ -1,0 +1,2281 @@
+{
+ "schema_version": 1,
+ "report": "research/experiments/codec-damage-external.md",
+ "date": "2026-12-28",
+ "status": "exploratory external check on already-open TVLocal U_direct tracks; not a clean predeclared test, not a TVLocal re-run, not promoted",
+ "exploratory": true,
+ "promoted": false,
+ "method_source": "research/experiments/codec-damage-map.md",
+ "data": {
+  "train_tracks": 50,
+  "train_groups": 29,
+  "train_cells": 46125,
+  "train_source": "cached diag_rows.npz",
+  "external_tracks": 30,
+  "external_groups": 20,
+  "external_cells": 27469,
+  "external_cell_fraction": 0.715339
+ },
+ "model": {
+  "features": 38,
+  "feature_groups": {
+   "base": 7,
+   "codec": 31
+  },
+  "base_names": [
+   "logea",
+   "logeo",
+   "logratio",
+   "c_coh",
+   "m_coh",
+   "phase_cos",
+   "lr_std"
+  ],
+  "codec_names": [
+   "aac_dip",
+   "aac_lr_coh",
+   "aac_log_sm",
+   "aac_flat",
+   "aac_hole",
+   "aac_flux",
+   "aac_relmax",
+   "aac_above_cut",
+   "opus_dip",
+   "opus_lr_coh",
+   "opus_log_sm",
+   "opus_flat",
+   "opus_hole",
+   "opus_flux",
+   "opus_relmax",
+   "opus_above_cut",
+   "opus_above_bw",
+   "aac_kbps",
+   "aac_pkt_cv",
+   "aac_cutoff",
+   "aac_hi_share",
+   "opus_kbps",
+   "opus_pkt_cv",
+   "opus_cutoff",
+   "opus_hi_share",
+   "opus_celt_frac",
+   "opus_silk_frac",
+   "opus_hybrid_frac",
+   "opus_bw_idx",
+   "opus_stereo_frac",
+   "opus_frames_pkt"
+  ],
+  "ridge_alpha": 100.0,
+  "winsorize_std": 5.0,
+  "targets": {
+   "snr_a_bad": "clip(-SNR_AAC, -15, 30)",
+   "snr_o_bad": "clip(-SNR_Opus, -15, 30)",
+   "lev_a_bad": "clip(lev_AAC, 0, 12)",
+   "lev_o_bad": "clip(lev_Opus, 0, 12)",
+   "combined": "(pred_a_bad - pred_o_bad)/train_sd_snr + (pred_lev_a - pred_lev_o)/train_sd_lev, divided by train_sd_combined"
+  },
+  "normalization_scales_from_train_predictions": {
+   "snr": 2.362617,
+   "lev": 0.607042,
+   "combined": 1.796322
+  },
+  "normalization_scales_from_train_truth_for_oracle": {
+   "snr": 6.662346,
+   "lev": 1.045652,
+   "combined": 1.615656
+  },
+  "primary_variant": "pred_combined_k0.5_cap0.75",
+  "primary_k": 0.5,
+  "primary_cap": 0.75,
+  "secondary_variant": "pred_combined_k1.0_cap0.75",
+  "secondary_k": 1.0,
+  "secondary_cap": 0.75,
+  "oracle_variant": "oracle_true_combined_k1.0_cap1.5",
+  "oracle_k": 1.0,
+  "oracle_cap": 1.5
+ },
+ "checks": {
+  "ridge_fold_max_abs_diff_vs_diag_oof": 0.0,
+  "zero_map_vs_b0_max_abs_diff": 0.0,
+  "all_30_test_cache_hashes_verified": true,
+  "codec_feature_order_matches_50_clip_diagnostic": true,
+  "pipeline_note": "STFT-domain codec-damage pipeline (train_rulenet.fuse_torch_multi and _snr_lsd) used identically on the 50 open clips and the 30 external tracks; different from the time-domain TVLocal evaluation pipeline.",
+  "external_track_lengths_equal_after_truncation": true,
+  "nonzero_aac_opus_lags": 6
+ },
+ "open_50_in_sample_reference": {
+  "source": "research/experiments/codec-damage-map.md",
+  "base_mean_snr": 26.5583,
+  "base_mean_lsd": 0.2939,
+  "best_balanced_in_sample": {
+   "variant": "predicted combined, k=0.5, cap=0.75",
+   "mean_d_snr": 0.2109,
+   "mean_d_lsd": -0.0109,
+   "both_wins": 43,
+   "n": 50,
+   "worst_d_snr": -0.88,
+   "worst_d_lsd": 0.007
+  },
+  "note": "All 50 open clips were used for feature choices, alpha/k/cap checks and scoring; these are in-sample/OOF-selected values, not a clean test."
+ },
+ "external": {
+  "base_mean_snr": 24.179997,
+  "base_mean_lsd": 0.434619,
+  "variants": {
+   "B0_frozen_rule": {
+    "summary": {
+     "n": 30,
+     "n_groups": 20,
+     "mean_d_snr": 0.0,
+     "snr_ci95_group": [
+      0.0,
+      0.0
+     ],
+     "mean_d_lsd": 0.0,
+     "lsd_ci95_group": [
+      0.0,
+      0.0
+     ],
+     "snr_wins": 0,
+     "lsd_wins": 0,
+     "both_wins": 0,
+     "median_d_snr": 0.0,
+     "median_d_lsd": 0.0,
+     "worst_d_snr": 0.0,
+     "worst_d_lsd": 0.0,
+     "best_d_snr": 0.0,
+     "best_d_lsd": 0.0
+    },
+    "rows": [
+     {
+      "track_id": "new_Meho-Siberiacz019__Irkutsk",
+      "group": "Meho",
+      "snr": 28.939486,
+      "lsd": 0.181597,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_Meho-Siberiacz019__Novosibirsk",
+      "group": "Meho",
+      "snr": 24.339321,
+      "lsd": 0.403784,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+      "group": "Floating Mind",
+      "snr": 29.85741,
+      "lsd": 0.142947,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+      "group": "Exthausiva",
+      "snr": 24.322258,
+      "lsd": 0.29187,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__3_workhaus",
+      "group": "Robin Rochdale",
+      "snr": 24.387619,
+      "lsd": 0.37686,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+      "group": "Robin Rochdale",
+      "snr": 17.435015,
+      "lsd": 0.722888,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+      "group": "DR",
+      "snr": 29.230953,
+      "lsd": 0.160442,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+      "group": "DR",
+      "snr": 29.808266,
+      "lsd": 0.169487,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_PILOTELEVEN_015__01_fortitude_a1",
+      "group": "Jared Sagar",
+      "snr": 28.7127,
+      "lsd": 0.236185,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+      "group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+      "snr": 28.70949,
+      "lsd": 0.131407,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+      "group": "Chainsaw Penetration",
+      "snr": 24.494896,
+      "lsd": 0.381563,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+      "group": "Chainsaw Penetration",
+      "snr": 25.898365,
+      "lsd": 0.32476,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+      "group": "COM Surrogate",
+      "snr": 15.846089,
+      "lsd": 1.204966,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+      "group": "Nycto",
+      "snr": 15.506649,
+      "lsd": 0.798792,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_SRS15313__Ash_Electric_-_Wendigo",
+      "group": "Ash Electric",
+      "snr": 26.822693,
+      "lsd": 0.256244,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+      "group": "Spengg",
+      "snr": 27.159956,
+      "lsd": 0.247211,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+      "group": "Spengg",
+      "snr": 19.896854,
+      "lsd": 0.59861,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+      "group": "Gang Stalker",
+      "snr": 13.2828,
+      "lsd": 1.146507,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr076__hr076_01_despegue",
+      "group": "Javier Piñango",
+      "snr": 29.112379,
+      "lsd": 0.1667,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr076__hr076_05_terricolari",
+      "group": "Javier Piñango",
+      "snr": 30.501812,
+      "lsd": 0.160091,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_02_equilibrios",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 33.659641,
+      "lsd": 0.094668,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_06_ricercada",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 18.25404,
+      "lsd": 0.392034,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 15.566176,
+      "lsd": 1.23253,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 22.534836,
+      "lsd": 0.424527,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr085__hr085_jdh_musique_d_ameublement",
+      "group": "Jakob Draminsky Højmark",
+      "snr": 29.573364,
+      "lsd": 0.130583,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+      "group": "Antoni Robert",
+      "snr": 19.689304,
+      "lsd": 0.690046,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+      "group": "Antoni Robert",
+      "snr": 24.31591,
+      "lsd": 0.289198,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_hr095__hr095_01_Solo1",
+      "group": "Demo",
+      "snr": 11.990744,
+      "lsd": 1.199126,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_woodenpeople__g-sciurid-Activities",
+      "group": "Sciurid",
+      "snr": 27.712177,
+      "lsd": 0.234934,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     },
+     {
+      "track_id": "new_woodenpeople__h-sciurid-Lenses",
+      "group": "Sciurid",
+      "snr": 27.838709,
+      "lsd": 0.248001,
+      "d_snr": 0.0,
+      "d_lsd": 0.0
+     }
+    ]
+   },
+   "pred_combined_k0.5_cap0.75": {
+    "summary": {
+     "n": 30,
+     "n_groups": 20,
+     "mean_d_snr": 0.448694,
+     "snr_ci95_group": [
+      0.306908,
+      0.613572
+     ],
+     "mean_d_lsd": -0.030561,
+     "lsd_ci95_group": [
+      -0.057194,
+      -0.01131
+     ],
+     "snr_wins": 30,
+     "lsd_wins": 29,
+     "both_wins": 29,
+     "median_d_snr": 0.277798,
+     "median_d_lsd": -0.008107,
+     "worst_d_snr": 0.025141,
+     "worst_d_lsd": 0.000588,
+     "best_d_snr": 1.542915,
+     "best_d_lsd": -0.268634
+    },
+    "rows": [
+     {
+      "track_id": "new_Meho-Siberiacz019__Irkutsk",
+      "group": "Meho",
+      "snr": 29.952637,
+      "lsd": 0.16875,
+      "d_snr": 1.013151,
+      "d_lsd": -0.012847
+     },
+     {
+      "track_id": "new_Meho-Siberiacz019__Novosibirsk",
+      "group": "Meho",
+      "snr": 24.787395,
+      "lsd": 0.378887,
+      "d_snr": 0.448074,
+      "d_lsd": -0.024898
+     },
+     {
+      "track_id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+      "group": "Floating Mind",
+      "snr": 30.135124,
+      "lsd": 0.142646,
+      "d_snr": 0.277714,
+      "d_lsd": -0.000301
+     },
+     {
+      "track_id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+      "group": "Exthausiva",
+      "snr": 24.631927,
+      "lsd": 0.283336,
+      "d_snr": 0.309669,
+      "d_lsd": -0.008534
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__3_workhaus",
+      "group": "Robin Rochdale",
+      "snr": 24.568699,
+      "lsd": 0.369799,
+      "d_snr": 0.18108,
+      "d_lsd": -0.007062
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+      "group": "Robin Rochdale",
+      "snr": 17.532104,
+      "lsd": 0.714792,
+      "d_snr": 0.09709,
+      "d_lsd": -0.008096
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+      "group": "DR",
+      "snr": 29.779213,
+      "lsd": 0.15265,
+      "d_snr": 0.54826,
+      "d_lsd": -0.007792
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+      "group": "DR",
+      "snr": 30.44643,
+      "lsd": 0.154206,
+      "d_snr": 0.638165,
+      "d_lsd": -0.015281
+     },
+     {
+      "track_id": "new_PILOTELEVEN_015__01_fortitude_a1",
+      "group": "Jared Sagar",
+      "snr": 29.288473,
+      "lsd": 0.236773,
+      "d_snr": 0.575773,
+      "d_lsd": 0.000588
+     },
+     {
+      "track_id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+      "group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+      "snr": 28.763359,
+      "lsd": 0.130069,
+      "d_snr": 0.053869,
+      "d_lsd": -0.001338
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+      "group": "Chainsaw Penetration",
+      "snr": 24.610632,
+      "lsd": 0.376499,
+      "d_snr": 0.115736,
+      "d_lsd": -0.005064
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+      "group": "Chainsaw Penetration",
+      "snr": 26.094124,
+      "lsd": 0.318073,
+      "d_snr": 0.195759,
+      "d_lsd": -0.006687
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+      "group": "COM Surrogate",
+      "snr": 16.806973,
+      "lsd": 0.936331,
+      "d_snr": 0.960883,
+      "d_lsd": -0.268634
+     },
+     {
+      "track_id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+      "group": "Nycto",
+      "snr": 15.784084,
+      "lsd": 0.76682,
+      "d_snr": 0.277435,
+      "d_lsd": -0.031972
+     },
+     {
+      "track_id": "new_SRS15313__Ash_Electric_-_Wendigo",
+      "group": "Ash Electric",
+      "snr": 27.05574,
+      "lsd": 0.249246,
+      "d_snr": 0.233047,
+      "d_lsd": -0.006997
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+      "group": "Spengg",
+      "snr": 27.224384,
+      "lsd": 0.243623,
+      "d_snr": 0.064428,
+      "d_lsd": -0.003588
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+      "group": "Spengg",
+      "snr": 19.921995,
+      "lsd": 0.594429,
+      "d_snr": 0.025141,
+      "d_lsd": -0.004181
+     },
+     {
+      "track_id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+      "group": "Gang Stalker",
+      "snr": 14.592742,
+      "lsd": 1.035305,
+      "d_snr": 1.309942,
+      "d_lsd": -0.111202
+     },
+     {
+      "track_id": "new_hr076__hr076_01_despegue",
+      "group": "Javier Piñango",
+      "snr": 29.545252,
+      "lsd": 0.157137,
+      "d_snr": 0.432873,
+      "d_lsd": -0.009563
+     },
+     {
+      "track_id": "new_hr076__hr076_05_terricolari",
+      "group": "Javier Piñango",
+      "snr": 30.690367,
+      "lsd": 0.155566,
+      "d_snr": 0.188555,
+      "d_lsd": -0.004526
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_02_equilibrios",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 34.497505,
+      "lsd": 0.066214,
+      "d_snr": 0.837864,
+      "d_lsd": -0.028455
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_06_ricercada",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 18.411505,
+      "lsd": 0.38787,
+      "d_snr": 0.157465,
+      "d_lsd": -0.004164
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 16.548746,
+      "lsd": 1.158711,
+      "d_snr": 0.98257,
+      "d_lsd": -0.07382
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 22.807896,
+      "lsd": 0.407026,
+      "d_snr": 0.27306,
+      "d_lsd": -0.017501
+     },
+     {
+      "track_id": "new_hr085__hr085_jdh_musique_d_ameublement",
+      "group": "Jakob Draminsky Højmark",
+      "snr": 30.43924,
+      "lsd": 0.11964,
+      "d_snr": 0.865875,
+      "d_lsd": -0.010942
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+      "group": "Antoni Robert",
+      "snr": 19.73085,
+      "lsd": 0.683995,
+      "d_snr": 0.041546,
+      "d_lsd": -0.006051
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+      "group": "Antoni Robert",
+      "snr": 24.593792,
+      "lsd": 0.2791,
+      "d_snr": 0.277882,
+      "d_lsd": -0.010098
+     },
+     {
+      "track_id": "new_hr095__hr095_01_Solo1",
+      "group": "Demo",
+      "snr": 13.533659,
+      "lsd": 0.984263,
+      "d_snr": 1.542915,
+      "d_lsd": -0.214863
+     },
+     {
+      "track_id": "new_woodenpeople__g-sciurid-Activities",
+      "group": "Sciurid",
+      "snr": 28.032238,
+      "lsd": 0.230091,
+      "d_snr": 0.320061,
+      "d_lsd": -0.004843
+     },
+     {
+      "track_id": "new_woodenpeople__h-sciurid-Lenses",
+      "group": "Sciurid",
+      "snr": 28.053661,
+      "lsd": 0.239882,
+      "d_snr": 0.214952,
+      "d_lsd": -0.008119
+     }
+    ]
+   },
+   "pred_combined_k1.0_cap0.75": {
+    "summary": {
+     "n": 30,
+     "n_groups": 20,
+     "mean_d_snr": 0.671084,
+     "snr_ci95_group": [
+      0.442825,
+      0.925803
+     ],
+     "mean_d_lsd": -0.043079,
+     "lsd_ci95_group": [
+      -0.078422,
+      -0.015537
+     ],
+     "snr_wins": 29,
+     "lsd_wins": 29,
+     "both_wins": 28,
+     "median_d_snr": 0.41228,
+     "median_d_lsd": -0.01067,
+     "worst_d_snr": -0.011757,
+     "worst_d_lsd": 0.01622,
+     "best_d_snr": 2.383578,
+     "best_d_lsd": -0.324275
+    },
+    "rows": [
+     {
+      "track_id": "new_Meho-Siberiacz019__Irkutsk",
+      "group": "Meho",
+      "snr": 30.848787,
+      "lsd": 0.15557,
+      "d_snr": 1.909302,
+      "d_lsd": -0.026028
+     },
+     {
+      "track_id": "new_Meho-Siberiacz019__Novosibirsk",
+      "group": "Meho",
+      "snr": 25.167685,
+      "lsd": 0.364284,
+      "d_snr": 0.828363,
+      "d_lsd": -0.039501
+     },
+     {
+      "track_id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+      "group": "Floating Mind",
+      "snr": 30.310537,
+      "lsd": 0.141814,
+      "d_snr": 0.453127,
+      "d_lsd": -0.001133
+     },
+     {
+      "track_id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+      "group": "Exthausiva",
+      "snr": 24.711542,
+      "lsd": 0.281375,
+      "d_snr": 0.389284,
+      "d_lsd": -0.010495
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__3_workhaus",
+      "group": "Robin Rochdale",
+      "snr": 24.665768,
+      "lsd": 0.366017,
+      "d_snr": 0.278149,
+      "d_lsd": -0.010844
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+      "group": "Robin Rochdale",
+      "snr": 17.524429,
+      "lsd": 0.715259,
+      "d_snr": 0.089415,
+      "d_lsd": -0.007629
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+      "group": "DR",
+      "snr": 30.104595,
+      "lsd": 0.148991,
+      "d_snr": 0.873642,
+      "d_lsd": -0.011451
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+      "group": "DR",
+      "snr": 31.022621,
+      "lsd": 0.144239,
+      "d_snr": 1.214355,
+      "d_lsd": -0.025248
+     },
+     {
+      "track_id": "new_PILOTELEVEN_015__01_fortitude_a1",
+      "group": "Jared Sagar",
+      "snr": 29.43371,
+      "lsd": 0.252406,
+      "d_snr": 0.72101,
+      "d_lsd": 0.01622
+     },
+     {
+      "track_id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+      "group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+      "snr": 28.761881,
+      "lsd": 0.130027,
+      "d_snr": 0.052391,
+      "d_lsd": -0.00138
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+      "group": "Chainsaw Penetration",
+      "snr": 24.636763,
+      "lsd": 0.375238,
+      "d_snr": 0.141867,
+      "d_lsd": -0.006325
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+      "group": "Chainsaw Penetration",
+      "snr": 26.201675,
+      "lsd": 0.315186,
+      "d_snr": 0.30331,
+      "d_lsd": -0.009574
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+      "group": "COM Surrogate",
+      "snr": 17.032949,
+      "lsd": 0.955496,
+      "d_snr": 1.18686,
+      "d_lsd": -0.249469
+     },
+     {
+      "track_id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+      "group": "Nycto",
+      "snr": 15.858545,
+      "lsd": 0.760531,
+      "d_snr": 0.351896,
+      "d_lsd": -0.038261
+     },
+     {
+      "track_id": "new_SRS15313__Ash_Electric_-_Wendigo",
+      "group": "Ash Electric",
+      "snr": 27.202053,
+      "lsd": 0.250228,
+      "d_snr": 0.37936,
+      "d_lsd": -0.006015
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+      "group": "Spengg",
+      "snr": 27.205084,
+      "lsd": 0.243437,
+      "d_snr": 0.045128,
+      "d_lsd": -0.003774
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+      "group": "Spengg",
+      "snr": 19.885098,
+      "lsd": 0.596077,
+      "d_snr": -0.011757,
+      "d_lsd": -0.002533
+     },
+     {
+      "track_id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+      "group": "Gang Stalker",
+      "snr": 14.893053,
+      "lsd": 0.875081,
+      "d_snr": 1.610253,
+      "d_lsd": -0.271426
+     },
+     {
+      "track_id": "new_hr076__hr076_01_despegue",
+      "group": "Javier Piñango",
+      "snr": 29.638145,
+      "lsd": 0.154911,
+      "d_snr": 0.525766,
+      "d_lsd": -0.011789
+     },
+     {
+      "track_id": "new_hr076__hr076_05_terricolari",
+      "group": "Javier Piñango",
+      "snr": 30.844355,
+      "lsd": 0.152532,
+      "d_snr": 0.342543,
+      "d_lsd": -0.007559
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_02_equilibrios",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 34.850086,
+      "lsd": 0.063919,
+      "d_snr": 1.190445,
+      "d_lsd": -0.030749
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_06_ricercada",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 18.438747,
+      "lsd": 0.389907,
+      "d_snr": 0.184708,
+      "d_lsd": -0.002127
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 17.276659,
+      "lsd": 1.100259,
+      "d_snr": 1.710483,
+      "d_lsd": -0.132272
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 22.871853,
+      "lsd": 0.404919,
+      "d_snr": 0.337017,
+      "d_lsd": -0.019607
+     },
+     {
+      "track_id": "new_hr085__hr085_jdh_musique_d_ameublement",
+      "group": "Jakob Draminsky Højmark",
+      "snr": 31.038683,
+      "lsd": 0.112808,
+      "d_snr": 1.465319,
+      "d_lsd": -0.017775
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+      "group": "Antoni Robert",
+      "snr": 19.727081,
+      "lsd": 0.682769,
+      "d_snr": 0.037777,
+      "d_lsd": -0.007277
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+      "group": "Antoni Robert",
+      "snr": 24.751186,
+      "lsd": 0.271928,
+      "d_snr": 0.435276,
+      "d_lsd": -0.01727
+     },
+     {
+      "track_id": "new_hr095__hr095_01_Solo1",
+      "group": "Demo",
+      "snr": 14.374322,
+      "lsd": 0.874851,
+      "d_snr": 2.383578,
+      "d_lsd": -0.324275
+     },
+     {
+      "track_id": "new_woodenpeople__g-sciurid-Activities",
+      "group": "Sciurid",
+      "snr": 28.153418,
+      "lsd": 0.228229,
+      "d_snr": 0.44124,
+      "d_lsd": -0.006706
+     },
+     {
+      "track_id": "new_woodenpeople__h-sciurid-Lenses",
+      "group": "Sciurid",
+      "snr": 28.101118,
+      "lsd": 0.237912,
+      "d_snr": 0.262409,
+      "d_lsd": -0.010089
+     }
+    ]
+   },
+   "sign_flipped_k0.5_cap0.75": {
+    "summary": {
+     "n": 30,
+     "n_groups": 20,
+     "mean_d_snr": -0.537054,
+     "snr_ci95_group": [
+      -0.707491,
+      -0.390068
+     ],
+     "mean_d_lsd": 0.050377,
+     "lsd_ci95_group": [
+      0.020403,
+      0.091021
+     ],
+     "snr_wins": 0,
+     "lsd_wins": 0,
+     "both_wins": 0,
+     "median_d_snr": -0.398592,
+     "median_d_lsd": 0.014633,
+     "worst_d_snr": -1.694469,
+     "worst_d_lsd": 0.423038,
+     "best_d_snr": -0.08275,
+     "best_d_lsd": 0.000838
+    },
+    "rows": [
+     {
+      "track_id": "new_Meho-Siberiacz019__Irkutsk",
+      "group": "Meho",
+      "snr": 27.963802,
+      "lsd": 0.198615,
+      "d_snr": -0.975683,
+      "d_lsd": 0.017017
+     },
+     {
+      "track_id": "new_Meho-Siberiacz019__Novosibirsk",
+      "group": "Meho",
+      "snr": 23.825018,
+      "lsd": 0.433215,
+      "d_snr": -0.514303,
+      "d_lsd": 0.029431
+     },
+     {
+      "track_id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+      "group": "Floating Mind",
+      "snr": 29.52841,
+      "lsd": 0.143785,
+      "d_snr": -0.329,
+      "d_lsd": 0.000838
+     },
+     {
+      "track_id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+      "group": "Exthausiva",
+      "snr": 23.953995,
+      "lsd": 0.305675,
+      "d_snr": -0.368263,
+      "d_lsd": 0.013805
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__3_workhaus",
+      "group": "Robin Rochdale",
+      "snr": 24.14769,
+      "lsd": 0.387623,
+      "d_snr": -0.239929,
+      "d_lsd": 0.010763
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+      "group": "Robin Rochdale",
+      "snr": 17.216309,
+      "lsd": 0.743673,
+      "d_snr": -0.218706,
+      "d_lsd": 0.020784
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+      "group": "DR",
+      "snr": 28.690685,
+      "lsd": 0.169337,
+      "d_snr": -0.540268,
+      "d_lsd": 0.008894
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+      "group": "DR",
+      "snr": 29.181637,
+      "lsd": 0.180602,
+      "d_snr": -0.626629,
+      "d_lsd": 0.011115
+     },
+     {
+      "track_id": "new_PILOTELEVEN_015__01_fortitude_a1",
+      "group": "Jared Sagar",
+      "snr": 27.979149,
+      "lsd": 0.249916,
+      "d_snr": -0.733551,
+      "d_lsd": 0.01373
+     },
+     {
+      "track_id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+      "group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+      "snr": 28.62674,
+      "lsd": 0.133673,
+      "d_snr": -0.08275,
+      "d_lsd": 0.002266
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+      "group": "Chainsaw Penetration",
+      "snr": 24.311209,
+      "lsd": 0.389936,
+      "d_snr": -0.183687,
+      "d_lsd": 0.008373
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+      "group": "Chainsaw Penetration",
+      "snr": 25.635384,
+      "lsd": 0.333813,
+      "d_snr": -0.262981,
+      "d_lsd": 0.009053
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+      "group": "COM Surrogate",
+      "snr": 14.15162,
+      "lsd": 1.628004,
+      "d_snr": -1.694469,
+      "d_lsd": 0.423038
+     },
+     {
+      "track_id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+      "group": "Nycto",
+      "snr": 15.036589,
+      "lsd": 0.861027,
+      "d_snr": -0.47006,
+      "d_lsd": 0.062235
+     },
+     {
+      "track_id": "new_SRS15313__Ash_Electric_-_Wendigo",
+      "group": "Ash Electric",
+      "snr": 26.55257,
+      "lsd": 0.258218,
+      "d_snr": -0.270123,
+      "d_lsd": 0.001974
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+      "group": "Spengg",
+      "snr": 27.021591,
+      "lsd": 0.265162,
+      "d_snr": -0.138365,
+      "d_lsd": 0.017952
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+      "group": "Spengg",
+      "snr": 19.808098,
+      "lsd": 0.61234,
+      "d_snr": -0.088757,
+      "d_lsd": 0.01373
+     },
+     {
+      "track_id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+      "group": "Gang Stalker",
+      "snr": 12.059296,
+      "lsd": 1.333452,
+      "d_snr": -1.223504,
+      "d_lsd": 0.186945
+     },
+     {
+      "track_id": "new_hr076__hr076_01_despegue",
+      "group": "Javier Piñango",
+      "snr": 28.582588,
+      "lsd": 0.18328,
+      "d_snr": -0.529791,
+      "d_lsd": 0.016579
+     },
+     {
+      "track_id": "new_hr076__hr076_05_terricolari",
+      "group": "Javier Piñango",
+      "snr": 30.283754,
+      "lsd": 0.16664,
+      "d_snr": -0.218058,
+      "d_lsd": 0.006548
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_02_equilibrios",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 32.548813,
+      "lsd": 0.151604,
+      "d_snr": -1.110828,
+      "d_lsd": 0.056936
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_06_ricercada",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 17.88788,
+      "lsd": 0.40346,
+      "d_snr": -0.366159,
+      "d_lsd": 0.011425
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 14.52633,
+      "lsd": 1.376821,
+      "d_snr": -1.039846,
+      "d_lsd": 0.144291
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 22.108019,
+      "lsd": 0.468052,
+      "d_snr": -0.426817,
+      "d_lsd": 0.043525
+     },
+     {
+      "track_id": "new_hr085__hr085_jdh_musique_d_ameublement",
+      "group": "Jakob Draminsky Højmark",
+      "snr": 28.800148,
+      "lsd": 0.141934,
+      "d_snr": -0.773216,
+      "d_lsd": 0.011351
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+      "group": "Antoni Robert",
+      "snr": 19.564602,
+      "lsd": 0.705507,
+      "d_snr": -0.124702,
+      "d_lsd": 0.015461
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+      "group": "Antoni Robert",
+      "snr": 23.945543,
+      "lsd": 0.305555,
+      "d_snr": -0.370367,
+      "d_lsd": 0.016356
+     },
+     {
+      "track_id": "new_hr095__hr095_01_Solo1",
+      "group": "Demo",
+      "snr": 10.565805,
+      "lsd": 1.508372,
+      "d_snr": -1.424938,
+      "d_lsd": 0.309246
+     },
+     {
+      "track_id": "new_woodenpeople__g-sciurid-Activities",
+      "group": "Sciurid",
+      "snr": 27.28364,
+      "lsd": 0.245817,
+      "d_snr": -0.428537,
+      "d_lsd": 0.010882
+     },
+     {
+      "track_id": "new_woodenpeople__h-sciurid-Lenses",
+      "group": "Sciurid",
+      "snr": 27.501371,
+      "lsd": 0.264772,
+      "d_snr": -0.337337,
+      "d_lsd": 0.016771
+     }
+    ]
+   },
+   "constant_pred_mean_k0.5_cap0.75": {
+    "summary": {
+     "n": 30,
+     "n_groups": 20,
+     "mean_d_snr": -0.192488,
+     "snr_ci95_group": [
+      -0.364837,
+      -0.049929
+     ],
+     "mean_d_lsd": 0.021781,
+     "lsd_ci95_group": [
+      0.001983,
+      0.049213
+     ],
+     "snr_wins": 12,
+     "lsd_wins": 13,
+     "both_wins": 12,
+     "median_d_snr": -0.016347,
+     "median_d_lsd": 0.000254,
+     "worst_d_snr": -1.113875,
+     "worst_d_lsd": 0.258101,
+     "best_d_snr": 0.367161,
+     "best_d_lsd": -0.023114
+    },
+    "rows": [
+     {
+      "track_id": "new_Meho-Siberiacz019__Irkutsk",
+      "group": "Meho",
+      "snr": 28.893475,
+      "lsd": 0.182193,
+      "d_snr": -0.046011,
+      "d_lsd": 0.000595
+     },
+     {
+      "track_id": "new_Meho-Siberiacz019__Novosibirsk",
+      "group": "Meho",
+      "snr": 24.011194,
+      "lsd": 0.417949,
+      "d_snr": -0.328127,
+      "d_lsd": 0.014165
+     },
+     {
+      "track_id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+      "group": "Floating Mind",
+      "snr": 29.84166,
+      "lsd": 0.142968,
+      "d_snr": -0.015751,
+      "d_lsd": 2.1e-05
+     },
+     {
+      "track_id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+      "group": "Exthausiva",
+      "snr": 24.326862,
+      "lsd": 0.290652,
+      "d_snr": 0.004604,
+      "d_lsd": -0.001218
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__3_workhaus",
+      "group": "Robin Rochdale",
+      "snr": 24.427261,
+      "lsd": 0.375014,
+      "d_snr": 0.039642,
+      "d_lsd": -0.001846
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+      "group": "Robin Rochdale",
+      "snr": 17.608223,
+      "lsd": 0.704832,
+      "d_snr": 0.173208,
+      "d_lsd": -0.018057
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+      "group": "DR",
+      "snr": 29.272923,
+      "lsd": 0.159899,
+      "d_snr": 0.041969,
+      "d_lsd": -0.000543
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+      "group": "DR",
+      "snr": 29.863842,
+      "lsd": 0.167901,
+      "d_snr": 0.055576,
+      "d_lsd": -0.001586
+     },
+     {
+      "track_id": "new_PILOTELEVEN_015__01_fortitude_a1",
+      "group": "Jared Sagar",
+      "snr": 28.807064,
+      "lsd": 0.235316,
+      "d_snr": 0.094364,
+      "d_lsd": -0.000869
+     },
+     {
+      "track_id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+      "group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+      "snr": 27.719345,
+      "lsd": 0.142426,
+      "d_snr": -0.990145,
+      "d_lsd": 0.01102
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+      "group": "Chainsaw Penetration",
+      "snr": 24.551966,
+      "lsd": 0.379547,
+      "d_snr": 0.05707,
+      "d_lsd": -0.002016
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+      "group": "Chainsaw Penetration",
+      "snr": 25.94701,
+      "lsd": 0.323374,
+      "d_snr": 0.048645,
+      "d_lsd": -0.001386
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+      "group": "COM Surrogate",
+      "snr": 14.732214,
+      "lsd": 1.447499,
+      "d_snr": -1.113875,
+      "d_lsd": 0.242533
+     },
+     {
+      "track_id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+      "group": "Nycto",
+      "snr": 15.691028,
+      "lsd": 0.775678,
+      "d_snr": 0.184379,
+      "d_lsd": -0.023114
+     },
+     {
+      "track_id": "new_SRS15313__Ash_Electric_-_Wendigo",
+      "group": "Ash Electric",
+      "snr": 26.539097,
+      "lsd": 0.261639,
+      "d_snr": -0.283596,
+      "d_lsd": 0.005396
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+      "group": "Spengg",
+      "snr": 27.214338,
+      "lsd": 0.245341,
+      "d_snr": 0.054382,
+      "d_lsd": -0.001869
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+      "group": "Spengg",
+      "snr": 19.895752,
+      "lsd": 0.595165,
+      "d_snr": -0.001102,
+      "d_lsd": -0.003445
+     },
+     {
+      "track_id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+      "group": "Gang Stalker",
+      "snr": 13.112234,
+      "lsd": 1.162613,
+      "d_snr": -0.170566,
+      "d_lsd": 0.016106
+     },
+     {
+      "track_id": "new_hr076__hr076_01_despegue",
+      "group": "Javier Piñango",
+      "snr": 28.955343,
+      "lsd": 0.168876,
+      "d_snr": -0.157036,
+      "d_lsd": 0.002176
+     },
+     {
+      "track_id": "new_hr076__hr076_05_terricolari",
+      "group": "Javier Piñango",
+      "snr": 30.63369,
+      "lsd": 0.156316,
+      "d_snr": 0.131878,
+      "d_lsd": -0.003775
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_02_equilibrios",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 32.597454,
+      "lsd": 0.123675,
+      "d_snr": -1.062187,
+      "d_lsd": 0.029007
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_06_ricercada",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 17.655743,
+      "lsd": 0.409277,
+      "d_snr": -0.598297,
+      "d_lsd": 0.017243
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 14.624723,
+      "lsd": 1.343813,
+      "d_snr": -0.941453,
+      "d_lsd": 0.111282
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 22.517893,
+      "lsd": 0.424888,
+      "d_snr": -0.016943,
+      "d_lsd": 0.000361
+     },
+     {
+      "track_id": "new_hr085__hr085_jdh_musique_d_ameublement",
+      "group": "Jakob Draminsky Højmark",
+      "snr": 29.940525,
+      "lsd": 0.125875,
+      "d_snr": 0.367161,
+      "d_lsd": -0.004708
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+      "group": "Antoni Robert",
+      "snr": 19.657213,
+      "lsd": 0.690767,
+      "d_snr": -0.032091,
+      "d_lsd": 0.000721
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+      "group": "Antoni Robert",
+      "snr": 24.233053,
+      "lsd": 0.294971,
+      "d_snr": -0.082857,
+      "d_lsd": 0.005773
+     },
+     {
+      "track_id": "new_hr095__hr095_01_Solo1",
+      "group": "Demo",
+      "snr": 10.922401,
+      "lsd": 1.457228,
+      "d_snr": -1.068342,
+      "d_lsd": 0.258101
+     },
+     {
+      "track_id": "new_woodenpeople__g-sciurid-Activities",
+      "group": "Sciurid",
+      "snr": 27.707668,
+      "lsd": 0.235081,
+      "d_snr": -0.004509,
+      "d_lsd": 0.000147
+     },
+     {
+      "track_id": "new_woodenpeople__h-sciurid-Lenses",
+      "group": "Sciurid",
+      "snr": 27.724091,
+      "lsd": 0.251226,
+      "d_snr": -0.114618,
+      "d_lsd": 0.003225
+     }
+    ]
+   },
+   "oracle_true_combined_k1.0_cap1.5": {
+    "summary": {
+     "n": 30,
+     "n_groups": 20,
+     "mean_d_snr": 2.147606,
+     "snr_ci95_group": [
+      1.539004,
+      2.798597
+     ],
+     "mean_d_lsd": -0.110782,
+     "lsd_ci95_group": [
+      -0.187901,
+      -0.051164
+     ],
+     "snr_wins": 30,
+     "lsd_wins": 30,
+     "both_wins": 30,
+     "median_d_snr": 1.497292,
+     "median_d_lsd": -0.039411,
+     "worst_d_snr": 0.400782,
+     "worst_d_lsd": -0.005671,
+     "best_d_snr": 6.321819,
+     "best_d_lsd": -0.657875
+    },
+    "rows": [
+     {
+      "track_id": "new_Meho-Siberiacz019__Irkutsk",
+      "group": "Meho",
+      "snr": 32.231503,
+      "lsd": 0.141605,
+      "d_snr": 3.292017,
+      "d_lsd": -0.039992
+     },
+     {
+      "track_id": "new_Meho-Siberiacz019__Novosibirsk",
+      "group": "Meho",
+      "snr": 29.543751,
+      "lsd": 0.235818,
+      "d_snr": 5.20443,
+      "d_lsd": -0.167967
+     },
+     {
+      "track_id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+      "group": "Floating Mind",
+      "snr": 31.004982,
+      "lsd": 0.137276,
+      "d_snr": 1.147572,
+      "d_lsd": -0.005671
+     },
+     {
+      "track_id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+      "group": "Exthausiva",
+      "snr": 25.174984,
+      "lsd": 0.270982,
+      "d_snr": 0.852726,
+      "d_lsd": -0.020888
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__3_workhaus",
+      "group": "Robin Rochdale",
+      "snr": 24.963787,
+      "lsd": 0.355679,
+      "d_snr": 0.576168,
+      "d_lsd": -0.021181
+     },
+     {
+      "track_id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+      "group": "Robin Rochdale",
+      "snr": 17.982656,
+      "lsd": 0.67575,
+      "d_snr": 0.547642,
+      "d_lsd": -0.047138
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+      "group": "DR",
+      "snr": 30.658531,
+      "lsd": 0.142949,
+      "d_snr": 1.427578,
+      "d_lsd": -0.017493
+     },
+     {
+      "track_id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+      "group": "DR",
+      "snr": 32.163116,
+      "lsd": 0.130013,
+      "d_snr": 2.354851,
+      "d_lsd": -0.039474
+     },
+     {
+      "track_id": "new_PILOTELEVEN_015__01_fortitude_a1",
+      "group": "Jared Sagar",
+      "snr": 32.18956,
+      "lsd": 0.16571,
+      "d_snr": 3.47686,
+      "d_lsd": -0.070476
+     },
+     {
+      "track_id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+      "group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+      "snr": 31.358757,
+      "lsd": 0.115976,
+      "d_snr": 2.649267,
+      "d_lsd": -0.015431
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+      "group": "Chainsaw Penetration",
+      "snr": 25.223618,
+      "lsd": 0.351697,
+      "d_snr": 0.728722,
+      "d_lsd": -0.029866
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+      "group": "Chainsaw Penetration",
+      "snr": 27.098259,
+      "lsd": 0.287494,
+      "d_snr": 1.199894,
+      "d_lsd": -0.037266
+     },
+     {
+      "track_id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+      "group": "COM Surrogate",
+      "snr": 19.154575,
+      "lsd": 0.54709,
+      "d_snr": 3.308486,
+      "d_lsd": -0.657875
+     },
+     {
+      "track_id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+      "group": "Nycto",
+      "snr": 16.158922,
+      "lsd": 0.727971,
+      "d_snr": 0.652273,
+      "d_lsd": -0.070821
+     },
+     {
+      "track_id": "new_SRS15313__Ash_Electric_-_Wendigo",
+      "group": "Ash Electric",
+      "snr": 28.389698,
+      "lsd": 0.214076,
+      "d_snr": 1.567005,
+      "d_lsd": -0.042168
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+      "group": "Spengg",
+      "snr": 27.745848,
+      "lsd": 0.231311,
+      "d_snr": 0.585892,
+      "d_lsd": -0.0159
+     },
+     {
+      "track_id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+      "group": "Spengg",
+      "snr": 20.480949,
+      "lsd": 0.556409,
+      "d_snr": 0.584095,
+      "d_lsd": -0.042201
+     },
+     {
+      "track_id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+      "group": "Gang Stalker",
+      "snr": 16.410999,
+      "lsd": 0.761983,
+      "d_snr": 3.1282,
+      "d_lsd": -0.384523
+     },
+     {
+      "track_id": "new_hr076__hr076_01_despegue",
+      "group": "Javier Piñango",
+      "snr": 32.595833,
+      "lsd": 0.113658,
+      "d_snr": 3.483454,
+      "d_lsd": -0.053043
+     },
+     {
+      "track_id": "new_hr076__hr076_05_terricolari",
+      "group": "Javier Piñango",
+      "snr": 32.311634,
+      "lsd": 0.131136,
+      "d_snr": 1.809822,
+      "d_lsd": -0.028955
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_02_equilibrios",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 39.981461,
+      "lsd": 0.041049,
+      "d_snr": 6.321819,
+      "d_lsd": -0.053619
+     },
+     {
+      "track_id": "new_hr083__hr083_nemosia_06_ricercada",
+      "group": "Pablo Martín Coble - Víctor Sequí",
+      "snr": 18.888577,
+      "lsd": 0.360487,
+      "d_snr": 0.634537,
+      "d_lsd": -0.031547
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 20.363073,
+      "lsd": 0.631606,
+      "d_snr": 4.796897,
+      "d_lsd": -0.600925
+     },
+     {
+      "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+      "group": "nadia spier vs. nad spiro",
+      "snr": 22.972147,
+      "lsd": 0.397362,
+      "d_snr": 0.437311,
+      "d_lsd": -0.027165
+     },
+     {
+      "track_id": "new_hr085__hr085_jdh_musique_d_ameublement",
+      "group": "Jakob Draminsky Højmark",
+      "snr": 33.360092,
+      "lsd": 0.091236,
+      "d_snr": 3.786728,
+      "d_lsd": -0.039347
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+      "group": "Antoni Robert",
+      "snr": 20.090086,
+      "lsd": 0.674888,
+      "d_snr": 0.400782,
+      "d_lsd": -0.015158
+     },
+     {
+      "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+      "group": "Antoni Robert",
+      "snr": 25.990055,
+      "lsd": 0.240894,
+      "d_snr": 1.674145,
+      "d_lsd": -0.048304
+     },
+     {
+      "track_id": "new_hr095__hr095_01_Solo1",
+      "group": "Demo",
+      "snr": 17.923904,
+      "lsd": 0.544049,
+      "d_snr": 5.933161,
+      "d_lsd": -0.655078
+     },
+     {
+      "track_id": "new_woodenpeople__g-sciurid-Activities",
+      "group": "Sciurid",
+      "snr": 29.019733,
+      "lsd": 0.205873,
+      "d_snr": 1.307556,
+      "d_lsd": -0.029061
+     },
+     {
+      "track_id": "new_woodenpeople__h-sciurid-Lenses",
+      "group": "Sciurid",
+      "snr": 28.39699,
+      "lsd": 0.23309,
+      "d_snr": 0.558281,
+      "d_lsd": -0.014911
+     }
+    ]
+   }
+  },
+  "r_primary_mean_active": -0.100404,
+  "r_primary_frac_saturated": 0.077382
+ },
+ "per_track_meta": [
+  {
+   "track_id": "new_Meho-Siberiacz019__Irkutsk",
+   "group": "Meho",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 696,
+   "active_frac": 0.54375,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 1,
+   "mean_r_primary": 0.006423,
+   "frac_r_saturated_primary": 0.056034,
+   "constant_r_control": -0.012968
+  },
+  {
+   "track_id": "new_Meho-Siberiacz019__Novosibirsk",
+   "group": "Meho",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 741,
+   "active_frac": 0.578906,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 1,
+   "mean_r_primary": -0.115325,
+   "frac_r_saturated_primary": 0.040486,
+   "constant_r_control": -0.090686
+  },
+  {
+   "track_id": "new_Monokrak214FloatingMind_Hidden_Passion__[monokrak214]_FloatingMind_Acid_Swimm",
+   "group": "Floating Mind",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 591,
+   "active_frac": 0.461719,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": 0.006612,
+   "frac_r_saturated_primary": 0.077834,
+   "constant_r_control": -0.010881
+  },
+  {
+   "track_id": "new_Monokrak218Exthausiva_Abjoy2108_EP__[monokrak218]_Exthausiva_Abjoy_a",
+   "group": "Exthausiva",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1031,
+   "active_frac": 0.805469,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.111853,
+   "frac_r_saturated_primary": 0.065955,
+   "constant_r_control": -0.077559
+  },
+  {
+   "track_id": "new_PILOTELEVEN_012__3_workhaus",
+   "group": "Robin Rochdale",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1044,
+   "active_frac": 0.815625,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": 0.066561,
+   "frac_r_saturated_primary": 0.022031,
+   "constant_r_control": 0.054948
+  },
+  {
+   "track_id": "new_PILOTELEVEN_012__4_halifax_epiphany",
+   "group": "Robin Rochdale",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 951,
+   "active_frac": 0.742969,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.162423,
+   "frac_r_saturated_primary": 0.058885,
+   "constant_r_control": -0.18571
+  },
+  {
+   "track_id": "new_PILOTELEVEN_013__3-hoffnungsschimmer",
+   "group": "DR",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 786,
+   "active_frac": 0.614062,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 1,
+   "mean_r_primary": 0.013188,
+   "frac_r_saturated_primary": 0.030534,
+   "constant_r_control": 0.020707
+  },
+  {
+   "track_id": "new_PILOTELEVEN_013__4-bauchgefuhl",
+   "group": "DR",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 749,
+   "active_frac": 0.585156,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": 0.020517,
+   "frac_r_saturated_primary": 0.033378,
+   "constant_r_control": 0.018845
+  },
+  {
+   "track_id": "new_PILOTELEVEN_015__01_fortitude_a1",
+   "group": "Jared Sagar",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 319,
+   "active_frac": 0.249219,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 2,
+   "mean_r_primary": 0.099683,
+   "frac_r_saturated_primary": 0.040752,
+   "constant_r_control": 0.086588
+  },
+  {
+   "track_id": "new_PILOTELEVEN_10__03_belorukov-kostyrko-criss-cross",
+   "group": "Ilia Belorukov & Sergey Kostyrko / Alexei Borisov & Jelena Glazova",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1025,
+   "active_frac": 0.800781,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 1,
+   "mean_r_primary": -0.286106,
+   "frac_r_saturated_primary": 0.147317,
+   "constant_r_control": -0.36745
+  },
+  {
+   "track_id": "new_SPUTNIKRECORDS040__01._Corpses_Covered_with_Chewing_Gum",
+   "group": "Chainsaw Penetration",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1120,
+   "active_frac": 0.875,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": 0.093698,
+   "frac_r_saturated_primary": 0.008036,
+   "constant_r_control": 0.088432
+  },
+  {
+   "track_id": "new_SPUTNIKRECORDS040__03._…Me_if_You_Love_Me",
+   "group": "Chainsaw Penetration",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1120,
+   "active_frac": 0.875,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": 0.051299,
+   "frac_r_saturated_primary": 0.007143,
+   "constant_r_control": 0.046338
+  },
+  {
+   "track_id": "new_SPUTNIKRECORDS044__Recurrent_STP_Violation",
+   "group": "COM Surrogate",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1035,
+   "active_frac": 0.808594,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.270758,
+   "frac_r_saturated_primary": 0.123671,
+   "constant_r_control": -0.294702
+  },
+  {
+   "track_id": "new_SRS10111__Nycto_-_Sister_of_Sin",
+   "group": "Nycto",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1120,
+   "active_frac": 0.875,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.105869,
+   "frac_r_saturated_primary": 0.066071,
+   "constant_r_control": -0.153128
+  },
+  {
+   "track_id": "new_SRS15313__Ash_Electric_-_Wendigo",
+   "group": "Ash Electric",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 939,
+   "active_frac": 0.733594,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.149373,
+   "frac_r_saturated_primary": 0.041534,
+   "constant_r_control": -0.178293
+  },
+  {
+   "track_id": "new_TPZ08__TPZ08_09_-_Spengg_-_IIMTMN_-_fui",
+   "group": "Spengg",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 789,
+   "active_frac": 0.616406,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.163199,
+   "frac_r_saturated_primary": 0.074778,
+   "constant_r_control": -0.091748
+  },
+  {
+   "track_id": "new_TPZ08__TPZ08_12_-_Spengg_-_IIMTMN_-_pretentious",
+   "group": "Spengg",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 858,
+   "active_frac": 0.670312,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.187526,
+   "frac_r_saturated_primary": 0.114219,
+   "constant_r_control": -0.146936
+  },
+  {
+   "track_id": "new_UT7_Opportunity_Knocks__01_Opportunity",
+   "group": "Gang Stalker",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1062,
+   "active_frac": 0.829688,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.041628,
+   "frac_r_saturated_primary": 0.084746,
+   "constant_r_control": -0.121369
+  },
+  {
+   "track_id": "new_hr076__hr076_01_despegue",
+   "group": "Javier Piñango",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 985,
+   "active_frac": 0.769531,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.212053,
+   "frac_r_saturated_primary": 0.046701,
+   "constant_r_control": -0.233847
+  },
+  {
+   "track_id": "new_hr076__hr076_05_terricolari",
+   "group": "Javier Piñango",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 774,
+   "active_frac": 0.604688,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.107353,
+   "frac_r_saturated_primary": 0.023256,
+   "constant_r_control": -0.108844
+  },
+  {
+   "track_id": "new_hr083__hr083_nemosia_02_equilibrios",
+   "group": "Pablo Martín Coble - Víctor Sequí",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 500,
+   "active_frac": 0.390625,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 1,
+   "mean_r_primary": -0.147494,
+   "frac_r_saturated_primary": 0.19,
+   "constant_r_control": -0.269591
+  },
+  {
+   "track_id": "new_hr083__hr083_nemosia_06_ricercada",
+   "group": "Pablo Martín Coble - Víctor Sequí",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 700,
+   "active_frac": 0.546875,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.529528,
+   "frac_r_saturated_primary": 0.422857,
+   "constant_r_control": -0.701425
+  },
+  {
+   "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_05_TUNNEL_RECORDS",
+   "group": "nadia spier vs. nad spiro",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1103,
+   "active_frac": 0.861719,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.24384,
+   "frac_r_saturated_primary": 0.133273,
+   "constant_r_control": -0.342173
+  },
+  {
+   "track_id": "new_hr084__hr084_nadspiro_extensions_24bits_06_SPIAIRE_MANEUVER_REMIX",
+   "group": "nadia spier vs. nad spiro",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1081,
+   "active_frac": 0.844531,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": 0.013359,
+   "frac_r_saturated_primary": 0.070305,
+   "constant_r_control": -0.049755
+  },
+  {
+   "track_id": "new_hr085__hr085_jdh_musique_d_ameublement",
+   "group": "Jakob Draminsky Højmark",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 871,
+   "active_frac": 0.680469,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": 0.054066,
+   "frac_r_saturated_primary": 0.050517,
+   "constant_r_control": 0.114311
+  },
+  {
+   "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_01_Ono_Piece",
+   "group": "Antoni Robert",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1078,
+   "active_frac": 0.842187,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.0302,
+   "frac_r_saturated_primary": 0.067718,
+   "constant_r_control": -0.042177
+  },
+  {
+   "track_id": "new_hr089__hr089_Antoni_Robert_Train_Pieces_04_Fab_Four_Piece",
+   "group": "Antoni Robert",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1080,
+   "active_frac": 0.84375,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.047549,
+   "frac_r_saturated_primary": 0.040741,
+   "constant_r_control": -0.080895
+  },
+  {
+   "track_id": "new_hr095__hr095_01_Solo1",
+   "group": "Demo",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1118,
+   "active_frac": 0.873437,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.311031,
+   "frac_r_saturated_primary": 0.064401,
+   "constant_r_control": -0.329788
+  },
+  {
+   "track_id": "new_woodenpeople__g-sciurid-Activities",
+   "group": "Sciurid",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1110,
+   "active_frac": 0.867188,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.103564,
+   "frac_r_saturated_primary": 0.042342,
+   "constant_r_control": -0.131119
+  },
+  {
+   "track_id": "new_woodenpeople__h-sciurid-Lenses",
+   "group": "Sciurid",
+   "T": 1876,
+   "K": 40,
+   "active_cells": 1093,
+   "active_frac": 0.853906,
+   "lens": {
+    "ref": 960000,
+    "aac": 960000,
+    "opus": 960000,
+    "used": 960000
+   },
+   "lag_aac_opus": 0,
+   "mean_r_primary": -0.110856,
+   "frac_r_saturated_primary": 0.075938,
+   "constant_r_control": -0.174779
+  }
+ ],
+ "limitations": [
+  "The 30 U_direct tracks were already used for the closed TVLocal locked test, so they are not a clean unseen test set for WaveLoom; they were not used in the codec-damage diagnostic itself.",
+  "The k=0.5 / cap=0.75 map and all normalization scales are fixed from the 50-open-clip diagnostic; no parameter was selected on the 30 tracks.",
+  "The 50-open-clip training set also supplied the feature set and k/cap choice, so the training labels and design are not independent of the original diagnostic.",
+  "Opus mode/bandwidth codec features are constant for the cached direct 128k VBR CELT files, as in the original diagnostic.",
+  "The diagnostic uses STFT-domain fusion and metrics, consistent with the original codec-damage report, not the production time-domain metric or listening tests.",
+  "The reference-informed oracle uses the reference and is report-only; it cannot be deployed."
+ ],
+ "runtime_seconds": 51.7
+}

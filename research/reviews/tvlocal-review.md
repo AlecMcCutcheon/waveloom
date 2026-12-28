@@ -1,9 +1,10 @@
 # R7 — TVLocal-38 follow-up review
 
-Date: 2026-12-28. Scope: independent follow-up review of the TVLocal-38 predeclared
+Date: 2026-12-28. Scope: agent follow-up review of the TVLocal-38 predeclared
 experiment, its controls and the public experiment page. This review adds no new
 site defects. It records research concerns and next steps after the locked test
-closed. Source: WaveLoom TVLocal-38 experiment and results.
+closed. Source: WaveLoom TVLocal-38 experiment and results. All review passes
+R1-R8 on this site are agent reviews (AI sub-agents), not human peer review.
 
 ## Overall impression
 

@@ -244,6 +244,8 @@ part of this pattern.
 - Summary results: [`codec-damage-map-results.json`](codec-damage-map-results.json)
   (aggregates plus per-track metric rows; no audio, residuals, weights or
   local paths).
+- External check on 30 already-open U_direct tracks (exploratory, diagnostic
+  STFT metric, not clean held-out): [`codec-damage-external.md`](codec-damage-external.md).
 - Related report and predeclared test:
   [`rulenet-large.md`](rulenet-large.md),
   [`rulenet-predeclared-20261227.md`](rulenet-predeclared-20261227.md).

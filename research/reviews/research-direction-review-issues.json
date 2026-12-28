@@ -1,0 +1,63 @@
+{
+  "reviewer": "R8",
+  "date": "2026-12-28",
+  "scope": "Agent follow-up review of the full public research atlas, including TVLocal-38 in context",
+  "issues": [
+    {
+      "id": "R8-01",
+      "severity": "medium",
+      "title": "Research documentation has fallen out of sync across pages",
+      "detail": "The paper includes RuleNet and the codec-damage map; the experiments page includes TVLocal-38. The home page does not surface the newer RuleNet and codec-damage research, the paper does not include TVLocal-38 as a numbered experiment, the data page has tvlocal.json while the paper progression does not account for it, and the timeline introduction still says twelve stages.",
+      "recommendation": "Use one canonical research chronology for the paper, experiment timeline and home summary, including the newest results and limitations."
+    },
+    {
+      "id": "R8-02",
+      "severity": "medium",
+      "title": "Metric framework needs SI-SDR, transient, stereo and residual dimensions",
+      "detail": "SNR and EW-LSD do not characterize audio quality alone. Suggested additions: SI-SDR, transient preservation, stereo correlation, residual correlation, true peak and ViSQOL. Some are already present in parts of the research; residual correlation is untested and no listening evidence exists.",
+      "recommendation": "Report extra dimensions without optimizing one at the expense of another; do not treat SI-SDR or ViSQOL as replacements for listening tests."
+    },
+    {
+      "id": "R8-03",
+      "severity": "low",
+      "title": "Spectrogram gallery lacks difference and residual views",
+      "detail": "The gallery shows reference, AAC, Opus and rule blend. It does not show AAC residual, Opus residual, reconstruction residual, or where source errors reinforce or cancel.",
+      "recommendation": "Add residual/difference spectrograms and a view of where each source contributes useful information, with song, method, frequency and time selection where practical."
+    },
+    {
+      "id": "R8-04",
+      "severity": "medium",
+      "title": "Listening page is unfinished",
+      "detail": "The synthetic CC0 sample is a sane sanity check but not representative of real music. There are no loudness-matched controlled listening comparisons or blind preference tests.",
+      "recommendation": "Run a proper listening study with loudness-matched A/B, randomized blind order, several genres and separate comparisons for bass, transients, vocals and stereo imaging, including rule vs best single copy."
+    },
+    {
+      "id": "R8-05",
+      "severity": "low",
+      "title": "Reviews page does not state that review passes are agent reviews",
+      "detail": "The page calls the passes independent reviewers without noting that R1-R8 were written by AI sub-agents, not human peer reviewers.",
+      "recommendation": "Label the review section as agent reviews and avoid implying human peer review."
+    },
+    {
+      "id": "R8-06",
+      "severity": "medium",
+      "title": "Codec-damage map lacks independent validation",
+      "detail": "The best balanced blind map gained +0.211 dB SNR / -0.0109 dB EW-LSD (43/50 both) on the 50 open clips, while a reference-informed oracle reached +2.146 dB / -0.0603 dB. All 50 clips were used for feature choices and scoring, so this is exploratory, not independent validation.",
+      "recommendation": "Test whether the gain survives a genuinely independent corpus and real platform encodes before making any claim."
+    },
+    {
+      "id": "R8-07",
+      "severity": "high",
+      "title": "TVLocal needs proper validation of the corrected loop on fresh data",
+      "detail": "The locked test ran once with a block-count bug; the code is fixed but not re-run, and U_platform is missing. A fresh independent test and an analysis of why shuffled features retain much of the gain are needed.",
+      "recommendation": "Preserve the locked results, run the predeclared diagnostics, investigate feature specificity, and use a fresh untouched test with a platform-copy stratum before promotion."
+    },
+    {
+      "id": "R8-08",
+      "severity": "low",
+      "title": "No conservative fallback or safe candidate ladder tested",
+      "detail": "The proposal is to choose among a small set of prevalidated blending profiles with a conservative default when confidence is low, rather than asking a model to invent arbitrary time-frequency weights.",
+      "recommendation": "Predeclare and test a small candidate ladder with a conservative fallback; keep the frozen rule when no adjustment is confidently beneficial."
+    }
+  ]
+}

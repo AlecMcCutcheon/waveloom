@@ -833,7 +833,7 @@ def main() -> None:
             {
                 "title": "More copies are not automatically better",
                 "text": "Averaging helps when the copies are strong and carry different errors. On the real songs, blending all five copies was worse than blending the rule pair (all-5 spectral 17.54 dB SNR / 0.690 EW-LSD vs rule 20.30 / 0.565). Adding weak copies pulls the result down.",
-                "href": "experiments.html#simple-average",
+                "href": "experiments.html#stage-simple-average",
             },
             {
                 "title": "Codec strengths are band-dependent and repeat",
@@ -854,6 +854,21 @@ def main() -> None:
                 "title": f"Open-license test on {osr['n_tracks']} tracks in {osr.get('n_groups', 0)} recording groups",
                 "text": f"On {osr['n_tracks']} independent open-license tracks ({osr.get('n_groups', 0)} recording groups; 24 initial plus 26 expansion from 22 new groups), fixed profiles picked MP3+Opus on {osr['n_tracks']}/{osr['n_tracks']}. The rule beat the best member per metric on {orules['rule_all_128']['both_metrics_win_vs_best']}/{osr['n_tracks']} tracks and lowered mean tone error (ΔEW-LSD {orules['rule_all_128']['delta_lsd_vs_best_mean']:+.3f} dB; track CI {orules['rule_all_128']['delta_lsd_ci95'][0]:+.3f} to {orules['rule_all_128']['delta_lsd_ci95'][1]:+.3f}, recording-group CI {orules['rule_all_128']['delta_lsd_ci95_group'][0]:+.3f} to {orules['rule_all_128']['delta_lsd_ci95_group'][1]:+.3f}, includes zero), but mean ΔSNR was {orules['rule_all_128']['delta_snr_vs_best_mean']:+.2f} dB (CI {orules['rule_all_128']['delta_snr_ci95'][0]:+.2f} to {orules['rule_all_128']['delta_snr_ci95'][1]:+.2f}; group CI {orules['rule_all_128']['delta_snr_ci95_group'][0]:+.2f} to {orules['rule_all_128']['delta_snr_ci95_group'][1]:+.2f}; median {orules['rule_all_128']['delta_snr_vs_best_median']:+.2f} dB). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both metrics on {orules['rule_aac_ff_opus_128']['both_metrics_win_vs_best']}/{osr['n_tracks']} tracks (ΔSNR {orules['rule_aac_ff_opus_128']['delta_snr_vs_best_mean']:+.2f} dB, group CI {orules['rule_aac_ff_opus_128']['delta_snr_ci95_group'][0]:+.2f} to {orules['rule_aac_ff_opus_128']['delta_snr_ci95_group'][1]:+.2f}; ΔEW-LSD {orules['rule_aac_ff_opus_128']['delta_lsd_vs_best_mean']:+.3f} dB, group CI {orules['rule_aac_ff_opus_128']['delta_lsd_ci95_group'][0]:+.3f} to {orules['rule_aac_ff_opus_128']['delta_lsd_ci95_group'][1]:+.3f}, tone gain confirmed at group level). Raw AAC below 1000 Hz failed on tone error (ΔEW-LSD {olb_primary['delta_lsd_db_mean']:+.3f} dB, group CI {olb_primary['delta_lsd_ci95_group'][0]:+.3f} to {olb_primary['delta_lsd_ci95_group'][1]:+.3f}); mean ΔSNR was near zero ({olb_primary['delta_snr_db_mean']:+.2f} dB, group CI {olb_primary['delta_snr_ci95_group'][0]:+.2f} to {olb_primary['delta_snr_ci95_group'][1]:+.2f}), {olb_primary['both_wins']}/{osr['n_tracks']} both wins.",
                 "href": "experiments.html#open-set",
+            },
+            {
+                "title": "Learned weights raised proxies but not real platform songs",
+                "text": "RuleNet and its larger, bounded and multi-level variants improved held-out clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 time-varying model passed the locked U_direct mean thresholds (+0.98 dB SNR / -0.028 dB EW-LSD, 24/30 both) but failed the automatic failure margin on one group (Jared Sagar: delta EW-LSD +0.01088 dB > +0.010 dB). The locked test loop also had a block-count bug. rule-v1 stays in production; the corrected loop is not validated on locked data.",
+                "href": "experiments.html#tvlocal",
+            },
+            {
+                "title": "Codec-damage map: local headroom is large, blind gain is small",
+                "text": "On the 50 open clips, a reference-informed per-cell oracle reached +2.15 dB SNR / -0.060 dB EW-LSD (50/50 both), while the best blind predicted damage map captured +0.21 dB / -0.011 dB (43/50 both). The same 50 clips chose features and scored it. An exploratory check on 30 already-open U_direct tracks (diagnostic STFT metric) gained +0.45 dB / -0.031 dB (29/30 both); it is not a clean held-out test and is not promoted.",
+                "href": "paper.html#codec-damage",
+            },
+            {
+                "title": "Residuals are weakly correlated overall, more aligned at the top",
+                "text": "On 50 open clips the complex AAC-Opus residual correlation is +0.023 overall and +0.042 per band, but +0.377 in 16-20 kHz. That lowers the equal-power bound from +3 dB to +2.90 dB and is the reverse of the predicted low-band pattern. Transient-minus-steady correlation includes zero, and simple Mid/Side blending lost to L/R on both metrics.",
+                "href": "open-questions.html#hypotheses",
             },
         ],
         "datasets": {
@@ -1293,6 +1308,7 @@ def main() -> None:
     arch = issues_of("research/reviews/architecture-issues.json")
     r6 = issues_of("research/reviews/reproducibility-issues.json")
     r7 = issues_of("research/reviews/tvlocal-review-issues.json")
+    r8 = issues_of("research/reviews/research-direction-review-issues.json")
     inv = load("research/reviews/audio-inventory.json")
 
     di_status = {
@@ -1344,6 +1360,16 @@ def main() -> None:
         "R7-04": ("Open", "U_platform is still empty; no promotion run can start without a locked, untouched platform-copy stratum."),
         "R7-05": ("Open", "No listener responses exist; a blind listening protocol is required before promotion."),
         "R7-06": ("Addressed in docs", "Predeclared validation-only diagnostics protocol added: feature ablation, block duration and weight smoothness. Not run yet."),
+    }
+    r8_status = {
+        "R8-01": ("Addressed in docs", "Paper adds a numbered TVLocal-38 section and new diagnostics; timeline adds RuleNet, codec-damage and diagnostics stages; home findings and open questions include the newer research. Pages still repeat text rather than generate from one source."),
+        "R8-02": ("Addressed in docs - study added", "Exploratory extra-metrics study added (SI-SDR, transient vs steady SNR, stereo preservation, peaks and clipping). It is in the paper and open questions; it is not a listening test and enters no promotion decision."),
+        "R8-03": ("Partly addressed", "18 residual magnitude panels added to the real-song gallery (AAC, Opus and rule minus reference, fixed 0 to -100 dBFS scale). Signed difference, source-contribution maps and interactive selectors are not built."),
+        "R8-04": ("Open", "No listener responses exist. A loudness-matched blind study with randomized order and separate bass, transient, vocal and stereo comparisons is still needed."),
+        "R8-05": ("Addressed", "Reviews page, paper, README and data note now state that all review passes R1-R8 are agent reviews (AI sub-agents), not human peer review."),
+        "R8-06": ("Partly addressed", "Exploratory external check on the 30 already-open U_direct tracks (STFT diagnostic metric, not clean held-out) gave +0.4487 dB SNR / -0.0306 dB EW-LSD, 29/30 both; fresh independent corpus and real platform encodes are still needed."),
+        "R8-07": ("Open - started", "Locked TVLocal results stay closed and unchanged. The validation-only diagnostics protocol is predeclared but not run; the corrected loop is still unvalidated on fresh data and U_platform is empty."),
+        "R8-08": ("Open", "No conservative confidence fallback or safe candidate ladder has been tested. Recommendation is recorded as a planned predeclared test; rule-v1 stays frozen."),
     }
     pa_status = {
         "PA-01": ("Addressed", "Local paths were sanitized in tracked files; git grep finds none."),
@@ -1418,14 +1444,19 @@ def main() -> None:
         },
         {
             "id": "R7", "name": "TVLocal-38 follow-up", "report": "research/reviews/tvlocal-review.md",
-            "summary": "Follow-up review of the TVLocal-38 experiment. It calls the result encouraging but not promotion-ready: the controls show that the 38 features are not proven responsible for the gain, pre_base is stronger but different, the block-count bug leaves the corrected loop unvalidated, and platform-copy and listening evidence are missing. It recommends feature ablation, block-duration and weight-smoothness studies instead of more model complexity; rule-v1 stays frozen.",
+            "summary": "Agent follow-up review of the TVLocal-38 experiment. It calls the result encouraging but not promotion-ready: the controls show that the 38 features are not proven responsible for the gain, pre_base is stronger but different, the block-count bug leaves the corrected loop unvalidated, and platform-copy and listening evidence are missing. It recommends feature ablation, block-duration and weight-smoothness studies instead of more model complexity; rule-v1 stays frozen.",
             "issues": norm_issues(r7, r7_status),
+        },
+        {
+            "id": "R8", "name": "Research direction and public atlas", "report": "research/reviews/research-direction-review.md",
+            "summary": "Agent review of the full public atlas: home, paper, experiments, spectrograms, data, audio, reviews and open questions. It calls the research methodology and negative-result record the strongest contribution, says codec complementarity is real but local reliability is the open question, and warns that metric gains are not perceptual gains. It recommends proper TVLocal validation, independent codec-damage checks, residual correlation, Mid/Side, a conservative candidate ladder, a blind listening study and synchronized docs.",
+            "issues": norm_issues(r8, r8_status),
         },
     ]
     write("docs/data/reviews.json", {
         "schema_version": 1,
         "generated": generated,
-        "note": "Seventh review pass: six independent reviews (R1-R6) on the public snapshot plus an R7 follow-up review of TVLocal-38. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
+        "note": "Eight agent review passes (R1-R8): six initial reviews on the public snapshot, an R7 follow-up on TVLocal-38 and an R8 research-direction review of the full atlas. All are agent reviews (AI sub-agents), not human peer review. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
         "reviewers": reviewers,
     })
 
@@ -1574,13 +1605,43 @@ def main() -> None:
             "source": "src/blend.rs; src/bin/audio-reconstruct.rs; src/bin/audio-lab.rs",
         },
         {
-            "id": "open-retest", "stage": "Next", "title": "Larger open corpus and listening",
+            "id": "rulenet-family", "stage": "Stage 12", "title": "RuleNet family and TVLocal-38: learned weights win proxies, fail real platform songs",
+            "status": "study tool", "when": "2026-12-28",
+            "question": "Can copy-only features predict better frequency-band or time-varying weights than the frozen rule?",
+            "change": "Trained RuleNet, RuleNet-Large, RuleNet-Basis, RuleNetMulti, corrected-split predeclared variants and TVLocal-38 (local time-varying 38-feature weights, mode and trust gates) under predeclared protocols. Locked TVLocal U_direct test ran once; locked results stay fixed.",
+            "result": "RuleNet variants improved held-out 128k clips (final clean baseline +1.065 dB SNR / -0.0259 dB EW-LSD, 35/41 both) but lost real-song tone (+0.0035 dB EW-LSD, 1/6 both). TVLocal-38 passed validation (+0.7637 dB / -0.01671 dB, 24/25 both) and passed all locked U_direct mean thresholds (+0.9813 dB SNR, group CI +0.598 to +1.398; -0.02757 dB EW-LSD, CI -0.0508 to -0.0124; 24/30 both), but failed the automatic group failure margin (Jared Sagar: delta EW-LSD +0.01088 dB > +0.010 dB). A post-test audit found a block-count bug truncated inferred weights to 22 of 40 blocks; it is fixed in main, the locked test is not re-run, and U_platform is empty. Shuffled-feature controls retain much of the gain.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "TVLocal U_direct mean: +0.9813 dB SNR / -0.02757 dB EW-LSD, 24/30 both; failed one group margin; not promoted"},
+            "links": [{"label": "Paper RuleNet", "href": "paper.html#rulenet"}, {"label": "Paper TVLocal-38", "href": "paper.html#tvlocal"}, {"label": "Experiments TVLocal", "href": "experiments.html#tvlocal"}, {"label": "TVLocal report", "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying.md"}],
+            "source": "research/experiments/rulenet-timevarying-results.json",
+        },
+        {
+            "id": "codec-damage", "stage": "Stage 13", "title": "Codec-damage map: large local oracle headroom, small blind gain",
+            "status": "exploratory", "when": "2026-12-28",
+            "question": "Can copy-only features predict where AAC or Opus damage is lower and set local time-band weights?",
+            "change": "Trained a ridge codec-damage map on 50 open clips with 38 features and scored a fixed weight map against the frozen rule; added an external check on 30 already-open U_direct tracks with a STFT-domain diagnostic metric.",
+            "result": "On the 50 open clips the best balanced blind map gave +0.211 dB SNR / -0.0109 dB EW-LSD (43/50 both; worst -0.880 dB SNR) and the reference-informed per-cell oracle gave +2.146 dB / -0.0603 dB (50/50 both). The same 50 clips used feature choices and scoring. The exploratory external check on 30 U_direct tracks (not clean held-out; diagnostic STFT metric, not the production metric) gave +0.4487 dB / -0.0306 dB (29/30 both) at k=0.5; k=1.0 gave +0.6711 / -0.0431. Not promoted.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "Blind map +0.211 dB SNR / -0.0109 dB EW-LSD, 43/50 both (exploratory); oracle +2.146 / -0.0603 dB"},
+            "links": [{"label": "Paper codec-damage", "href": "paper.html#codec-damage"}, {"label": "External check paper", "href": "paper.html#diagnostics"}, {"label": "Open questions", "href": "open-questions.html"}],
+            "source": "research/experiments/codec-damage-map-results.json; research/experiments/codec-damage-external-results.json",
+        },
+        {
+            "id": "diagnostics", "stage": "Stage 14", "title": "Residual, Mid/Side and extra-metric diagnostics",
+            "status": "exploratory", "when": "2026-12-28",
+            "question": "Why does blending help, and do other quality dimensions change the conclusion?",
+            "change": "Measured complex AAC-Opus residual correlation per band and split by transient/steady frames (H2-H4), compared frozen-rule fusion in Mid/Side vs Left/Right (H5), and added SI-SDR, transient vs steady SNR, stereo preservation, peaks and clipping.",
+            "result": "Open set (50 clips): residual correlation +0.0229 overall and +0.0417 per band; low <500 Hz +0.015, high >4 kHz +0.085, 16-20 kHz +0.377 (reverse of H3 as stated). H2 equal-power bound +2.90 dB, constrained scalar optimum +1.88 dB; H4 transient-minus-steady difference -0.0016 (CI -0.0073 to +0.0033, includes zero). Simple Mid/Side lost to L/R: open delta SNR -0.084 dB (CI -0.155 to -0.044), 13/50 both; real delta SNR -0.057 dB, 0/6 both. Extra metrics: SI-SDR agrees with SNR; rule gains are larger on transient frames than steady; raw rule output exceeds full scale on 6/6 real (worst true peak +2.92 dBFS), and the production 0.98 guard removes clipping. Exploratory only; no promotion.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "Residual correlation +0.0229; M/S worse than L/R; 18 residual spectrograms added; no listening test"},
+            "links": [{"label": "Open questions and hypotheses", "href": "open-questions.html#hypotheses"}, {"label": "Residual spectrograms", "href": "spectrograms.html"}, {"label": "Paper diagnostics", "href": "paper.html#diagnostics"}],
+            "source": "research/experiments/residual-correlation-results.json; research/experiments/midside-blend-results.json; research/experiments/extra-metrics-results.json",
+        },
+        {
+            "id": "open-retest", "stage": "Next", "title": "Listening, fresh platform copies and a conservative ladder",
             "status": "planned", "when": "Planned",
-            "question": "Do rule gains and any alternative hold on a larger, more diverse open corpus with independent copies and listener responses?",
-            "change": "Expand the open-license corpus beyond 24 tracks (add jazz, electronic and more vocal works); collect blind listening responses; measure residual correlation (H2-H4).",
-            "result": "Open-license expansion done (Stage 11): 50 tracks in 29 groups (24 initial plus 26 from 22 new groups). Fixed-profile MP3+Opus wins both metrics on 30/50 with no confirmed mean SNR gain and only a track-level tone gain (group CI includes zero); AAC+Opus wins both on 41/50 with a group-confirmed tone gain and mixed SNR; low band fails on tone error (ΔEW-LSD +0.039 dB) with mean SNR near zero and 6/50 both wins at 1000 Hz. The sample is skewed (20/50 from three groups); production stays on the frozen rule until a replacement wins a fair held-out test on both metrics. Blind listening and residual correlation remain pending.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "50-track open set done; listening and residual correlation pending"},
-            "links": [{"label": "Open questions", "href": "open-questions.html"}],
+            "question": "Does any candidate improve perceived quality on genuinely independent real recordings, and can a conservative fallback keep the frozen rule when it cannot?",
+            "change": "Predeclare TVLocal validation-only diagnostics; build fresh untouched platform copies; test a small safe candidate ladder with a conservative frozen-rule fallback; run a loudness-matched blind listening study.",
+            "result": "Open-license expansion and exploratory diagnostics have run (Stages 11-14). Residual correlation, Mid/Side, extra metrics, residual spectrograms and an external codec-damage check are documented; none promotes a model. TVLocal diagnostics are predeclared, not run; the corrected test loop is unvalidated on locked data; U_platform is empty; no conservative ladder or listener responses exist. Production stays on rule-v1.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "Exploratory diagnostics done; listening, fresh platform copies, TVLocal diagnostics and candidate ladder pending"},
+            "links": [{"label": "Open questions", "href": "open-questions.html"}, {"label": "TVLocal diagnostics protocol", "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md"}],
             "source": "PLAN.md",
         },
     ]
