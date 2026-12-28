@@ -68,6 +68,12 @@ A code audit after the locked pass found a block-count bug in `run_eval_test` at
 - Site view: [`docs/experiments.html#tvlocal`](../../docs/experiments.html#tvlocal). It shows a rotatable 3D scatter of the 30 locked U_direct tracks (frozen-rule SNR, ΔSNR and ΔEW-LSD for each method) and a rotatable 3D local time–frequency improvement surface.
 - Site data: [`docs/data/tvlocal.json`](../../docs/data/tvlocal.json), built by `research/models/rulenet/tvlocal.py viz-data` from the tracked test results plus a validation-only reference-informed local diagnostic. The surface uses the 25 validation clips only, never the locked test audio, and never enters selection, success or promotion.
 
+## Follow-up review and next protocol
+
+An independent follow-up review (R7) is recorded at [`research/reviews/tvlocal-review.md`](../reviews/tvlocal-review.md). It agrees that the result is encouraging but not promotion-ready. Its main open items are: controls do not show that the 38 features cause the gain; `pre_base` is stronger but a different, larger model and was not affected by the bug; the corrected block loop is not validated on locked data; `U_platform` and listening evidence are missing.
+
+The validation-only follow-up protocol [`rulenet-timevarying-diagnostics-predeclared-20261228.md`](rulenet-timevarying-diagnostics-predeclared-20261228.md) is predeclared and not run. It covers feature-group ablation, block duration and weight smoothness, requires checks D1–D7 (including K from frames and all 40 blocks applied), and states that platform-copy and listening tests still block promotion. Production stays on [`presets/rule-v1.json`](../../presets/rule-v1.json); the locked test is not re-run.
+
 ## Reproduction notes
 
 - Protocol locked at `b5d6071`; test manifest and pipeline committed at `7be8ed5`. The locked manifest has 30 U_direct tracks in 20 recording groups, hashes/probes/audit, empty U_platform, and zero train/validation/test group overlap (training 775 entries/148 groups; validation 25 entries/19 groups).

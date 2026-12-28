@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "note": "Mean per-band SNR and EW-LSD. Real rows are full-song means over six songs; controlled rows are 20 s clips over 30 tracks. Band energy weighting differs by song, so compare rows within a group.",
  "real": {
   "raw_aac_fmt140": {

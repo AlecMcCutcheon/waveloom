@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "note": "Controlled matrix: 30 MUSDB18-HQ tracks, first 20 s, direct encodes from the FLAC reference. Academic/non-commercial source audio is not hosted. These absolute values are not comparable to the six real platform songs.",
  "controlled": [
   {

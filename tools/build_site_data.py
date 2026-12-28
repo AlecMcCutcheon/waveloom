@@ -1292,6 +1292,7 @@ def main() -> None:
     mb = issues_of("research/reviews/methods-bias-issues.json")
     arch = issues_of("research/reviews/architecture-issues.json")
     r6 = issues_of("research/reviews/reproducibility-issues.json")
+    r7 = issues_of("research/reviews/tvlocal-review-issues.json")
     inv = load("research/reviews/audio-inventory.json")
 
     di_status = {
@@ -1335,6 +1336,14 @@ def main() -> None:
         "R6-006": ("Addressed", "Corrected to +0.302 dB raw Opus gain and 19.94-21.63 kHz mean cutoff range."),
         "R6-007": ("Addressed", "README, paper and site state that model results are archive-only."),
         "R6-008": ("Addressed", "Artifact list updated and includes uncodec_filtered.json."),
+    }
+    r7_status = {
+        "R7-01": ("Addressed in wording", "The report and TVLocal site section already state that most gain is not specific to full time-varying 38-feature inference and show the control table."),
+        "R7-02": ("Open", "Recorded as a follow-up question: pre_base is larger (70,119 vs 26,353 parameters), uses 247 features and was not affected by the bug. No new run started."),
+        "R7-03": ("Open - documented", "Test-loop K fix is in main; the locked test stays closed. The new diagnostics protocol requires K, all-block, alignment and feature-parity checks before any run."),
+        "R7-04": ("Open", "U_platform is still empty; no promotion run can start without a locked, untouched platform-copy stratum."),
+        "R7-05": ("Open", "No listener responses exist; a blind listening protocol is required before promotion."),
+        "R7-06": ("Addressed in docs", "Predeclared validation-only diagnostics protocol added: feature ablation, block duration and weight smoothness. Not run yet."),
     }
     pa_status = {
         "PA-01": ("Addressed", "Local paths were sanitized in tracked files; git grep finds none."),
@@ -1407,11 +1416,16 @@ def main() -> None:
             "summary": "Clean-checkout build and tests passed; key numbers trace to JSON. Flagged untracked source JSON, full-report overwriting results on incomplete checkouts, local-data rebuild commands, stale docs and small claim drift (+0.302 dB, cutoff range). Follow-up: full-report now guards inputs, honours output flags and writes atomically; report commands use audio-lab. Local audio is still required for data regeneration.",
             "issues": norm_issues(r6, r6_status),
         },
+        {
+            "id": "R7", "name": "TVLocal-38 follow-up", "report": "research/reviews/tvlocal-review.md",
+            "summary": "Follow-up review of the TVLocal-38 experiment. It calls the result encouraging but not promotion-ready: the controls show that the 38 features are not proven responsible for the gain, pre_base is stronger but different, the block-count bug leaves the corrected loop unvalidated, and platform-copy and listening evidence are missing. It recommends feature ablation, block-duration and weight-smoothness studies instead of more model complexity; rule-v1 stays frozen.",
+            "issues": norm_issues(r7, r7_status),
+        },
     ]
     write("docs/data/reviews.json", {
         "schema_version": 1,
         "generated": generated,
-        "note": "Six independent review passes on the public snapshot. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
+        "note": "Seventh review pass: six independent reviews (R1-R6) on the public snapshot plus an R7 follow-up review of TVLocal-38. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
         "reviewers": reviewers,
     })
 

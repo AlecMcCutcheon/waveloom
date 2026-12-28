@@ -110,7 +110,7 @@ def main() -> int:
             json.loads(jp.read_text(encoding="utf-8"))
         except Exception as exc:
             err(f"invalid JSON {jp.relative_to(ROOT)}: {exc}")
-    expected_data = ["summary.json", "real.json", "lowband.json", "methods.json", "bands.json",
+    expected_data = ["summary.json", "real.json", "lowband.json", "tvlocal.json", "methods.json", "bands.json",
                      "codec-profiles.json", "studies.json", "reviews.json", "audio-tests.json"]
     for name in expected_data:
         if not (DOCS / "data" / name).is_file():

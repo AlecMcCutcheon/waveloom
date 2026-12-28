@@ -755,7 +755,7 @@ audio-reconstruct blend --config presets/rule-v1.json song.fmt140.m4a song.fmt25
       <a class="card card-link" href="spectrograms.html"><h3>Spectrogram gallery</h3><p class="muted">Reference, raw AAC, raw Opus and rule blend images for each song. Same scale and color map. Images only; no real-song audio.</p></a>
       <a class="card card-link" href="data.html"><h3>Data and definitions</h3><p class="muted">Sanitized JSON downloads, metric definitions, codec matrices and every per-song table. No raw audio paths.</p></a>
       <a class="card card-link" href="audio.html"><h3>Cleared audio only</h3><p class="muted">Listen to the 12 s synthetic reference, four lossy copies and two blends. CC0. Real songs are never playable here.</p></a>
-      <a class="card card-link" href="reviews.html"><h3>Reviews and open questions</h3><p class="muted">Six reviewer reports with fixes, unresolved issues, limits and planned retests.</p></a>
+      <a class="card card-link" href="reviews.html"><h3>Reviews and open questions</h3><p class="muted">Seven reviewer reports with fixes, unresolved issues, limits and planned retests.</p></a>
     </div>
   </div>
 </section>
@@ -1221,6 +1221,65 @@ def build_experiments():
                     syn_rows, cls="table-compact",
                     caption="Top 10 of 50 synthetic-sample rows by SNR (one 12 s track, not population evidence).")
 
+    tvlocal_section = f"""
+<section class="section" id="tvlocal" aria-labelledby="tvlocal-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow teal">TVLocal-38 predeclared test</p>
+      <h2 id="tvlocal-h">Time-varying weights gain on direct copies, but fail one group tone limit</h2>
+      <p>TVLocal-38 predicts one bounded AAC/Opus log-weight per 0.5 s time block and frequency band from 38 copy-only features. It passed the predeclared validation gate (mean +0.7637 dB SNR / −0.01671 dB EW-LSD, 24/25 both wins) and then ran once on the locked 30-track, 20-group direct-128k test set.</p>
+    </div>
+    <div class="callout warn">
+      <span class="label">Failed automatic failure margin; not promoted</span>
+      <p>On <code>U_direct</code> the candidate met all mean and CI thresholds (+0.9813 dB SNR, group CI +0.598 to +1.398; −0.02757 dB EW-LSD, CI −0.0508 to −0.0124; 24/30 both wins), but one group (Jared Sagar, 1 track) had mean ΔEW-LSD +0.01088 dB, above the +0.010 dB limit. No <code>U_platform</code> stratum exists, so it cannot promote. Production stays on <code>rule-v1</code>. Report: <a href="{GH}research/experiments/rulenet-timevarying.md">rulenet-timevarying.md</a> · results: <a href="{GH}research/experiments/rulenet-timevarying-results.json">rulenet-timevarying-results.json</a> · data: <a href="data/tvlocal.json">data/tvlocal.json</a>.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">3D map of 30 locked U_direct test tracks</p>
+        <p class="figure-sub">Drag to rotate · choose a method · color shows whether the track beats the frozen rule on both metrics</p>
+      </div>
+      <div class="chart" data-chart="tvlocal-scatter" data-src="data/tvlocal.json">
+        <p class="chart-fallback">Chart needs JavaScript. Per-track rows are in <a href="data/tvlocal.json">data/tvlocal.json</a>.</p>
+      </div>
+      <div class="chart-legend">
+        <span><i class="dot3d both"></i>both metrics win vs rule</span>
+        <span><i class="dot3d snr"></i>SNR only</span>
+        <span><i class="dot3d lsd"></i>EW-LSD only</span>
+        <span><i class="dot3d none"></i>neither</span>
+      </div>
+      <figcaption>Each dot is one locked test track for the selected method. X is the track's frozen-rule SNR, Y is its SNR change against the rule, and Z is its EW-LSD change (lower is better). The two tinted planes mark zero change. Switch methods to compare TVLocal-38 with the existing <code>pre_base</code> model, the 7-feature control, the shuffled-feature control and the fixed 5-band curve. Mean and CI values come from the tracked results JSON.</figcaption>
+    </figure>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">3D surface of local improvement through a validation clip</p>
+        <p class="figure-sub">Drag to rotate · choose method and metric · validation clips only (not the locked test)</p>
+      </div>
+      <div class="chart" data-chart="tvlocal-surface" data-src="data/tvlocal.json">
+        <p class="chart-fallback">Chart needs JavaScript. The surface grids are in <a href="data/tvlocal.json">data/tvlocal.json</a>.</p>
+      </div>
+      <figcaption>Reference-informed local diagnostic averaged over the 25 validation clips (19 groups). X is time in the 20 s clip, Y is the 32 log frequency bands from 20 Hz to 20 kHz, and height/color is improvement over the frozen rule in dB (positive better). This is a diagnostic view, never used for selection or promotion; the locked test audio was not used for this surface.</figcaption>
+    </figure>
+    <div class="table-wrap"><table class="table-compact"><caption>TVLocal-38 and controls vs the frozen rule on the same audio. Δ is method minus rule; positive ΔSNR and negative ΔEW-LSD are better. CIs are 95% recording-group percentile bootstraps (2000 resamples, seed 20261228).</caption><thead><tr><th scope="col">Method</th><th scope="col">Set</th><th scope="col" class="num">Mean ΔSNR dB [group CI]</th><th scope="col" class="num">Mean ΔEW-LSD dB [group CI]</th><th scope="col" class="num">Both wins</th></tr></thead><tbody>
+<tr><td><strong>TVLocal-38 candidate</strong></td><td>Validation (25)</td><td class="num"><strong>+0.7637 [+0.494, +1.216]</strong></td><td class="num"><strong>−0.01671 [−0.0252, −0.0106]</strong></td><td class="num"><strong>24/25</strong></td></tr>
+<tr><td><strong>TVLocal-38 candidate</strong></td><td><strong>U_direct test (30)</strong></td><td class="num"><strong>+0.9813 [+0.598, +1.398]</strong></td><td class="num"><strong>−0.02757 [−0.0508, −0.0124]</strong></td><td class="num"><strong>24/30</strong></td></tr>
+<tr><td>B9 <code>pre_base</code> (existing model, not predeclared candidate)</td><td>U_direct test (30)</td><td class="num">+1.5414 [+0.869, +2.397]</td><td class="num">−0.03975 [−0.0815, −0.0148]</td><td class="num">27/30</td></tr>
+<tr><td>C1 <code>ctrl_tv7</code> (7 local features)</td><td>U_direct test (30)</td><td class="num">+0.7591 [+0.430, +1.121]</td><td class="num">−0.02438 [−0.0471, −0.0086]</td><td class="num">25/30</td></tr>
+<tr><td>C2 <code>ctrl_tv14</code> (block/packet features)</td><td>U_direct test (30)</td><td class="num">+0.6175 [+0.296, +0.991]</td><td class="num">−0.02201 [−0.0444, −0.0077]</td><td class="num">19/30</td></tr>
+<tr><td>C3 <code>ctrl_null</code> (shuffled features)</td><td>U_direct test (30)</td><td class="num">+0.7990 [+0.477, +1.180]</td><td class="num">−0.02101 [−0.0443, −0.0056]</td><td class="num">23/30</td></tr>
+<tr><td>C4 <code>ctrl_block_shuffle</code></td><td>U_direct test (30)</td><td class="num">+0.8608 [+0.430, +1.303]</td><td class="num">−0.02258 [−0.0465, −0.0058]</td><td class="num">19/30</td></tr>
+<tr><td>C5 <code>ctrl_time_mean</code></td><td>U_direct test (30)</td><td class="num">+0.9145 [+0.511, +1.340]</td><td class="num">−0.02505 [−0.0487, −0.0092]</td><td class="num">21/30</td></tr>
+<tr><td>C6 <code>ctrl_swap</code></td><td>U_direct test (30)</td><td class="num">+0.8122 [+0.363, +1.294]</td><td class="num">−0.02080 [−0.0452, −0.0042]</td><td class="num">21/30</td></tr>
+</tbody></table></div>
+    <p class="table-note">Report-only per-cell oracles on U_direct: SNR oracle +2.8391 dB / −0.06723 dB (30/30 both), EW-LSD oracle +2.5475 dB / −0.07246 dB (30/30 both). They never enter selection, success or promotion. Full per-track rows and baselines B0–B11 are in <a href="data/tvlocal.json">data/tvlocal.json</a> and the <a href="{GH}research/experiments/rulenet-timevarying-results.json">results JSON</a>.</p>
+    <div class="callout">
+      <span class="label">Post-test code audit</span>
+      <p>A block-count bug in the locked test loop truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block for later frames. The locked protocol forbids a re-run after seeing test results, so the recorded numbers stand; the candidate already failed the automatic failure margin. The loop is fixed for future runs. B0–B4, B7–B11, the oracles and constant-time baselines are unaffected; candidate and C1–C6 are affected.</p>
+    </div>
+    <p class="table-note">Follow-up: <a href="{GH}research/reviews/tvlocal-review.md">R7 review</a> · <a href="{GH}research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">predeclared diagnostics protocol</a> (feature ablation, block duration, weight smoothness; validation-only, not run yet).</p>
+  </div>
+</section>
+"""
+
     body = f"""
 <section class="page-head">
   <div class="wrap">
@@ -1305,7 +1364,7 @@ def build_experiments():
     <p class="table-note">Machine-readable data: {lowband_json}.</p>
   </div>
 </section>
-
+{tvlocal_section}
 <section class="section" id="bands" aria-labelledby="bands-h">
   <div class="wrap">
     <div class="section-head">
@@ -1528,11 +1587,12 @@ def build_data():
         "summary.json": ("Headline numbers, dataset counts, progression points and findings", "charts and cards"),
         "real.json": ("Six real songs: raw copies, fusions, per-song wins, rejected reference, caveats", "full-song real results"),
         "lowband.json": ("Raw AAC cutoff sweep: 12 variants, per-song values, bands, leave-one-song-out selection, plus the 30-track held-out test", "low-band experiment"),
+        "tvlocal.json": ("TVLocal-38 locked test per-track rows for candidate, controls and baselines; validation-only local time–frequency improvement grids", "3D experiment charts"),
         "methods.json": ("Experiment timeline: questions, changes, statuses, links", "experiments page"),
         "bands.json": ("Per-band SNR and EW-LSD means: real songs and controlled 128 kbps codecs", "heatmaps"),
         "codec-profiles.json": ("Controlled codec matrix (19 lossy variants + 10 FLAC anchors) and family profiles", "codec charts and tables"),
         "studies.json": ("UnCodec variants, filtered hybrids, refblend, mix study, ViSQOL, null tests", "studies and validation"),
-        "reviews.json": ("Six reviewer passes with issue lists and site update status", "reviews page"),
+        "reviews.json": ("Seven reviewer passes with issue lists and site update status", "reviews page"),
         "audio-tests.json": ("50 synthetic-sample rows (one 12 s track, 25 sets × 2 methods)", "synthetic sample"),
     }
     data_rows = []
@@ -1668,7 +1728,7 @@ def build_data():
       <h2 id="downloads">Site data files</h2>
     </div>
     {data_tbl}
-    <p class="table-note">Built by <code>tools/build_site_data.py</code> from <code>experiments/real/results.json</code>, <code>experiments/profiles/profiles.json</code>, <code>experiments/studies/*.json</code>, <code>experiments/validation/results/*</code>, <code>experiments/listening_real/null/manifest.json</code> and <code>research/experiments/low-band-results.json</code>. What changed from the raw archive: local paths, raw audio path fields and presentation-only detail were removed; all reported metrics are the same. Raw archive files live on <a href="{README_URL}">GitHub</a>.</p>
+    <p class="table-note">Built by <code>tools/build_site_data.py</code> from <code>experiments/real/results.json</code>, <code>experiments/profiles/profiles.json</code>, <code>experiments/studies/*.json</code>, <code>experiments/validation/results/*</code>, <code>experiments/listening_real/null/manifest.json</code> and <code>research/experiments/low-band-results.json</code>. What changed from the raw archive: local paths, raw audio path fields and presentation-only detail were removed; all reported metrics are the same. Raw archive files live on <a href="{README_URL}">GitHub</a>. <code>docs/data/tvlocal.json</code> is written by <code>research/models/rulenet/tvlocal.py viz-data</code> from the tracked TVLocal results plus a validation-only local diagnostic.</p>
   </div>
 </section>
 
@@ -1871,14 +1931,14 @@ def build_reviews():
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Reviews</p>
-    <h1>Six reviewers, including the uncomfortable findings</h1>
+    <h1>Seven reviewers, including the uncomfortable findings</h1>
     <p class="lead">Independent review passes checked arithmetic, leakage, tuning bias, architecture, publication risk and reproducibility on the public snapshot. Status notes say what changed for this site and what is still open. Nothing is hidden because it is negative.</p>
     <div class="grid grid-3 mt-1">
-      <div class="card metric-card"><span class="kicker">Issues recorded</span><span class="value">{total}</span><span class="unit">across six reports</span></div>
+      <div class="card metric-card"><span class="kicker">Issues recorded</span><span class="value">{total}</span><span class="unit">across seven reports</span></div>
       <div class="card metric-card"><span class="kicker">Addressed for the public site</span><span class="value">{addressed}</span><span class="unit">documented, fixed or clarified</span></div>
       <div class="card metric-card"><span class="kicker">Open or partly open</span><span class="value">{openish}</span><span class="unit">mostly held-out tests and tooling</span></div>
     </div>
-    <p class="small muted mt-1">Statuses were assigned after the public-site fixes. R1/R2/R4/R6 issue lists come from their JSON files; R3 comes from the low-band report; R5 comes from the audio inventory. “Addressed” means the public docs/site handle the issue — it does not mean a held-out experiment has run.</p>
+    <p class="small muted mt-1">Statuses were assigned after the public-site fixes. R1/R2/R4/R6/R7 issue lists come from their JSON files; R3 comes from the low-band report; R5 comes from the audio inventory. R7 is the 2026-12-28 follow-up review of TVLocal-38. “Addressed” means the public docs/site handle the issue — it does not mean a held-out experiment has run.</p>
   </div>
 </section>
 <section class="section-tight">
@@ -1886,14 +1946,14 @@ def build_reviews():
     {''.join(cards)}
     <div class="callout">
       <span class="label">Reports on GitHub</span>
-      <p><a href="{GH}research/reviews/data-integrity.md">R1 data integrity</a> · <a href="{GH}research/reviews/methods-bias.md">R2 methods and bias</a> · <a href="{GH}research/reviews/low-band-experiments.md">R3 low-band experiment</a> · <a href="{GH}research/reviews/architecture.md">R4 architecture</a> · <a href="{GH}research/reviews/publication-audio.md">R5 publication and audio</a> · <a href="{GH}research/reviews/reproducibility.md">R6 reproducibility</a> · <a href="{GH}research/reviews/site-outline.md">R5 site outline</a>.</p>
+      <p><a href="{GH}research/reviews/data-integrity.md">R1 data integrity</a> · <a href="{GH}research/reviews/methods-bias.md">R2 methods and bias</a> · <a href="{GH}research/reviews/low-band-experiments.md">R3 low-band experiment</a> · <a href="{GH}research/reviews/architecture.md">R4 architecture</a> · <a href="{GH}research/reviews/publication-audio.md">R5 publication and audio</a> · <a href="{GH}research/reviews/reproducibility.md">R6 reproducibility</a> · <a href="{GH}research/reviews/tvlocal-review.md">R7 TVLocal-38 follow-up</a> · <a href="{GH}research/reviews/site-outline.md">R5 site outline</a>.</p>
     </div>
   </div>
 </section>
 """
     return layout(
         "reviews.html", "Reviewer reports",
-        "WaveLoom reviewer reports: data integrity, methods and bias, low-band experiment, architecture, publication/audio and reproducibility, with fixes and open issues.",
+        "WaveLoom reviewer reports: data integrity, methods and bias, low-band experiment, architecture, publication/audio, reproducibility and the TVLocal-38 follow-up, with fixes and open issues.",
         body,
     )
 
@@ -2020,7 +2080,7 @@ def build_open_questions():
       <a class="card card-link" href="{GH}research/reviews/low-band-experiments.md"><h3>R3 low-band report</h3><p class="muted">The cutoff sweep method, gain bug and leave-one-song-out analysis.</p></a>
       <a class="card card-link" href="{GH}research/codec-literature.md"><h3>Codec literature review</h3><p class="muted">AAC, Opus, MP3 and Vorbis artifacts with citations, source quality labels and hypotheses H1–H5.</p></a>
       <a class="card card-link" href="{GH}PLAN.md"><h3>Project plan</h3><p class="muted">Reviewer roles, site rules, licenses and the promotion decision rule.</p></a>
-      <a class="card card-link" href="reviews.html"><h3>All reviewer reports</h3><p class="muted">Six reviews with issue lists, fixes applied and open items.</p></a>
+      <a class="card card-link" href="reviews.html"><h3>All reviewer reports</h3><p class="muted">Seven reviews with issue lists, fixes applied and open items.</p></a>
     </div>
   </div>
 </section>

@@ -100,7 +100,9 @@ Controlled data is read from `experiments/validation/dataset/musdb_cc30/`. Real 
 - `research/experiments/codec-damage-map.md`, `codec-damage-map-results.json`: exploratory reference-free codec-damage map diagnostic on the 50 open clips (scripts were local-only; summary and per-track metrics only, no audio, residuals or weights).
 - `research/experiments/rulenet-timevarying-predeclared-20261228.md`: locked protocol for the bounded time-varying candidate (TVLocal), including untouched test-set requirements, success rule, failure margin, baselines and controls.
 - `research/experiments/rulenet-timevarying.md`, `rulenet-timevarying-results.json`: TVLocal-38 predeclared validation and locked U_direct test results (validation gate passed; test met mean/CI/both-win thresholds but failed one group tone failure-margin limit at +0.01088 dB vs +0.010 dB; not promoted; U_platform unavailable).
-- `research/models/rulenet/tvlocal.py`: TVLocal-38 feature builder, model, controls, validation gate and locked test evaluator.
+- `research/reviews/tvlocal-review.md`, `research/reviews/tvlocal-review-issues.json`: R7 follow-up review of TVLocal-38 (controls, `pre_base`, test-loop bug, platform-copy and listening gaps, suggested diagnostics).
+- `research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md`: predeclared validation-only diagnostics protocol (feature ablation, block duration, weight smoothness); not run yet, no promotion possible.
+- `research/models/rulenet/tvlocal.py`: TVLocal-38 feature builder, model, controls, validation gate and locked test evaluator, plus `viz-data` for the site charts.
 - `research/open/timevarying-test-manifest.json`: locked 30-track/20-group U_direct test manifest with hashes, probes, licenses and audit (U_platform empty).
 - `research/open/musopen-training-manifest.json`: local training-data provenance (no audio).
 - `research/open/netlabels-extra-manifest.json`: metadata and hashes for 144 open-license netlabel training tracks (audio local-only).

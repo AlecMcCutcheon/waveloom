@@ -425,6 +425,7 @@
       <span class="label">Post-test code audit</span>
       <p>A block-count bug in the locked test loop truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block for later frames. The locked protocol forbids a re-run after seeing test results, so the recorded numbers stand; the candidate already failed the automatic failure margin. The loop is fixed for future runs. B0–B4, B7–B11, the oracles and constant-time baselines are unaffected; candidate and C1–C6 are affected.</p>
     </div>
+    <p class="table-note">Follow-up: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/reviews/tvlocal-review.md">R7 review</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">predeclared diagnostics protocol</a> (feature ablation, block duration, weight smoothness; validation-only, not run yet).</p>
   </div>
 </section>
 

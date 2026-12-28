@@ -1,7 +1,7 @@
 {
  "schema_version": 1,
- "generated": "2026-12-27",
- "note": "Six independent review passes on the public snapshot. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
+ "generated": "2026-12-28",
+ "note": "Seventh review pass: six independent reviews (R1-R6) on the public snapshot plus an R7 follow-up review of TVLocal-38. Status notes say what was changed for the public site and what is still open. Full reports live under research/reviews/.",
  "reviewers": [
   {
    "id": "R1",
@@ -424,6 +424,62 @@
      "status": "Addressed",
      "note": "Artifact list updated and includes uncodec_filtered.json.",
      "detail": "Artifact inventory misleads readers about what is in the repo."
+    }
+   ]
+  },
+  {
+   "id": "R7",
+   "name": "TVLocal-38 follow-up",
+   "report": "research/reviews/tvlocal-review.md",
+   "summary": "Follow-up review of the TVLocal-38 experiment. It calls the result encouraging but not promotion-ready: the controls show that the 38 features are not proven responsible for the gain, pre_base is stronger but different, the block-count bug leaves the corrected loop unvalidated, and platform-copy and listening evidence are missing. It recommends feature ablation, block-duration and weight-smoothness studies instead of more model complexity; rule-v1 stays frozen.",
+   "issues": [
+    {
+     "id": "R7-01",
+     "severity": "medium",
+     "title": "Controls do not show that the 38 features cause the gain",
+     "status": "Addressed in wording",
+     "note": "The report and TVLocal site section already state that most gain is not specific to full time-varying 38-feature inference and show the control table.",
+     "detail": "TVLocal-38 scores +0.981 dB SNR / -0.02757 dB EW-LSD (24/30 both). The 7-feature control scores +0.759 / -0.02438 (25/30), shuffled features +0.799 / -0.02101 (23/30), block shuffle +0.861 / -0.02258 (19/30) and time-mean weights +0.915 / -0.02505 (21/30). Most of the gain is compatible with bounded learned weights near the frozen rule."
+    },
+    {
+     "id": "R7-02",
+     "severity": "medium",
+     "title": "Existing pre_base scores higher on both metrics and needs a fair comparison",
+     "status": "Open",
+     "note": "Recorded as a follow-up question: pre_base is larger (70,119 vs 26,353 parameters), uses 247 features and was not affected by the bug. No new run started.",
+     "detail": "B9 pre_base scores +1.5414 dB SNR / -0.03975 dB EW-LSD (27/30 both) with no failure-margin breach. It was not the predeclared candidate and was not affected by the buggy test loop. It is a different, larger model: 70,119 parameters vs 26,353; 247 features vs 38; local weights, gates and teacher training."
+    },
+    {
+     "id": "R7-03",
+     "severity": "high",
+     "title": "Block-count bug leaves the corrected TVLocal implementation unvalidated on locked data",
+     "status": "Open - documented",
+     "note": "Test-loop K fix is in main; the locked test stays closed. The new diagnostics protocol requires K, all-block, alignment and feature-parity checks before any run.",
+     "detail": "The locked test loop at 7be8ed5 truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block. The loop is fixed in main, but the locked test was not re-run. Recorded candidate and C1-C6 numbers come from the buggy path."
+    },
+    {
+     "id": "R7-04",
+     "severity": "high",
+     "title": "No independent platform-copy stratum exists",
+     "status": "Open",
+     "note": "U_platform is still empty; no promotion run can start without a locked, untouched platform-copy stratum.",
+     "detail": "U_direct uses direct 128k encodes. No untouched open-license recording with independent platform AAC and Opus copies plus a lossless reference was available for U_platform."
+    },
+    {
+     "id": "R7-05",
+     "severity": "medium",
+     "title": "No listening evidence",
+     "status": "Open",
+     "note": "No listener responses exist; a blind listening protocol is required before promotion.",
+     "detail": "SNR and EW-LSD do not show that the audio sounds better. No listener responses exist for the rule, TVLocal or the raw copies."
+    },
+    {
+     "id": "R7-06",
+     "severity": "low",
+     "title": "Test feature groups, temporal resolution and weight continuity before adding capacity",
+     "status": "Addressed in docs",
+     "note": "Predeclared validation-only diagnostics protocol added: feature ablation, block duration and weight smoothness. Not run yet.",
+     "detail": "Suggested priorities: feature ablation, block durations around 0.125-2 s, weight smoothness, platform copies and listening tests. More model capacity alone repeats a pattern that has not closed the real-copy gap."
     }
    ]
   }

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "source": "experiments/studies/synthetic_rows.jsonl",
  "note": "One project-generated 12 s synthetic track. These rows test the code path and give a playable demo. They are not population evidence and are not pooled with real-song results.",
  "rows": [

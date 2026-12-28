@@ -1,0 +1,49 @@
+{
+  "reviewer": "R7",
+  "date": "2026-12-28",
+  "scope": "Follow-up review of the TVLocal-38 predeclared experiment and results",
+  "issues": [
+    {
+      "id": "R7-01",
+      "severity": "medium",
+      "title": "Controls do not show that the 38 features cause the gain",
+      "detail": "TVLocal-38 scores +0.981 dB SNR / -0.02757 dB EW-LSD (24/30 both). The 7-feature control scores +0.759 / -0.02438 (25/30), shuffled features +0.799 / -0.02101 (23/30), block shuffle +0.861 / -0.02258 (19/30) and time-mean weights +0.915 / -0.02505 (21/30). Most of the gain is compatible with bounded learned weights near the frozen rule.",
+      "recommendation": "Treat feature specificity as open and run feature-group ablations; report the controls as the main finding."
+    },
+    {
+      "id": "R7-02",
+      "severity": "medium",
+      "title": "Existing pre_base scores higher on both metrics and needs a fair comparison",
+      "detail": "B9 pre_base scores +1.5414 dB SNR / -0.03975 dB EW-LSD (27/30 both) with no failure-margin breach. It was not the predeclared candidate and was not affected by the buggy test loop. It is a different, larger model: 70,119 parameters vs 26,353; 247 features vs 38; local weights, gates and teacher training.",
+      "recommendation": "Compare architecture, features and weight distribution before more TVLocal work."
+    },
+    {
+      "id": "R7-03",
+      "severity": "high",
+      "title": "Block-count bug leaves the corrected TVLocal implementation unvalidated on locked data",
+      "detail": "The locked test loop at 7be8ed5 truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block. The loop is fixed in main, but the locked test was not re-run. Recorded candidate and C1-C6 numbers come from the buggy path.",
+      "recommendation": "Add checks for K, all blocks, time/band alignment and train/inference feature parity; validate them on validation-only data and a future fresh test."
+    },
+    {
+      "id": "R7-04",
+      "severity": "high",
+      "title": "No independent platform-copy stratum exists",
+      "detail": "U_direct uses direct 128k encodes. No untouched open-license recording with independent platform AAC and Opus copies plus a lossless reference was available for U_platform.",
+      "recommendation": "Collect and lock an untouched platform-copy stratum before any promotion run; keep rule-v1 frozen until then."
+    },
+    {
+      "id": "R7-05",
+      "severity": "medium",
+      "title": "No listening evidence",
+      "detail": "SNR and EW-LSD do not show that the audio sounds better. No listener responses exist for the rule, TVLocal or the raw copies.",
+      "recommendation": "Predeclare a blind listening test with rule, candidate and original copies before promotion."
+    },
+    {
+      "id": "R7-06",
+      "severity": "low",
+      "title": "Test feature groups, temporal resolution and weight continuity before adding capacity",
+      "detail": "Suggested priorities: feature ablation, block durations around 0.125-2 s, weight smoothness, platform copies and listening tests. More model capacity alone repeats a pattern that has not closed the real-copy gap.",
+      "recommendation": "Predeclare a validation-only diagnostics protocol for feature ablation, block duration and weight smoothness; keep platform and listening requirements separate."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated": "2026-12-27",
+ "generated": "2026-12-28",
  "source": "research/experiments/low-band-results.json",
  "report": "research/reviews/low-band-experiments.md",
  "status": "exploratory; same six songs; not promoted to production",
