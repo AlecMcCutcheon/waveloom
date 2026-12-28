@@ -31,7 +31,7 @@
   <div class="wrap">
     <p class="eyebrow">Experiments</p>
     <h1>The full timeline, including what failed</h1>
-    <p class="lead">From raw copies to RuleNet, TVLocal-38, codec-damage maps and residual diagnostics. Each card states the question, what changed and what the numbers showed. Negative, shelved and exploratory work stays in the record.</p>
+    <p class="lead">From raw copies to RuleNet, TVLocal-38, codec-damage maps, residual diagnostics and validation-only TVLocal follow-ups. Each card states the question, what changed and what the numbers showed. Negative, shelved and exploratory work stays in the record.</p>
     <div class="pill-row">
       <a class="btn btn-ghost" href="#low-band">Low-band sweep</a>
       <a class="btn btn-ghost" href="#bands">Band profiles</a>
@@ -39,6 +39,7 @@
       <a class="btn btn-ghost" href="#refblend">refblend and mix study</a>
       <a class="btn btn-ghost" href="#rulenet">RuleNet</a>
       <a class="btn btn-ghost" href="#tvlocal">TVLocal-38</a>
+      <a class="btn btn-ghost" href="#validation-diagnostics">TVLocal validation diagnostics</a>
       <a class="btn btn-ghost" href="#diagnostics">Residual and stereo diagnostics</a>
     </div>
   </div>
@@ -264,16 +265,28 @@
     <div class="timeline-links"><a href="open-questions.html#hypotheses">Open questions and hypotheses →</a><a href="spectrograms.html">Residual spectrograms →</a><a href="paper.html#diagnostics">Paper diagnostics →</a><span class="faint small">Source: <code>research/experiments/residual-correlation-results.json; research/experiments/midside-blend-results.json; research/experiments/extra-metrics-results.json</code></span></div>
   </div>
 </li>
+<li class="timeline-item" data-status-group="exploratory" id="stage-validation-diagnostics">
+  <span class="timeline-dot" aria-hidden="true"></span>
+  <div class="timeline-card">
+    <div class="timeline-meta"><span>Stage 15 · 2026-12-28</span><span class="badge exploratory">exploratory</span></div>
+    <h3>TVLocal validation-only diagnostics and safe ladder: no promotion</h3>
+    <p class="timeline-q">“Which feature groups, block duration and weight smoothness matter, and can a conservative fallback ladder add value on validation?”</p>
+    <p><strong>What changed:</strong> Ran the predeclared validation-only diagnostics once (11 trained arms at CPU PyTorch, 2 inference arms; checks D1-D7 passed at code commit e751cf9) and the predeclared safe-ladder study once; predeclared a blind listening protocol and stimulus generator.</p>
+    <p class="timeline-result"><strong>Result:</strong> Feature ablation (BF=47): removing spectral features lowers mean SNR by 0.1136 dB (group CI +0.0556 to +0.2050) and block/packet features by 0.1232 dB (CI +0.0496 to +0.2259), both meeting the loss rule; removing local features lowers it by 0.0821 dB, below the 0.10 dB / 0.005 dB thresholds (not established). No block duration is supported (BF=12 best descriptively +0.8359 dB / -0.01865 dB, 25/25 both, but gain over BF=47 +0.0722 dB is below 0.10 dB); BF=47 stays. No smoothing setting is supported (inference kernels lower roughness from 0.1066 to 0.0552 mean without metric gain). Safe ladder primary L0_gate_three is not supported: +0.0201 dB SNR (CI +0.0000 to +0.0681), -0.00042 dB EW-LSD (CI -0.00125 to +0.00000), 2/25 both, selected the rule 23/25; selection adds value not established; fixed fc4000 descriptive +0.1124 dB / -0.00548 dB (22/25 both). Listening protocol is predeclared, not run, no responses. No arm promotes production.</p>
+    <div class="pill-row mt-1"><span class="small muted">Validation-only: ablation spectral/block contributing, local not established; no block/smoothing gain; safe-ladder primary not supported (+0.0201 dB SNR, 2/25 both)</span></div>
+    <div class="timeline-links"><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics.md">Diagnostics report →</a><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/safe-ladder.md">Safe-ladder report →</a><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md">Listening protocol →</a><a href="paper.html#validation-diagnostics">Paper section →</a><span class="faint small">Source: <code>research/experiments/rulenet-timevarying-diagnostics-results.json; research/experiments/safe-ladder-results.json</code></span></div>
+  </div>
+</li>
 <li class="timeline-item" data-status-group="planned" id="stage-open-retest">
   <span class="timeline-dot" aria-hidden="true"></span>
   <div class="timeline-card">
     <div class="timeline-meta"><span>Next · Planned</span><span class="badge exploratory">planned</span></div>
-    <h3>Listening, fresh platform copies and a conservative ladder</h3>
-    <p class="timeline-q">“Does any candidate improve perceived quality on genuinely independent real recordings, and can a conservative fallback keep the frozen rule when it cannot?”</p>
-    <p><strong>What changed:</strong> Predeclare TVLocal validation-only diagnostics; build fresh untouched platform copies; test a small safe candidate ladder with a conservative frozen-rule fallback; run a loudness-matched blind listening study.</p>
-    <p class="timeline-result"><strong>Result:</strong> Open-license expansion and exploratory diagnostics have run (Stages 11-14). Residual correlation, Mid/Side, extra metrics, residual spectrograms and an external codec-damage check are documented; none promotes a model. TVLocal diagnostics are predeclared, not run; the corrected test loop is unvalidated on locked data; U_platform is empty; no conservative ladder or listener responses exist. Production stays on rule-v1.</p>
-    <div class="pill-row mt-1"><span class="small muted">Exploratory diagnostics done; listening, fresh platform copies, TVLocal diagnostics and candidate ladder pending</span></div>
-    <div class="timeline-links"><a href="open-questions.html">Open questions →</a><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">TVLocal diagnostics protocol →</a><span class="faint small">Source: <code>PLAN.md</code></span></div>
+    <h3>Blind listening, fresh platform copies and fresh TVLocal validation</h3>
+    <p class="timeline-q">“Does any candidate improve perceived quality on genuinely independent real recordings?”</p>
+    <p><strong>What changed:</strong> Run the predeclared loudness-matched blind listening study; build fresh untouched platform copies with independent masters; re-check the corrected TVLocal loop on fresh data.</p>
+    <p class="timeline-result"><strong>Result:</strong> Open-license expansion, exploratory diagnostics, TVLocal validation-only diagnostics and the safe-ladder study have run (Stages 11-15); none promotes a model. The blind listening protocol is predeclared, not run; no listener responses exist; the corrected test loop is unvalidated on locked or fresh data; U_platform is empty. Production stays on rule-v1.</p>
+    <div class="pill-row mt-1"><span class="small muted">Listening, fresh platform copies and fresh TVLocal validation pending</span></div>
+    <div class="timeline-links"><a href="open-questions.html">Open questions →</a><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md">Listening protocol →</a><span class="faint small">Source: <code>PLAN.md</code></span></div>
   </div>
 </li></ol>
   </div>
@@ -463,7 +476,7 @@
       <span class="label">Post-test code audit</span>
       <p>A block-count bug in the locked test loop truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block for later frames. The locked protocol forbids a re-run after seeing test results, so the recorded numbers stand; the candidate already failed the automatic failure margin. The loop is fixed for future runs. B0–B4, B7–B11, the oracles and constant-time baselines are unaffected; candidate and C1–C6 are affected.</p>
     </div>
-    <p class="table-note">Follow-up: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/reviews/tvlocal-review.md">R7 agent review</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/reviews/research-direction-review.md">R8 research-direction review</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">predeclared diagnostics protocol</a> (feature ablation, block duration, weight smoothness; validation-only, not run yet).</p>
+    <p class="table-note">Follow-up: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/reviews/tvlocal-review.md">R7 agent review</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/reviews/research-direction-review.md">R8 research-direction review</a> · validation-only <a href="#validation-diagnostics">diagnostics and safe ladder</a> (ran; no promotion) · predeclared <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md">blind listening protocol</a> (not run).</p>
   </div>
 </section>
 
@@ -490,6 +503,29 @@
         <p class="small"><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/codec-damage-external.md">Report</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/codec-damage-external-results.json">Results JSON</a></p></article>
     </div>
     <p class="table-note">See <a href="open-questions.html#hypotheses">hypotheses H2-H5</a>, <a href="spectrograms.html">residual spectrogram panels</a> and the <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/residual-spectrograms.md">residual spectrogram report</a>. None of these studies is promotion evidence or a listening test.</p>
+  </div>
+</section>
+
+
+<section class="section" id="validation-diagnostics" aria-labelledby="validation-diagnostics-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow teal">TVLocal-38 validation-only follow-ups · 2026-12-28</p>
+      <h2 id="validation-diagnostics-h">Diagnostics and safe ladder: no arm promotes; listening is predeclared</h2>
+      <p>Three predeclared follow-ups used only the 25 validation entries (19 groups). Validation was already exposed during TVLocal-38 design, so these are exploratory and not blind confirmation. The closed <code>U_direct</code> test was not re-run; production stays on <code>rule-v1</code>.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card"><h3>Feature, block and smoothness diagnostics</h3>
+        <p>All checks D1–D7 passed at code commit <code>e751cf9</code>; 11 trained arms (CPU PyTorch, seed 20261226, 12 epochs) and 2 inference arms ran once, with no arm dropped. Removing spectral features lowered mean ΔSNR by 0.1136 dB (group CI +0.0556 to +0.2050) and removing block/packet features by 0.1232 dB (CI +0.0496 to +0.2259): both <strong>contributing</strong>. Removing local features lowered it by 0.0821 dB (CI +0.0314 to +0.1429), below the predeclared 0.10 dB / 0.005 dB thresholds: <strong>not established</strong>. No block duration met its rule (BF=12 was best descriptively at +0.8359 dB / −0.01865 dB, 25/25 both, but its gain over BF=47 was +0.0722 dB, below 0.10 dB; <strong>not supported</strong>); BF=47 stays. No smoothing setting met its rule (<strong>no benefit</strong>); inference kernels lowered map roughness (mean 0.1066 to 0.0552) without a metric gain.</p>
+        <p class="small"><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics.md">Report</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-results.json">Results JSON</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">Protocol</a></p></article>
+      <article class="card"><h3>Conservative fallback and safe ladder</h3>
+        <p>The predeclared primary <code>L0_gate_three</code> (frozen rule default; fixed <code>fc4000</code> for 1.0 ≤ S &lt; 3.0 dB; fixed <code>meta5</code> for S ≥ 3.0 dB) is <strong>not supported</strong>: mean ΔSNR +0.0201 dB (group CI +0.0000 to +0.0681), mean ΔEW-LSD −0.00042 dB (CI −0.00125 to +0.00000), 2/25 both-metric wins; it selected the rule on 23/25 tracks. Selection adds value over fixed rungs is <strong>not established</strong>. Fixed <code>fc4000</code> is descriptive only (+0.1124 dB / −0.00548 dB, 22/25 both). C7 and C8 safety checks pass.</p>
+        <p class="small"><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/safe-ladder.md">Report</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/safe-ladder-results.json">Results JSON</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/safe-ladder-predeclared-20261228.md">Protocol</a></p></article>
+      <article class="card"><h3>Blind listening study (predeclared)</h3>
+        <p>The protocol fixes six seen real songs, FFmpeg <code>ebur128</code> loudness matching to −23 LUFS, the frozen rule versus the higher-SNR single copy (AAC fmt140 for all six), balanced blind A/B preference and ABX trials, a 24-listener target and the analysis rules. The stimulus generator self-check passes on synthetic signals. <strong>Not run; no listener responses exist.</strong></p>
+        <p class="small"><a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md">Protocol</a> · <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/scripts/listening_study.py">Generator</a></p></article>
+    </div>
+    <p class="table-note">The corrected TVLocal loop is still not validated on locked or fresh data; <code>U_platform</code> is empty; no human listening result exists. Paper: <a href="paper.html#validation-diagnostics">Section 3.19</a>.</p>
   </div>
 </section>
 

@@ -453,8 +453,8 @@
      "id": "R7-03",
      "severity": "high",
      "title": "Block-count bug leaves the corrected TVLocal implementation unvalidated on locked data",
-     "status": "Open - documented",
-     "note": "Test-loop K fix is in main; the locked test stays closed. The new diagnostics protocol requires K, all-block, alignment and feature-parity checks before any run.",
+     "status": "Partly addressed",
+     "note": "Test-loop K fix is in main; the locked test stays closed. Validation-only diagnostics ran once at code commit e751cf9 with all D1-D7 checks passing (K from frames, every block applied and aligned, band alignment, feature parity, C7/C8, archived-reference reproduction). The corrected loop is still not validated on locked or fresh data.",
      "detail": "The locked test loop at 7be8ed5 truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block. The loop is fixed in main, but the locked test was not re-run. Recorded candidate and C1-C6 numbers come from the buggy path."
     },
     {
@@ -469,16 +469,16 @@
      "id": "R7-05",
      "severity": "medium",
      "title": "No listening evidence",
-     "status": "Open",
-     "note": "No listener responses exist; a blind listening protocol is required before promotion.",
+     "status": "Open - protocol predeclared",
+     "note": "A blind listening protocol is predeclared at research/experiments/listening-blind-predeclared-20261228.md (loudness-matched, randomized, frozen rule vs higher-SNR single copy, six seen real songs; generator self-check passes). No listener responses exist.",
      "detail": "SNR and EW-LSD do not show that the audio sounds better. No listener responses exist for the rule, TVLocal or the raw copies."
     },
     {
      "id": "R7-06",
      "severity": "low",
      "title": "Test feature groups, temporal resolution and weight continuity before adding capacity",
-     "status": "Addressed in docs",
-     "note": "Predeclared validation-only diagnostics protocol added: feature ablation, block duration and weight smoothness. Not run yet.",
+     "status": "Addressed in docs - study run",
+     "note": "Predeclared validation-only diagnostics ran once at code commit e751cf9 (report research/experiments/rulenet-timevarying-diagnostics.md). Spectral and block/packet feature removal meet the loss rule, local removal does not; no block duration or smoothing setting meets its rule (BF=47 stays); no arm promotes production.",
      "detail": "Suggested priorities: feature ablation, block durations around 0.125-2 s, weight smoothness, platform copies and listening tests. More model capacity alone repeats a pattern that has not closed the real-copy gap."
     }
    ]
@@ -494,7 +494,7 @@
      "severity": "medium",
      "title": "Research documentation has fallen out of sync across pages",
      "status": "Addressed in docs",
-     "note": "Paper adds a numbered TVLocal-38 section and new diagnostics; timeline adds RuleNet, codec-damage and diagnostics stages; home findings and open questions include the newer research. Pages still repeat text rather than generate from one source.",
+     "note": "Paper adds numbered TVLocal-38, diagnostics and validation-diagnostics sections; timeline adds RuleNet, codec-damage, diagnostics and validation-diagnostics stages; home findings and open questions include the newer research. Pages still repeat text rather than generate from one source.",
      "detail": "The paper includes RuleNet and the codec-damage map; the experiments page includes TVLocal-38. The home page does not surface the newer RuleNet and codec-damage research, the paper does not include TVLocal-38 as a numbered experiment, the data page has tvlocal.json while the paper progression does not account for it, and the timeline introduction still says twelve stages."
     },
     {
@@ -517,8 +517,8 @@
      "id": "R8-04",
      "severity": "medium",
      "title": "Listening page is unfinished",
-     "status": "Open",
-     "note": "No listener responses exist. A loudness-matched blind study with randomized order and separate bass, transient, vocal and stereo comparisons is still needed.",
+     "status": "Open - protocol predeclared",
+     "note": "A blind listening study is predeclared in research/experiments/listening-blind-predeclared-20261228.md with generator research/scripts/listening_study.py (six seen real songs, FFmpeg ebur128 loudness match to -23 LUFS, frozen rule vs higher-SNR single copy, AAC fmt140 for all six, blind A/B and ABX, 24-listener target). Synthetic self-check passes; no listener responses exist and no listening test has run.",
      "detail": "The synthetic CC0 sample is a sane sanity check but not representative of real music. There are no loudness-matched controlled listening comparisons or blind preference tests."
     },
     {
@@ -541,16 +541,16 @@
      "id": "R8-07",
      "severity": "high",
      "title": "TVLocal needs proper validation of the corrected loop on fresh data",
-     "status": "Open - started",
-     "note": "Locked TVLocal results stay closed and unchanged. The validation-only diagnostics protocol is predeclared but not run; the corrected loop is still unvalidated on fresh data and U_platform is empty.",
+     "status": "Partly addressed",
+     "note": "Locked TVLocal results stay closed and unchanged. Validation-only diagnostics ran once at code commit e751cf9 with all D1-D7 checks passing: spectral and block/packet feature removal meet the loss rule, local removal does not; no block duration or smoothing setting meets its rule; no arm promotes production. The corrected loop is still unvalidated on locked or fresh data and U_platform is empty.",
      "detail": "The locked test ran once with a block-count bug; the code is fixed but not re-run, and U_platform is missing. A fresh independent test and an analysis of why shuffled features retain much of the gain are needed."
     },
     {
      "id": "R8-08",
      "severity": "low",
      "title": "No conservative fallback or safe candidate ladder tested",
-     "status": "Open",
-     "note": "No conservative confidence fallback or safe candidate ladder has been tested. Recommendation is recorded as a planned predeclared test; rule-v1 stays frozen.",
+     "status": "Partly addressed",
+     "note": "Predeclared validation-only safe-ladder study ran on 25 validation entries/19 groups. Primary L0_gate_three is not supported: mean delta SNR +0.0201 dB (CI [+0.0000, +0.0681]), mean delta EW-LSD -0.00042 dB (CI [-0.00125, +0.00000]), 2/25 both-metric wins, selected rule 23/25, fixed fc4000 2/25, meta5 0/25; selection adds value beyond fixed rungs is not established. Fixed fc4000 is descriptive only (+0.1124 dB / -0.00548 dB, 22/25 both). rule-v1 stays frozen; fresh test/platform data and listening remain open.",
      "detail": "The proposal is to choose among a small set of prevalidated blending profiles with a conservative default when confidence is low, rather than asking a model to invent arbitrary time-frequency weights."
     }
    ]

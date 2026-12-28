@@ -957,8 +957,8 @@
   },
   {
    "title": "Learned weights raised proxies but not real platform songs",
-   "text": "RuleNet and its larger, bounded and multi-level variants improved held-out clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 time-varying model passed the locked U_direct mean thresholds (+0.98 dB SNR / -0.028 dB EW-LSD, 24/30 both) but failed the automatic failure margin on one group (Jared Sagar: delta EW-LSD +0.01088 dB > +0.010 dB). The locked test loop also had a block-count bug. rule-v1 stays in production; the corrected loop is not validated on locked data.",
-   "href": "experiments.html#tvlocal"
+   "text": "RuleNet and its larger, bounded and multi-level variants improved held-out clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 time-varying model passed the locked U_direct mean thresholds (+0.98 dB SNR / -0.028 dB EW-LSD, 24/30 both) but failed the automatic failure margin on one group (Jared Sagar: delta EW-LSD +0.01088 dB > +0.010 dB). The locked test loop also had a block-count bug. Validation-only diagnostics passed D1-D7 checks: spectral and block/packet feature removal met the predeclared loss rule, local removal did not; no block duration or smoothing setting met its rule (BF=47 stays); the safe-ladder primary gate was not supported (+0.0201 dB SNR, 2/25 both, selected the rule 23/25). rule-v1 stays in production; the corrected loop is not validated on locked or fresh data, and no listener responses exist.",
+   "href": "experiments.html#validation-diagnostics"
   },
   {
    "title": "Codec-damage map: local headroom is large, blind gain is small",

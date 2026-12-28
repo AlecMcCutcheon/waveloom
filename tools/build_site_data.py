@@ -857,8 +857,8 @@ def main() -> None:
             },
             {
                 "title": "Learned weights raised proxies but not real platform songs",
-                "text": "RuleNet and its larger, bounded and multi-level variants improved held-out clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 time-varying model passed the locked U_direct mean thresholds (+0.98 dB SNR / -0.028 dB EW-LSD, 24/30 both) but failed the automatic failure margin on one group (Jared Sagar: delta EW-LSD +0.01088 dB > +0.010 dB). The locked test loop also had a block-count bug. rule-v1 stays in production; the corrected loop is not validated on locked data.",
-                "href": "experiments.html#tvlocal",
+                "text": "RuleNet and its larger, bounded and multi-level variants improved held-out clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 time-varying model passed the locked U_direct mean thresholds (+0.98 dB SNR / -0.028 dB EW-LSD, 24/30 both) but failed the automatic failure margin on one group (Jared Sagar: delta EW-LSD +0.01088 dB > +0.010 dB). The locked test loop also had a block-count bug. Validation-only diagnostics passed D1-D7 checks: spectral and block/packet feature removal met the predeclared loss rule, local removal did not; no block duration or smoothing setting met its rule (BF=47 stays); the safe-ladder primary gate was not supported (+0.0201 dB SNR, 2/25 both, selected the rule 23/25). rule-v1 stays in production; the corrected loop is not validated on locked or fresh data, and no listener responses exist.",
+                "href": "experiments.html#validation-diagnostics",
             },
             {
                 "title": "Codec-damage map: local headroom is large, blind gain is small",
@@ -1356,20 +1356,20 @@ def main() -> None:
     r7_status = {
         "R7-01": ("Addressed in wording", "The report and TVLocal site section already state that most gain is not specific to full time-varying 38-feature inference and show the control table."),
         "R7-02": ("Open", "Recorded as a follow-up question: pre_base is larger (70,119 vs 26,353 parameters), uses 247 features and was not affected by the bug. No new run started."),
-        "R7-03": ("Open - documented", "Test-loop K fix is in main; the locked test stays closed. The new diagnostics protocol requires K, all-block, alignment and feature-parity checks before any run."),
+        "R7-03": ("Partly addressed", "Test-loop K fix is in main; the locked test stays closed. Validation-only diagnostics ran once at code commit e751cf9 with all D1-D7 checks passing (K from frames, every block applied and aligned, band alignment, feature parity, C7/C8, archived-reference reproduction). The corrected loop is still not validated on locked or fresh data."),
         "R7-04": ("Open", "U_platform is still empty; no promotion run can start without a locked, untouched platform-copy stratum."),
-        "R7-05": ("Open", "No listener responses exist; a blind listening protocol is required before promotion."),
-        "R7-06": ("Addressed in docs", "Predeclared validation-only diagnostics protocol added: feature ablation, block duration and weight smoothness. Not run yet."),
+        "R7-05": ("Open - protocol predeclared", "A blind listening protocol is predeclared at research/experiments/listening-blind-predeclared-20261228.md (loudness-matched, randomized, frozen rule vs higher-SNR single copy, six seen real songs; generator self-check passes). No listener responses exist."),
+        "R7-06": ("Addressed in docs - study run", "Predeclared validation-only diagnostics ran once at code commit e751cf9 (report research/experiments/rulenet-timevarying-diagnostics.md). Spectral and block/packet feature removal meet the loss rule, local removal does not; no block duration or smoothing setting meets its rule (BF=47 stays); no arm promotes production."),
     }
     r8_status = {
-        "R8-01": ("Addressed in docs", "Paper adds a numbered TVLocal-38 section and new diagnostics; timeline adds RuleNet, codec-damage and diagnostics stages; home findings and open questions include the newer research. Pages still repeat text rather than generate from one source."),
+        "R8-01": ("Addressed in docs", "Paper adds numbered TVLocal-38, diagnostics and validation-diagnostics sections; timeline adds RuleNet, codec-damage, diagnostics and validation-diagnostics stages; home findings and open questions include the newer research. Pages still repeat text rather than generate from one source."),
         "R8-02": ("Addressed in docs - study added", "Exploratory extra-metrics study added (SI-SDR, transient vs steady SNR, stereo preservation, peaks and clipping). It is in the paper and open questions; it is not a listening test and enters no promotion decision."),
         "R8-03": ("Partly addressed", "18 residual magnitude panels added to the real-song gallery (AAC, Opus and rule minus reference, fixed 0 to -100 dBFS scale). Signed difference, source-contribution maps and interactive selectors are not built."),
-        "R8-04": ("Open", "No listener responses exist. A loudness-matched blind study with randomized order and separate bass, transient, vocal and stereo comparisons is still needed."),
+        "R8-04": ("Open - protocol predeclared", "A blind listening study is predeclared in research/experiments/listening-blind-predeclared-20261228.md with generator research/scripts/listening_study.py (six seen real songs, FFmpeg ebur128 loudness match to -23 LUFS, frozen rule vs higher-SNR single copy, AAC fmt140 for all six, blind A/B and ABX, 24-listener target). Synthetic self-check passes; no listener responses exist and no listening test has run."),
         "R8-05": ("Addressed", "Reviews page, paper, README and data note now state that all review passes R1-R8 are agent reviews (AI sub-agents), not human peer review."),
         "R8-06": ("Partly addressed", "Exploratory external check on the 30 already-open U_direct tracks (STFT diagnostic metric, not clean held-out) gave +0.4487 dB SNR / -0.0306 dB EW-LSD, 29/30 both; fresh independent corpus and real platform encodes are still needed."),
-        "R8-07": ("Open - started", "Locked TVLocal results stay closed and unchanged. The validation-only diagnostics protocol is predeclared but not run; the corrected loop is still unvalidated on fresh data and U_platform is empty."),
-        "R8-08": ("Open", "No conservative confidence fallback or safe candidate ladder has been tested. Recommendation is recorded as a planned predeclared test; rule-v1 stays frozen."),
+        "R8-07": ("Partly addressed", "Locked TVLocal results stay closed and unchanged. Validation-only diagnostics ran once at code commit e751cf9 with all D1-D7 checks passing: spectral and block/packet feature removal meet the loss rule, local removal does not; no block duration or smoothing setting meets its rule; no arm promotes production. The corrected loop is still unvalidated on locked or fresh data and U_platform is empty."),
+        "R8-08": ("Partly addressed", "Predeclared validation-only safe-ladder study ran on 25 validation entries/19 groups. Primary L0_gate_three is not supported: mean delta SNR +0.0201 dB (CI [+0.0000, +0.0681]), mean delta EW-LSD -0.00042 dB (CI [-0.00125, +0.00000]), 2/25 both-metric wins, selected rule 23/25, fixed fc4000 2/25, meta5 0/25; selection adds value beyond fixed rungs is not established. Fixed fc4000 is descriptive only (+0.1124 dB / -0.00548 dB, 22/25 both). rule-v1 stays frozen; fresh test/platform data and listening remain open."),
     }
     pa_status = {
         "PA-01": ("Addressed", "Local paths were sanitized in tracked files; git grep finds none."),
@@ -1635,13 +1635,23 @@ def main() -> None:
             "source": "research/experiments/residual-correlation-results.json; research/experiments/midside-blend-results.json; research/experiments/extra-metrics-results.json",
         },
         {
-            "id": "open-retest", "stage": "Next", "title": "Listening, fresh platform copies and a conservative ladder",
+            "id": "validation-diagnostics", "stage": "Stage 15", "title": "TVLocal validation-only diagnostics and safe ladder: no promotion",
+            "status": "exploratory", "when": "2026-12-28",
+            "question": "Which feature groups, block duration and weight smoothness matter, and can a conservative fallback ladder add value on validation?",
+            "change": "Ran the predeclared validation-only diagnostics once (11 trained arms at CPU PyTorch, 2 inference arms; checks D1-D7 passed at code commit e751cf9) and the predeclared safe-ladder study once; predeclared a blind listening protocol and stimulus generator.",
+            "result": "Feature ablation (BF=47): removing spectral features lowers mean SNR by 0.1136 dB (group CI +0.0556 to +0.2050) and block/packet features by 0.1232 dB (CI +0.0496 to +0.2259), both meeting the loss rule; removing local features lowers it by 0.0821 dB, below the 0.10 dB / 0.005 dB thresholds (not established). No block duration is supported (BF=12 best descriptively +0.8359 dB / -0.01865 dB, 25/25 both, but gain over BF=47 +0.0722 dB is below 0.10 dB); BF=47 stays. No smoothing setting is supported (inference kernels lower roughness from 0.1066 to 0.0552 mean without metric gain). Safe ladder primary L0_gate_three is not supported: +0.0201 dB SNR (CI +0.0000 to +0.0681), -0.00042 dB EW-LSD (CI -0.00125 to +0.00000), 2/25 both, selected the rule 23/25; selection adds value not established; fixed fc4000 descriptive +0.1124 dB / -0.00548 dB (22/25 both). Listening protocol is predeclared, not run, no responses. No arm promotes production.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "Validation-only: ablation spectral/block contributing, local not established; no block/smoothing gain; safe-ladder primary not supported (+0.0201 dB SNR, 2/25 both)"},
+            "links": [{"label": "Diagnostics report", "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics.md"}, {"label": "Safe-ladder report", "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/safe-ladder.md"}, {"label": "Listening protocol", "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md"}, {"label": "Paper section", "href": "paper.html#validation-diagnostics"}],
+            "source": "research/experiments/rulenet-timevarying-diagnostics-results.json; research/experiments/safe-ladder-results.json",
+        },
+        {
+            "id": "open-retest", "stage": "Next", "title": "Blind listening, fresh platform copies and fresh TVLocal validation",
             "status": "planned", "when": "Planned",
-            "question": "Does any candidate improve perceived quality on genuinely independent real recordings, and can a conservative fallback keep the frozen rule when it cannot?",
-            "change": "Predeclare TVLocal validation-only diagnostics; build fresh untouched platform copies; test a small safe candidate ladder with a conservative frozen-rule fallback; run a loudness-matched blind listening study.",
-            "result": "Open-license expansion and exploratory diagnostics have run (Stages 11-14). Residual correlation, Mid/Side, extra metrics, residual spectrograms and an external codec-damage check are documented; none promotes a model. TVLocal diagnostics are predeclared, not run; the corrected test loop is unvalidated on locked data; U_platform is empty; no conservative ladder or listener responses exist. Production stays on rule-v1.",
-            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "Exploratory diagnostics done; listening, fresh platform copies, TVLocal diagnostics and candidate ladder pending"},
-            "links": [{"label": "Open questions", "href": "open-questions.html"}, {"label": "TVLocal diagnostics protocol", "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md"}],
+            "question": "Does any candidate improve perceived quality on genuinely independent real recordings?",
+            "change": "Run the predeclared loudness-matched blind listening study; build fresh untouched platform copies with independent masters; re-check the corrected TVLocal loop on fresh data.",
+            "result": "Open-license expansion, exploratory diagnostics, TVLocal validation-only diagnostics and the safe-ladder study have run (Stages 11-15); none promotes a model. The blind listening protocol is predeclared, not run; no listener responses exist; the corrected test loop is unvalidated on locked or fresh data; U_platform is empty. Production stays on rule-v1.",
+            "metrics": {"snr_db": None, "lsd_ew20_db": None, "note": "Listening, fresh platform copies and fresh TVLocal validation pending"},
+            "links": [{"label": "Open questions", "href": "open-questions.html"}, {"label": "Listening protocol", "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md"}],
             "source": "PLAN.md",
         },
     ]

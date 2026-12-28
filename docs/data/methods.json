@@ -434,18 +434,52 @@
    "source": "research/experiments/residual-correlation-results.json; research/experiments/midside-blend-results.json; research/experiments/extra-metrics-results.json"
   },
   {
-   "id": "open-retest",
-   "stage": "Next",
-   "title": "Listening, fresh platform copies and a conservative ladder",
-   "status": "planned",
-   "when": "Planned",
-   "question": "Does any candidate improve perceived quality on genuinely independent real recordings, and can a conservative fallback keep the frozen rule when it cannot?",
-   "change": "Predeclare TVLocal validation-only diagnostics; build fresh untouched platform copies; test a small safe candidate ladder with a conservative frozen-rule fallback; run a loudness-matched blind listening study.",
-   "result": "Open-license expansion and exploratory diagnostics have run (Stages 11-14). Residual correlation, Mid/Side, extra metrics, residual spectrograms and an external codec-damage check are documented; none promotes a model. TVLocal diagnostics are predeclared, not run; the corrected test loop is unvalidated on locked data; U_platform is empty; no conservative ladder or listener responses exist. Production stays on rule-v1.",
+   "id": "validation-diagnostics",
+   "stage": "Stage 15",
+   "title": "TVLocal validation-only diagnostics and safe ladder: no promotion",
+   "status": "exploratory",
+   "when": "2026-12-28",
+   "question": "Which feature groups, block duration and weight smoothness matter, and can a conservative fallback ladder add value on validation?",
+   "change": "Ran the predeclared validation-only diagnostics once (11 trained arms at CPU PyTorch, 2 inference arms; checks D1-D7 passed at code commit e751cf9) and the predeclared safe-ladder study once; predeclared a blind listening protocol and stimulus generator.",
+   "result": "Feature ablation (BF=47): removing spectral features lowers mean SNR by 0.1136 dB (group CI +0.0556 to +0.2050) and block/packet features by 0.1232 dB (CI +0.0496 to +0.2259), both meeting the loss rule; removing local features lowers it by 0.0821 dB, below the 0.10 dB / 0.005 dB thresholds (not established). No block duration is supported (BF=12 best descriptively +0.8359 dB / -0.01865 dB, 25/25 both, but gain over BF=47 +0.0722 dB is below 0.10 dB); BF=47 stays. No smoothing setting is supported (inference kernels lower roughness from 0.1066 to 0.0552 mean without metric gain). Safe ladder primary L0_gate_three is not supported: +0.0201 dB SNR (CI +0.0000 to +0.0681), -0.00042 dB EW-LSD (CI -0.00125 to +0.00000), 2/25 both, selected the rule 23/25; selection adds value not established; fixed fc4000 descriptive +0.1124 dB / -0.00548 dB (22/25 both). Listening protocol is predeclared, not run, no responses. No arm promotes production.",
    "metrics": {
     "snr_db": null,
     "lsd_ew20_db": null,
-    "note": "Exploratory diagnostics done; listening, fresh platform copies, TVLocal diagnostics and candidate ladder pending"
+    "note": "Validation-only: ablation spectral/block contributing, local not established; no block/smoothing gain; safe-ladder primary not supported (+0.0201 dB SNR, 2/25 both)"
+   },
+   "links": [
+    {
+     "label": "Diagnostics report",
+     "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics.md"
+    },
+    {
+     "label": "Safe-ladder report",
+     "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/safe-ladder.md"
+    },
+    {
+     "label": "Listening protocol",
+     "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md"
+    },
+    {
+     "label": "Paper section",
+     "href": "paper.html#validation-diagnostics"
+    }
+   ],
+   "source": "research/experiments/rulenet-timevarying-diagnostics-results.json; research/experiments/safe-ladder-results.json"
+  },
+  {
+   "id": "open-retest",
+   "stage": "Next",
+   "title": "Blind listening, fresh platform copies and fresh TVLocal validation",
+   "status": "planned",
+   "when": "Planned",
+   "question": "Does any candidate improve perceived quality on genuinely independent real recordings?",
+   "change": "Run the predeclared loudness-matched blind listening study; build fresh untouched platform copies with independent masters; re-check the corrected TVLocal loop on fresh data.",
+   "result": "Open-license expansion, exploratory diagnostics, TVLocal validation-only diagnostics and the safe-ladder study have run (Stages 11-15); none promotes a model. The blind listening protocol is predeclared, not run; no listener responses exist; the corrected test loop is unvalidated on locked or fresh data; U_platform is empty. Production stays on rule-v1.",
+   "metrics": {
+    "snr_db": null,
+    "lsd_ew20_db": null,
+    "note": "Listening, fresh platform copies and fresh TVLocal validation pending"
    },
    "links": [
     {
@@ -453,8 +487,8 @@
      "href": "open-questions.html"
     },
     {
-     "label": "TVLocal diagnostics protocol",
-     "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md"
+     "label": "Listening protocol",
+     "href": "https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/listening-blind-predeclared-20261228.md"
     }
    ],
    "source": "PLAN.md"

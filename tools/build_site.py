@@ -1275,7 +1275,7 @@ def build_experiments():
       <span class="label">Post-test code audit</span>
       <p>A block-count bug in the locked test loop truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block for later frames. The locked protocol forbids a re-run after seeing test results, so the recorded numbers stand; the candidate already failed the automatic failure margin. The loop is fixed for future runs. B0–B4, B7–B11, the oracles and constant-time baselines are unaffected; candidate and C1–C6 are affected.</p>
     </div>
-    <p class="table-note">Follow-up: <a href="{GH}research/reviews/tvlocal-review.md">R7 agent review</a> · <a href="{GH}research/reviews/research-direction-review.md">R8 research-direction review</a> · <a href="{GH}research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">predeclared diagnostics protocol</a> (feature ablation, block duration, weight smoothness; validation-only, not run yet).</p>
+    <p class="table-note">Follow-up: <a href="{GH}research/reviews/tvlocal-review.md">R7 agent review</a> · <a href="{GH}research/reviews/research-direction-review.md">R8 research-direction review</a> · validation-only <a href="#validation-diagnostics">diagnostics and safe ladder</a> (ran; no promotion) · predeclared <a href="{GH}research/experiments/listening-blind-predeclared-20261228.md">blind listening protocol</a> (not run).</p>
   </div>
 </section>
 """
@@ -1307,12 +1307,36 @@ def build_experiments():
 </section>
 """
 
+    validation_diagnostics_section = f"""
+<section class="section" id="validation-diagnostics" aria-labelledby="validation-diagnostics-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow teal">TVLocal-38 validation-only follow-ups · 2026-12-28</p>
+      <h2 id="validation-diagnostics-h">Diagnostics and safe ladder: no arm promotes; listening is predeclared</h2>
+      <p>Three predeclared follow-ups used only the 25 validation entries (19 groups). Validation was already exposed during TVLocal-38 design, so these are exploratory and not blind confirmation. The closed <code>U_direct</code> test was not re-run; production stays on <code>rule-v1</code>.</p>
+    </div>
+    <div class="grid grid-3">
+      <article class="card"><h3>Feature, block and smoothness diagnostics</h3>
+        <p>All checks D1–D7 passed at code commit <code>e751cf9</code>; 11 trained arms (CPU PyTorch, seed 20261226, 12 epochs) and 2 inference arms ran once, with no arm dropped. Removing spectral features lowered mean ΔSNR by 0.1136 dB (group CI +0.0556 to +0.2050) and removing block/packet features by 0.1232 dB (CI +0.0496 to +0.2259): both <strong>contributing</strong>. Removing local features lowered it by 0.0821 dB (CI +0.0314 to +0.1429), below the predeclared 0.10 dB / 0.005 dB thresholds: <strong>not established</strong>. No block duration met its rule (BF=12 was best descriptively at +0.8359 dB / −0.01865 dB, 25/25 both, but its gain over BF=47 was +0.0722 dB, below 0.10 dB; <strong>not supported</strong>); BF=47 stays. No smoothing setting met its rule (<strong>no benefit</strong>); inference kernels lowered map roughness (mean 0.1066 to 0.0552) without a metric gain.</p>
+        <p class="small"><a href="{GH}research/experiments/rulenet-timevarying-diagnostics.md">Report</a> · <a href="{GH}research/experiments/rulenet-timevarying-diagnostics-results.json">Results JSON</a> · <a href="{GH}research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md">Protocol</a></p></article>
+      <article class="card"><h3>Conservative fallback and safe ladder</h3>
+        <p>The predeclared primary <code>L0_gate_three</code> (frozen rule default; fixed <code>fc4000</code> for 1.0 ≤ S &lt; 3.0 dB; fixed <code>meta5</code> for S ≥ 3.0 dB) is <strong>not supported</strong>: mean ΔSNR +0.0201 dB (group CI +0.0000 to +0.0681), mean ΔEW-LSD −0.00042 dB (CI −0.00125 to +0.00000), 2/25 both-metric wins; it selected the rule on 23/25 tracks. Selection adds value over fixed rungs is <strong>not established</strong>. Fixed <code>fc4000</code> is descriptive only (+0.1124 dB / −0.00548 dB, 22/25 both). C7 and C8 safety checks pass.</p>
+        <p class="small"><a href="{GH}research/experiments/safe-ladder.md">Report</a> · <a href="{GH}research/experiments/safe-ladder-results.json">Results JSON</a> · <a href="{GH}research/experiments/safe-ladder-predeclared-20261228.md">Protocol</a></p></article>
+      <article class="card"><h3>Blind listening study (predeclared)</h3>
+        <p>The protocol fixes six seen real songs, FFmpeg <code>ebur128</code> loudness matching to −23 LUFS, the frozen rule versus the higher-SNR single copy (AAC fmt140 for all six), balanced blind A/B preference and ABX trials, a 24-listener target and the analysis rules. The stimulus generator self-check passes on synthetic signals. <strong>Not run; no listener responses exist.</strong></p>
+        <p class="small"><a href="{GH}research/experiments/listening-blind-predeclared-20261228.md">Protocol</a> · <a href="{GH}research/scripts/listening_study.py">Generator</a></p></article>
+    </div>
+    <p class="table-note">The corrected TVLocal loop is still not validated on locked or fresh data; <code>U_platform</code> is empty; no human listening result exists. Paper: <a href="paper.html#validation-diagnostics">Section 3.19</a>.</p>
+  </div>
+</section>
+"""
+
     body = f"""
 <section class="page-head">
   <div class="wrap">
     <p class="eyebrow">Experiments</p>
     <h1>The full timeline, including what failed</h1>
-    <p class="lead">From raw copies to RuleNet, TVLocal-38, codec-damage maps and residual diagnostics. Each card states the question, what changed and what the numbers showed. Negative, shelved and exploratory work stays in the record.</p>
+    <p class="lead">From raw copies to RuleNet, TVLocal-38, codec-damage maps, residual diagnostics and validation-only TVLocal follow-ups. Each card states the question, what changed and what the numbers showed. Negative, shelved and exploratory work stays in the record.</p>
     <div class="pill-row">
       <a class="btn btn-ghost" href="#low-band">Low-band sweep</a>
       <a class="btn btn-ghost" href="#bands">Band profiles</a>
@@ -1320,6 +1344,7 @@ def build_experiments():
       <a class="btn btn-ghost" href="#refblend">refblend and mix study</a>
       <a class="btn btn-ghost" href="#rulenet">RuleNet</a>
       <a class="btn btn-ghost" href="#tvlocal">TVLocal-38</a>
+      <a class="btn btn-ghost" href="#validation-diagnostics">TVLocal validation diagnostics</a>
       <a class="btn btn-ghost" href="#diagnostics">Residual and stereo diagnostics</a>
     </div>
   </div>
@@ -1395,6 +1420,7 @@ def build_experiments():
 </section>
 {tvlocal_section}
 {diagnostics_section}
+{validation_diagnostics_section}
 <section class="section" id="bands" aria-labelledby="bands-h">
   <div class="wrap">
     <div class="section-head">
@@ -1892,7 +1918,7 @@ def build_audio():
     </div>
     <div class="callout warn">
       <span class="label">Listening is not a controlled test</span>
-      <p>These clips are a demo and a sanity check. The page uses no loudness matching beyond the files themselves, and no listener responses have been collected. A blend sounding “cleaner” is not proof that it is closer to the reference.</p>
+      <p>These clips are a demo and a sanity check. The page uses no loudness matching beyond the files themselves, and no listener responses have been collected. A blend sounding “cleaner” is not proof that it is closer to the reference. A predeclared loudness-matched blind listening protocol exists at <a href="{GH}research/experiments/listening-blind-predeclared-20261228.md">listening-blind-predeclared-20261228.md</a>; it has not been run and no responses are collected here.</p>
     </div>
   </div>
 </section>
@@ -2007,9 +2033,9 @@ def build_open_questions():
     limits = [
         ("Six real songs from one platform", "Every real-song mean is over six songs from one platform and often derived from the same platform master. Do not treat it as a population estimate. Soft limits: one genre mix, one master chain, one source of copies."),
         ("The low-band cutoff failed held-out and open tests", "The six-song sweep picked 1000 Hz (+0.537 dB SNR), tuned on the same six songs. On 30 controlled tracks the predeclared 1000 Hz variant lost on both metrics: ΔSNR −0.95 dB (CI −1.26 to −0.65), ΔEW-LSD +0.059 dB (CI 0.048 to 0.072), 0/30 both-metric wins; test split −1.01 dB. On 50 independent open-license tracks it also failed: mean ΔSNR was near zero at −0.13 dB (CI −0.97 to +0.97; group CI −1.02 to +1.35), mean ΔEW-LSD was worse at +0.039 dB (CI 0.012 to 0.059; group CI 0.005 to 0.062), and it won both metrics on 6/50 tracks. The frozen rule stays in production."),
-        ("No listening test", "No listener responses exist. ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR, EW-LSD, SI-SDR and other objective metrics are not audibility scores. A metric gain can be inaudible or unpleasant. R8 recommends a loudness-matched blind study with randomized order and separate bass, transient, vocal and stereo comparisons, including rule vs best single copy."),
+        ("No listening test", "No listener responses exist. A loudness-matched blind listening protocol is predeclared in research/experiments/listening-blind-predeclared-20261228.md (six seen real songs, FFmpeg ebur128 loudness match to -23 LUFS, frozen rule vs higher-SNR single copy, blind A/B and ABX, 24-listener target; generator self-check passes; not run). ViSQOL is an estimate (differences of 0.01–0.05 MOS are small); SNR, EW-LSD, SI-SDR and other objective metrics are not audibility scores. A metric gain can be inaudible or unpleasant."),
         ("Metric scope and headroom (MB-06)", "Rerunnable result files record SNR ≤20 kHz beside EW-LSD ≤20 kHz, sample peak, 4x true peak and share of samples above 0.99. An extra-metrics study adds SI-SDR, transient vs steady frame SNR and stereo preservation: SI-SDR agrees with SNR, rule gains are larger on transient frames than steady frames, and stereo is the weakest dimension. Raw real-song rule blends exceed full scale (worst true peak 2.92 dBFS; 6/6 real and 14/50 open clips) and rely on the production 0.98 peak guard, which removes clipping without changing SNR or EW-LSD. Orh carries a reference-glitch flag. Archived model rows cannot be rerun and still lack these fields."),
-        ("Learned weights have a domain gap (RuleNet and TVLocal-38)", "RuleNet variants improved held-out 128k clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 model passed validation and all locked U_direct mean thresholds (+0.9813 dB SNR, group CI +0.598 to +1.398; −0.02757 dB EW-LSD, CI −0.0508 to −0.0124; 24/30 both), but failed the automatic failure margin on one group (Jared Sagar: ΔEW-LSD +0.01088 dB above the +0.010 dB limit). A post-test audit found a block-count bug in the locked test loop; it is fixed in main, the locked test is not re-run, and the corrected loop is not validated on locked data. Shuffled-feature controls retain much of the gain, pre_base is stronger but different, U_platform is empty and the validation-only diagnostics protocol is not run. Production stays on rule-v1."),
+        ("Learned weights have a domain gap (RuleNet and TVLocal-38)", "RuleNet variants improved held-out 128k clips but did not beat the frozen rule on real songs. The predeclared TVLocal-38 model passed validation and all locked U_direct mean thresholds (+0.9813 dB SNR, group CI +0.598 to +1.398; −0.02757 dB EW-LSD, CI −0.0508 to −0.0124; 24/30 both), but failed the automatic failure margin on one group (Jared Sagar: ΔEW-LSD +0.01088 dB above the +0.010 dB limit). A post-test audit found a block-count bug in the locked test loop; it is fixed in main and the locked test is not re-run. Validation-only follow-ups ran once: D1–D7 checks passed at code commit e751cf9; removing spectral or block/packet features met the predeclared loss rule, removing local features did not; no block duration or weight smoothing setting met its rule (BF=47 stays); the safe-ladder primary gate was not supported (+0.0201 dB SNR, 2/25 both, selected the rule 23/25). The corrected loop is still not validated on locked or fresh data, U_platform is empty, no listener responses exist and production stays on rule-v1."),
         ("Residual and stereo diagnostics are exploratory", "On 50 open clips the complex AAC–Opus residual correlation is +0.0229 overall and +0.0417 per band, but +0.377 in 16–20 kHz, the reverse of H3 as stated. The H2 equal-power bound is +2.90 dB and the constrained scalar optimum is +1.88 dB. H4 transient-minus-steady correlation includes zero. Simple Mid/Side blending lost to L/R on both metrics on the open set (ΔSNR −0.084 dB, 13/50 both) and on real songs (0/6 both). A codec-damage external check on 30 already-open U_direct tracks is exploratory (STFT-domain diagnostic metric, not clean held-out). These are reference-informed or exploratory diagnostics, not promotion evidence."),
         ("Alignment is sample-level only", "The aligner crops to overlap after integer/FFT lag search. Small clock drift, resampling differences and edits inside a song are not modelled. <code>RJzS9DuzalA</code> has a 2.34 s start offset."),
         ("Reference quality varies", "<code>OrhLn2XjMa8</code> has a FLAC decode error near 71.9 s. One song (<code>zbcwKVOpeKM</code>) was rejected because its reference looked derived from fmt251. Other references are assumed independent but not proven masters."),
@@ -2035,6 +2061,7 @@ def build_open_questions():
         "Raw AAC below the predeclared 1000 Hz cutoff failed on 30 controlled tracks: ΔSNR −0.95 dB, ΔEW-LSD +0.059 dB, 0/30 both-metric wins (test split −1.01 dB). The six-song gain did not transfer. On 50 open-license tracks it failed on tone error (ΔEW-LSD +0.039 dB, group CI 0.005 to 0.062), while mean SNR was near zero (ΔSNR −0.13 dB, group CI −1.02 to +1.35), 6/50 both wins.",
         "Fixed-profile MP3+Opus rule did not keep a mean SNR gain on 50 open-license tracks (ΔSNR −1.17 dB, track CI −2.86 to +0.21, group CI −3.40 to +0.37; median +0.44 dB; 30/50 both wins). Mean tone error was lower at track level only (ΔEW-LSD −0.038 dB; track CI −0.070 to −0.001, 29-group CI −0.078 to +0.005 includes zero). The AAC ffmpeg + Opus pair (same pairing as rule-v1, on 128k proxies) won both metrics on 41/50: its tone gain holds at group level (ΔEW-LSD −0.050 dB, group CI −0.081 to −0.014) but its SNR gain is mixed (ΔSNR +0.51 dB, group CI −1.01 to +1.43). One initial dobro track and three expansion tracks where the Opus copy is much weaker than the best copy pull down the mean rule SNR; the expansion batch alone gave the pair 20/26 both wins with ΔEW-LSD −0.055 dB (group CI includes zero).",
         "TVLocal-38 failed the automatic group tone failure margin on the locked U_direct test (Jared Sagar: ΔEW-LSD +0.01088 dB above +0.010 dB) and is not promoted. A post-test audit found a locked-test block-count bug; the test is not re-run, and shuffled-feature controls keep much of the gain, so the 38 features are not shown responsible.",
+        "The predeclared safe candidate ladder was not supported on validation: primary gate_three gave +0.0201 dB SNR (CI +0.0000 to +0.0681) and −0.00042 dB EW-LSD (CI −0.00125 to +0.00000) with 2/25 both-metric wins, and selected the frozen rule on 23/25 tracks; selection added no value over fixed rungs. Fixed fc4000 (+0.1124 dB / −0.00548 dB, 22/25 both) is descriptive only.",
         "RuleNet and its larger, bounded and multi-level variants did not beat the frozen rule on real platform songs; the final predeclared clean baseline lost real-song tone (+0.0035 dB EW-LSD, 1/6 both). RuleNetMulti's local weights hurt real-song tone, and its mode and trust gates were barely used.",
         "Simple Mid/Side fusion lost to Left/Right on both metrics: open delta SNR −0.084 dB (group CI −0.155 to −0.044), 13/50 both; real delta SNR −0.057 dB, 0/6 both. H3's predicted residual-correlation direction was reversed (+0.377 in 16–20 kHz), and H4 transient-minus-steady correlation includes zero.",
         "A reference-informed codec-damage oracle reached +2.146 dB SNR / −0.0603 dB EW-LSD on 50 open clips, but the best blind map captured only +0.211 dB / −0.0109 dB; the same 50 clips chose features and scored it, so it is not independent validation.",
@@ -2043,8 +2070,8 @@ def build_open_questions():
     retests = [
         ("Open / cleared lossless test set", "50-track set in 29 recording groups from public-domain, CC0, CC BY and CC BY-SA archives is tested: 24 initial tracks plus 26 expansion tracks from 22 new groups (jazz, electronic, ambient, rock, hip-hop, pop, chamber, baroque and folk). Audio stays hashed and out of git. Next: independent real copies, more genres and listener responses.", "open"),
         ("Held-out rule confirmation on new tracks", "Combined open check is mixed: AAC+Opus wins both on 41/50 and fixed-profile MP3+Opus wins both on 30/50 with no confirmed mean SNR gain and only a track-level tone gain (group CI includes zero). The 26 new tracks alone gave AAC+Opus 20/26 and MP3+Opus 15/26. Re-test on independent real copies and a larger, less skewed corpus; the controlled LOTO replay (150/150 rows) and dev-only replay (75/75 choices) cover only the same 30 tracks.", "open"),
-        ("Blind listening study", "No listener responses exist. Run loudness-matched A/B comparisons in randomized blind order across genres, with separate bass, transient, vocal and stereo-imaging questions, and test whether listeners can distinguish the frozen rule from the best single copy. Metrics alone do not show audible benefit.", "planned"),
-        ("TVLocal diagnostics, fresh platform copies and candidate ladder", "Run the predeclared validation-only diagnostics (feature ablation, block duration, weight smoothness) before any new TVLocal test. Build fresh untouched platform-copy records with independent masters; predeclare a small safe candidate ladder with a conservative fallback to the frozen rule when no adjustment is confidently better.", "open"),
+        ("Blind listening study", "Protocol predeclared in research/experiments/listening-blind-predeclared-20261228.md; not run and no listener responses exist. Run loudness-matched A/B and ABX comparisons in randomized blind order across genres, with separate bass, transient, vocal and stereo-imaging questions, and test whether listeners can distinguish the frozen rule from the higher-SNR single copy. Metrics alone do not show audible benefit.", "planned"),
+        ("Fresh platform copies, fresh TVLocal validation and a fallback that adds value", "Validation-only TVLocal diagnostics and the safe-ladder study have run; no diagnostic arm or the primary gate promoted or added value on validation (spectral and block/packet feature removal meet the loss rule, local removal does not; BF=47 stays; no smoothing gain; gate_three +0.0201 dB SNR / −0.00042 dB EW-LSD, 2/25 both). Build fresh untouched platform-copy records with independent masters and re-check the corrected loop on fresh data; any new candidate or fallback needs a new predeclared protocol and must beat fixed rungs before it is useful.", "open"),
         ("Independent real copies", "Test CD rips, different uploads, remasters and genres; check start-offset and clip-window sensitivity.", "planned"),
         ("Promotion rule", "Promote a config to production only if it beats the frozen rule on both metrics on held-out data with no song losing badly on tone or waveform. Otherwise keep it as a study result.", "open"),
     ]
@@ -2071,7 +2098,7 @@ def build_open_questions():
     <p class="lead">This page is not marketing. It lists what the evidence cannot support yet, what lost, and what would change our mind.</p>
     <div class="callout good">
       <span class="label">Current decision</span>
-      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band branch failed held-out tests on 30 controlled tracks and 50 open-license tracks, and is closed. RuleNet and TVLocal-38 are not promoted; exploratory residual, Mid/Side and extra-metric studies enter no promotion decision. A clear “no” with numbers is still a result.</p>
+      <p>Production stays on the <strong>frozen rule blend</strong> (<code>presets/rule-v1.json</code>). UnCodec is shelved. The raw-AAC low-band branch failed held-out tests on 30 controlled tracks and 50 open-license tracks, and is closed. RuleNet and TVLocal-38 are not promoted; exploratory residual, Mid/Side and extra-metric studies, validation-only TVLocal diagnostics and the safe-ladder study enter no promotion decision. A clear “no” with numbers is still a result.</p>
     </div>
   </div>
 </section>
@@ -2102,7 +2129,7 @@ def build_open_questions():
     <div class="section-head">
       <p class="eyebrow blue">Next</p>
       <h2 id="retests">Planned retests</h2>
-      <p>In rough order. The open-corpus expansion and exploratory residual, Mid/Side, extra-metric and codec-damage diagnostics have run. Blind listening, fresh platform copies, TVLocal validation-only diagnostics and a conservative candidate ladder remain open.</p>
+      <p>In rough order. The open-corpus expansion, exploratory residual, Mid/Side, extra-metric and codec-damage diagnostics, TVLocal validation-only diagnostics and the safe-ladder study have run. Blind listening, fresh platform copies and fresh TVLocal validation remain open.</p>
     </div>
     <div class="q-list">{retest_cards}</div>
   </div>

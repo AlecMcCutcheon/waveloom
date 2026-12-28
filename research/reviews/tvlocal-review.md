@@ -134,11 +134,14 @@ Statuses match `docs/reviews.html` and `docs/data/reviews.json`.
 |---|---|---|---|
 | R7-01 | Controls do not show that the 38 features cause the gain | Addressed in wording | The report and TVLocal site section already state that most gain is not specific to full time-varying 38-feature inference and show the control table. |
 | R7-02 | `pre_base` scores higher on both metrics and needs a fair comparison | Open | Recorded as a follow-up question. `pre_base` is larger (70,119 vs 26,353 parameters), uses 247 features and was not affected by the test-loop bug. No new run started. |
-| R7-03 | Block-count bug leaves the corrected implementation unvalidated | Open - documented | The test-loop K fix is in `main`; the locked test stays closed. The new diagnostics protocol requires K, all-block, alignment and feature-parity checks before any run. |
+| R7-03 | Block-count bug leaves the corrected implementation unvalidated | Partly addressed | The test-loop K fix is in `main`; the locked test stays closed. Validation-only diagnostics ran once at code commit `e751cf9` with all D1–D7 checks passing (K from frames, every block applied and aligned, band alignment, feature parity, C7/C8, archived-reference reproduction). The corrected loop is still not validated on locked or fresh data. |
 | R7-04 | No independent platform-copy stratum exists | Open | `U_platform` is still empty. No promotion run can start without a locked, untouched platform-copy stratum. |
-| R7-05 | No listening evidence | Open | No listener responses exist. A blind listening protocol is required before promotion. |
-| R7-06 | Test feature groups, block duration and weight continuity before adding capacity | Addressed in docs | Predeclared validation-only diagnostics protocol added: [`rulenet-timevarying-diagnostics-predeclared-20261228.md`](../experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md). Not run yet. |
+| R7-05 | No listening evidence | Open - protocol predeclared | A blind listening protocol is predeclared at [`listening-blind-predeclared-20261228.md`](../experiments/listening-blind-predeclared-20261228.md) (loudness-matched, randomized, frozen rule vs higher-SNR single copy, six seen real songs; generator self-check passes). No listener responses exist. |
+| R7-06 | Test feature groups, block duration and weight continuity before adding capacity | Addressed in docs - study run | Predeclared validation-only diagnostics ran once at code commit `e751cf9`; report [`rulenet-timevarying-diagnostics.md`](../experiments/rulenet-timevarying-diagnostics.md). Spectral and block/packet feature removal meet the loss rule, local removal does not; no block duration or smoothing setting meets its rule (BF=47 stays); no arm promotes production. |
 
 Related: [TVLocal report](../experiments/rulenet-timevarying.md) ·
 [TVLocal results](../experiments/rulenet-timevarying-results.json) ·
-[diagnostics protocol](../experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md).
+[diagnostics protocol](../experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md) ·
+[diagnostics report](../experiments/rulenet-timevarying-diagnostics.md) ·
+[safe-ladder report](../experiments/safe-ladder.md) ·
+[listening protocol](../experiments/listening-blind-predeclared-20261228.md).
