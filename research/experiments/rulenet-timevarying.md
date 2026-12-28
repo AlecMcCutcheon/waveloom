@@ -12,6 +12,7 @@ Audio, feature caches, checkpoints and per-track working files stayed outside gi
 - **The candidate failed one automatic failure-margin limit, so it is not promoted.** Recording group **Jared Sagar** (one track, `new_hr076__hr076_05_terricolari`) had mean ΔEW-LSD **+0.01088 dB**, above the locked **+0.010 dB** limit. Its ΔSNR was +0.2826 dB. No other track or group breached the limits (worst track: ΔSNR −0.3065 dB, ΔEW-LSD +0.01342 dB).
 - **U_platform was unavailable before training**, so even a clean U_direct pass would be a direct-128k diagnostic only. Production stays on [`presets/rule-v1.json`](../../presets/rule-v1.json).
 - **C7 passed; the test-time C8 recomputation reported one tiny roundoff excess.** C7 (`r = 0`, `beta = 0`) matched B0 on every track (max absolute difference 0.0 dB). C8 passed before training on frozen-rule dev data; during the test pass, one track had a magnitude excess of **7.63e-6** above the larger input magnitude (tolerance 1e-6), consistent with float32 roundoff in the fusion formula. No track was re-run or removed.
+- **Post-test audit found a test-loop block-count bug.** See the section below. The recorded locked test numbers stand because the protocol forbids a re-run after seeing results; the code is fixed without another test run.
 
 ## Validation and frozen controls
 
@@ -51,12 +52,21 @@ Delta is versus B0 (frozen rule) on the same audio. Positive ΔSNR and negative 
 
 Report-only oracles (never enter selection, success or promotion): per-cell SNR oracle mean ΔSNR **+2.8391 dB** / ΔEW-LSD **−0.06723 dB**; per-cell EW-LSD oracle **+2.5475 dB** / **−0.07246 dB**; both 30/30 both-metric wins.
 
+## Post-test implementation audit
+
+A code audit after the locked pass found a block-count bug in `run_eval_test` at commit `7be8ed5`: `K` was computed from the 1025 frequency bins instead of the ~1876 STFT frames. The inferred `r` grids were therefore truncated to 22 of 40 time blocks (the first ~11 s), and block 21 was repeated for the rest of each clip. Candidate and C1–C6 use the inferred `r` grid and are affected. B0–B4, B7–B11 and the report-only oracles are unaffected. B5, B6, B7, B8 and C7 use constant-in-time weights, so repeating the last block does not change them. The locked protocol forbids a re-run after seeing test results, so the recorded test numbers stand. The candidate already failed the automatic group tone failure margin and stays unpromoted. The loop is fixed for future runs in the following commit, without another test run.
+
 ## What the result shows
 
 1. **The locked rule stops the candidate at one group tone margin.** All four headline success thresholds pass, but one single-track group (Jared Sagar) has mean ΔEW-LSD +0.01088 dB against the +0.010 dB limit. The locked protocol forbids removing that track, shrinking output after seeing test results or switching to another control, so the candidate fails and stays out of production.
 2. **The gain is not specific to full time-varying 38-feature inference.** The 7-local-feature control C1 reaches +0.7591 dB / −0.02438 dB (25/30 both) and the null-feature control C3 reaches +0.7990 dB / −0.02101 dB (23/30 both). Block-shuffle (C4, +0.8608 / −0.02258) and time-mean (C5, +0.9145 / −0.02505) also stay close to the candidate. Most of the gain comes from bounded learned weights near the frozen rule, not clearly from the time-varying 38-feature map.
 3. **The existing `pre_base` checkpoint is stronger on this test** (B9: +1.5414 dB / −0.03975 dB, 27/30 both, worst −0.144 / +0.0089; no failure-margin breach), but it was not the predeclared candidate and production keeps `rule-v1`.
 4. **No platform-copy stratum exists**, so no promotion claim is possible in this round. The automatic failure margin applies on top of that.
+
+## Visualization
+
+- Site view: [`docs/experiments.html#tvlocal`](../../docs/experiments.html#tvlocal). It shows a rotatable 3D scatter of the 30 locked U_direct tracks (frozen-rule SNR, ΔSNR and ΔEW-LSD for each method) and a rotatable 3D local time–frequency improvement surface.
+- Site data: [`docs/data/tvlocal.json`](../../docs/data/tvlocal.json), built by `research/models/rulenet/tvlocal.py viz-data` from the tracked test results plus a validation-only reference-informed local diagnostic. The surface uses the 25 validation clips only, never the locked test audio, and never enters selection, success or promotion.
 
 ## Reproduction notes
 

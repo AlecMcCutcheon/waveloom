@@ -24,7 +24,8 @@
   "u_platform_available": false,
   "production_promotion": false,
   "production_preset": "presets/rule-v1.json",
-  "note": "TVLocal-38 met all mean/CI/both-win thresholds on U_direct but failed one automatic failure-margin limit: group Jared Sagar (1 track) mean dEW-LSD +0.01088 dB > +0.010 dB. It is not promoted. The test-time C8 recomputation also recorded one tiny float32 magnitude roundoff excess (7.63e-6 above the larger input magnitude on one track, tolerance 1e-6); the pre-training C8 check on frozen-rule dev data passed."
+  "note": "TVLocal-38 met all mean/CI/both-win thresholds on U_direct but failed one automatic failure-margin limit: group Jared Sagar (1 track) mean dEW-LSD +0.01088 dB > +0.010 dB. It is not promoted. The test-time C8 recomputation also recorded one tiny float32 magnitude roundoff excess (7.63e-6 above the larger input magnitude on one track, tolerance 1e-6); the pre-training C8 check on frozen-rule dev data passed.",
+  "implementation_bug_note": "Post-test code audit found a block-count bug in run_eval_test at 7be8ed5: K was computed from the 1025 frequency bins instead of the ~1876 STFT frames. Inferred r grids were truncated to 22 of 40 time blocks (first ~11 s) and block 21 was repeated for later frames. Candidate, C1-C6 use the inferred r grid and are affected. B0-B4, B7-B11 and the oracles are unaffected; B5, B6, B7, B8 and C7 use constant-in-time weights, so repeating the last block does not change them. The locked protocol forbids a re-run after seeing test results, so the recorded test numbers stand; the candidate already failed the automatic failure margin and is not promoted. The loop is fixed for future runs in the following commit, without another test run."
  },
  "validation_and_controls": {
   "protocol": "research/experiments/rulenet-timevarying-predeclared-20261228.md",
@@ -14704,6 +14705,7 @@
   },
   "runtime_seconds": 834.9,
   "evaluation_code_note": "eval-test ran with the committed pipeline at 7be8ed5 plus one working-tree fix: test feature extraction now uses the raw decoded AAC/Opus copies, as training does, instead of the aligned copies. Post-hoc alignment check: 6/30 test tracks had an AAC/Opus lag of 1-2 samples (max 2 samples, 0.04 ms); the fix therefore shifted feature cells by at most 2 samples on those tracks and did not alter fusion, metrics, checkpoints or scales.",
-  "locked_test_note": "One locked test pass on the committed manifest; all 30 tracks reported; no tracks dropped or re-run. Validation gate passed before test unlock. U_platform was unavailable before training, so this is a direct-128k diagnostic only and cannot promote production."
+  "locked_test_note": "One locked test pass on the committed manifest; all 30 tracks reported; no tracks dropped or re-run. Validation gate passed before test unlock. U_platform was unavailable before training, so this is a direct-128k diagnostic only and cannot promote production.",
+  "implementation_bug_note": "Post-test code audit found a block-count bug in run_eval_test at 7be8ed5: K was computed from the 1025 frequency bins instead of the ~1876 STFT frames. Inferred r grids were truncated to 22 of 40 time blocks (first ~11 s) and block 21 was repeated for later frames. Candidate, C1-C6 use the inferred r grid and are affected. B0-B4, B7-B11 and the oracles are unaffected; B5, B6, B7, B8 and C7 use constant-in-time weights, so repeating the last block does not change them. The locked protocol forbids a re-run after seeing test results, so the recorded test numbers stand; the candidate already failed the automatic failure margin and is not promoted. The loop is fixed for future runs in the following commit, without another test run."
  }
 }

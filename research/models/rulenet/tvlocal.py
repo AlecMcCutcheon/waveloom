@@ -1456,8 +1456,8 @@ def run_eval_test(args):
     for ti, (t, ref, aac, opus, aacp, opusp) in enumerate(tracks):
         tid = t['id']; group = t['recording_group']
         td = AE.TrackData(tid, ref, aac, opus, {'group': group})
-        nf = td.sp1.shape[2]
-        K = (nf + BF - 1) // BF
+        nf = td.sp1.shape[2]  # frequency bins for spectral weights
+        K = (td.sp1.shape[1] + BF - 1) // BF  # time blocks (47 frames each)
         ones = np.ones(nf, np.float32)
         spec0 = AE.fuse_spectral_weighted(td.sp1, td.sp2, ones, ones)
         m0 = _eval_spec(td, spec0)
@@ -1627,6 +1627,227 @@ def run_eval_test(args):
     return result
 
 
+def _pre_base_spec(td, m, mean, std):
+    f = TR.features_for_audio(td.aac, td.opus)
+    f = (f - mean) / std
+    sa_t = torch.from_numpy(td.sp1).permute(0, 2, 1)[None]
+    so_t = torch.from_numpy(td.sp2).permute(0, 2, 1)[None]
+    with torch.no_grad():
+        x_loc, K = TR.local_features_torch(sa_t, so_t, block_frames=BF)
+        x_loc = TR.standardize_local(x_loc, mean, std)
+        r_t, beta_t, gate = m(f, x_loc)
+    r_blocks = r_t[0].numpy().astype(np.float64)
+    beta_blocks = beta_t[0].numpy().astype(np.float32)
+    return AE.fuse_spectral_mode(r_blocks, beta_blocks, td.sp1, td.sp2, BF)
+
+
+def _cell_surface_metrics(td, spec, ref_spec, T, K):
+    """Reference-informed local cell metrics for one output spectrum.
+    spec: [2, T, F] fused output; ref_spec: [T, F] padded_stft of aligned ref mid.
+    Returns (local_snr_db, local_lsd_db, ref_active) arrays [32, K].
+    """
+    bidx = torch.from_numpy(TR.BAND_OF_BIN[:F20]).long()
+    ref_t = ref_spec if torch.is_tensor(ref_spec) else torch.from_numpy(np.asarray(ref_spec))
+    spec_t = spec if torch.is_tensor(spec) else torch.from_numpy(np.asarray(spec))
+    sr_mid = ref_t[:T, :].permute(1, 0)  # [F, T]
+    sf_mid = (0.5 * (spec_t[0, :T, :] + spec_t[1, :T, :])).permute(1, 0)  # [F, T]
+    # per-track optimal gain for this output, then cell sums over <=20 kHz bins
+    sr20 = sr_mid[:F20, :]
+    sf20 = sf_mid[:F20, :]
+    g = float((torch.conj(sf20) * sr20).real.sum() / sf20.abs().pow(2).sum().clamp_min(1e-20))
+    g = max(g, 0.0)
+    sf20 = sf20 * g
+
+    def cell_sum_1f(x):
+        if K * BF > T:
+            x = F_pad(x, K * BF - T)
+        x = x.reshape(x.shape[0], K, BF).sum(-1)
+        out = torch.zeros((NB, K), dtype=torch.float64)
+        out.index_add_(0, bidx, x.to(torch.float64))
+        return out
+
+    def F_pad(x, pad):
+        return torch.nn.functional.pad(x, (0, pad))
+
+    e_r = cell_sum_1f(sr20.real ** 2 + sr20.imag ** 2)
+    e_f = cell_sum_1f(sf20.real ** 2 + sf20.imag ** 2)
+    dot = cell_sum_1f(sr20.real * sf20.real + sr20.imag * sf20.imag)
+    err = (e_r - (dot * dot) / e_f.clamp_min(1e-20)).clamp_min(e_r * 1e-12 + 1e-20)
+    snr_cell = (10.0 * torch.log10((e_r + 1e-20) / err)).clamp(-60.0, 60.0)
+    mr = sr20.abs().clamp_min(TR.FLOOR)
+    mf = sf20.abs().clamp_min(TR.FLOOR)
+    d = 20.0 * torch.log10(mr / mf)
+    w = sr20.abs() ** 2
+    den = cell_sum_1f(w).clamp_min(1e-20)
+    lsd_cell = torch.sqrt((cell_sum_1f(w * d * d) / den).clamp_min(0.0))
+    logE = 10.0 * torch.log10(e_r + 1e-20)
+    active = logE > (logE.max() - 55.0)
+    return snr_cell.cpu().numpy(), lsd_cell.cpu().numpy(), active.cpu().numpy()
+
+
+def run_viz_data(args):
+    """Build docs/data/tvlocal.json: tracked test scatter + validation local surface."""
+    torch.set_num_threads(min(8, os.cpu_count() or 4))
+    res = json.load(open(args.results))
+    test = res['locked_test']
+    # ---- track-level 3D scatter from locked U_direct test results
+    method_meta = [
+        ('candidate', 'TVLocal-38 candidate'),
+        ('B9_pre_base', 'B9 pre_base'),
+        ('C1_ctrl_tv7', 'C1 ctrl_tv7 (7 local features)'),
+        ('B5_meta5', 'B5 meta5 fixed 5-band'),
+        ('B10_pre_base_global', 'B10 pre_base global-only'),
+        ('C3_ctrl_null', 'C3 ctrl_null shuffled features'),
+    ]
+    scatter_methods = {}
+    for key, label in method_meta:
+        s = test['summaries']['U_direct'][key]
+        rows = []
+        for r in s['rows']:
+            base_snr = r['snr'] - r['d_snr']
+            base_lsd = r['lsd'] - r['d_lsd']
+            rows.append({
+                'id': r['track_id'], 'group': r['group'],
+                'base_snr': round(base_snr, 4), 'base_lsd': round(base_lsd, 4),
+                'snr': round(r['snr'], 4), 'lsd': round(r['lsd'], 4),
+                'd_snr': round(r['d_snr'], 4), 'd_lsd': round(r['d_lsd'], 4),
+            })
+        summary = s['summary']
+        scatter_methods[key] = {
+            'label': label,
+            'rows': rows,
+            'summary': {
+                'n': summary['n'], 'n_groups': summary['n_groups'],
+                'mean_d_snr': round(summary['mean_d_snr'], 4),
+                'mean_d_lsd': round(summary['mean_d_lsd'], 5),
+                'snr_ci': [round(v, 4) for v in summary['snr_ci95_group']],
+                'lsd_ci': [round(v, 5) for v in summary['lsd_ci95_group']],
+                'both_wins': summary['both_wins'],
+                'worst_d_snr': round(summary['worst_d_snr'], 4),
+                'worst_d_lsd': round(summary['worst_d_lsd'], 5),
+            },
+        }
+    # ---- validation local surface (validation clips only; not the locked test)
+    store = SourceStore()
+    d = torch.load(os.path.join(args.work_dir, 'tv38_data.pt'), map_location='cpu', weights_only=False)
+    val_entries = d['val_entries']
+    for e in val_entries:
+        for k in ('ref_key', 'aac_key', 'opus_key'):
+            store.get(e[k])
+    val_tds = build_val_tds(val_entries, store)
+    cand_m, cand_ck = load_tv_model(os.path.join(args.ckpt_dir, 'tvlocal_candidate.pt'))
+    cand_scale = float(res['validation_and_controls']['candidate']['selected_scale'])
+    c1_m, c1_ck = load_tv_model(os.path.join(args.ckpt_dir, 'tvlocal_ctrl_tv7.pt'))
+    c1_scale = float(res['validation_and_controls']['models']['ctrl_tv7']['selected_scale'])
+    b9_m, b9_mean, b9_std, _ = _make_b9_model(args.pre_base_ckpt, False)
+    ladder = {n: r for n, r, beta in TR.fusion_ladder(include_lowband=False)}
+    method_names = ['candidate', 'pre_base', 'ctrl_tv7', 'meta5']
+    sums = {m: {'snr': np.zeros((NB, 40), np.float64), 'lsd': np.zeros((NB, 40), np.float64),
+                'count': np.zeros((NB, 40), np.float64)} for m in method_names}
+    per_entry = []
+    for ei, (e, td) in enumerate(zip(val_entries, val_tds)):
+        nf_frames = td.sp1.shape[1]
+        nf_bins = td.sp1.shape[2]
+        ones = np.ones(nf_bins, np.float32)
+        spec_rule = AE.fuse_spectral_weighted(td.sp1, td.sp2, ones, ones)
+        lag_ra = AE.find_lag(td.ref_full, td.aac)
+        ref_shift = np.zeros((td.n_out, 2), np.float32)
+        j0 = max(0, -lag_ra); j1 = min(td.n_out, len(td.ref_full) - lag_ra)
+        if j1 > j0:
+            ref_shift[j0:j1] = td.ref_full[j0 + lag_ra:j1 + lag_ra]
+        ref_mid_audio = 0.5 * (ref_shift[:, 0] + ref_shift[:, 1])
+        ref_spec = AE.padded_stft(ref_mid_audio)  # [T_ref, F]
+        T = min(nf_frames, ref_spec.shape[0])
+        K = (T + BF - 1) // BF
+        # method spectra
+        grid = e['grid']
+        r_c = predict_grid(cand_m, grid, cand_ck['mean'], cand_ck['std'], cand_ck['feat_idx'], scale=cand_scale)
+        spec_c = AE.fuse_spectral_mode(r_c.T.astype(np.float32), np.zeros((NB, grid.shape[0]), np.float32),
+                                      td.sp1, td.sp2, BF)
+        r_1 = predict_grid(c1_m, grid, c1_ck['mean'], c1_ck['std'], c1_ck['feat_idx'], scale=c1_scale)
+        spec_1 = AE.fuse_spectral_mode(r_1.T.astype(np.float32), np.zeros((NB, grid.shape[0]), np.float32),
+                                      td.sp1, td.sp2, BF)
+        spec_9 = _pre_base_spec(td, b9_m, b9_mean, b9_std)
+        rb5 = _const_r_blocks(ladder['meta5'], nf_frames)
+        spec_5 = _fusion_spec(td, rb5, np.zeros_like(rb5))
+        specs = {'candidate': spec_c, 'pre_base': spec_9, 'ctrl_tv7': spec_1, 'meta5': spec_5}
+        rule_snr, rule_lsd, active = _cell_surface_metrics(td, spec_rule, ref_spec, T, K)
+        for mname in method_names:
+            m_snr, m_lsd, _ = _cell_surface_metrics(td, specs[mname], ref_spec, T, K)
+            # local SNR gain and tone error reduction vs frozen rule; active cells only
+            kk = min(K, 40)
+            act = active[:, :kk]
+            sums[mname]['snr'][:, :kk][act] += (m_snr[:, :kk] - rule_snr[:, :kk])[act]
+            sums[mname]['lsd'][:, :kk][act] += (rule_lsd[:, :kk] - m_lsd[:, :kk])[act]
+            sums[mname]['count'][:, :kk][act] += 1.0
+        per_entry.append((e, td))
+        _LOG('viz validation', ei + 1, '/', len(val_tds), e['name'])
+    # collapse 0.5 s cells to 20 one-second bins
+    def collapse(arr):
+        out = np.zeros((NB, 20), np.float64)
+        counts = np.zeros((NB, 20), np.float64)
+        for b in range(20):
+            seg = arr[:, b * 2:(b + 1) * 2]
+            valid = seg[1] > 0
+            out[:, b] = np.where(valid, seg[0] / np.maximum(seg[1], 1e-9), 0.0)
+            counts[:, b] = seg[1]
+        return out, counts
+    surfaces = {}
+    for mname in method_names:
+        snr_c = np.zeros((NB, 20)); cnt_c = np.zeros((NB, 20))
+        lsd_c = np.zeros((NB, 20)); cnt_l = np.zeros((NB, 20))
+        for b in range(20):
+            for sl in (b * 2, b * 2 + 1):
+                c = sums[mname]['count'][:, sl]
+                ok = c > 0
+                snr_c[:, b] += np.where(ok, sums[mname]['snr'][:, sl], 0.0)
+                lsd_c[:, b] += np.where(ok, sums[mname]['lsd'][:, sl], 0.0)
+                cnt_c[:, b] += c
+        snr_g = np.where(cnt_c > 0, snr_c / np.maximum(cnt_c, 1), 0.0)
+        lsd_g = np.where(cnt_c > 0, lsd_c / np.maximum(cnt_c, 1), 0.0)
+        surfaces[mname] = {
+            'snr_grid': [[round(float(snr_g[band, t]), 3) for band in range(NB)] for t in range(20)],
+            'lsd_grid': [[round(float(lsd_g[band, t]), 3) for band in range(NB)] for t in range(20)],
+        }
+    band_centers = np.sqrt(TR.EDGES[:-1] * TR.EDGES[1:])
+    out = {
+        'schema_version': 1,
+        'generated': '2026-12-28',
+        'source': 'research/experiments/rulenet-timevarying-results.json',
+        'protocol': res['protocol'],
+        'status': 'TVLocal-38 failed one automatic group tone failure margin on U_direct; not promoted; U_platform unavailable',
+        'test_scatter': {
+            'note': 'Locked U_direct test: 30 tracks / 20 groups. Axes: x = frozen-rule SNR (dB), y = candidate ΔSNR vs rule (dB, higher better), z = ΔEW-LSD vs rule (dB, lower better). Color: both wins vs rule.',
+            'methods': scatter_methods,
+            'default_method': 'candidate',
+            'x_label': 'Frozen-rule SNR (dB)',
+            'y_label': 'ΔSNR vs rule (dB)',
+            'z_label': 'ΔEW-LSD vs rule (dB)',
+            'thresholds': {'mean_d_snr_ge': 0.10, 'mean_d_lsd_le': -0.005,
+                           'failure_track_d_snr': -0.50, 'failure_track_d_lsd': 0.020,
+                           'failure_group_d_snr': -0.25, 'failure_group_d_lsd': 0.010},
+        },
+        'validation_surface': {
+            'note': 'Validation clips only (25 entries, 19 groups), not the locked test. Reference-informed local diagnostic per 1 s x 32 log bands; positive means closer to the reference than the frozen rule. Never used for selection or promotion.',
+            'time_bins_s': [float(i) for i in range(20)],
+            'band_centers_hz': [round(float(v), 1) for v in band_centers],
+            'methods': surfaces,
+            'labels': {'candidate': 'TVLocal-38 candidate', 'pre_base': 'B9 pre_base',
+                       'ctrl_tv7': 'C1 ctrl_tv7 (7 local features)', 'meta5': 'B5 meta5 fixed 5-band'},
+            'default_method': 'candidate',
+            'default_metric': 'snr',
+            'metric_labels': {'snr': 'Local SNR error reduction vs rule (dB)',
+                              'lsd': 'Local tone error reduction vs rule (dB)'},
+        },
+    }
+    s = json.dumps(out, ensure_ascii=False, separators=(',', ':'))
+    for pat in ('/tmp/', '/var/mnt/', '/home/', '/Users/'):
+        assert pat not in s, pat
+    open(args.out, 'w').write(s + '\n')
+    _LOG('wrote viz data', args.out, 'bytes', len(s))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser(description='TVLocal-38 predeclared candidate')
     sub = ap.add_subparsers(dest='cmd', required=True)
@@ -1647,6 +1868,12 @@ def main():
     s.add_argument('--val-results', required=True)
     s.add_argument('--test-cache', required=True)
     s.add_argument('--manifest', default=os.path.join(TR.REPO, 'research/open/timevarying-test-manifest.json'))
+    s.add_argument('--out', required=True)
+    s = sub.add_parser('viz-data')
+    s.add_argument('--ckpt-dir', required=True)
+    s.add_argument('--work-dir', required=True)
+    s.add_argument('--results', default=os.path.join(TR.REPO, 'research/experiments/rulenet-timevarying-results.json'))
+    s.add_argument('--pre-base-ckpt', default='/tmp/waveloom-model/results-predeclared/rulenet_pre_base.pt')
     s.add_argument('--out', required=True)
     args = ap.parse_args()
     if args.cmd == 'selfcheck':
@@ -1672,6 +1899,10 @@ def main():
         TR.WIN_T = torch.hann_window(TR.WIN)
         TR.BAND_OF_BIN_T = torch.from_numpy(TR.BAND_OF_BIN)
         run_eval_test(args)
+    elif args.cmd == 'viz-data':
+        TR.WIN_T = torch.hann_window(TR.WIN)
+        TR.BAND_OF_BIN_T = torch.from_numpy(TR.BAND_OF_BIN)
+        run_viz_data(args)
 
 
 if __name__ == '__main__':

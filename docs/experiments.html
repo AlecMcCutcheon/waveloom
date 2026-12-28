@@ -372,6 +372,62 @@
   </div>
 </section>
 
+<section class="section" id="tvlocal" aria-labelledby="tvlocal-h">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow teal">TVLocal-38 predeclared test</p>
+      <h2 id="tvlocal-h">Time-varying weights gain on direct copies, but fail one group tone limit</h2>
+      <p>TVLocal-38 predicts one bounded AAC/Opus log-weight per 0.5 s time block and frequency band from 38 copy-only features. It passed the predeclared validation gate (mean +0.7637 dB SNR / −0.01671 dB EW-LSD, 24/25 both wins) and then ran once on the locked 30-track, 20-group direct-128k test set.</p>
+    </div>
+    <div class="callout warn">
+      <span class="label">Failed automatic failure margin; not promoted</span>
+      <p>On <code>U_direct</code> the candidate met all mean and CI thresholds (+0.9813 dB SNR, group CI +0.598 to +1.398; −0.02757 dB EW-LSD, CI −0.0508 to −0.0124; 24/30 both wins), but one group (Jared Sagar, 1 track) had mean ΔEW-LSD +0.01088 dB, above the +0.010 dB limit. No <code>U_platform</code> stratum exists, so it cannot promote. Production stays on <code>rule-v1</code>. Report: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying.md">rulenet-timevarying.md</a> · results: <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-results.json">rulenet-timevarying-results.json</a> · data: <a href="data/tvlocal.json">data/tvlocal.json</a>.</p>
+    </div>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">3D map of 30 locked U_direct test tracks</p>
+        <p class="figure-sub">Drag to rotate · choose a method · color shows whether the track beats the frozen rule on both metrics</p>
+      </div>
+      <div class="chart" data-chart="tvlocal-scatter" data-src="data/tvlocal.json">
+        <p class="chart-fallback">Chart needs JavaScript. Per-track rows are in <a href="data/tvlocal.json">data/tvlocal.json</a>.</p>
+      </div>
+      <div class="chart-legend">
+        <span><i class="dot3d both"></i>both metrics win vs rule</span>
+        <span><i class="dot3d snr"></i>SNR only</span>
+        <span><i class="dot3d lsd"></i>EW-LSD only</span>
+        <span><i class="dot3d none"></i>neither</span>
+      </div>
+      <figcaption>Each dot is one locked test track for the selected method. X is the track's frozen-rule SNR, Y is its SNR change against the rule, and Z is its EW-LSD change (lower is better). The two tinted planes mark zero change. Switch methods to compare TVLocal-38 with the existing <code>pre_base</code> model, the 7-feature control, the shuffled-feature control and the fixed 5-band curve. Mean and CI values come from the tracked results JSON.</figcaption>
+    </figure>
+    <figure class="figure">
+      <div class="figure-head">
+        <p class="figure-title">3D surface of local improvement through a validation clip</p>
+        <p class="figure-sub">Drag to rotate · choose method and metric · validation clips only (not the locked test)</p>
+      </div>
+      <div class="chart" data-chart="tvlocal-surface" data-src="data/tvlocal.json">
+        <p class="chart-fallback">Chart needs JavaScript. The surface grids are in <a href="data/tvlocal.json">data/tvlocal.json</a>.</p>
+      </div>
+      <figcaption>Reference-informed local diagnostic averaged over the 25 validation clips (19 groups). X is time in the 20 s clip, Y is the 32 log frequency bands from 20 Hz to 20 kHz, and height/color is improvement over the frozen rule in dB (positive better). This is a diagnostic view, never used for selection or promotion; the locked test audio was not used for this surface.</figcaption>
+    </figure>
+    <div class="table-wrap"><table class="table-compact"><caption>TVLocal-38 and controls vs the frozen rule on the same audio. Δ is method minus rule; positive ΔSNR and negative ΔEW-LSD are better. CIs are 95% recording-group percentile bootstraps (2000 resamples, seed 20261228).</caption><thead><tr><th scope="col">Method</th><th scope="col">Set</th><th scope="col" class="num">Mean ΔSNR dB [group CI]</th><th scope="col" class="num">Mean ΔEW-LSD dB [group CI]</th><th scope="col" class="num">Both wins</th></tr></thead><tbody>
+<tr><td><strong>TVLocal-38 candidate</strong></td><td>Validation (25)</td><td class="num"><strong>+0.7637 [+0.494, +1.216]</strong></td><td class="num"><strong>−0.01671 [−0.0252, −0.0106]</strong></td><td class="num"><strong>24/25</strong></td></tr>
+<tr><td><strong>TVLocal-38 candidate</strong></td><td><strong>U_direct test (30)</strong></td><td class="num"><strong>+0.9813 [+0.598, +1.398]</strong></td><td class="num"><strong>−0.02757 [−0.0508, −0.0124]</strong></td><td class="num"><strong>24/30</strong></td></tr>
+<tr><td>B9 <code>pre_base</code> (existing model, not predeclared candidate)</td><td>U_direct test (30)</td><td class="num">+1.5414 [+0.869, +2.397]</td><td class="num">−0.03975 [−0.0815, −0.0148]</td><td class="num">27/30</td></tr>
+<tr><td>C1 <code>ctrl_tv7</code> (7 local features)</td><td>U_direct test (30)</td><td class="num">+0.7591 [+0.430, +1.121]</td><td class="num">−0.02438 [−0.0471, −0.0086]</td><td class="num">25/30</td></tr>
+<tr><td>C2 <code>ctrl_tv14</code> (block/packet features)</td><td>U_direct test (30)</td><td class="num">+0.6175 [+0.296, +0.991]</td><td class="num">−0.02201 [−0.0444, −0.0077]</td><td class="num">19/30</td></tr>
+<tr><td>C3 <code>ctrl_null</code> (shuffled features)</td><td>U_direct test (30)</td><td class="num">+0.7990 [+0.477, +1.180]</td><td class="num">−0.02101 [−0.0443, −0.0056]</td><td class="num">23/30</td></tr>
+<tr><td>C4 <code>ctrl_block_shuffle</code></td><td>U_direct test (30)</td><td class="num">+0.8608 [+0.430, +1.303]</td><td class="num">−0.02258 [−0.0465, −0.0058]</td><td class="num">19/30</td></tr>
+<tr><td>C5 <code>ctrl_time_mean</code></td><td>U_direct test (30)</td><td class="num">+0.9145 [+0.511, +1.340]</td><td class="num">−0.02505 [−0.0487, −0.0092]</td><td class="num">21/30</td></tr>
+<tr><td>C6 <code>ctrl_swap</code></td><td>U_direct test (30)</td><td class="num">+0.8122 [+0.363, +1.294]</td><td class="num">−0.02080 [−0.0452, −0.0042]</td><td class="num">21/30</td></tr>
+</tbody></table></div>
+    <p class="table-note">Report-only per-cell oracles on U_direct: SNR oracle +2.8391 dB / −0.06723 dB (30/30 both), EW-LSD oracle +2.5475 dB / −0.07246 dB (30/30 both). They never enter selection, success or promotion. Full per-track rows and baselines B0–B11 are in <a href="data/tvlocal.json">data/tvlocal.json</a> and the <a href="https://github.com/AlecMcCutcheon/waveloom/blob/main/research/experiments/rulenet-timevarying-results.json">results JSON</a>.</p>
+    <div class="callout">
+      <span class="label">Post-test code audit</span>
+      <p>A block-count bug in the locked test loop truncated inferred weight maps to the first 22 of 40 time blocks and repeated the last block for later frames. The locked protocol forbids a re-run after seeing test results, so the recorded numbers stand; the candidate already failed the automatic failure margin. The loop is fixed for future runs. B0–B4, B7–B11, the oracles and constant-time baselines are unaffected; candidate and C1–C6 are affected.</p>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="bands" aria-labelledby="bands-h">
   <div class="wrap">
     <div class="section-head">

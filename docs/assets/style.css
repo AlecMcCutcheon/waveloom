@@ -267,6 +267,17 @@ details table { margin-top: 0; }
 @media (max-width: 739px) { .chart svg { min-width: 700px; margin-inline: 0; } }
 .chart-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.1rem; margin-top: 0.7rem; font-size: 0.78rem; color: var(--muted); }
 .chart-legend span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.chart-3d-controls { display: flex; flex-wrap: wrap; gap: 0.45rem 1rem; align-items: center; margin: 0.15rem 0 0.35rem; font-size: 0.8rem; color: var(--muted); }
+.chart-3d-controls label { display: inline-flex; align-items: center; gap: 0.35rem; }
+.chart-3d-controls select { background: var(--panel); color: #dce7f3; border: 1px solid var(--line); border-radius: 6px; padding: 0.22rem 0.45rem; font: inherit; font-size: 0.78rem; max-width: 260px; }
+.chart-3d-summary { font-size: 0.76rem; color: var(--faint); margin-left: auto; }
+.chart-3d svg { touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; }
+.chart-3d svg:active { cursor: grabbing; }
+.dot3d { width: 9px; height: 9px; border-radius: 50%; display: inline-block; border: 1px solid #0b1220; }
+.dot3d.both { background: #34d399; }
+.dot3d.snr { background: #60a5fa; }
+.dot3d.lsd { background: #fbbf24; }
+.dot3d.none { background: #f87171; }
 .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; flex: none; }
 .swatch.round { border-radius: 50%; }
 .swatch.hollow { background: transparent; border: 2px solid var(--blue); }

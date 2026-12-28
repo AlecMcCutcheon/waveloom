@@ -411,9 +411,318 @@
     panel(next + 12, 'Tone improvement: −Δ EW-LSD (dB)  → better', function (r) { return -r.delta_lsd_db; }, [-0.52, 0.06], [-0.5, -0.4, -0.3, -0.2, -0.1, 0], 2);
   }
 
+  // ------------------------------------------------- 3D TVLocal views
+  function clearNode(node) {
+    while (node.firstChild) { node.removeChild(node.firstChild); }
+  }
+
+  function makeControls(items, onChange) {
+    var row = document.createElement('div');
+    row.className = 'chart-3d-controls';
+    items.forEach(function (it) {
+      var lab = document.createElement('label');
+      lab.textContent = it.label + ' ';
+      var sel = document.createElement('select');
+      sel.setAttribute('aria-label', it.label);
+      it.options.forEach(function (o) {
+        var opt = document.createElement('option');
+        opt.value = o.value; opt.textContent = o.text;
+        sel.appendChild(opt);
+      });
+      sel.value = it.value;
+      sel.addEventListener('change', function () { onChange(it.key, sel.value); });
+      lab.appendChild(sel);
+      row.appendChild(lab);
+    });
+    return row;
+  }
+
+  function extentVals(vals, includeZero) {
+    var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+    if (includeZero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+    var pad = (hi - lo || 1) * 0.08;
+    return [lo - pad, hi + pad];
+  }
+
+  function tvlocalScatter(container, data) {
+    var T = data.test_scatter;
+    var keys = Object.keys(T.methods);
+    var state = { method: T.default_method || keys[0], yaw: -0.65, pitch: 0.38 };
+    var wrap = document.createElement('div'); wrap.className = 'chart-3d';
+    var summary = document.createElement('span'); summary.className = 'chart-3d-summary';
+    var controls = makeControls([{
+      key: 'method', label: 'Method', value: state.method,
+      options: keys.map(function (k) { return { value: k, text: T.methods[k].label || k }; })
+    }], function (key, value) { state.method = value; draw(); updateSummary(); });
+    controls.appendChild(summary);
+    wrap.appendChild(controls);
+    var svgHost = document.createElement('div'); wrap.appendChild(svgHost);
+    container.appendChild(wrap);
+    var W = 760, H = 548, cx = W / 2, cy = H / 2 + 8, S = 132;
+    var s = svg(W, H, 'Rotatable 3D scatter of 30 locked-test tracks: frozen-rule SNR, SNR change and tone-error change against the rule, for one method at a time.');
+    svgHost.appendChild(s);
+    var allRows = [];
+    keys.forEach(function (k) { T.methods[k].rows.forEach(function (r) { allRows.push(r); }); });
+    var xr = extentVals(allRows.map(function (r) { return r.base_snr; }), false);
+    var yr = extentVals(allRows.map(function (r) { return r.d_snr; }), true);
+    var zr = extentVals(allRows.map(function (r) { return r.d_lsd; }), true);
+    function nrm(v, lo, hi) { return (v - lo) / (hi - lo) * 2 - 1; }
+    function project(nx, ny, nz) {
+      var cyw = Math.cos(state.yaw), syw = Math.sin(state.yaw);
+      var cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      var x1 = nx * cyw - ny * syw;
+      var y1 = nx * syw + ny * cyw;
+      return { x: cx + x1 * S, y: cy - (y1 * sp + nz * cp) * S, d: y1 * cp - nz * sp };
+    }
+    function p3(x, y, z) { return project(x, y, z); }
+    function edge(a, b, cls) {
+      var pa = p3(a[0], a[1], a[2]), pb = p3(b[0], b[1], b[2]);
+      return add(s, 'line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, 'class': cls || 'grid' });
+    }
+    function poly(pts, fill, opacity) {
+      var d = pts.map(function (p, i) {
+        var pr = p3(p[0], p[1], p[2]);
+        return (i ? 'L ' : 'M ') + pr.x + ' ' + pr.y;
+      }).join(' ') + ' Z';
+      return add(s, 'path', { d: d, fill: fill, 'fill-opacity': opacity, stroke: 'none' });
+    }
+    function linspace(lo, hi, n) {
+      var a = []; for (var i = 0; i < n; i++) { a.push(lo + (hi - lo) * i / (n - 1)); } return a;
+    }
+    function draw() {
+      clearNode(s);
+      // reference planes: dSNR=0 (blue) and dEW-LSD=0 (teal)
+      poly([[-1, 0, -1], [1, 0, -1], [1, 0, 1], [-1, 0, 1]], COLORS.blue, 0.055);
+      poly([[-1, -1, 0], [1, -1, 0], [1, 1, 0], [-1, 1, 0]], COLORS.teal, 0.055);
+      // box wireframe
+      var corners = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
+      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) {
+        edge(corners[e[0]], corners[e[1]], 'grid');
+      });
+      // colored axes through the center
+      [[[-1, 0, 0], [1, 0, 0], COLORS.blue], [[0, -1, 0], [0, 1, 0], COLORS.violet], [[0, 0, -1], [0, 0, 1], COLORS.teal]].forEach(function (ax) {
+        var pa = p3(ax[0][0], ax[0][1], ax[0][2]), pb = p3(ax[1][0], ax[1][1], ax[1][2]);
+        add(s, 'line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, stroke: ax[2], 'stroke-width': 1.4, 'stroke-opacity': 0.7 });
+      });
+      // tick labels on three front edges
+      linspace(xr[0], xr[1], 5).forEach(function (v) {
+        var p = p3(nrm(v, xr[0], xr[1]), -1, -1);
+        text(s, p.x, p.y + 14, fmt(v, 1), 'tick', 'middle');
+      });
+      linspace(yr[0], yr[1], 4).forEach(function (v) {
+        var p = p3(-1, nrm(v, yr[0], yr[1]), -1);
+        text(s, p.x - 5, p.y + 10, signed(v, 1), 'tick', 'end');
+      });
+      linspace(zr[0], zr[1], 5).forEach(function (v) {
+        var p = p3(-1, -1, nrm(v, zr[0], zr[1]));
+        text(s, p.x - 7, p.y + 3, fmt(v, 3), 'tick', 'end');
+      });
+      // endpoint axis names
+      var ex = p3(1.12, 0, 0), ey = p3(0, 1.18, 0), ez = p3(0, 0, 1.14);
+      text(s, ex.x, ex.y + 3, 'rule SNR', 'tick', 'start').setAttribute('style', 'fill:' + COLORS.blue);
+      text(s, ey.x, ey.y + 3, 'ΔSNR', 'tick', 'middle').setAttribute('style', 'fill:' + COLORS.violet);
+      text(s, ez.x, ez.y, 'ΔEW-LSD', 'tick', 'start').setAttribute('style', 'fill:' + COLORS.teal);
+      // points
+      var rows = T.methods[state.method].rows;
+      var pts = rows.map(function (r) {
+        var pr = p3(nrm(r.base_snr, xr[0], xr[1]), nrm(r.d_snr, yr[0], yr[1]), nrm(r.d_lsd, zr[0], zr[1]));
+        return { r: r, p: pr };
+      });
+      pts.sort(function (a, b) { return b.p.d - a.p.d; });
+      pts.forEach(function (item) {
+        var r = item.r;
+        var color = (r.d_snr > 0 && r.d_lsd < 0) ? COLORS.teal
+          : (r.d_snr > 0) ? COLORS.blue
+          : (r.d_lsd < 0) ? COLORS.amber : COLORS.red;
+        var c = add(s, 'circle', { cx: item.p.x, cy: item.p.y, r: 5.3, fill: color, stroke: '#0b1220', 'stroke-width': 1.3, 'fill-opacity': 0.94 });
+        tip(c, r.id + ' · ' + r.group + ' — rule SNR ' + fmt(r.base_snr) + ' dB, ΔSNR ' + signed(r.d_snr) + ' dB, ΔEW-LSD ' + signed(r.d_lsd, 4) + ' dB');
+      });
+      text(s, W / 2, H - 27, 'Drag to rotate · dots are 30 U_direct test tracks · planes mark zero change vs the frozen rule', 'tick', 'middle');
+      text(s, W / 2, H - 11, 'X (blue axis): frozen-rule SNR · Y (violet): ΔSNR vs rule (higher better) · Z (teal): ΔEW-LSD vs rule (lower better)', 'tick', 'middle');
+    }
+    function updateSummary() {
+      var sm = T.methods[state.method].summary;
+      summary.textContent = 'Mean ΔSNR ' + signed(sm.mean_d_snr) + ' dB [' + signed(sm.snr_ci[0]) + ', ' + signed(sm.snr_ci[1]) + '] · mean ΔEW-LSD ' + signed(sm.mean_d_lsd, 3) + ' dB [' + signed(sm.lsd_ci[0], 3) + ', ' + signed(sm.lsd_ci[1], 3) + '] · both wins ' + sm.both_wins + '/' + sm.n;
+    }
+    var drag = null;
+    s.addEventListener('pointerdown', function (ev) {
+      drag = { x: ev.clientX, y: ev.clientY };
+      if (s.setPointerCapture) { try { s.setPointerCapture(ev.pointerId); } catch (e) {} }
+      ev.preventDefault();
+    });
+    s.addEventListener('pointermove', function (ev) {
+      if (!drag) { return; }
+      state.yaw += (ev.clientX - drag.x) * 0.01;
+      state.pitch = Math.max(-0.15, Math.min(1.25, state.pitch + (ev.clientY - drag.y) * 0.008));
+      drag.x = ev.clientX; drag.y = ev.clientY;
+      draw();
+    });
+    function endDrag() { drag = null; }
+    s.addEventListener('pointerup', endDrag);
+    s.addEventListener('pointercancel', endDrag);
+    s.addEventListener('dblclick', function () { state.yaw = -0.65; state.pitch = 0.38; draw(); });
+    draw();
+    updateSummary();
+  }
+
+  function tvlocalSurface(container, data) {
+    var Sd = data.validation_surface;
+    var mkeys = Object.keys(Sd.methods);
+    var metricKeys = Object.keys(Sd.metric_labels || { snr: 'snr', lsd: 'lsd' });
+    var state = { method: Sd.default_method || mkeys[0], metric: Sd.default_metric || 'snr', yaw: -0.78, pitch: 0.56 };
+    var wrap = document.createElement('div'); wrap.className = 'chart-3d';
+    var summary = document.createElement('span'); summary.className = 'chart-3d-summary';
+    var controls = makeControls([{
+      key: 'method', label: 'Method', value: state.method,
+      options: mkeys.map(function (k) { return { value: k, text: (Sd.labels && Sd.labels[k]) || k }; })
+    }, {
+      key: 'metric', label: 'Metric', value: state.metric,
+      options: metricKeys.map(function (k) { return { value: k, text: (Sd.metric_labels && Sd.metric_labels[k]) || k }; })
+    }], function (key, value) { state[key] = value; draw(); updateSummary(); });
+    controls.appendChild(summary);
+    wrap.appendChild(controls);
+    var svgHost = document.createElement('div'); wrap.appendChild(svgHost);
+    container.appendChild(wrap);
+    var W = 760, H = 584, cx = W / 2, cy = H / 2 - 6, S = 122;
+    var s = svg(W, H, 'Rotatable 3D surface of local reference-informed metric improvement over 20 seconds of a validation clip and 32 log frequency bands, for one method versus the frozen rule.');
+    svgHost.appendChild(s);
+    var nb = 20, nf = 32;
+    function nrm(v, lo, hi) { return (v - lo) / (hi - lo) * 2 - 1; }
+    function project(nx, ny, nz) {
+      var cyw = Math.cos(state.yaw), syw = Math.sin(state.yaw);
+      var cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+      var x1 = nx * cyw - ny * syw;
+      var y1 = nx * syw + ny * cyw;
+      return { x: cx + x1 * S, y: cy - (y1 * sp + nz * cp) * S, d: y1 * cp - nz * sp };
+    }
+    function p3(x, y, z) { return project(x, y, z); }
+    function zExtent(metric) {
+      var vals = [];
+      mkeys.forEach(function (k) {
+        var g = Sd.methods[k][metric + '_grid'];
+        g.forEach(function (row) { row.forEach(function (v) { vals.push(v); }); });
+      });
+      return extentVals(vals, true);
+    }
+    function colorFor(v, lo, hi) {
+      function lerp(a, b, t) { return Math.round(a + (b - a) * t); }
+      if (v >= 0) {
+        var t = hi > 0 ? Math.min(1, v / hi) : 0;
+        return 'rgb(' + lerp(22, 52, t) + ',' + lerp(40, 211, t) + ',' + lerp(58, 153, t) + ')';
+      }
+      var u = lo < 0 ? Math.min(1, v / lo) : 0;
+      return 'rgb(' + lerp(22, 96, u) + ',' + lerp(40, 165, u) + ',' + lerp(58, 250, u) + ')';
+    }
+    function fmtHz(v) {
+      return v >= 1000 ? (v / 1000).toFixed(v >= 10000 ? 0 : 1) + ' kHz' : Math.round(v) + ' Hz';
+    }
+    function bandLabel(b) {
+      var c = Sd.band_centers_hz[Math.max(0, Math.min(nf - 1, b))];
+      return fmtHz(c);
+    }
+    function linspace(lo, hi, n) {
+      var a = []; for (var i = 0; i < n; i++) { a.push(lo + (hi - lo) * i / (n - 1)); } return a;
+    }
+    var dragging = false;
+    var rafPending = false;
+    function scheduleDraw() {
+      if (rafPending) { return; }
+      rafPending = true;
+      var fn = function () { rafPending = false; draw(); };
+      if (window.requestAnimationFrame) { window.requestAnimationFrame(fn); } else { fn(); }
+    }
+    function draw() {
+      clearNode(s);
+      var grid = Sd.methods[state.method][state.metric + '_grid'];
+      var zr = zExtent(state.metric);
+      // base box
+      var corners = [[-1, -1, -1], [1, -1, -1], [1, 1, -1], [-1, 1, -1], [-1, -1, 1], [1, -1, 1], [1, 1, 1], [-1, 1, 1]];
+      [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]].forEach(function (e) {
+        var pa = p3(corners[e[0]][0], corners[e[0]][1], corners[e[0]][2]);
+        var pb = p3(corners[e[1]][0], corners[e[1]][1], corners[e[1]][2]);
+        add(s, 'line', { x1: pa.x, y1: pa.y, x2: pb.x, y2: pb.y, 'class': 'grid' });
+      });
+      // zero plane if inside range
+      if (zr[0] < 0 && zr[1] > 0) {
+        var z0 = nrm(0, zr[0], zr[1]);
+        var q = [[-1, -1, z0], [1, -1, z0], [1, 1, z0], [-1, 1, z0]].map(function (p, i) {
+          var pr = p3(p[0], p[1], p[2]);
+          return (i ? 'L ' : 'M ') + pr.x + ' ' + pr.y;
+        }).join(' ') + ' Z';
+        add(s, 'path', { d: q, fill: '#dce7f3', 'fill-opacity': 0.06, stroke: 'none' });
+      }
+      // tick labels
+      linspace(0, 20, 5).forEach(function (sec) {
+        var p = p3(nrm(sec, 0, 20), -1, -1);
+        text(s, p.x, p.y + 14, sec + ' s', 'tick', 'middle');
+      });
+      [0, 10, 20, 31].forEach(function (b) {
+        var ny = -1 + 2 * (b + 0.5) / nf;
+        var p = p3(-1, ny, -1);
+        text(s, p.x - 5, p.y + 8, bandLabel(b), 'tick', 'end');
+      });
+      linspace(zr[0], zr[1], 5).forEach(function (v) {
+        var p = p3(-1, -1, nrm(v, zr[0], zr[1]));
+        text(s, p.x - 7, p.y + 3, signed(v, 1), 'tick', 'end');
+      });
+      // surface cells, painter-sorted
+      var cells = [];
+      for (var t = 0; t < nb; t++) {
+        for (var b = 0; b < nf; b++) {
+          var v = grid[t][b];
+          var x0 = -1 + 2 * t / nb, x1 = -1 + 2 * (t + 1) / nb;
+          var y0 = -1 + 2 * b / nf, y1 = -1 + 2 * (b + 1) / nf;
+          var nz = nrm(v, zr[0], zr[1]);
+          var prs = [p3(x0, y0, nz), p3(x1, y0, nz), p3(x1, y1, nz), p3(x0, y1, nz)];
+          var d = (prs[0].d + prs[1].d + prs[2].d + prs[3].d) / 4;
+          cells.push({ t: t, b: b, v: v, prs: prs, d: d });
+        }
+      }
+      cells.sort(function (a, b) { return b.d - a.d; });
+      cells.forEach(function (c) {
+        var dstr = c.prs.map(function (p, i) { return (i ? 'L ' : 'M ') + p.x + ' ' + p.y; }).join(' ') + ' Z';
+        var node = add(s, 'path', { d: dstr, fill: colorFor(c.v, zr[0], zr[1]), stroke: '#0b1220', 'stroke-width': 0.35, 'fill-opacity': 0.95 });
+        if (!dragging) {
+          tip(node, c.t + '–' + (c.t + 1) + ' s, ' + bandLabel(c.b) + ': ' + signed(c.v, 2) + ' dB');
+        }
+      });
+      text(s, W / 2, H - 27, 'Drag to rotate · validation clips only (not the locked test) · reference-informed local diagnostic', 'tick', 'middle');
+      text(s, W / 2, H - 11, 'X: time in clip (s) · Y: frequency band (log) · Z (and color): local improvement vs frozen rule (dB)', 'tick', 'middle');
+    }
+    function updateSummary() {
+      var grid = Sd.methods[state.method][state.metric + '_grid'];
+      var sum = 0, n = 0;
+      grid.forEach(function (row) { row.forEach(function (v) { sum += v; n += 1; }); });
+      summary.textContent = (Sd.labels && Sd.labels[state.method] ? Sd.labels[state.method] + ' · ' : '') + 'mean local improvement ' + signed(sum / n, 2) + ' dB (25 validation clips)'; 
+    }
+    s.addEventListener('pointerdown', function (ev) {
+      dragging = true;
+      s._drag = { x: ev.clientX, y: ev.clientY };
+      if (s.setPointerCapture) { try { s.setPointerCapture(ev.pointerId); } catch (e) {} }
+      ev.preventDefault();
+    });
+    s.addEventListener('pointermove', function (ev) {
+      if (!dragging || !s._drag) { return; }
+      state.yaw += (ev.clientX - s._drag.x) * 0.01;
+      state.pitch = Math.max(-0.15, Math.min(1.25, state.pitch + (ev.clientY - s._drag.y) * 0.008));
+      s._drag.x = ev.clientX; s._drag.y = ev.clientY;
+      scheduleDraw();
+    });
+    function endDrag() {
+      if (!dragging) { return; }
+      dragging = false; s._drag = null; draw();
+    }
+    s.addEventListener('pointerup', endDrag);
+    s.addEventListener('pointercancel', endDrag);
+    s.addEventListener('dblclick', function () { state.yaw = -0.78; state.pitch = 0.56; draw(); });
+    draw();
+    updateSummary();
+  }
+
   var RENDERERS = {
     progression: progression, sweep: sweep, 'song-deltas': songDeltas, heatmap: heatmap,
-    'codec-bars': codecBars, uncodec: uncodec
+    'codec-bars': codecBars, uncodec: uncodec,
+    'tvlocal-scatter': tvlocalScatter, 'tvlocal-surface': tvlocalSurface
   };
 
   function renderAll() {
