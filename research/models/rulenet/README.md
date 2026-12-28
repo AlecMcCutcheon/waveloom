@@ -97,5 +97,6 @@ Controlled data is read from `experiments/validation/dataset/musdb_cc30/`. Real 
 - `research/experiments/rulenet.md`, `rulenet-results.json`: first 30-track report and results.
 - `research/experiments/rulenet-large.md`, `rulenet-large-results.json`: larger-data report, alternative model results, real-song diagnostics, the 750-example follow-up, the RuleNetMulti follow-up, the 259-track netlabel follow-up, the wider-network capacity check and the corrected predeclared shrink/augmentation test.
 - `research/experiments/rulenet-predeclared-20261227.md`: locked protocol for the group-clean split, three arms and validation-only shrink selection.
+- `research/experiments/codec-damage-map.md`, `codec-damage-map-results.json`: exploratory reference-free codec-damage map diagnostic on the 50 open clips (scripts were local-only; summary and per-track metrics only, no audio, residuals or weights).
 - `research/open/musopen-training-manifest.json`: local training-data provenance (no audio).
 - `research/open/netlabels-extra-manifest.json`: metadata and hashes for 144 open-license netlabel training tracks (audio local-only).
