@@ -567,7 +567,7 @@ def run_evaluate(args):
 
 
 def _fmt_ci(ci, digits=4):
-    return f"[{ci[0]:.+{digits}f}, {ci[1]:.+{digits}f}]"
+    return f"[{ci[0]:+.{digits}f}, {ci[1]:+.{digits}f}]"
 
 
 def run_report(args):
