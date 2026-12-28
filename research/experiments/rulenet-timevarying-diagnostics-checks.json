@@ -2,7 +2,7 @@
  "schema_version": 1,
  "date": "2026-12-28",
  "protocol": "research/experiments/rulenet-timevarying-diagnostics-predeclared-20261228.md",
- "git_commit": "5e97a5bf05efc92dbc340b65fa2e99f9e7b50d4b",
+ "git_commit": "3c40b0f2958070da51557e0ad3438d39813cda48",
  "python": "3.12.13",
  "torch": "2.16.0+cpu",
  "split_audit": {
@@ -433,6 +433,6 @@
   ],
   "passed": true
  },
- "runtime_seconds": 40.0,
+ "runtime_seconds": 36.6,
  "passed": true
 }
